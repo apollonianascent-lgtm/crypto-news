@@ -1,0 +1,28 @@
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--tx:#e8eaf0;--mut:#8b93a5;--ac:#f7b731}
+@media(prefers-color-scheme:light){:root{--bg:#f5f6f8;--card:#fff;--line:#e2e5ea;--tx:#161a22;--mut:#5d6575;--ac:#c77d00}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);padding:22px 0 14px}
+h1{margin:0;font-size:1.7rem}
+.sub{margin:.2rem 0;color:var(--mut)}
+.upd{margin:.3rem 0 0;font-size:.9rem;color:var(--mut)}
+.upd strong{color:var(--tx)}
+.controls{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;z-index:5;border-bottom:1px solid var(--line)}
+#q{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:1rem}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:.92rem}
+.chip[aria-pressed=true]{background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
+.chip small{opacity:.7;margin-left:4px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:.88rem;color:var(--mut)}
+select{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin-left:6px}
+.list{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.item a.t{color:var(--tx);text-decoration:none;font-weight:600;font-size:1.02rem}
+.item a.t:hover{color:var(--ac);text-decoration:underline}
+.meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.83rem;color:var(--mut)}
+.src{font-weight:600;color:var(--tx)}
+.tag{background:rgba(247,183,49,.15);color:var(--ac);padding:1px 8px;border-radius:999px;font-size:.75rem;font-weight:600}
+.more{display:block;margin:10px auto 24px;padding:10px 22px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;font-size:1rem}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+footer{color:var(--mut);font-size:.8rem;padding:10px 16px 30px}

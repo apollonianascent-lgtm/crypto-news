@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noticias Cripto · ZEC BTC MON ALGO SOL GRASS</title>
+<meta name="description" content="Noticias públicas de Zcash, Bitcoin, Monad, Algorand, Solana y Grass, con fuente, enlace y fecha. Se actualiza cada hora.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Noticias Cripto</h1>
+    <p class="sub">Zcash · Bitcoin · Monad · Algorand · Solana · Grass</p>
+    <p class="upd">Última actualización: <strong id="updated">cargando…</strong></p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="controls">
+    <input id="q" type="search" placeholder="Buscar noticias o fuentes…" aria-label="Buscar">
+    <div id="chips" class="chips" role="group" aria-label="Filtrar por moneda"></div>
+    <div class="row">
+      <label>Idioma
+        <select id="lang"><option value="">Todos</option><option value="es">Español</option><option value="en">English</option></select>
+      </label>
+      <span id="count" class="count"></span>
+    </div>
+  </div>
+  <ul id="list" class="list"></ul>
+  <button id="more" class="more" hidden>Mostrar más</button>
+  <p id="empty" class="empty" hidden>No se encontraron noticias con ese filtro.</p>
+</main>
+<footer class="wrap">
+  <p>Agregador automático (cada hora) de RSS públicos y Google Noticias. Cada titular enlaza al artículo original; los derechos pertenecen a sus publicaciones. No es asesoría financiera.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
