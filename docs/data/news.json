@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T21:17:42Z",
+ "updated": "2026-12-08T21:18:01Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -10,7 +10,7 @@
  },
  "counts": {
   "ZEC": 150,
-  "BTC": 199,
+  "BTC": 200,
   "MON": 37,
   "ALGO": 150,
   "SOL": 150,
@@ -1979,6 +1979,17 @@
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPUi1TSmlYUTVZSWZUdDEzSkdteEQwclpNWEZHVWNlQ0xsdHY0Q3ZOYmN1UkpuX2RkLUMzb2Q2WXdJeFdieDEyanF2cGJIcWxQY1RJNHpIV0x6eG0tNDhNaGF2VEdMd1QwdllFTy1QTmh2N25BTWVJd0p6YzBlM3hLdGNpbHhUTDZkZ2YtN3UxaVk0QQ?oc=5",
    "source": "Yahoo",
    "published": "2026-12-07T18:26:40Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "e6e908c8f026",
+   "title": "Cómo CZ manejó la caída del 37% del precio de Bitcoin mientras Willy Woo y Kiyosaki salían del mercado",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9IeUwyNHVGcVFMR1RKU3YtdkFCZGZTaW5GVUNpZDFrSWZwbFREUWNha1N5bHdPVzFjOHhwTFAtRVVEanBBRTh6UTZCN3BZLVNpbjhuTmIzRThzREVBOGJaX2JmTWI5OFZ6X3VSdDQ3cmNBMC13RkNKQw?oc=5",
+   "source": "BeInCrypto",
+   "published": "2026-12-07T18:26:00Z",
    "coins": [
     "BTC"
    ],
