@@ -5,11 +5,8 @@ Cada noticia muestra fuente, enlace al artículo original y fecha. Se actualiza 
 
 **Sitio:** https://apollonianascent-lgtm.github.io/crypto-news/
 
-- `scripts/fetch_news.py` — recolecta RSS/Atom (CoinTelegraph, Decrypt, The Block, etc.) y Google Noticias por moneda; deduplica por enlace; conserva 30 días (máx. 150 por moneda) en `data/news.json`.
-- `docs/` — interfaz y datos publicados (Pages desde `main` / `docs`) (HTML/CSS/JS puro).
-- `workflow-pending/update.yml` — flujo de GitHub Actions (cron horario + `workflow_dispatch`); debe copiarse a `.github/workflows/update.yml` (ver abajo).
+- `scripts/fetch_news.py` — recolecta RSS/Atom (CoinTelegraph, Decrypt, The Block, etc.) y Google Noticias por moneda; deduplica por enlace; conserva 30 días (máx. 150 por moneda) en `docs/data/news.json`.
+- `docs/` — interfaz y datos publicados (GitHub Pages desde la rama `main`, carpeta `/docs`).
+- `.github/workflows/update.yml` — actualización automática (cron horario) y manual (`workflow_dispatch`). Hace commit de `docs/data/news.json` y pide la republicación de Pages.
 
 Para cambiar monedas o fuentes, edita `COINS`, `QUERIES` y `OUTLETS` en `scripts/fetch_news.py`.
-
-## Activar la actualización horaria
-El token usado para crear el repo no podía subir archivos a `.github/workflows/`. Para activarla: en GitHub → *Add file → Create new file*, nombre `.github/workflows/update.yml`, pega el contenido de `workflow-pending/update.yml` y haz commit. Luego *Actions → Actualizar noticias → Run workflow*.
