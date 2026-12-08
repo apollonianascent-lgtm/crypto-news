@@ -8,7 +8,6 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let seen=null;                 // {v:1, coins:{CODE:{ids:[...], t:ms}}}  null = primera visita
 let newByCoin={};              // CODE -> Set(ids nuevos sin ver por el visitante)
 let freshIds=new Set();        // ids que fueron nuevos en esta sesión (etiqueta "Nuevo")
-let pendingFx=[];              // monedas con efecto pendiente hasta que el 3D esté listo
 
 const fmtFull=new Intl.DateTimeFormat('es',{dateStyle:'long',timeStyle:'short'});
 const fmtDay=new Intl.DateTimeFormat('es',{day:'numeric',month:'short',year:'numeric'});
@@ -23,7 +22,7 @@ function rel(d){
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 
 function setCoin(c){
-  ack(c);            // tocar una moneda = ver sus novedades
+  if(c) ack(c);      // tocar una moneda concreta = ver sus novedades ("Todas" no limpia nada)
   coin=(c&&c===coin)?'':(c||''); shown=PAGE;
   chips(); coinRow(); render();
   $('back').hidden=!coin;
@@ -35,7 +34,7 @@ function chips(){
     const b=document.createElement('button'); b.className='chip'; b.type='button';
     b.setAttribute('aria-pressed',String(coin===code));
     b.innerHTML=label+'<small>'+n+'</small>';
-    b.onclick=()=>{ack(code);coin=code;shown=PAGE;chips();coinRow();render();$('back').hidden=!coin;if(scene)scene.select(coin)};
+    b.onclick=()=>{if(code)ack(code);coin=code;shown=PAGE;chips();coinRow();render();$('back').hidden=!coin;if(scene)scene.select(coin)};
     const nn=code?countNew(code):totalNew();
     if(nn){const bd=document.createElement('span');bd.className='badge inline';bd.textContent=nn>99?'99+':nn;bd.setAttribute('aria-label',nn+' noticias nuevas');b.appendChild(bd)}
     box.appendChild(b);
@@ -124,7 +123,7 @@ function ack(code){
     seen.coins[c]={ids:merged,t:Date.now()};
     if(newByCoin[c]) newByCoin[c].clear();
   }
-  saveSeen(); syncBadges3D();
+  saveSeen(); syncBadges3D(); syncAlerts();
 }
 
 /* ---- efectos y badges ---- */
@@ -132,17 +131,13 @@ function announce(codes){
   const parts=codes.map(c=>countNew(c)+' de '+data.coins[c]);
   if(parts.length) $('live').textContent='Noticias nuevas: '+parts.join(', ');
 }
-function fx(codes){
-  codes.forEach((c,i)=>{
-    const delay=i*350;
-    if(scene&&scene.burst) scene.burst(c,delay);
-    else pendingFx.push([c,delay]);
-    // fila estática (alternativa): salto + brillo CSS
-    setTimeout(()=>{
-      const b=[...document.querySelectorAll('#coinrow .coin')].find(x=>x.dataset.code===c);
-      if(b){b.classList.remove('burst');void b.offsetWidth;b.classList.add('burst')}
-    },delay);
-  });
+function syncAlerts(){
+  // el efecto sigue activo mientras la moneda tenga novedades sin ver
+  if(!data) return;
+  for(const c of Object.keys(data.coins)){
+    const on=countNew(c)>0;
+    if(scene&&scene.setAlert) scene.setAlert(c,on);
+  }
 }
 const glows={};
 function overlayGlow(c){
@@ -171,6 +166,8 @@ function placeOverlay(pos){
 }
 function refreshAll(){ chips(); coinRow(); render(); syncBadges3D(); }
 
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('tab-hidden',document.hidden));
+
 function startPolling(){
   const poll=()=>{
     if(document.hidden) return;
@@ -180,7 +177,8 @@ function startPolling(){
       data=d; $('updated').textContent=fmtFull.format(new Date(d.updated));
       const changed=detect();
       refreshAll();
-      if(changed.length){fx(changed);announce(changed)}
+      syncAlerts();
+      if(changed.length){announce(changed)}
     }).catch(()=>{});
   };
   setInterval(poll,POLL_MS);
@@ -204,7 +202,7 @@ function start3D(){
     onPick:c=>setCoin(c),
     onProject:placeOverlay,
     onReady:api=>{scene=api;api.select(coin);document.body.classList.add('three-on');$('stage').hidden=false;syncBadges3D();
-      const q=pendingFx;pendingFx=[];fx(q.map(x=>x[0]))},
+      syncAlerts();},
     onFail:()=>{scene=null;document.body.classList.remove('three-on');$('stage').hidden=true}
   })).catch(()=>{document.body.classList.remove('three-on');$('stage').hidden=true});
   (window.requestIdleCallback||(f=>setTimeout(f,300)))(go,{timeout:2000});
@@ -215,11 +213,12 @@ fetch('data/news.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   seen=loadSeen();
   const changed=detect();
   chips(); coinRow(); render();
-  if(changed.length){fx(changed);announce(changed)}
+  syncAlerts();
+      if(changed.length){announce(changed)}
   $('q').addEventListener('input',()=>{shown=PAGE;render()});
   $('lang').addEventListener('change',()=>{shown=PAGE;render()});
   $('more').onclick=()=>{shown+=PAGE;render()};
-  $('back').onclick=()=>{ack('');coin='';shown=PAGE;chips();coinRow();render();$('back').hidden=true;if(scene)scene.select('')};
+  $('back').onclick=()=>{coin='';shown=PAGE;chips();coinRow();render();$('back').hidden=true;if(scene)scene.select('')};
   startPolling();
   start3D();
 }).catch(()=>{$('updated').textContent='error al cargar los datos'});
