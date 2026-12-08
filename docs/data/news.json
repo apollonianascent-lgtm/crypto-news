@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T22:03:11Z",
+ "updated": "2026-12-08T23:02:26Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -10,13 +10,57 @@
  },
  "counts": {
   "ZEC": 150,
-  "BTC": 200,
-  "MON": 37,
+  "BTC": 198,
+  "MON": 38,
   "ALGO": 150,
   "SOL": 150,
   "GRASS": 4
  },
  "items": [
+  {
+   "id": "66c8e1655563",
+   "title": "Ethereum vs Solana: Which Has Historically Performed Better in December?",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTzRCNmRBVkoxYU9xcDFKcGVtelBaM2hwXzMwc2hGUmp0M0hrVFc5RVk3VUdzdUJhYzlTUmhSRzJ1bTFJYXhvYU9hUHl3RndKU0tjU3p5N05BdVJ1Nm9rMVFsRVh5b1V6LW52YTdFUV9BWWtONmRPY2RfbUVXRUI4TFRUNTVfbVZJdzk2bS1URzl2RjZsSGc2U3lna1ctVnVwNUpQNVFUNEcxYWsyQnBDai01MjRWSklkLUEyYnN1VGRreU1UaGNTRQ?oc=5",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-08T22:47:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "29f8a0b7544e",
+   "title": "2 Rare 100 BTC Casascius Bars Peeled Amid Wave of Dormant Bitcoin Spends",
+   "url": "https://news.bitcoin.com/featured/2-rare-100-btc-casascius-bars-peeled-amid-wave-old-school-bitcoin-spends/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-08T22:20:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "70378e80ebdf",
+   "title": "Strategy says Bitcoin quantum upgrade could take until mid-2027 as dormant coins pose challenge: Mizuho",
+   "url": "https://www.theblock.co/news/markets/2026-12-08-strategy-bitcoin-quantum-upgrade-migration-2027-mizuho-451618",
+   "source": "The Block",
+   "published": "2026-12-08T22:16:53Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "b2004152e725",
+   "title": "US Labor Department Finalizes Rule Allowing Bitcoin (BTC) in 401(k) Plans",
+   "url": "https://u.today/us-labor-department-finalizes-rule-allowing-bitcoin-btc-in-401k-plans",
+   "source": "U.Today",
+   "published": "2026-12-08T22:06:25Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en"
+  },
   {
    "id": "332d4c3468b5",
    "title": "'Can You Shut Up Already?': Crypto World Turns on Cloudflare's 'Serial Vagueposter' Over Another Bitcoin Warning",
@@ -1054,6 +1098,17 @@
    "lang": "en"
   },
   {
+   "id": "5eb5d162561d",
+   "title": "Solana’s $52 capitulation and post-quantum roadmap: What’s next for SOL’s price?",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oX1pzYUJUOVBNcVA4QkFJRzlRY3h1TjB5NXVtYlA3MlZWTEUtd1BhZmRyTTlUYndLLXJPRzMwdW9ZcTZGZGthNjlQMmtqZEJqTG52SGdIdDhyanM?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-08T10:59:09Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "0037df5ed3de",
    "title": "¿Por qué el minero de Bitcoin Ionic Digital vendió todos sus BTC?",
    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYldiUGtNZlVUNVQ2ZEphUmpfUS1pV0pjQV9Nelg3eEZjVm5vVnp2a1VEUm1Sbnlpb216dW9mRVlLaDIxQ1p0cnpqOHUxRlduVFZVRldQbmxXd2NEWjA0Y3BfTmVSaUUyVWxBc0hJWFB6SXFpX1RPVlVRSlpId1l4Y0hCNk9iMHpwRjNBSDBzRjhBcVEyZy1Peg?oc=5",
@@ -1422,6 +1477,17 @@
    "lang": "en"
   },
   {
+   "id": "6ac0718fecbb",
+   "title": "Lanzan marco de resistencia cuántica para empresas de Solana",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPY3lVNERiSmRnem5hT2ZwWFZwLTVQM1BpZDhRUTR3T0Zqdk5WekJaVmNSS1Bnd3hLZTkwU3VKYmNHSzJfTm1RYmFEMjdjSkcwcG52RWtCdWM0bklpM1hzc19lTFVCNkxjc3RUaTY5cTdxV0lpYVptY2FkWXFwczFnelRGVEVLdWlvVkNsQ0dUdmp0YUU?oc=5",
+   "source": "Coinfomania",
+   "published": "2026-12-08T05:58:19Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "eb064c442890",
    "title": "Can Bitcoin ETFs meet redemptions during a quantum upgrade?",
    "url": "https://cointelegraph.com/news/can-bitcoin-etfs-meet-redemptions-during-a-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -1440,6 +1506,17 @@
    "published": "2026-12-08T05:57:10Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "9f5d6e6c5268",
+   "title": "Ballena de Solana deposita $58 millones en bolsas principales",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNZGtKSXlndV9nRkNSY0tjMTNfTFpjdW56RjhZNHYyNGtEUlhFbHEycGNDNmxVTXZuSUZiOE41R2hMelBlNHdfZTlXWUJZN3VGTkEweU5uMHMxYUxRSHhTSHZOb0VWbkhLOUN1cFF0LUpENkl4U2dNMTJWODZ2U2NrWXdiWVVDdw?oc=5",
+   "source": "Coinfomania",
+   "published": "2026-12-08T05:53:19Z",
+   "coins": [
+    "SOL"
    ],
    "lang": "es"
   },
@@ -1473,6 +1550,17 @@
    "published": "2026-12-08T05:36:13Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "458e76ec49c5",
+   "title": "Zcash and Hyperliquid Price Forecast: Could a corrective recovery in ZEC and HYPE trap dip buyers?",
+   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNUXZFRTkxc1ZPNnpiRHNPd1d1RnhLNlVEVVcwU1d3M2dYMlhrNDB1YVVMR1RveHgtNjZuRlU4WkhCSnJQSmJtZkhMNkpqX2lkNWxXRWRYTndVMHdHbVFjT2xnNC1jZG5HcjFJNnlBdWotRUtHcm1laWE5bWttT3NiQ0I4S3R0d0RpQlVjMUJoakM1VVdxQzRQU2x2VWVISU1mSHFybkZoUWxLU29PSUFUZkhoc2h6YlVObVR3SnZ4aVJrM1JYZ0NpTXFDM0lleGtQSEduUmNWVTFYRDlFWDJxTW1JOTlwcEcwSFhtY1U4dnhZTWJV?oc=5",
+   "source": "www.tmgm.com",
+   "published": "2026-12-08T05:35:12Z",
+   "coins": [
+    "ZEC"
    ],
    "lang": "en"
   },
@@ -2714,28 +2802,6 @@
    "lang": "en"
   },
   {
-   "id": "b6e1a41df3cf",
-   "title": "La oferta de Bitcoin expuesta a la computación cuántica cae un 3,7% mientras un minero temprano mueve USD 714 millones",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBYVXpmYW96d3dqTGp1YWdGMk5KOHk4RWphcWQyNWZUZW5tMFdzdURNcWhjN05Ra1dZeDE1ZkhEVjlqc2kxamk2N0poR3hjb2VGZmNVT3o2WVVHcDA5dG1QT1hPNmxmdGE0VlV6U0lvTQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-07T11:38:28Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es"
-  },
-  {
-   "id": "936733e5e214",
-   "title": "UK's Smarter Web Company Sells Over a Quarter of Its Bitcoin to Repay Coinbase Loan",
-   "url": "https://decrypt.co/384669/uks-smarter-web-company-sells-over-a-quarter-of-its-bitcoin-to-repay-coinbase-loan",
-   "source": "Decrypt",
-   "published": "2026-12-07T11:28:35Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en"
-  },
-  {
    "id": "93d8fd725012",
    "title": "ZEC busca suelo tras una sesión de rebote moderado el 7 de diciembre de 2026",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVlNYQ2Q5eTRwWnVhQmV4SHVxaHh1M1QxWFpKcDBXcmNSYi1MM0xQUi1KajVyS3o1SERNYlpVal9uVm9YLUtXNTJscFBDbVc2NVJRMERRbE9tNnBCMTJDdWQ4U0l1NmJNeW1RWWJQTmFPUkVPLUk5NC1vQXBCV3Z5TlNuWUFqWEpCVWpsSmFzUlNsajE4WE5lb3hFcUNhMXRldGVjN1VjbV9FOFgyckQwWHhUa3FPaUk?oc=5",
@@ -2743,17 +2809,6 @@
    "published": "2026-12-07T11:20:42Z",
    "coins": [
     "ZEC"
-   ],
-   "lang": "es"
-  },
-  {
-   "id": "981103923000",
-   "title": "Resumen semanal: Aumenta la producción de Bitcoin y una instalación en Texas apunta al primer trimestre de 2027",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBLQTI2RjM1d2EzM2FhUWdNTDEzd3dGc3h5Y3h3VnpyZDQ3VHBYUXF3bzJzaUxPaERnMHY2UmJLWDVRcURPYWZCWWgyRGJvd2NkMks5VVBSZXFNZnUtMG4zVzdJb1RWVUZJQUhZZQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-07T11:00:00Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "es"
   },
@@ -3833,6 +3888,17 @@
    "lang": "es"
   },
   {
+   "id": "dd0a2e49d9f7",
+   "title": "La actualización cuántica Bonsai mantiene los problemas de seguridad de Zcash en el centro de atención y aviva el interés por mitigar amenazas futuras",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQY25kb2QwcTBpdExFVlhQaVJtTUxFeVdmQXZYdDd3Nl9XTUdQbnpOMm9LUFY0a3A5NnVtUnlXdGMyeXhONm9HS2YwTE1sT2J6VlZXNk1xNnZXWWtwdmxxckswTmxpSkNUWExfUjFuTzhBRWpLTEdCaXR6VVRjV01fWk5MR1ByV0k2MzEzb21kR2RsZVdaVXFZNWhhdDU?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-05T17:14:15Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "6fabb8fcfedf",
    "title": "Algorand Rises 17.77% in Four Hours as 24-Hour Gain Hits 26.52%",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5GZWRGX1RtY2NVaEk3dzJBRU0xRE40TGFkR1RLd2tUeHlFREpXcTRZNWpDWFlMaS1IRG1jQ0VNcWZSVTEycFpScjNKejVycXlNNWV1WTI1ZG96dw?oc=5",
@@ -4189,6 +4255,17 @@
    "lang": "es"
   },
   {
+   "id": "56f7f8a43c84",
+   "title": "Solana Executive Says Memecoin Era Built the Liquidity Rails Now Carrying Tokenized Assets",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5FWmJuYWdWWV9Cb3dVY1NHa0R5dDNoaS0tdW5iNEZhVGRiekVTbWl0MGFwTElNTVhmR09PUGpST2N1TFhfSnhhNWZMMUpEajd1OVpEM1IwTjRSUDh3SC12LUVIa3YtU0lJUDF3X0lFVGNXTXJWVUE?oc=5",
+   "source": "BigGo Finance",
+   "published": "2026-12-04T21:55:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "bf634542d017",
    "title": "How Much Demand for SOL Does Solana’s Tokenized Stock Market Create?",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOaVg2b29oVXFuVUpJTDFmdmRBU1VmWWZIaUdIaFlEZDdWbkRqTk1SWEljSGIwTUlTTWdZSFk0T1ozNTY1a054Z1dsZFhLQW92cnNidGJSN29VLVREQmNiV0pfMU84eXhZSUdhUVczTzlQTmtWVkhmeS05V2h4Z3RIdkhaR25FdnlTcWZpcDBCc0FWZ1lHZHFuSkpvem5Ldmt2YkozaGV1THY0VHNIbnRXSUZZQXN2ZW5kc3J3WTA3U3BtU2s?oc=5",
@@ -4365,6 +4442,17 @@
     "ZEC"
    ],
    "lang": "en"
+  },
+  {
+   "id": "2d8fd2da4307",
+   "title": "Análisis técnico de Solana: pierde US$64,87 (4 dic)",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSzNWQmhjZHVmTk1zMzZsYjVPMTJ1a1ZvT1ZqcG5iQks2V2ZkemxUbGxUN2pPRkk5Q0kwblYtV3RDaTFpWGwzS19YVmtBUU5QVTFvV1NCcHRJYmY2N0ZPUi1HWnROZFdxclh3bVg2U3ZtQTFsdDFDRXZFOGxoZWNRYQ?oc=5",
+   "source": "Criptoinforme",
+   "published": "2026-12-04T18:15:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es"
   },
   {
    "id": "f637db6286a4",
@@ -5588,17 +5676,6 @@
    "lang": "en"
   },
   {
-   "id": "f8627db29126",
-   "title": "Solana Slips Below $63 as NSA Quantum Warning and Fed Rate Fears Rattle Crypto Markets",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE91N2ppLUxPNWF2RGs5dmR5VWx1ZXVHZVp3a00wVWtaZGZNU21vQnJ1YmstOW1aNlY2cHFTTzNXTWh3OXk2QUMwLWZURTVIdUx0M0JlaG5jTWloNHV4X0tkN3ByVXFSQjBsbHdzekE1bDVxSnNrT0E?oc=5",
-   "source": "BigGo Finance",
-   "published": "2026-12-03T15:55:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en"
-  },
-  {
    "id": "2ddf9fea857e",
    "title": "ZCAP Poll Now Open: ZCG Election – December 2026",
    "url": "https://zfnd.org/zcap-poll-now-open-zcg-election-december-2026/",
@@ -5617,28 +5694,6 @@
    "published": "2026-12-03T15:37:59Z",
    "coins": [
     "ALGO"
-   ],
-   "lang": "es"
-  },
-  {
-   "id": "a6588580f5cd",
-   "title": "Superstate Launches APRIME Credit Fund on Solana",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONjczR01iVVB6dVVJdDRXQUFGZEk2MjVwaWRyeEtCU1lpY29JZDdncDhwaHhOZUpWRFhpWGNXYzU1Zzc1ejBvSEl5VDVFUDNCQjJEWkxjeVZrazR2Y0NNZEh3Yk9UbDYtclVyUy01eW1jSjlKRnZ4NUVkZUUwTDg4X1lLSDV1MTVhdXJmVHhaaGxlLW96bWU3WWwzcTdlLWc?oc=5",
-   "source": "The Defiant",
-   "published": "2026-12-03T15:28:28Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en"
-  },
-  {
-   "id": "7b988599f677",
-   "title": "Superstate Launches Solana Fund Focused on Apollo's $35 Billion Credit Program",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNV1NzVS1TWkFvNlNQdTFwMkoxaWtLWHpMNEdWV2c2WkI0MGMzaVdINXNKOTNzX2JhTGp6bmpfN24wMUNXakJ0cE1QamR1YTFQN2dBcjFrRHJ0RE9fajZ0clhNVzNuUDZjWmdWUzFiQ1Q2TXFuNXZlVXpUd0x0X2x1eWZtSHFKM09XbkkzR1VzSTRqUTd1THA1V285X0VqQmczSUVKby1TT2dLTnVwc3U3OGRueThkSjNFRzhHbDI3RmktM2VhRy1JSE9sbDJtN0RJZ25FMkpn?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-03T15:21:02Z",
-   "coins": [
-    "SOL"
    ],
    "lang": "es"
   },
@@ -5698,17 +5753,6 @@
    "lang": "es"
   },
   {
-   "id": "68073173ba25",
-   "title": "Solana Intelligence Report: Solana 1.0 Debuts at Breakpoint, DTCC Plans a Connection, and Tokenized Stocks Set Records",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBaN3pCUUpHZlVUdmVFSFhNS3lSamlocXlEdHZFckY4STc4OW5FUHk0YmwxTm5ncUI5aml6UWRNd3BpQnhKQ19CYXR6ZS05TzRtNkpscHdjRjlhNDVVUmhFaDd2TUJCMUdRUnN0OUpxQmFvdGRjX0xfVlVTVnNSdw?oc=5",
-   "source": "https://genfinity.io/",
-   "published": "2026-12-03T14:41:41Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en"
-  },
-  {
    "id": "fe5f845c53df",
    "title": "Zcash Developers Propose Quantum-Resistant Signatures",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQM20tT2FhQUptSFVCU3hKbnowOHNRZjhnMTctWm5ISUxGdkg2LXhhd0Z3QlZXQ3JKbWc4clA2MUV1bWdteHZKVHV0UFBBdlBBTDBzUmhwb3NEcXpKemQ5bDRWSHoyTUdMVFhoTTlTSnBpUURMQkhibVNxb3lyUVlIQ21zWW45dFFVOWMxMy02YTdsdw?oc=5",
@@ -5755,18 +5799,6 @@
    "lang": "en"
   },
   {
-   "id": "2fdba29b902e",
-   "title": "Criptomonedas hoy: esto explica la caída de Bitcoin, Ethereum, XRP y Solana",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR19qaFZlUnp2NVF5UVdvQ0I4THlrXzVoVmxLVWFac0VrMzlPY2U3MVE0V1g0MmsxeHE1MkhPOTBXSmktb0ZhLUJQamtLMkg5QXBwaGRJckIyU05HMFhsSzRxMkVDdGNyeXdpTWhnMzk2LWloVnYxLU5uNDZycGRwMTk3YUVUbUp5c05nSUprdGdKUXJSVjVmRS04dGdBRlp0?oc=5",
-   "source": "Minuto60",
-   "published": "2026-12-03T13:56:34Z",
-   "coins": [
-    "BTC",
-    "SOL"
-   ],
-   "lang": "es"
-  },
-  {
    "id": "572b09676018",
    "title": "Zcash Launches Quantum-Resistant Bonsai Signature System",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPT1g0U2hSR1p1QXU1V3prcHRjLUhnNVFNWE8zXzNWRzhsb082VGlhVlAxOGFwLWF3VEJtWnBZZDNReHVFWmw3cFVncDJ3OE8td21ZVk5Uc3JvWjRUSXBCb1VtZC1yakw1VnFiNTZDMGMxRmFwTFotSjNnUjJYTXdqd0F0TWdEN3JxaDl0U01tWkdQZFExWC1pWFRPbTdZbmtGSVFBYVBSZGswLUt4Z3BoSkJYck9ub0hldFE?oc=5",
@@ -5774,18 +5806,6 @@
    "published": "2026-12-03T13:55:41Z",
    "coins": [
     "ZEC"
-   ],
-   "lang": "es"
-  },
-  {
-   "id": "3faafff5815b",
-   "title": "Are Bitcoin, Ethereum, XRP, Solana at Risk After the NSA’s AI Warning?",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMW5fYV82SjVZa0xBSlpDN0c5X0xoUFJQakxwVjFDWUxGT3A5NGM1cWtjR1V4S01iVk5HUUVjMTJmcHYwRm85QzhEZnJaMm8xcEtycWt5bmI5c2liRkplUEh3OVJWUXo1WTZkWFVGMGpfdVFEYWQ2LWI4Mnd4Skp1SVRDYVJKeE1KbUN4MUZrVS1RYmF5ZWxBdVVBSmMzcGM5RmRHUnE3ajZTRFZtbWNkWjB4SnJWM2d4cWpxZ0Q1WG5WUQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-03T13:45:07Z",
-   "coins": [
-    "BTC",
-    "SOL"
    ],
    "lang": "es"
   },
@@ -6358,6 +6378,17 @@
    "lang": "en"
   },
   {
+   "id": "59622f2a8733",
+   "title": "Zcash Vote on Five Governance Proposals Ends With Rough Consensus for Development Fund and 20-Second Blocks",
+   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPQ1FLX19ZUmJSLURxR0lwTElxcGtZZEdESloteF9fcjlYMUFVbUpVdW1NSTNnTURKTWpURGhkODRfRmkwVjdBNmF3ZkxMd09XS3hvRzhTQWV6OGlzWU1rMlFtVjhVY2VUVzlsYjZCWFdUZ29PbzIwZTRRM1NOay05eVZEM25qQXVNNGFGR2pldzhPTXF2ZlZMNG1GS3NVc0haNXZGSzJEaWpGdlpHUXo0UzBweGszYzRyejZsZFNYb3RpVXZ0VXF4QXZQZXNtUGFESG1MS1M4eHpfeWxzV3loUmp1Mk8yMXUxZ1Yydm1WYVh6UWhudnJqdHNwWEN2OFU?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-02T03:16:00Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "9e2c4e824b75",
    "title": "Cypherpunk acquires 15 MW data centre for Zcash mining",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOblZZNjhTUHVRZGFxZndwUzRxM0Z4M2czS0MtRlhIQTUzd0NqUzc5MUZReXBiX3I4Y3ZWMFdoajdoaExhVl9BUl9DQnhWMEoxZzJIV045RVJROER3b2dxbzFHTnh0dGhDUTRzcFRfcnZBeWxoUmZsZ3VtRmxxcmVpeVF6X3BLeERMQThuamlSTWo?oc=5",
@@ -6490,17 +6521,6 @@
    "lang": "en"
   },
   {
-   "id": "03d57d126c15",
-   "title": "Minería de Zcash: Cypherpunk compra centro de 15 MW",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9mMXdoNjJPZ3F4Q3JxdE9ZUEdEZW9nT29tbU5PVnRScGZyVUtzSWRtSjRtMS1FcGtqbnh3Rm1la1hhM0N0ZWVwaU1ad1JSWVZnTjRueFRQdHpyTEJBTWoyQ0Zrb1Rac0VnT2JMUVRZdTBrbWY3a3hkZ2RWZkw?oc=5",
-   "source": "Criptotendencias",
-   "published": "2026-12-01T20:01:27Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es"
-  },
-  {
    "id": "b249ddc36f3d",
    "title": "El precio de Algorand se vuelve alcista tras cambios clave en el ecosistema",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaDJVOFhaWHpqUjBvcmJ0UWg0R0x3WDNtazdRcXdqU0xucllMUHVENGVSYXdMYnY1dHVLcGVIU1Bhb3NlcFEyaWhxdk9xTDNSSThXLUYtMFhZS2QxT2xsVWg0bEFtYnFOandSX3RFSWJVelBYN2RQdXRFWGZLRXdRb2x2azdhYXBPU2ZLNFM2MzR5YkpKenc?oc=5",
@@ -6532,28 +6552,6 @@
     "ALGO"
    ],
    "lang": "es"
-  },
-  {
-   "id": "84a351d426e2",
-   "title": "Zcash backs a legal defense fund in its next upgrade",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBvUWFmSGRyenBEemhTbHhOMVpHTU9BZm5ZVkpMOTA2U1RWdHRVM1Q4RUZkTzIyQ2NvV3pGUVYwVlFfVFc2dlJvV08wVy00WUVzalVxMXpUd2U0WVV4MHdLR0V0MVJhVVZVMGM1dUduRnE5VkNtUXdR?oc=5",
-   "source": "Crypto News",
-   "published": "2026-12-01T19:50:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en"
-  },
-  {
-   "id": "985f359586f3",
-   "title": "Cypherpunk brings Zcash mining home with $8M data center deal",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNMnRMNm9tN3BGUU4weDBueXExX1pPQTYxRkJhTjhrV1I0NS1lWFdLU3MtU2YxY0paRy1vRjM4MUpEQVdwRU9kQTRhREJraC1jYzhYcWY1a3lZR2dLWVItN0xqWUhubXIzU1NOZVlOa0h4UDQ2RVdhMmI4eXRjV1p6TkdZbUQwVlltcUlBdjJHb3ZlQXRUTkpGQzMwV0xwS3ZJcC1zeEFWRDBMWnNCMzdGa0Nla1hHSldjb0Q4U0NZUWpXZw?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-01T19:26:48Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en"
   },
   {
    "id": "fbe63e54f2e8",
@@ -6692,6 +6690,17 @@
    "title": "Monad's 16.6 billion MON unlock lands today with trackers split on its size",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQMEF6RjVjRVZ2MGpQZnhTZDNVX1V1NGtKOE9xRzh4Vi00N0RXc0d2NUhnaXpmMG1EekwxNnhyWldzNnNwakJhTGUydGRLZmtvQTVacXIyeFhZSU8yenFneWVodmVqOGxOZEl5YWM3bnBVM1BKVV81UHNEWUhUQlRUZGdmRGhoZmVzaTQ3Zlg5Z0pTTktaczZTRE5EalZHT3ZXLUc4?oc=5",
    "source": "Startup Fortune",
+   "published": "2026-11-23T08:00:00Z",
+   "coins": [
+    "MON"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "8271f70efffb",
+   "title": "Monad faces $190 million insider token unlock larger than its market cap as MON hits record low",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQbmZ5S2U3dFVVVGFBTG12UGU5d2lsUllQQUdUT2gzSkFaQkJCX3RpeFBXYVdfU1NWUWtNb0FNaktLYnVZaVdrMmJCNFZscXJRNHI3YXFpU1ZNSlRuMFlmTGk3cHlzNnFtM3pYdkYzVzJpcUhvN0w3aGhpNTlaQTJaZlQtX0tVS0ViZEtzOGJiTUFtOVU5QkVRRHVNMlFOc0lGQlFlVF9mZUtCTkZkcW9pRlE4TXFoN0l4akZv?oc=5",
+   "source": "CryptoSlate",
    "published": "2026-11-23T08:00:00Z",
    "coins": [
     "MON"
