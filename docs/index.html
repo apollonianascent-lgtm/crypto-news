@@ -5,15 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noticias Cripto · ZEC BTC MON ALGO SOL GRASS</title>
 <meta name="description" content="Noticias públicas de Zcash, Bitcoin, Monad, Algorand, Solana y Grass, con fuente, enlace y fecha. Se actualiza cada hora.">
+<meta name="theme-color" content="#0b0d12">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+<header class="hero">
   <div class="wrap">
     <h1>Noticias Cripto</h1>
     <p class="sub">Zcash · Bitcoin · Monad · Algorand · Solana · Grass</p>
     <p class="upd">Última actualización: <strong id="updated">cargando…</strong></p>
   </div>
+  <!-- Fila estática (alternativa sin 3D): siempre disponible, se oculta si el 3D arranca -->
+  <div class="wrap">
+    <div id="coinrow" class="coinrow" role="group" aria-label="Elegir moneda"></div>
+  </div>
+  <!-- Escena 3D (se carga de forma diferida) -->
+  <div id="stage" class="stage" hidden>
+    <canvas id="c3d" aria-hidden="true"></canvas>
+    <p id="stagehint" class="stagehint" aria-hidden="true">Toca una moneda para filtrar</p>
+  </div>
+  <div class="wrap"><button id="back" class="back" type="button" hidden>← Ver todas las monedas</button></div>
 </header>
 <main class="wrap">
   <div class="controls">
@@ -23,7 +34,7 @@
       <label>Idioma
         <select id="lang"><option value="">Todos</option><option value="es">Español</option><option value="en">English</option></select>
       </label>
-      <span id="count" class="count"></span>
+      <span id="count" class="count" aria-live="polite"></span>
     </div>
   </div>
   <ul id="list" class="list"></ul>
@@ -31,7 +42,7 @@
   <p id="empty" class="empty" hidden>No se encontraron noticias con ese filtro.</p>
 </main>
 <footer class="wrap">
-  <p>Agregador automático (cada hora) de RSS públicos y Google Noticias. Cada titular enlaza al artículo original; los derechos pertenecen a sus publicaciones. No es asesoría financiera.</p>
+  <p>Agregador automático (cada hora) de RSS públicos y Google Noticias. Cada titular enlaza al artículo original; los derechos pertenecen a sus publicaciones. Monedas estilizadas con su ticker (no son logotipos oficiales). No es asesoría financiera.</p>
 </footer>
 <script src="app.js"></script>
 </body>
