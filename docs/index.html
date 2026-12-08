@@ -23,6 +23,7 @@
   <div id="stage" class="stage" hidden>
     <canvas id="c3d" aria-hidden="true"></canvas>
     <p id="stagehint" class="stagehint" aria-hidden="true">Toca una moneda para filtrar</p>
+    <div id="overlay" class="overlay" aria-hidden="true"></div>
   </div>
   <div class="wrap"><button id="back" class="back" type="button" hidden>← Ver todas las monedas</button></div>
 </header>
@@ -44,6 +45,7 @@
 <footer class="wrap">
   <p>Agregador automático (cada hora) de RSS públicos y Google Noticias. Cada titular enlaza al artículo original; los derechos pertenecen a sus publicaciones. Monedas estilizadas con su ticker (no son logotipos oficiales). No es asesoría financiera.</p>
 </footer>
+<p id="live" class="sr" aria-live="polite"></p>
 <script src="app.js"></script>
 </body>
 </html>

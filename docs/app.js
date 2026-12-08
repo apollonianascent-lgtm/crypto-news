@@ -3,6 +3,13 @@ const PAGE=40;
 const $=id=>document.getElementById(id);
 const COLORS={ZEC:['#f7c04a','#b5780f'],BTC:['#ffa94d','#d9690a'],MON:['#9b7bff','#4b2fc9'],ALGO:['#8f98a6','#3a414d'],SOL:['#b86bff','#14c9a0'],GRASS:['#7fe36b','#1f8a3a']};
 let data=null, coin='', shown=PAGE, scene=null;
+const KEY='crypto-news-seen-v1', POLL_MS=5*60*1000, MAX_IDS=400;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let seen=null;                 // {v:1, coins:{CODE:{ids:[...], t:ms}}}  null = primera visita
+let newByCoin={};              // CODE -> Set(ids nuevos sin ver por el visitante)
+let freshIds=new Set();        // ids que fueron nuevos en esta sesión (etiqueta "Nuevo")
+let pendingFx=[];              // monedas con efecto pendiente hasta que el 3D esté listo
+
 const fmtFull=new Intl.DateTimeFormat('es',{dateStyle:'long',timeStyle:'short'});
 const fmtDay=new Intl.DateTimeFormat('es',{day:'numeric',month:'short',year:'numeric'});
 const rtf=new Intl.RelativeTimeFormat('es',{numeric:'auto'});
@@ -16,6 +23,7 @@ function rel(d){
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 
 function setCoin(c){
+  ack(c);            // tocar una moneda = ver sus novedades
   coin=(c&&c===coin)?'':(c||''); shown=PAGE;
   chips(); coinRow(); render();
   $('back').hidden=!coin;
@@ -27,7 +35,9 @@ function chips(){
     const b=document.createElement('button'); b.className='chip'; b.type='button';
     b.setAttribute('aria-pressed',String(coin===code));
     b.innerHTML=label+'<small>'+n+'</small>';
-    b.onclick=()=>{coin=code;shown=PAGE;chips();coinRow();render();$('back').hidden=!coin;if(scene)scene.select(coin)};
+    b.onclick=()=>{ack(code);coin=code;shown=PAGE;chips();coinRow();render();$('back').hidden=!coin;if(scene)scene.select(coin)};
+    const nn=code?countNew(code):totalNew();
+    if(nn){const bd=document.createElement('span');bd.className='badge inline';bd.textContent=nn>99?'99+':nn;bd.setAttribute('aria-label',nn+' noticias nuevas');b.appendChild(bd)}
     box.appendChild(b);
   };
   mk('','Todas',data.items.length);
@@ -36,11 +46,17 @@ function chips(){
 function coinRow(){
   const box=$('coinrow'); box.innerHTML='';
   for(const [c,name] of Object.entries(data.coins)){
-    const b=document.createElement('button'); b.type='button'; b.className='coin';
+    const b=document.createElement('button'); b.type='button'; b.className='coin'; b.dataset.code=c;
     b.setAttribute('aria-pressed',String(coin===c));
     b.setAttribute('aria-label','Filtrar noticias de '+name);
     b.style.setProperty('--c1',COLORS[c][0]); b.style.setProperty('--c2',COLORS[c][1]);
-    b.innerHTML='<span class="disc" aria-hidden="true">'+c+'</span><span>'+name+'</span>';
+    b.innerHTML='<span class="discwrap"><span class="disc" aria-hidden="true">'+c+'</span></span><span>'+name+'</span>';
+    const n=countNew(c);
+    if(n){
+      b.classList.add('hasnew');
+      const bd=document.createElement('span');bd.className='badge';bd.textContent=n>99?'99+':n;b.querySelector('.discwrap').appendChild(bd);
+      b.setAttribute('aria-label','Filtrar noticias de '+name+', '+n+' nuevas');
+    }
     b.onclick=()=>setCoin(c);
     box.appendChild(b);
   }
@@ -62,10 +78,113 @@ function render(){
     const t=document.createElement('time'); t.dateTime=i.published; t.title=fmtFull.format(d); t.textContent=fmtFull.format(d)+' · '+rel(d);
     m.append(s,t);
     for(const c of i.coins){const g=document.createElement('span'); g.className='tag'; g.textContent=c; m.append(g)}
+    if(i.coins.some(c=>newByCoin[c]&&newByCoin[c].has(i.id))){const nw=document.createElement('span');nw.className='nuevo';nw.textContent='Nuevo';m.append(nw)}
     li.append(a,m); ul.append(li);
   }
   $('more').hidden=list.length<=shown;
   $('empty').hidden=list.length>0;
+}
+
+/* ---- detección de noticias nuevas (localStorage) ---- */
+function loadSeen(){
+  try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1&&o.coins)return o}catch(e){}
+  return null;
+}
+function saveSeen(){ try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){} }
+function idsOf(code){ return data.items.filter(i=>i.coins.includes(code)).map(i=>i.id) }
+function countNew(c){ return newByCoin[c]?newByCoin[c].size:0 }
+function totalNew(){ const u=new Set(); for(const s of Object.values(newByCoin)) for(const id of s) u.add(id); return u.size }
+
+function detect(){
+  // devuelve las monedas con novedades nuevas respecto a la última detección
+  const before={}; for(const c of Object.keys(data.coins)) before[c]=countNew(c);
+  if(!seen){ // primera visita: línea base, nada se marca como nuevo
+    seen={v:1,coins:{}};
+    for(const c of Object.keys(data.coins)) seen.coins[c]={ids:idsOf(c).slice(0,MAX_IDS),t:Date.now()};
+    saveSeen(); return [];
+  }
+  const changed=[];
+  for(const c of Object.keys(data.coins)){
+    const known=new Set((seen.coins[c]||{}).ids||[]);
+    const set=newByCoin[c]||(newByCoin[c]=new Set());
+    for(const id of idsOf(c)) if(!known.has(id)){ if(!set.has(id)){set.add(id);freshIds.add(id)} }
+    // si un ítem salió del feed, quitarlo del conteo
+    const present=new Set(idsOf(c)); for(const id of [...set]) if(!present.has(id)) set.delete(id);
+    if(set.size>before[c]) changed.push(c);
+  }
+  return changed;
+}
+function ack(code){
+  // marca como vistas las noticias de una moneda (o de todas si code==='')
+  if(!seen) return;
+  const codes=code?[code]:Object.keys(data.coins);
+  for(const c of codes){
+    const cur=idsOf(c), old=(seen.coins[c]||{}).ids||[];
+    const merged=[...new Set([...cur,...old])].slice(0,MAX_IDS);
+    seen.coins[c]={ids:merged,t:Date.now()};
+    if(newByCoin[c]) newByCoin[c].clear();
+  }
+  saveSeen(); syncBadges3D();
+}
+
+/* ---- efectos y badges ---- */
+function announce(codes){
+  const parts=codes.map(c=>countNew(c)+' de '+data.coins[c]);
+  if(parts.length) $('live').textContent='Noticias nuevas: '+parts.join(', ');
+}
+function fx(codes){
+  codes.forEach((c,i)=>{
+    const delay=i*350;
+    if(scene&&scene.burst) scene.burst(c,delay);
+    else pendingFx.push([c,delay]);
+    // fila estática (alternativa): salto + brillo CSS
+    setTimeout(()=>{
+      const b=[...document.querySelectorAll('#coinrow .coin')].find(x=>x.dataset.code===c);
+      if(b){b.classList.remove('burst');void b.offsetWidth;b.classList.add('burst')}
+    },delay);
+  });
+}
+const glows={};
+function overlayGlow(c){
+  if(!document.body.classList.contains('three-on')) return null;
+  if(!glows[c]){const g=document.createElement('div');g.className='glow';g.style.setProperty('--gc',COLORS[c][0]);$('overlay').appendChild(g);glows[c]=g}
+  return glows[c];
+}
+const badges3d={};
+function syncBadges3D(){
+  const ov=$('overlay'); if(!ov||!data) return;
+  if(!document.body.classList.contains('three-on')){ for(const c of Object.keys(badges3d)){badges3d[c].remove();delete badges3d[c]} return; }
+  for(const c of Object.keys(data.coins)){
+    const n=countNew(c);
+    let b=badges3d[c];
+    if(n){
+      if(!b){b=document.createElement('span');b.className='badge pop';ov.appendChild(b);badges3d[c]=b}
+      b.textContent=n>99?'99+':n;
+    } else if(b){b.remove();delete badges3d[c]}
+  }
+}
+function placeOverlay(pos){
+  for(const [c,p] of Object.entries(pos)){
+    const b=badges3d[c]; if(b){b.style.left=(p.x+p.r*.75)+'px';b.style.top=(p.y-6)+'px'}
+    const g=glows[c]; if(g){g.style.left=p.x+'px';g.style.top=(p.y+p.r*1.05)+'px';const d=p.r*2*160;g.style.width=g.style.height=d+'px'}
+  }
+}
+function refreshAll(){ chips(); coinRow(); render(); syncBadges3D(); }
+
+function startPolling(){
+  const poll=()=>{
+    if(document.hidden) return;
+    fetch('data/news.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
+      if(!d||!d.items) return;
+      if(d.updated===data.updated) return;
+      data=d; $('updated').textContent=fmtFull.format(new Date(d.updated));
+      const changed=detect();
+      refreshAll();
+      if(changed.length){fx(changed);announce(changed)}
+    }).catch(()=>{});
+  };
+  setInterval(poll,POLL_MS);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
 }
 
 /* ---- 3D diferido: solo si el dispositivo y las preferencias lo permiten ---- */
@@ -83,7 +202,9 @@ function start3D(){
   const go=()=>import('./coins3d.js').then(m=>m.init({
     canvas:$('c3d'),stage:$('stage'),coins:Object.keys(data.coins),names:data.coins,colors:COLORS,
     onPick:c=>setCoin(c),
-    onReady:api=>{scene=api;api.select(coin);document.body.classList.add('three-on');$('stage').hidden=false},
+    onProject:placeOverlay,
+    onReady:api=>{scene=api;api.select(coin);document.body.classList.add('three-on');$('stage').hidden=false;syncBadges3D();
+      const q=pendingFx;pendingFx=[];fx(q.map(x=>x[0]))},
     onFail:()=>{scene=null;document.body.classList.remove('three-on');$('stage').hidden=true}
   })).catch(()=>{document.body.classList.remove('three-on');$('stage').hidden=true});
   (window.requestIdleCallback||(f=>setTimeout(f,300)))(go,{timeout:2000});
@@ -91,11 +212,15 @@ function start3D(){
 
 fetch('data/news.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   data=d; $('updated').textContent=fmtFull.format(new Date(d.updated));
+  seen=loadSeen();
+  const changed=detect();
   chips(); coinRow(); render();
+  if(changed.length){fx(changed);announce(changed)}
   $('q').addEventListener('input',()=>{shown=PAGE;render()});
   $('lang').addEventListener('change',()=>{shown=PAGE;render()});
   $('more').onclick=()=>{shown+=PAGE;render()};
-  $('back').onclick=()=>{coin='';shown=PAGE;chips();coinRow();render();$('back').hidden=true;if(scene)scene.select('')};
+  $('back').onclick=()=>{ack('');coin='';shown=PAGE;chips();coinRow();render();$('back').hidden=true;if(scene)scene.select('')};
+  startPolling();
   start3D();
 }).catch(()=>{$('updated').textContent='error al cargar los datos'});
 })();
