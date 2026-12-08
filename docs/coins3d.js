@@ -59,7 +59,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     const mesh = new THREE.Mesh(geo, [side, face, back]);  // lateral, cara +Z, cara -Z
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: new THREE.Color(c1), transparent: true, opacity: 0, depthWrite: false }));
     scene.add(glow);
-    mesh.userData = { code, phase: i * 1.1, scale: 1, tScale: 1, tx: 0, ty: 0, mats: [side, face, back], glow, burstAt: -1, spin: 0, jump: 0, rot: 0 };
+    mesh.userData = { code, phase: i * 1.1, scale: 1, tScale: 1, tx: 0, ty: 0, mats: [side, face, back], glow, alert: false, alertOffset: -i * .9, spin: 0, jump: 0, rot: 0 };
     scene.add(mesh);
     return mesh;
   });
@@ -81,7 +81,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     });
   }
 
-  const BURST = 1.25; // segundos
+  const CYCLE = 6, ACT = 1.3; // ciclo del aviso de novedades (segundos)
   const ease = p => 1 - Math.pow(1 - p, 3);
   const tmpV = new THREE.Vector3();
   let selected = '', hover = null, running = false, disposed = false, visible = true, last = 0, t0 = 0;
@@ -99,20 +99,26 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
       u.tScale = sel ? 1.3 : dim ? .78 : (hover === m ? 1.12 : 1);
       u.scale += (u.tScale - u.scale) * Math.min(1, dt * 8);
       m.scale.setScalar(base * u.scale);
-      // efecto "noticias nuevas": salto + giro rápido + destello
-      let jump = 0, glowA = 0;
-      if (u.burstAt >= 0) {
-        const p = (now - u.burstAt) / 1000 / BURST;
-        if (p >= 1) u.burstAt = -1;
-        else {
-          jump = Math.sin(Math.PI * p) * base * .8;
-          u.spin = ease(p) * Math.PI * 4;           // 2 vueltas
-          glowA = Math.sin(Math.PI * p);
+      // efecto "noticias nuevas" continuo: ciclo de CYCLE s = salto+giro+destello (1.3 s) y luego brillo suave pulsante
+      let jump = 0, glowA = 0, spinNow = 0;
+      if (u.alert) {
+        const cyc = ((((now / 1000) + u.alertOffset) % CYCLE) + CYCLE) % CYCLE;
+        if (cyc < ACT) {
+          const p = cyc / ACT;
+          jump = Math.sin(Math.PI * p) * base * .75;
+          spinNow = ease(p) * Math.PI * 4;          // 2 vueltas por salto
+          u.lastSpin = spinNow;
+          glowA = .45 + .55 * Math.sin(Math.PI * p);
+          u.inAct = true;
+        } else {
+          if (u.inAct) { u.rot += Math.PI * 4; u.inAct = false; }   // conserva las 2 vueltas
+          const q = (cyc - ACT) / (CYCLE - ACT);
+          glowA = .22 + .2 * Math.sin(Math.PI * q);  // pulso suave
         }
-      } else u.spin = 0;
+      }
       m.position.x = u.tx; m.position.y = u.ty + Math.sin(t * 1.3 + u.phase) * .09 + Math.max(0, jump);
       u.rot += dt * (sel ? 2.2 : .9);
-      m.rotation.set(Math.sin(t * .7 + u.phase) * .12, u.rot + u.spin, 0);
+      m.rotation.set(Math.sin(t * .7 + u.phase) * .12, u.rot + spinNow, 0);
       u.glow.position.set(m.position.x, m.position.y, -.4);
       u.glow.material.opacity = glowA * .85;
       const gsc = base * u.scale * (3.0 + glowA * 1.2); u.glow.scale.set(gsc, gsc, 1);
@@ -122,7 +128,6 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
         tmpV.project(camera);
         projected[u.code] = { x: (tmpV.x * .5 + .5) * W, y: (-tmpV.y * .5 + .5) * H, r: base * u.scale };
       }
-      m.rotation.x = Math.sin(t * .7 + u.phase) * .12;
       const dimv = dim ? .45 : 1;
       u.mats[1].color.setScalar(dimv); u.mats[2].color.setScalar(dimv); u.mats[0].emissive?.setScalar(sel ? .15 : 0);
     }
@@ -181,11 +186,14 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
   stage.hidden = false; layout();
   onReady({
     select(c) { selected = c || ''; },
-    burst(code, delayMs = 0) {
+    setAlert(code, on) {
       const m = items.find(x => x.userData.code === code);
       if (!m) return;
-      setTimeout(() => { if (!disposed) { m.userData.burstAt = performance.now(); start(); } }, delayMs);
+      const u = m.userData;
+      if (!on && u.inAct) { u.rot += u.lastSpin || 0; u.inAct = false; }  // evita salto brusco al apagar
+      u.alert = !!on;
     },
+    getAlerts() { return items.filter(x => x.userData.alert).map(x => x.userData.code); },
     dispose
   });
   start();
