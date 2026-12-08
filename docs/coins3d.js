@@ -28,7 +28,8 @@ function makeFace(code, name, c1, c2) {
   return [mk(Math.PI / 2), mk(Math.PI / 2)];
 }
 
-export function init({ canvas, stage, coins, names, colors, onPick, onReady, onFail }) {
+export function init({ canvas, stage, coins, names, colors, onPick, onReady, onFail, onProject }) {
+  const projected = {};
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -41,6 +42,13 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 6); scene.add(key);
   const rim = new THREE.PointLight(0xffd080, 25, 30); rim.position.set(-5, -2, 4); scene.add(rim);
 
+  // halo de color para el destello de "noticias nuevas"
+  const glowCv = document.createElement('canvas'); glowCv.width = glowCv.height = 128;
+  { const g = glowCv.getContext('2d'), rg = g.createRadialGradient(64, 64, 8, 64, 64, 64);
+    rg.addColorStop(0, 'rgba(255,255,255,.95)'); rg.addColorStop(.35, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 128, 128); }
+  const glowTex = new THREE.CanvasTexture(glowCv);
+
   const geo = new THREE.CylinderGeometry(1, 1, 0.2, 56); geo.rotateX(Math.PI / 2);
   const items = coins.map((code, i) => {
     const [c1, c2] = colors[code];
@@ -49,7 +57,9 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     const face = new THREE.MeshStandardMaterial({ map: texF, metalness: .35, roughness: .4 });
     const back = new THREE.MeshStandardMaterial({ map: texB, metalness: .35, roughness: .4 });
     const mesh = new THREE.Mesh(geo, [side, face, back]);  // lateral, cara +Z, cara -Z
-    mesh.userData = { code, phase: i * 1.1, scale: 1, tScale: 1, tx: 0, ty: 0, mats: [side, face, back] };
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: new THREE.Color(c1), transparent: true, opacity: 0, depthWrite: false }));
+    scene.add(glow);
+    mesh.userData = { code, phase: i * 1.1, scale: 1, tScale: 1, tx: 0, ty: 0, mats: [side, face, back], glow, burstAt: -1, spin: 0, jump: 0, rot: 0 };
     scene.add(mesh);
     return mesh;
   });
@@ -71,6 +81,9 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     });
   }
 
+  const BURST = 1.25; // segundos
+  const ease = p => 1 - Math.pow(1 - p, 3);
+  const tmpV = new THREE.Vector3();
   let selected = '', hover = null, running = false, disposed = false, visible = true, last = 0, t0 = 0;
   const frames = []; let measured = false;
 
@@ -86,13 +99,35 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
       u.tScale = sel ? 1.3 : dim ? .78 : (hover === m ? 1.12 : 1);
       u.scale += (u.tScale - u.scale) * Math.min(1, dt * 8);
       m.scale.setScalar(base * u.scale);
-      m.position.x = u.tx; m.position.y = u.ty + Math.sin(t * 1.3 + u.phase) * .09;
-      m.rotation.y += dt * (sel ? 2.2 : .9);
+      // efecto "noticias nuevas": salto + giro rápido + destello
+      let jump = 0, glowA = 0;
+      if (u.burstAt >= 0) {
+        const p = (now - u.burstAt) / 1000 / BURST;
+        if (p >= 1) u.burstAt = -1;
+        else {
+          jump = Math.sin(Math.PI * p) * base * .8;
+          u.spin = ease(p) * Math.PI * 4;           // 2 vueltas
+          glowA = Math.sin(Math.PI * p);
+        }
+      } else u.spin = 0;
+      m.position.x = u.tx; m.position.y = u.ty + Math.sin(t * 1.3 + u.phase) * .09 + Math.max(0, jump);
+      u.rot += dt * (sel ? 2.2 : .9);
+      m.rotation.set(Math.sin(t * .7 + u.phase) * .12, u.rot + u.spin, 0);
+      u.glow.position.set(m.position.x, m.position.y, -.4);
+      u.glow.material.opacity = glowA * .85;
+      const gsc = base * u.scale * (3.0 + glowA * 1.2); u.glow.scale.set(gsc, gsc, 1);
+      // la posición en pantalla del badge (arriba de la moneda)
+      if (onProject) {
+        m.getWorldPosition(tmpV); tmpV.y += base * u.scale * 1.05;
+        tmpV.project(camera);
+        projected[u.code] = { x: (tmpV.x * .5 + .5) * W, y: (-tmpV.y * .5 + .5) * H, r: base * u.scale };
+      }
       m.rotation.x = Math.sin(t * .7 + u.phase) * .12;
       const dimv = dim ? .45 : 1;
       u.mats[1].color.setScalar(dimv); u.mats[2].color.setScalar(dimv); u.mats[0].emissive?.setScalar(sel ? .15 : 0);
     }
     renderer.render(scene, camera);
+    if (onProject) onProject(projected);
     // medición de FPS: tras un breve calentamiento, ~60 cuadros
     if (!measured) {
       frames.push(now);
@@ -144,6 +179,14 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
   }
 
   stage.hidden = false; layout();
-  onReady({ select(c) { selected = c || ''; }, dispose });
+  onReady({
+    select(c) { selected = c || ''; },
+    burst(code, delayMs = 0) {
+      const m = items.find(x => x.userData.code === code);
+      if (!m) return;
+      setTimeout(() => { if (!disposed) { m.userData.burstAt = performance.now(); start(); } }, delayMs);
+    },
+    dispose
+  });
   start();
 }
