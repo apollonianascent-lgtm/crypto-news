@@ -49,6 +49,41 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     g.fillStyle = rg; g.fillRect(0, 0, 128, 128); }
   const glowTex = new THREE.CanvasTexture(glowCv);
 
+
+  // ---- sentiment meter: small 3D pill (green = bullish share, red = bearish) + label, under each coin ----
+  const GREEN = '#3fb950', RED = '#f85149', GRAY = '#3a3d44';
+  const pill = (g, x, y, w, h) => { g.beginPath(); g.roundRect(x, y, w, h, h / 2); };
+  function drawMeter(cv, m) {
+    const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    const bx = 6, bw = W - 12, bh = 34, by = 6;
+    g.save(); pill(g, bx, by, bw, bh); g.clip();
+    if (!m || m.pct == null) { g.fillStyle = GRAY; g.fillRect(bx, by, bw, bh); }
+    else {
+      const gw = bw * m.pct / 100;
+      g.fillStyle = GREEN; g.fillRect(bx, by, gw, bh);
+      g.fillStyle = RED; g.fillRect(bx + gw, by, bw - gw, bh);
+      const sh = g.createLinearGradient(0, by, 0, by + bh);   // soft 3D shading
+      sh.addColorStop(0, 'rgba(255,255,255,.38)'); sh.addColorStop(.45, 'rgba(255,255,255,.05)'); sh.addColorStop(1, 'rgba(0,0,0,.38)');
+      g.fillStyle = sh; g.fillRect(bx, by, bw, bh);
+    }
+    g.restore();
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2.5; pill(g, bx, by, bw, bh); g.stroke();
+    g.font = '700 40px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = !m || m.pct == null ? '#8b909a' : m.pct >= 50 ? '#7ee08a' : '#ff8a84';
+    g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 6;
+    g.fillText(!m || m.pct == null ? 'no data' : m.pct + '% bullish', W / 2, by + bh + 34);
+  }
+  function makeMeter() {
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 92;
+    drawMeter(cv, null);
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.1 * 92 / 256),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+    scene.add(mesh);
+    return { mesh, cv, tex };
+  }
   const geo = new THREE.CylinderGeometry(1, 1, 0.2, 56); geo.rotateX(Math.PI / 2);
   const items = coins.map((code, i) => {
     const [c1, c2] = colors[code];
@@ -60,7 +95,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     const mesh = new THREE.Mesh(geo, [side, face, back]);  // lateral, cara +Z, cara -Z
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: new THREE.Color(c1), transparent: true, opacity: 0, depthWrite: false }));
     scene.add(glow);
-    mesh.userData = { code, phase: i * 1.1, scale: 1, tScale: 1, tx: 0, ty: 0, mats: [side, face, back], glow, alert: false, alertOffset: -i * .9, spin: 0, jump: 0, rot: 0 };
+    mesh.userData = { code, phase: i * 1.1, scale: 1, tScale: 1, tx: 0, ty: 0, mats: [side, face, back], glow, alert: false, alertOffset: -i * .9, spin: 0, jump: 0, rot: 0, meter: makeMeter() };
     scene.add(mesh);
     return mesh;
   });
@@ -74,7 +109,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     const vh = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), vw = vh * camera.aspect;
     rows = camera.aspect < (items.length > 6 ? 3.1 : 2.6) ? 2 : 1;  // 7 coins: 2 rows (4 + 3) except on very wide screens
     const perRow = Math.ceil(items.length / rows), sp = vw / perRow, rg = vh / rows;
-    base = Math.min(1.3, sp * .4, rg * .36);
+    base = Math.min(1.3, sp * .4, rg * (rows === 2 ? .27 : .32));  // leave room under each coin for its sentiment meter
     items.forEach((m, i) => {
       const r = Math.floor(i / perRow), k = i % perRow, n = Math.min(perRow, items.length - r * perRow);
       m.userData.tx = (k - (n - 1) / 2) * sp;
@@ -118,6 +153,10 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
         }
       }
       m.position.x = u.tx; m.position.y = u.ty + Math.sin(t * 1.3 + u.phase) * .09 + Math.max(0, jump);
+      { const mt = u.meter.mesh, r = base * u.scale;   // floats gently with the coin, never spins
+        mt.position.set(m.position.x, m.position.y - r * 1.2 - base * .36, .05);
+        mt.scale.setScalar(base * (sel ? 1.12 : dim ? .85 : 1));
+        mt.material.opacity = dim ? .45 : 1; }
       u.rot += dt * (sel ? 2.2 : .9);
       m.rotation.set(Math.sin(t * .7 + u.phase) * .12, u.rot + spinNow, 0);
       u.glow.position.set(m.position.x, m.position.y, -.4);
@@ -194,7 +233,13 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
       if (!on && u.inAct) { u.rot += u.lastSpin || 0; u.inAct = false; }  // avoids a sudden jump when turning off
       u.alert = !!on;
     },
-    getAlerts() { return items.filter(x => x.userData.alert).map(x => x.userData.code); },
+    setSentiment(map) {
+      for (const m of items) {
+        const mt = m.userData.meter;
+        drawMeter(mt.cv, map[m.userData.code]); mt.tex.needsUpdate = true;
+      }
+    },
+        getAlerts() { return items.filter(x => x.userData.alert).map(x => x.userData.code); },
     dispose
   });
   start();

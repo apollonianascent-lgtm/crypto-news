@@ -7,7 +7,7 @@
 <meta name="description" content="Public news about Zcash, Bitcoin, Monad, Algorand, Solana, Grass and Ethena, with source, link and date. Updated every hour.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=m1">
 </head>
 <body>
 <header class="hero">
@@ -23,8 +23,9 @@
   <!-- 3D scene (loaded lazily) -->
   <div id="stage" class="stage" hidden>
     <canvas id="c3d" aria-hidden="true"></canvas>
-    <p id="stagehint" class="stagehint" aria-hidden="true">Tap a coin to filter</p>
     <div id="overlay" class="overlay" aria-hidden="true"></div>
+  </div>
+  <p class="stagehint" aria-hidden="true">Tap a coin to filter</p>
   </div>
   <div class="wrap"><button id="back" class="back" type="button" hidden>← Show all coins</button></div>
 </header>
@@ -47,6 +48,6 @@
   <p>Automatic aggregator (hourly) of public RSS feeds and Google News. Each headline links to the original article; rights belong to their publishers. Stylized coins labeled with their ticker (not official logos). Not financial advice.</p>
 </footer>
 <p id="live" class="sr" aria-live="polite"></p>
-<script src="app.js"></script>
+<script src="app.js?v=m1"></script>
 </body>
 </html>
