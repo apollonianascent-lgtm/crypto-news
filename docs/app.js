@@ -245,7 +245,7 @@ function want3D(){
 }
 function start3D(){
   if(!want3D()) return;
-  const go=()=>import('./coins3d.js?v=39c218c').then(m=>m.init({
+  const go=()=>import('./coins3d.js?v=467d19f').then(m=>m.init({
     canvas:$('c3d'),stage:$('stage'),coins:Object.keys(data.coins),names:data.coins,colors:COLORS,
     onPick:c=>setCoin(c),
     onProject:placeOverlay,
