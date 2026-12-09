@@ -1,7 +1,7 @@
 (function(){
 const PAGE=40;
 const $=id=>document.getElementById(id);
-const COLORS={ZEC:['#f7c04a','#b5780f'],BTC:['#ffa94d','#d9690a'],MON:['#9b7bff','#4b2fc9'],ALGO:['#8f98a6','#3a414d'],SOL:['#b86bff','#14c9a0'],GRASS:['#7fe36b','#1f8a3a'],ENA:['#4b505c','#15171c']};
+const COLORS={ZEC:['#f7c04a','#b5780f'],BTC:['#ffa94d','#d9690a'],MON:['#9b7bff','#4b2fc9'],ALGO:['#8f98a6','#3a414d'],SOL:['#b86bff','#14c9a0'],GRASS:['#7fe36b','#1f8a3a'],ENA:['#6d7380','#2b2f38']};
 let data=null, coin='', shown=PAGE, scene=null;
 const KEY='crypto-news-seen-v1', POLL_MS=5*60*1000, MAX_IDS=400;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
