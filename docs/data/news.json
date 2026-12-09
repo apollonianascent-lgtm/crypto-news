@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T02:38:38Z",
+ "updated": "2026-12-09T02:39:00Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -168,6 +168,17 @@
    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ZemlEd19VbEVlVnJmRDNuWG5UWjlnNWl1d2VaS1RuZG5mZU1RcFNsaUlDcGo0V1U5Mnh3ek5iV1ZlNjRLaWNrNzZBRFQ2SU04aEpOeV9iVmo?oc=5",
    "source": "www.tokenpost.com",
    "published": "2026-12-09T00:30:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "72cf9dff35a8",
+   "title": "Ethena rose 24.33% to $0.110 as decliners outnu...",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNal9ad2FPeUdGRzNEVlo5X2FLckhobm5fd0M1aDl1ei1VNG84OTNOOEdqT2RFMndYSDNYN2k5d09FOWQ0d2pFc1dBbGtwQnhvcnRHVS1WM1pyVnNjWEo1TkZnSnhFMW5wT08yMHROSUpMb0ZZT25obTdsSWNvTDBXSGFuUzNmQ0lNaXEydUg3cDk?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-09T00:25:52Z",
    "coins": [
     "ENA"
    ],
@@ -1778,6 +1789,17 @@
    "published": "2026-12-08T13:34:23Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "bae604d651b4",
+   "title": "Paolo Ardoino: Excited to collaborate with Ethena team on stablecoin use cases",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPeGdyeHRFaV9YSWl1TDRyaGh1dl85MER6N19JOWVmNTJXLWNieDNaem1YX0dldVV1VmpDczJTY0Iwc3Y3SW15X2hZS0k5clJnM0EyWTdLYWN6dTBrVzc1Q3RQMUlvOGVaRkhwRUVrOFREVVg2Z3BfN0dDOXZhaC15MndpN2xzZ0pBMHM2Q1BFTTNFeGk5?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-08T13:30:28Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -5158,6 +5180,17 @@
    "lang": "en"
   },
   {
+   "id": "718998e63860",
+   "title": "Ethena (ENA) rose 5.34% in an hour to $0.0848, but remained down 14% over 24 hours.",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5XRkNPTVhaVC1CcGVrR3FlVVdBME5rYmJRVi12NVpOaVhiUXN1bzJqM3pUMVhQZjBCamFIYV8tN2FBbVFQNmNlMXlJWk5RM3liLUdXenMtNzhjZEVMZ0hqTjhsMlplOHJGTURaRi1zSHN4Q2R2aGZsU1FMMA?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-05T14:24:17Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "7e442898978c",
    "title": "From Bitcoin to Zcash: How Crypto Projects Are Moving to Go Quantum-Safe",
    "url": "https://decrypt.co/384554/from-bitcoin-to-zcash-how-crypto-projects-are-moving-to-go-quantum-safe",
@@ -6074,6 +6107,29 @@
    "lang": "es"
   },
   {
+   "id": "778d52b3f216",
+   "title": "Solana co-founder Anatoly Yakovenko says Bitcoin is stalling on quantum security",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxORVZEU2ozeURIQ3U4TVpZTWpsZUUzMHhIU3FYX0o0N0kwTVUyQXgxT1d5dEhKbjZLbzJfNGtwVTN1eWJSRzQyOEJzMkItSXk3S3B6UmVTaldKa3ZnQWFnSG9aREpobkdxQVFQSmE1ZDhkVHQ5OUxzcmZPT0tMWUI1ZnFIak5YdUpLOEtiNGdLMmlMX0tiTTRWMXdjbjVVN2FJZnlEQW1fR2ZjM3FscDBQOG1ocnRKN3JGOWhPNF9peUhaQmFLMHI3LUdmeDFoa3J4WXhCeXFnelpaQ3Jo?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-04T10:07:23Z",
+   "coins": [
+    "BTC",
+    "SOL"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "417909892bac",
+   "title": "Precio de Ethena hoy | Gráfico ENA/USD en tiempo real",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1oVG9RaXJUNDdyN3VTMTdUNnR5cjllVkR0cXhaa18zY3FMRnlkSTRJa1daM0FFdEJ3TjdrS1ZSMmlRU055MHAzTUNYNnpGWHJkaDB0WFhR?oc=5",
+   "source": "CoinGlass",
+   "published": "2026-12-04T10:05:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "563eefcbc947",
    "title": "Zcash: qué es y por qué sube y baja tanto su precio",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMUdUMjBhak1ReVAyOUw0aDdHaW52TC00V3pUcExXWlFicnF6Y3RVa0tHaFV6QWs2TjRNQmZ0QXdjT3VsUmhtb01lYWJQZzkzemF2YlR0eGt4dHU1NF9HY0E0Q1p5ZkhGTUdvQ2VxS19rMVpobk1WeHBPbVYxNWhjdW9weFZUc1k0WmlTVWgtT0lTbHo4X3JtbFpua19TUQ?oc=5",
@@ -6518,6 +6574,17 @@
    "lang": "en"
   },
   {
+   "id": "2e826a753d53",
+   "title": "Ethena (ENA) rose 4.12% in one hour to $0.1011, while remaining down 5.34% over 24 hours.",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVWJtNkh5cm1zWEpSMVhmRUNtWXhUT2h3TENQLV9oNmxqQW5IS0VDakJiRHlGbGY5Y3ZvV3dSWjFfSnVWX0tJd3RiWGNCM2RUUmdXakVGakVtaUtzWENhVTVIMnR1MEZhSm41bXhaNXowTFZFaWNLaHNKcW84NEFieFM0ZGVRYzZuMnBwVy1Ud0ptRF8ybVE?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-03T21:40:08Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "9ee1155fe3ac",
    "title": "La criptomoneda Algorand se dispara un 30 % mientras las",
    "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQUUZKcUFFZWl2QnVHbFNLUHlUVXpBRVZWN2ZSci1HdkNEdnBUcjRBSEszT3JoRjEzbkFJUkp5MWdxT1lURWpGRE9wV2FFeDdGU25lNGNSSDI4SlFsZ0hRdjM5OV9tY201NXRSWnhrekVwMW13SGRBdXh1VWtITm5mcV9TYjNqdGZBcEYxbk5yQ01ueUxhU3plREEzQjVkeXMwclJMblBoeXlubno5NG1JQ0tmUkFOYndSZzZMMnRuVVRqM3d4Z2xDUEQyTDlIeC14YUttVHg4Y3pmcUFlRGxnOG0yRENoaUl3ckVuYWl5Y0IybzFNSkNPeF9tNUZ3bTE1VHgtXzJfZWRPeFRja1lN?oc=5",
@@ -6873,17 +6940,6 @@
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQ3Bjdkh0aUNhNTgzaHB6bzNPWFdKTWRMcnlVX3hodFNkb0tkV05wR1hZMmNTX3ZBSTRCc0J4VzNMcmloVHJXUTBZUXY2ZEZieFZuRHZmNFNtQ0pLZWZOQ1RfYkZRVkxqdkZHOEV5VnhLYVB6a0UxS0o2TEZscDJ3dldIUlRWMktCVU14bktrQXpjTGV3dWVvS1Z5a3NiUQ?oc=5",
    "source": "Traders Union",
    "published": "2026-12-03T16:54:31Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es"
-  },
-  {
-   "id": "72bc1e55e00b",
-   "title": "Aave App Adds Support for USDC and USDT Deposits From Solana",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSXhMaFRJYng0OTNhU1EzT1gwQWpIN1VTN1NqcHF6M01JWlpIVkJNcm1rWUtFbUxzaFhMUXU1b3JWLU5SUnZocF9PSndmVmJpYm5KYzZNWmNCbE1MOHJzM21NWmYyTGVpN3I5dXVPRmVNRFdoenRoRS1wZE0yUnhQckZMX1VldjRtaGc3N015NjdtVnZ5TUpiaTFPUXBTNGtEZC1yVXRPTDA5UXVhdkVHUU5YYXE4TlZyZTF4eTZqdw?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-03T16:35:55Z",
    "coins": [
     "SOL"
    ],
@@ -7443,6 +7499,17 @@
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZExQVjZyak82RU12dTRaRTRLQTJvdUtFcVRFSjI0bGVCOE1UVndpN0hvUEdfY3JySl9DYU9felp2TGQySV9QUkxUY05LUHNiWTE4UkZ6T2JvV1VKdWd0SUdFYm13UHJpOEtwUjRWTGZjYnhfRnNTN0hlX2d5aFI5MTN6Z1dBXzR1eFVaRmtBckhKZUo5YTdTWmN1VnFrUFZpMHpqQ3pxS3JCYkVtSm9OYUQ0NnlBX0E?oc=5",
    "source": "CoinMarketCap",
    "published": "2026-12-03T06:27:27Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "948c9d651f6d",
+   "title": "Ethena’s ENA fell 4.16% in one hour to $0.1038 at 12:05 a.m. ET on Dec. 3.",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1LOWpieW9vcXQxMl9tYmxmVmJhbFROY0Y4b0QtRk9HZDFwanJXY2N5ck9CMDQxcmZHd19yck1tMG9naW53Y1RnanlCOExtUjVrcnZtREN3S3NFMGlPUmRrR3BuLTIzYVdFbW1tcUl2TmN5My1JRFp0VDFKOG8?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-03T06:14:37Z",
    "coins": [
     "ENA"
    ],
@@ -8310,17 +8377,6 @@
    "lang": "en"
   },
   {
-   "id": "d4947d54de0c",
-   "title": "Ethena USDe supply on Avalanche crosses $100M – Yet ENA bears tighten grip below THIS",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAwcUVYc1ZMRW0xaFZtQUJUQlhyYS04VlBXS2oxREg5dXZtaE1uV3Y2LUExNnRpa0VKZ2NoNHhtMmxhaHRyRW5ROXpoazItNVFRN0dRV1IzQk1XV1U?oc=5",
-   "source": "Cryptonews.net",
-   "published": "2026-11-18T08:00:00Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en"
-  },
-  {
    "id": "54b87e4073e7",
    "title": "Monad vs MegaETH: Which EVM Blockchain Offers Better Performance?",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE56NXVadGJPOWVWaUZaZWZkYV9GYzhZRlpBekQwQUFNVTdIU0RWUzcyU1I1N3JUa3ZuampydDFzN0lEQzlGR3ZRZUw3QUE1NE03QW81TUdreXNFSDZ2ZE81d1RKU29vVzZwM0VoT3J6UjJqY2hRRGc?oc=5",
@@ -8332,28 +8388,6 @@
    "lang": "en"
   },
   {
-   "id": "3bc1b2c1fb01",
-   "title": "Ethena (ENA) Price Swings 3.07% on Whale Capitulation",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1WcGdEWlE3VXBMclJTX2RtX3ljYi10Y21ibnNwR2EtOEFqSlhNeVpJQl9BajhHZTdjdE1SRlRmak9SczVwa0xCNUx6Yk5YQkE3dDNRaFNTbDQtY2Y4SkZYVTg2RzN0QnZRSExybC1pMFQ?oc=5",
-   "source": "CoinMarketCap",
-   "published": "2026-11-17T08:00:00Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en"
-  },
-  {
-   "id": "763bfd641258",
-   "title": "USDe Explained: How Ethena's Synthetic Dollar Really Works",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAyemMyenY0US1lc3o3a1Z1djZrbEg5M1R4MFNWQ1RDNGxYQTB2Uk5sXzgtd0ZKSDFmSXlBR3pfdkJjejJBOGUxdEVmMFMwbk1hRTRyMzlQckJsekNac1Z4S0FsbEtkZm5IaGROVXpZaUc5WkJmMFhn?oc=5",
-   "source": "Coin Gabbar",
-   "published": "2026-11-17T08:00:00Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en"
-  },
-  {
    "id": "10865e1e0aa9",
    "title": "Dogecoin Wants DeFi, Visa Picks Monad, and Meta Tests Prediction Markets",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9rZndmWUotdHRtYkdEV2g0ZjBzZnRGd0pucHk0TExySGdhWDdEay0zRXBGTUpSQWdlZXJPcy00c1VTUWtyak5BT2o4OGZRYnJCQjBKT0pQWnpCV0F3VmJV?oc=5",
@@ -8361,40 +8395,6 @@
    "published": "2026-11-16T08:00:00Z",
    "coins": [
     "MON"
-   ],
-   "lang": "en"
-  },
-  {
-   "id": "99dc3c477da5",
-   "title": "Ethena's ENA Falls 22% in a Week, Trailing BTC and ETH",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQOUJWOEYyNUFPb0lzQVlfOVVjdS1hbGE4RUJlbVRHT0JLeWdhLUluOS1IeDZVVHFhNTJrc0ZLU0VVdlNQbEV6ZDc2Yk13V3A1ekprYndOSjAzbHVTSkxtbmZ3cVRyZUx2MVFhZ3dJcDVmc0hYSGxDS1NLWGhIUmU4T05HbWNLMEhjU3g4MUxDSQ?oc=5",
-   "source": "The Defiant",
-   "published": "2026-11-16T08:00:00Z",
-   "coins": [
-    "BTC",
-    "ENA"
-   ],
-   "lang": "en"
-  },
-  {
-   "id": "1d38b07e24fb",
-   "title": "Securitize launches BUIDL liquidity facility; Ethena USDe price quoted at USD 1.00",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPZXUzYm14RS1KZzlQRHZoTHUyV3M1bmtlSGtNSGIwVEo4NGxuRVVCdHIzeXRwQXpkM2d4VWtUNFBkd3U0Q0E0d1AwaUl5Mk9KbEw2RHM3aGNRdmZha19NREtJRjdOSGNHTHRiUDJkOFA3SXUzZUl4WTV0Vko0SUN6ZGMtTmZVQlZjYW5KdEtqd1Q1cEJfbVFzVlM2QXN5em1uMHIzZHg5WV9PU2lwS01TMmo1N1E5UGg2Z3FaUExuaVpYT1k5RXVjeThZSmlVNkFEbGV6eFRpZ3dDMlE?oc=5",
-   "source": "ad-hoc-news.de",
-   "published": "2026-11-15T12:06:26Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en"
-  },
-  {
-   "id": "f820ddd14db2",
-   "title": "BlackRock's BUIDL Gets $100M Crypto Liquidity Facility as Ethena and Securitize Enable 24/7 Trading",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPQXpHZHE2RmVXVWJSbElFX3Njc3ZjRTRUMG9VX3pKVkdZR2ttcjJhUG5zM0F5NWhzREhJWEdkSW5vYjF2dUhxQ2M2TlB4UlBKMms3RDFoOWRiVjBNa1VjSklZdTgtZGFUNzB6MHhTVGlsNEh1OXVLVVlwNVpDNGRXaTd3QWU3NXpfM1BiZXk2S2JWaURxYTBJdmJHMTNTTjV4SGtTd0xMbzdtODNqWVY0Sm5JYWI5TngzNkhyeUdrR1JaVG9kUkdF?oc=5",
-   "source": "Coinpaper",
-   "published": "2026-11-14T08:00:00Z",
-   "coins": [
-    "ENA"
    ],
    "lang": "en"
   },
