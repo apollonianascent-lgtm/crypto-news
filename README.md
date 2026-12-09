@@ -1,6 +1,6 @@
 # Noticias Cripto
 
-Sitio estático con noticias públicas de **Zcash, Bitcoin, Monad, Algorand, Solana y Grass**.
+Sitio estático con noticias públicas de **Zcash, Bitcoin, Monad, Algorand, Solana, Grass y Ethena**.
 Cada noticia muestra fuente, enlace al artículo original y fecha. Se actualiza solo cada hora con GitHub Actions y se publica en GitHub Pages.
 
 **Sitio:** https://apollonianascent-lgtm.github.io/crypto-news/

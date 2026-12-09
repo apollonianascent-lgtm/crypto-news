@@ -54,6 +54,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     const [c1, c2] = colors[code];
     const [texF, texB] = makeFace(code, names[code], c1, c2);
     const side = new THREE.MeshStandardMaterial({ color: new THREE.Color(c2).lerp(new THREE.Color('#ffffff'), .25), metalness: .7, roughness: .3 });
+    if (code === 'ENA') side.color.set('#b9bec8');  // canto plateado: separa la moneda oscura de Ethena del fondo
     const face = new THREE.MeshStandardMaterial({ map: texF, metalness: .35, roughness: .4 });
     const back = new THREE.MeshStandardMaterial({ map: texB, metalness: .35, roughness: .4 });
     const mesh = new THREE.Mesh(geo, [side, face, back]);  // lateral, cara +Z, cara -Z
@@ -71,7 +72,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const vh = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), vw = vh * camera.aspect;
-    rows = camera.aspect < 2.6 ? 2 : 1;
+    rows = camera.aspect < (items.length > 6 ? 3.1 : 2.6) ? 2 : 1;  // 7 monedas: 2 filas (4 + 3) salvo pantallas muy anchas
     const perRow = Math.ceil(items.length / rows), sp = vw / perRow, rg = vh / rows;
     base = Math.min(1.3, sp * .4, rg * .36);
     items.forEach((m, i) => {

@@ -1,22 +1,145 @@
 {
- "updated": "2026-12-09T01:22:50Z",
+ "updated": "2026-12-09T02:38:38Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
   "MON": "Monad",
   "ALGO": "Algorand",
   "SOL": "Solana",
-  "GRASS": "Grass"
+  "GRASS": "Grass",
+  "ENA": "Ethena"
  },
  "counts": {
   "ZEC": 150,
-  "BTC": 199,
+  "BTC": 204,
   "MON": 38,
   "ALGO": 150,
   "SOL": 150,
-  "GRASS": 4
+  "GRASS": 4,
+  "ENA": 150
  },
  "items": [
+  {
+   "id": "862266fd1784",
+   "title": "US Finalizes Landmark 401(k) Rule Easing Barriers to Bitcoin Investments",
+   "url": "https://news.bitcoin.com/regulation-and-legal/us-finalizes-landmark-401-k-rule-easing-barriers-to-bitcoin-investments/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-09T02:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "5a06ac90207f",
+   "title": "Bitcoin falls below $51,760 realized price as risk of $41,000 retest lingers",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPZjJLMUZBTTEzVmlBSWNnRjFhQTZZNWdJMEV4WE9nLTZVbzFrNjNqX1h4YUpqaTRfMXhkWURvblkxM29BWU5fWlR0c0o5SEQ3cWljVXlGTjBZTU9tQ0Z1b1VtZGFsRkpQamNSLTBrN1VwcGNRZ1dCRnlKWEJzSnFvRjRBdW9NRmt4S0lrVldYVDdLbVRkN3cyakRWaUV5b3hjY1RsVFlveFM2TDF4UjNDTFZqejdkWjVxb000X1lMdDFSTjVweGFYRnQ0RUFHWFFuY1AtTG9pYw?oc=5",
+   "source": "tmgm.com",
+   "published": "2026-12-09T02:26:30Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "f83aef063e15",
+   "title": "Ethena Jumps 24% as Tether Invests and Moves USDT Into DeFi",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5acFZkTHdqX19RMHptZkE0Nm9CS1l3cHRlNDhWbWhYWmVhLVFzcWQ1eFV1M3dHeXNFdmtvbDEtQjc5UXZ1UWwtMERoT1VnZzV6dmVwYXAxWW1IVWlrckRFaFFEUmp0aHcwWVE?oc=5",
+   "source": "Coindoo",
+   "published": "2026-12-09T02:15:20Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "88d80682a90b",
+   "title": "Tether plans strategic investment in Ethena Labs",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNNEhjRTZXTjJhS0FQLVhhMUhtVkcwb3hhU3ZzNXRNTHRkZktDOHJwdmk0bFplYlo4TGMxZUtIMWlzZUZYaFBnSks1Y3BIOFZoeGlENFRXZ2RCSUotZ0FBOVFXblJ4Rjc4WlI3NExQSkpmU0NwbkhKdnhUQnEwUWRRMnFXSnk?oc=5",
+   "source": "grafa.com",
+   "published": "2026-12-09T02:12:08Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "8904e818a8ef",
+   "title": "Ethena’s ENA rose more than 25% in 24 hours aft...",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQYmxzbjJnOHJjZm9NeExpay1CWlpzazVaZmp5aXVNOWFqUk9BMDBQanVQeU9RQ3lPUGY2QW9rdk9ZeUlBbjVEZnpNbktFTEQxYWdzcDQxTFAzYWxrUTd3Tm9HWE90eEtsUHFoZG1HbWJveEgxd2xtTVgzVTJqWDI0NnFmN3lQdw?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-09T02:06:29Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "281984d97288",
+   "title": "Ethena’s ENA Jumps More Than 25% After Tether Partnership",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBlZ25yRUhtSXJHZkhVamp1NnlHV21kbi0yR0htdjhfNXN4MEh2WUIxTGhUZFNEbWlZcmo0VkJta1JoM1pkZERNWjFNUl9zTHdHWGQ0X1c5SDM?oc=5",
+   "source": "www.tokenpost.com",
+   "published": "2026-12-09T01:45:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "0350afa34075",
+   "title": "GameStop se deshace de bitcoin un 20% por debajo del costo, pero la afirmación viral de la \"pérdida de $300M\" es falsa",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQQjVWSUd3V2o2TUFOU2wzLWVmS2RRblIwdlAzQWJ2LWZwaW9fa3M5TDBWLS1lellSRm13TXowbGZXbG5fanBQWWh0LUtFREw0TzhZeTdRRFR6QTd0MHJFbGQ3Q2E2ekw0UzgyVWo2dnRhSEpQUXZtNWdtbGtCX3lWem05RWllbXJqSks0S0NzRDNXUWRSRUtyS2xXV2JjRVc2Tkl1R0ZiTTlvaTYxN05aNmNFaFVkeFRkWkJsNm1aWkRXdUc4ZHM3dV9jQXptc1BDZGZvMF90VVBmLTduUzNibUhFaU4zZ2xCMmdzaGpB?oc=5",
+   "source": "investingLive",
+   "published": "2026-12-09T01:37:22Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "0db9e5154cd1",
+   "title": "GameStop vende US$328M en Bitcoin con 20% de pérdida",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPajBWSnU0WnQ3ODRrS3JxdUFmdDVFeHVBYk9yMlRzWXRXT2FRVkNQRG1TZ2pNbU9abGFpS3R1QjNlN1kzUmo1aHZHRUpzaHdhZlUzcVg1NzJQS3ZOdG8tZzA2MllST0lDMmJkb0hEb056aFRTN0h5QnFWbnRWOS14THJFWTdvTC1C?oc=5",
+   "source": "El Ecosistema Startup",
+   "published": "2026-12-09T01:36:32Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "0f43bcf3f395",
+   "title": "Tether planea invertir en Ethena y amplía su apuesta por DeFi",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWDR0SEhEbmFaZFM2SmRrcEpyN25lTGMxYjVBamFFNG5BQmVYWkM5c2trM05xZnBxbjNRU3Ezak1OVUNxYTRVX3ZXLW84RElMd3FRR241Yy1vNTV0N1A5V0FPU2FGaVNTcHNNRVFkR1VJQ2xsX3pKMXpUSG1CSTZCME01U1d4Qmk5WVBpMXRXWHZxdDBwdjlZbg?oc=5",
+   "source": "CriptoNoticias",
+   "published": "2026-12-09T01:31:23Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "1887226305cd",
+   "title": "Tether Plans Strategic Investment in Ethena to Expand DeFi Liquidity",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9qNUNxRlBnWjU3NEtJZTFuUmpfV3FscEphSlYwenFHdU50amdCMGJsY1lHVXZzemt2ZmxjajJQTVNRNmlLLTJCenV4dER2R2toaS12N1ZscHA?oc=5",
+   "source": "www.tokenpost.com",
+   "published": "2026-12-09T01:31:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "9ebfe6b0b862",
+   "title": "Tether to Invest in Ethena as Stablecoin Giants Deepen DeFi Ties",
+   "url": "https://news.bitcoin.com/defi/tether-to-invest-in-ethena-as-stablecoin-giants-deepen-defi-ties/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-09T01:30:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
   {
    "id": "8842935e53e0",
    "title": "Gamestop Exits Bitcoin Entirely With $328.7M in Cash Sales",
@@ -34,6 +157,28 @@
    "url": "https://beincrypto.com/bloomberg-mcglone-gold-bitcoin-peak-fed/",
    "source": "BeInCrypto",
    "published": "2026-12-09T00:49:42Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "a2d5439d3670",
+   "title": "Ethena, Tether Plan USDTe Stablecoin With 3% Token Option",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ZemlEd19VbEVlVnJmRDNuWG5UWjlnNWl1d2VaS1RuZG5mZU1RcFNsaUlDcGo0V1U5Mnh3ek5iV1ZlNjRLaWNrNzZBRFQ2SU04aEpOeV9iVmo?oc=5",
+   "source": "www.tokenpost.com",
+   "published": "2026-12-09T00:30:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "30f25a7b9dcf",
+   "title": "Bitcoin Drops on NSA Encryption Warning",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUHRrLXR5M1pYVG1FNkFKZ3VZMmFzU2tzLUV5cjI1UkhQREd4Sldfd0VTbDhFTnFWTFdhenBIQ255YlNPQWd3c1RNaFExV1JHRHpEUVVjTTJhRWVYWUFzOUVaVm5vbkJwVzItVDJ6R2xpMmV4WnpiWDlZaU5HV2RvZWZrdXZBalJEZ3Zqa19rQ19XQTNDMkVXZnBreGpyMDhRaVE?oc=5",
+   "source": "WSJ",
+   "published": "2026-12-09T00:04:30Z",
    "coins": [
     "BTC"
    ],
@@ -62,6 +207,17 @@
    "lang": "en"
   },
   {
+   "id": "21145ecd74fa",
+   "title": "Tether planea invertir en Ethena con una opción de hasta el 3% de ENA",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9kcFA4Q2JZSUJxVXRvQnQwOHlnNHVkY3BCRUM0WldNQXFTXzBuU3pYblg2QW1ON1E1aS1YV1Yxekplb0ZoSEc1RjVXZ0F1VjlqbTdvWk9MV0xkdmROZ2Rrc1NORHgxYm9hazJfbVFzV2lLOTVrdGlDa3FrejFkNWM?oc=5",
+   "source": "CriptoTendencia",
+   "published": "2026-12-08T23:45:08Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "10881244691c",
    "title": "Ionic Digital Sells All 2,991 Bitcoin for $175M to Fund AI Data Centers",
    "url": "https://news.bitcoin.com/finance/ionic-digital-sells-all-2991-bitcoin-175m-fund-ai-data-centers/",
@@ -80,6 +236,28 @@
    "published": "2026-12-08T23:35:03Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "dd187e2b24b1",
+   "title": "BTCUSD - GameStop empties Bitcoin holdings less than 18 months after first buy",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNDV3MWRiTUYyN0NyTmZHcHNRdVJJdW1pQUNaVEhObnNhRkdYRzNTdmlmYlZ0UUxGMmt0T3IwT0h2TlduaU5scFF4YkxFOGUwa1JFRkhEVjN6dUpXSURPSzJyNUdmQkQwYjd2eU5Qbmp4T2lNT2FTSTlwclZFaUxKUjE0RnhlMUpiYXRuVEFwVWExcTB2SG95a3ZlZHVyZ3NDRkdPMkJkWEx1djNGNU9XYU03cERpNF91VFlfUF93?oc=5",
+   "source": "mx.advfn.com",
+   "published": "2026-12-08T23:35:03Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "7c95b5538414",
+   "title": "Tether Announces Planned Investment in Ethena Labs to Expand USDT, USA₮, and Tether Gold in DeFi",
+   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNZXJ4WmVnVzl1OGttMXU0Ym9uckVfdkhCcDV3aTBEa2lnemlQVlg4OVQtbjRCSFJoUnUyd0RDOEZHWGJIeG9KYzJVdGlNNy05Y0hkMndVYS1ocHlGSEVfNklka05RTDNfSGg2UVo3TFc3U20tZ2hYdTgxUDlGZ3FlVl9ObUNkLU1hQmxCZEthcXBnS3dSeHBPQjgtdHdNMXo5RTVVVXpvbkt6RVVicC13c0dVaXBEdXg2T3RJRlhScFY3eWFhVG5pWTY2RU5YR3RTTFNMMDQ3ZWtMeXRVbG5OOF9aUGNUU01nVnc?oc=5",
+   "source": "NewsCord",
+   "published": "2026-12-08T23:22:08Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -106,6 +284,17 @@
    "lang": "en"
   },
   {
+   "id": "92c257404545",
+   "title": "Tether invertirá en Ethena mientras los gigantes de las stablecoins estrechan sus lazos con las finanzas descentralizadas (DeFi)",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQNURLeG9YMFN1T3ZwSlFaZ3dVVy1kVWo5ZEJKR21sLTRVaWJHZHk1cGtLazRCOVJ6b2tHdUVjc3R6ejNhWnh4WW43YjBYYUx0NW50R3NsNGJTMjdydjRzaXpoTnRZZXNRek9idTM3LUpDTGVNMUIzNnhxbWthbnBxOVNjaFp3WUdkNlc4cGJQbnRRTGpLUTdyN1UtZ1BMM3c1bjFnOWJRWGNUM2pRTnJsUUlRU3hJZ21VWXdORlc2TjJHZDRGLTNMWllRNlhOY1R4Z00tYzNwTVFhMmpwYW5xY3ItZ0ZNbi1MWjRLaW5jRTBoUQ?oc=5",
+   "source": "Bitcoin News",
+   "published": "2026-12-08T22:45:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "0d2a1f8c7e60",
    "title": "Bitcoin’s Backers Race to Shore Up Defenses Amid Fears of AI-Powered Attack",
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdnlzT29PNFVqaVEyZmZpczVUbUM2OFFPdDJ1WUJUeUxNelJWSWZtdDVzZHY3TTNuM2VJUGFSdGFSXzExZE1taU9TWE4yRENnN3BpMG5CTTRqRXVfbHdCS0gxc0R5STZxaHBWbGg0amwwLUhLNmZHUkZycVJrUXZDMHotQ0Z0VlBkRFBIbGVLS0J1VjRWYmZTc1JGcXY1dlQxRnpUNkNBdTRaSFd5d2ctSGxyMENSQnY1cWRwZ1dsOA?oc=5",
@@ -113,6 +302,17 @@
    "published": "2026-12-08T22:31:34Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "0bf12c292a6b",
+   "title": "Tether to Invest in Ethena as Stablecoin Giants Deepen DeFi Ties",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMzJ1STJfYVc4V2dkU0Y2djh5R0hFNklndEhfMHU3WlljOWhFdko3NWdjdlMwWmYxTFpCM1owRlZlNmZvN0thNWZWTU50XzVkYjAyNi0yY1V3Sllla3c5aGpMS0dsYVc4YWdUSE43SW5lcmIyNzBPUm1NOVJXRVFpTzlqNnlSWFVBSk10OVFNR29udUYyUFRYbndXRQ?oc=5",
+   "source": "Bitcoin News",
+   "published": "2026-12-08T22:30:00Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -172,6 +372,17 @@
    "lang": "en"
   },
   {
+   "id": "8c0423ce1d71",
+   "title": "Ethena’s USDe supply on Avalanche reached a rec...",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaHJMS1ZaQkVkZkx1WG1yOTR1OHJDZnh0aXdzSHFOV09pb1MxelBmb2JYRDQ3VkM5cHk1UW9SYUhZWjFKMjNhM3llVWthUHJEX0p5UU9RV2xzNDhHaVNKRW1pNllVVU1ZcXdsMkJ4Vkw5NDZqNVhQTk54WDl2bE5xOWNqZ1psYkE2dHo1dHdR?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-08T21:30:50Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "a1f112f4d740",
    "title": "Solana Price Prediction: Can SOL Clear $65 After Its Lowest Level Since 2023?",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBXN2k3TVduUjROUWR6dlBXUDYtSndHMWhkRXAwVnBMakhoUHZCWXAtVnVBUXhRZkpIZ2I2VGNQQU5Uc053TDVMcERwZk1qdTNQV1dKaGJuTlgxbHM?oc=5",
@@ -183,6 +394,17 @@
    "lang": "en"
   },
   {
+   "id": "145e2e9b5175",
+   "title": "Tether planea una inversión estratégica en Ethena Labs, desarrollador de ENA",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBqU3JHdU5DUFpZbDU1blVVcTNfX0tTX01QQVRHUXI3YXJILW1aQjA0emFNN0E5TWVfWjFrUFRuak42QnBFbzM1cFQ5TUJlNHduQzBCWFZ2OGxuNVRBU2c?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-08T21:22:57Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "c21f98cb6fd8",
    "title": "Solana Price Forecast — SOL-USD ($59.79) $65 Upside Target on Quantum Roadmap and Flat ETF Flows",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYlBWbDdnbWVvUGozMnVaN1d0SUN3WjFvYXFoN1gtM3FXZGplMzlTU2ZPV1E5dW9WRVF4b0oxVE1ZLVZuWWFJd3dmZFlyOGtSLTlfaHpLOTA4SE03S1FwZEdtdk8tUXNRUGZiXzNieHk4STR1Vm9rei1GZFA3R1hDUlktcFFwYVhDMVgwNDFDbDB3T1dLUzhMc0lUVEhKT18zSVl5SFFDS0o?oc=5",
@@ -190,6 +412,17 @@
    "published": "2026-12-08T21:14:05Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "eb6583018b75",
+   "title": "Technical Analysis of 21shares Ethena ETP 2025-open end Exchange Traded Product (SIX:EENA.USD)",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE11dEd4Uy1Qd3ZHSTkwLUREa0prU1NBQkxiam1QYTJ0cWNJN1piaGJRc2JTNjV0SkJHQV8tYXN0a3dyeGd1Y2xqbmY1RnhaSXJYMmhGTVQzeXkwaWRpTVJsQjRiSXlGdmVQNG42QQ?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-08T21:11:24Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -216,6 +449,72 @@
    "lang": "en"
   },
   {
+   "id": "2d42427163a5",
+   "title": "Ethena (ENA) Price Jumps 23% as Daily Trading Volume Tops $600 Million",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9DRllraWNfNU5MN2ZnOU5OU3VZMjBUWDEtRVlWdVN2c29qV0U1ZE9tV0JWeHN0ZGIyZy1VTlZBbHAtRl9oZC1raktnX2Z6MENNQWUxcmwzWGQydw?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-08T21:05:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "6ab64529825b",
+   "title": "Ethena: Launches USDTe for institutional lending - Q1 2027",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQalpGZXlNZ1VhZXcwMkRZQzJRc3Z1b0pWSnFXYlRVaGwtTFJiZi1MRnNtR0NGY3cyR1EtZkFVMG1BSGZzLWQwanJOSzJ2T0dlUmZZRjBuRW9oVVVxUVRmb1NUWnZBN3czejlJRk1OdmExbm5xUlRRR1dTaWI3Ym1NcnVHbVVFQ0NORmxGZWZaTWl2TmFJaDJCb0tFSENuU0R3S3RRYjVGWkZFQlM1aHRUMmN1aTd4cl9XVGZR?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-08T21:00:21Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "0aba1fc6dc88",
+   "title": "Ethena rebound needs a daily close above $0.09203 to confirm recovery",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBIZHFyZHJtbzVPWmNKU2VwZEt3bll4UlU5TXNFVFNwU3ZmV1VSSDRtTENJN3k2SG9JdUtVNF9yUjdNb3hZTHhRajZLNFAwZkd1dkJrYWhxWDQ2Rjg?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-08T20:54:13Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "d88b9e93e03c",
+   "title": "Tether Plans Investment in Ethena Labs to Spread USDT, USAT in DeFi",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZ1BiTDFMUGo2blZLd2JuY3BiSURTTHhicEpScFBoLUJaSjdCX2h3VUpwcmhEYTI1OGZZSTNESmZCRGg3Y2wzQ2NiVTNpdUl4U1lUcHlyQjJiUmt5cUxSMzhtQ2tPQW54T1l5R1daZG5WRWZOdmlGTGZYY3M3ellPWVJUV3l4UDF3WVhWTnBmNA?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-08T20:52:16Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "2200760ff4b4",
+   "title": "Ethena's USDe Hits Record $150 Million Supply on Avalanche",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBfMVhHY3lnTUtNaTUwSXFnRjZLZzZncWZuTlhGRjBMTjF1Q0FKbFd3TDBDOXJiaWJKNDQxN2RRODVKdno4U3cxYmcwb3ZHRkVTMklfR3RrRUFxczczTlFvemdZMmNaUUNCRk5YVFVZc1V1UW5HcW5qVlpURDZQblU?oc=5",
+   "source": "Wisevoter",
+   "published": "2026-12-08T20:50:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "42fec757af46",
+   "title": "Tether planea invertir en Ethena Labs para expandir USDT y USAT en DeFi",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOR3hwLU9QU1JXMlRPdThUdHVodFVGdEZ5Zk1uTk9vSWlPWGxhZUxWQ1JTbVJOcFJQcmYxcklkNjUwUUpNRHNlcXJaQXdsYkN4Nk5haDRTYTlNSmE2dlE0LWdtSUk2MElMUnAxMHQ1T1FzczliNWZ1NXl0eEdhdmJLcE1tcnhMWVRnNDB2YTUwWTlpbDg?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-08T20:47:21Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "4eb88f35868d",
    "title": "Zcash Holders Back Quantum-Resistant Upgrade: Can ZEC Price Rally Further?",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBwRnpuVU1TeGRqQk02V003OU85Vm5sVHp2TDM0RDkwTDlxcVVTZUUwMjBMV1p0WnhYU2xsNlFZUVhOT09NREJrV1A1YmdwNmFmRXE3YXQ0RlRKcWs?oc=5",
@@ -238,6 +537,17 @@
    "lang": "en"
   },
   {
+   "id": "5485b34cdebe",
+   "title": "Ethena’s USDe Supply Reaches $150 Million on Avalanche",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9HdlcySDZRVUFOWXMzeC1PVEltbzlBYThkRWQwNXVEQjRNTGtlT0VHQ3ZQTndJYWdST0FOQnVuMGhySnAyMGplLWRlb2loWG1hSV9fRkZmbzl1UQ?oc=5",
+   "source": "www.tokenpost.com",
+   "published": "2026-12-08T20:34:27Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "4ba062501d08",
    "title": "ChatGPT predicts when Solana will surpass XRP's market cap",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ZZllUTVVjQ01LQ3RwV0M3RnZ2UnV3Z2drMVlnVmIwRkZwU3ZlMHFlYS1jakljNWhuY2x3QW1ZLVZqX3VDNldBWnpPbDJiLXJsTUROVlR5UmZPRk0?oc=5",
@@ -249,6 +559,39 @@
    "lang": "en"
   },
   {
+   "id": "131b654641bb",
+   "title": "Ethena USDe Supply Hits $150M On Avalanche As ENA Price Eyes Rally",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBORFo1UHFQT0tBQW9kdkR5R3IxZm1oQlAwVk5YUXRRNFBYYXBqZkdtd2N5STRpN1hZUnRGaTVCMTdRcHR4OXExWFBLZmVTamttdF9FNXNMMlBGQkdnRTRpUnRxcm1sblBYbjhEdE1tdmg3YlR2alRtZg?oc=5",
+   "source": "TronWeekly",
+   "published": "2026-12-08T20:31:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "86a2a7d71656",
+   "title": "Ethena Plans to Launch Institutional USDT Lending Business in 2027, XAUT as the Sole Collateral",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOWG1pSUxzRTFKc0Ryb3hoNTROT3ppamRDS1QyT0wwcnBickhzTXYwRU84OXhHMzh6NjV4dFdndGt2R3d5Q1VsTzBiNHJ6WVQzSDN4d0RJZ2VSQWVma0lITzVPc0ZSQi1RaHdfUGlXUElJVGI1Sk15WWhxZmpoSTUzcjdxbXozVzNCWXRxUDdWYnJPWHV0ZDZnMXktVWFYc0pXSEJ1bUdVeWNGOEs3aHFuS1VSb2xHR1A5bVlGd3JaZW1YU2FlS2NaTDBSVGthRjF1UUo3R0xnVm44Y0FBVi1maEZlVFlDWmc?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-08T20:23:14Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "1f03dac4f2c9",
+   "title": "Tether invertirá en Ethena Labs para llevar más stablecoins a DeFi",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeHpqS21IQkd4MXlZWDRoWmNJaWp3aXUtZTM3cVdRV295ZHJnQlFrcGkxR08weExIRDNfMnB0NWNBeHlaOFBsRUFpSW1zUTQ3bWdwcng5MDg4WTFnZ0xteGFyY0QzcmlBdF9lWkJ1QWZXRlE3YjBFeWNiMDFSY0hUM0x2RHo0RTZaY2phMThTMGNQQWt1X09IMmlya0ZqMEsxc1ZzeXdZTzhwdGEy?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-08T20:09:16Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "4cb7a0fbb885",
    "title": "Zcash Holders Back Quantum-Resistant Upgrade: Can ZEC Price Rally Further?",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcGVlZzZkV3hVZVh0VFRWY1JJdUZlQWFFS1ZtY0hfbzZ2Y2cwbmFUUmU4R1lRd0YtZGtDdVkzdHVxYWR3UHpJQzd3eTdSSWZlenc1aU1MRG9FeHMxajlzeUdDd2JlUUktTXNoN3FtSDN6Uy1obHNpZEZmT0lIUVI2SUE4cm5IWTBMdVhsYVJFb2R4RWY5YmZYRHl2VEV6QUZxTU82ZXVuX3p0NmkydHNF?oc=5",
@@ -258,6 +601,61 @@
     "ZEC"
    ],
    "lang": "en"
+  },
+  {
+   "id": "3819aca2ae24",
+   "title": "Institutional USDT Lending Product Tied to Ethena Planned for Q1 2027",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9NRlRFczdmbWc4cDhyY016RS0ydnlORzE2T29HbE84SjV3bEZtVl9reU8xYVRTY1VOcTJSSUd3dzdsZWlwdFRnY19yX2hYOTdReWtBMFM2TXQ?oc=5",
+   "source": "www.tokenpost.com",
+   "published": "2026-12-08T20:04:12Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "4b2225d33059",
+   "title": "Tether Pursues Ethena Labs Investment to Expand DeFi Distribution of USDT, Gold Token",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5kN1pnajN6eThhMjVmblRxNU4tWE45UktjWFJPMmstWWhLeGtTZXNRRk4ydlpOVndYbzlCcm1aLWFKa2pDbU90aElFOEdXTmZ5YnY0Vw?oc=5",
+   "source": "bloomingbit",
+   "published": "2026-12-08T20:01:04Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "3ef0d7051a10",
+   "title": "Ethena Is the Stablecoin War’s Swing State",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOYXV6ckZVWXk5aEhJQ2hRTDgwNzI2bGVJM2hBS1UwcHJCVHhhVm1qVkpBVmU0bzRvd0tUTDFFMGRXTUNDWW1lUGxZdHVuclRNdHJkZEdCRUYxclJvUUg0U3dZOE8tc2VQbERtNUZya1VLekwtdlk0d21OeGQ1R19XRmJfeER0VlFiOWVJX2VPMVpOalhoc01hSVhvLXBfRFU?oc=5",
+   "source": "Yahoo Finance",
+   "published": "2026-12-08T20:01:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "1396a255c237",
+   "title": "Crypto summary for December 8: Mixed market, Ethena +24%",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE01LXBvVjh1MkJhcldUb2lxZTN2a3JjSjNpLXc2dWlsRnhWYnJBS3RTRHRXZU04N0lIQk93emhuVG9HazktZ294M2tudkphcnFmRzgzdkhSWUlRVnN6VHNCV25EeG8?oc=5",
+   "source": "Bit2Me News",
+   "published": "2026-12-08T20:00:57Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "c3b8c0f96f9d",
+   "title": "Resumen cripto del 8 de diciembre: mercado mixto, Ethena +24 %",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5xVWp2VnZndlVBd0p2d01WV2RSMXZXVzNjOXdPMV81MEtuU09yeVVHWWk0a0x4TkxScmFhZVVIY1hrWVBxTU93SDgzaGt4cXFnUG9yVWdiWVpxX0ZHMjZWdQ?oc=5",
+   "source": "Bit2Me News",
+   "published": "2026-12-08T20:00:57Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
   },
   {
    "id": "f9c10f2821f7",
@@ -289,6 +687,39 @@
    "published": "2026-12-08T19:37:00Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "e39c7cd75cad",
+   "title": "Tether plans stake in Ethena Labs to widen its DeFi reach",
+   "url": "https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-08T19:36:24Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "680bd1ab1576",
+   "title": "BTCUSD - Tether plans stake in Ethena Labs to widen its DeFi reach",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPd2RIYVJjTkhxMmw4WDVNSl9GR3FvbXpOTE45YW82UGEwdThiQWdOQ0ZUWFgtMFpWNWpBZlMwTzM1NFM3YW55UHBZTzA0aVBoRTA4X0xTMHpOWEVUdHA3ai1pOWtxLThJQWNCODdPdjJsWVRMbnZ4b04zSHh6V2VYLWc3YWtVaFU0Q1hPTDh2RTcxSncyaFBRQ01MY3psbktRT1dqMWVXZWVBdElKR0ZoTXZEUUZiaE95Y05YeHdR?oc=5",
+   "source": "mx.advfn.com",
+   "published": "2026-12-08T19:36:24Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "04eb36744236",
+   "title": "Tether plans stake in Ethena Labs to widen its DeFi reach",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOR2RSOGZJbXNsYTFjV0h0Tlh1MW5hOEQyT0xON3dGcEpvbW56RnZsTmhETUZZTDgteU9leTU4M256aE4tRm1kZThyYjBWN0d5UmZyM0pqWVZkYklSclF3SG5yVHJtbDN4djdtMkRneld0alRDc19yT3RMZXhST25pQXo0ekYwZlRwUkE5Vjl4WHlxUXoyMnpxdkppdHg3VlpfRmg1djJOMVU3ODhfbU80Zkw2eG4yT1ZZS0ZDY3pB?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-08T19:36:24Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -344,6 +775,28 @@
    "published": "2026-12-08T19:02:14Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "abcc504ef501",
+   "title": "Tether cierra un acuerdo con Ethena para distribuir USDT y USA₮",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQTDY4R0Z5VGYySVQ5ZHJudFlPMVMtX2FhYTM0RGxjNEl0bnM4dVBZenQ5WWk4blhHdl9OMzF0MndXeER6dHhmOXhfNkJTTi1hMGxPZWRzLW1jR1dRbmhUMU1RMHB2d2xCbFJSRUpIaU9paVZpM1NEcUF2cWQtOWhzVEhOTDZqaDkyWXc?oc=5",
+   "source": "Cryptopolitan",
+   "published": "2026-12-08T19:00:31Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "e75b0a828fd7",
+   "title": "Tether enters deal with Ethena to become USDT and USA₮ distributor",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNV1ZmRUl4SEo1Qk0zZ19CYUduNndCMmhzVEVnTEpFMjZEOTRpNHFoblpjSVhtM2ZabmREWUc3NHBkTVlSbHp2R21BUVloZzR3aFBkeEZ4OFh3MFpVdWwwaHpIM3JYWUVDWGxuNlR1UXdWcHBNaVkwZXNGLVA4OURGekZGTW5OQQ?oc=5",
+   "source": "Cryptopolitan",
+   "published": "2026-12-08T19:00:31Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -414,6 +867,28 @@
    "lang": "es"
   },
   {
+   "id": "4f8a6a9dd098",
+   "title": "¿Por qué ha subido hoy el precio de Ethena un 15,4 %?",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTlpxZm8yTFhIUGN4Z0lrN2hpelJubkVNSGtqSDRmR0lUcllmcEd4R2NVSC1VVDlXQk54eEhwSDd6N0JpQ1d5U0g4NlBwY3RTa1dFRnZuS29kWmRBSkp3eEhkOGl6dHV1eGNkakh6YWgxUFJTZ1RjYlpSMmFGMDEweVZfWUtDNW14ek9BZ2VEQ3VsZTUyNi1oZGFtdEtmVzNGS1kwQ3FDZ3o?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-08T18:18:46Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "5460e1ffef62",
+   "title": "Why is Ethena price up 15.4% today?",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPM3E0Nm03al83bUxmQ1BRdGpBUHhNYzh3ZXBTaTh4STBMc1F1ZjBDUlNZNy1ZYW5kQUZOUEVaZGFIaUIwSGgwOFh0SmdVMjI5Tm5tSGtGYXVWMjI3dEY5TklWSE5jNEVtVlVQR0NsLXV1dkEzZ0hLQnRYdktMR0p0WU8yN2MwbnZSeUVjZW9JSW5nSmZOc3NkRi11V0lQclJiTDJpXw?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-08T18:18:36Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "0221c71e45c2",
    "title": "Bitcoin Rises While Ethereum, XRP Fall. What History Suggests Happens Next for Cryptos.",
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1jTWw0QVNzY3gwYnV4U2hQel9QU09nRlgzTk13SDFnRUNrTWc5UGwyOERpM1Z2aFZPRi1RZVR1SGdfd2VTcTBNWlRpeFlBMVVBNGFIdXFtRUZpQThFTmw3Zy05MUZJaWV2YXNCRExVc2ZiSmdZT0l1c3dEY3JETHc?oc=5",
@@ -469,6 +944,28 @@
    "lang": "en"
   },
   {
+   "id": "f95ddd139db8",
+   "title": "Tether Plans Strategic Investment in Ethena Labs to Boost DeFi Liquidity",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZnU0UFd3Tmg4ZTlIN0pnN3puU0pPXzNmTVNGajdzelJtbkRqR2ZzSWxfQmpzSnJuLWpvVlpPenRKQTdrNUtCTnNBVFdfTnhtNGs4aW9TRjdCeXRISXZhNE40N1NVZUpCeU9SYWtjdGtmOWlJWDhrMEZaNnpKelZORGJDdFBaaE1JSEQ1OUlrV0F1cmVucVUxWk5R?oc=5",
+   "source": "CoinGape",
+   "published": "2026-12-08T17:36:29Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "eeef6f05bc9f",
+   "title": "XAUT gana atención tras el plan de Tether y Ethena: claves para el 8 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOZWhyTlRGTVNHN0tJYlNONEw1bTIxc2NRR3VsUzBWbU1STmlmd19BX0l4RS1pTmRwMUJVSzZpRHk5T3d1Smx2RGdiZWNWSjlJZ2lDWDRKU0ZnVUdIN0dtbFZwZ293dDFzem5NV3NIeGdfMVF0alRGTXVlX2lsclBZZGQyZnl0cno0MG16U2RWMkpIcGVmY1BHTWFFVDJpT2g5V1NZSUpoRUxvMmdfWk0yRTZNRHlHQnRqbV85YWFnNENwd2MxcjFz?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-08T17:34:45Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "5fade96922a5",
    "title": "Kyle Samani says Solana fee demand will drive SOL value",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9rVVMtSS1USExWUUpYOVZJWm5EbHFsODEyYXNQVWJUSzdlZFhuWjJUaW5WZzJtYkVLdmFxS3RaeTRBMXBGci10clhUVlY4clFlY0RvNVhJYXdabElnRVBBT3BaZEJnb3VXdW84eFhLamNEdw?oc=5",
@@ -489,6 +986,17 @@
     "ZEC"
    ],
    "lang": "es"
+  },
+  {
+   "id": "66c0e8de3350",
+   "title": "Tether Plans Investment In Ethena Labs To Expand USDT, USAT, And XAUT Across Defi",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcjQ0QXVQYVVvVFNmbVlDZXY3R3lRZ3lTSjg4WXc0SEpmTVAtdTdtRUs3U3ltSmxJWmlHSU9SUVB0VjEzSEVoNHVBU2xsOWpfLXk3TWxyWTJFb0ZVbnh0S281a2tacmxkZkU3OUduczlUb29tSWszNDdQMXROclF5MHljUlhGT0xNWEFENVhzdGNuS0hwTy05czFHZVE4TUJteDhXd0RlMTkwN0oyanc?oc=5",
+   "source": "MENAFN.com",
+   "published": "2026-12-08T17:30:10Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
   },
   {
    "id": "db89c4a07dbf",
@@ -635,6 +1143,17 @@
    "lang": "en"
   },
   {
+   "id": "d07aa905376e",
+   "title": "Tether Plans Investment in Ethena Labs to Expand DeFi Liquidity",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORWZwX01SRzNqaU1kS1dGTkpGYkVBdXFkQmJDa1BRd1BNYWZEeUREVll0SW5OcXhKMGJrc3FxRVVqVFVtRnFNcGc3T0paUHdFQ0psSzU3czBnY0J2V1k0ZURVOVliNUtNUzJMb244dllhM2FDZjFDcTlUV3Z2WUhXWWpmaGduMGViT25GeFhEQndJQ0Fr?oc=5",
+   "source": "FXDailyReport.Com",
+   "published": "2026-12-08T16:05:17Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "a4a29205880a",
    "title": "Bitcoin ETF investors are sitting on $30 billion in losses but Fidelity just drew a wave of fresh money",
    "url": "https://cryptoslate.com/bitcoin-etf-investors-are-sitting-on-30-billion-in-losses-but-fidelity-just-drew-a-wave-of-fresh-money/",
@@ -642,6 +1161,28 @@
    "published": "2026-12-08T16:00:06Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "d6cfd520291e",
+   "title": "Tether plans to bring stablecoins and tokenized gold deeper into DeFi with Ethena investment",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNeFJQaFlFSVZ4c2pENXVscVh3WHNxX1BseE1HdkdqNHRqM1kwbk4tY3FVMHJzaVJxU1Aydk1qVXRRMDEtdExBaUJ3QXBVSUhUY2NNeEhwZWZPdExhVlJHTzV1cDVMTHp6TkxSbjlQLWFuNm15RXNueEFIb3BMMTZpY0ZEVEMwY05lTDd5N2VpcUZSUlBHclJkdUVja1VUQ1h5NGJndFVTeGdONVhtNUFYbFZmMnhETmU0TFVfZUZjOGdINzlqbS1wN3pSckZkd21VYURz?oc=5",
+   "source": "CoinDesk",
+   "published": "2026-12-08T15:58:54Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "43e536020004",
+   "title": "Tether backs Ethena Labs as ENA gains after stablecoin deal",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBNWEU0eFhwOVB6cURrMzZhbWhXOWU4X3otMmxIT0R5ZnhOVk4ybHRWdDdTWi00N1BONWxnejhTNnFNTXhFak9XNHRyZTN4SUc1TC0wVzVaN1JPQ29wbU5jUmhzZzEtdw?oc=5",
+   "source": "finway.com.ua",
+   "published": "2026-12-08T15:51:04Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -701,6 +1242,17 @@
    "lang": "en"
   },
   {
+   "id": "ec0745a303e0",
+   "title": "Tether Plans Strategic Investment In Ethena Labs To Expand Digital Asset Liquidity In Defi",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPQk1vTkRaY1lkMzM3QTVVZEp2ZkV0M25NcEpyV2FFalRlSGFrMmFLcEd0VmZMN0hZY0R1YUppT19NZTd1Z3EzZ0lobWYtbWQtOWN5NXZVY19nc1hLWXhveTRZSkVLLUlXTTg1eDgxQ2FtQnVfUjBjcGxEYzZ5XzZ0dzFuRnppNjJwR1ZHVEJzMzRfUjJwZkdET1BOMHc0bGYxSDNTU2pmX1QxcVkwTkRqcTFpRXhwR2Qwc1M3c0hxZWk1N25JRjV0N1l4VXcyczhyTGpJLUVES3RZSElKTk9FTS1vLXlqSjJITlJBWmtGbk1fQQ?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-08T15:23:03Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "c44a2c8bc315",
    "title": "Coinbase is changing how Wall Street’s Bitcoin is stored as quantum fears accelerate",
    "url": "https://cryptoslate.com/coinbase-is-changing-how-wall-streets-bitcoin-is-stored-as-quantum-fears-accelerate/",
@@ -708,6 +1260,28 @@
    "published": "2026-12-08T15:20:45Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "05517a875c05",
+   "title": "Tether anunció una inversión en Ethena Labs: el token ENA subió un 8%",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcFR4Y01oUEUzZDdYam5JTlVwd1c3cnlQT3J1cEdYdnBZcy1QbGYySDdzRWwtcXhfRlJ2Q1A4R0NZNEZ5cDRVdDJnM1Rjdy05RnJYX3VkZE1BRk9yZVctWWxRMGl2YTNTVnhmM0pWVllBV2tTdXUzS1R5anBoNVJzOFhpTi1idmtCeVY5MjBjOXNOa3NadGpxMw?oc=5",
+   "source": "Incrypted",
+   "published": "2026-12-08T15:15:49Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "c35e8e7a01b3",
+   "title": "Tether Announced an Investment in Ethena Labs: The ENA Token Rose by 8%",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWVFFR0wxWUVNRmM0S1B2ODRqRGZtZHdiaHZjVlJERFNxai1hNWUyUmVnM0Vjdl9UaDNnZDMzMjgyWVBsb0dNUjNWNmFzM1pjdDRVd2Q2NnpuMlNWU0otTEkwYkZabk12V2tTemw0X1BOeTY2T1VDMzJiMHhtUWt3b1BDMlphVnpwTWY5SmVTOFNRUVdUeWN0WWx0VQ?oc=5",
+   "source": "Incrypted",
+   "published": "2026-12-08T15:13:09Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -723,6 +1297,17 @@
    "lang": "en"
   },
   {
+   "id": "4b0c8a36aba9",
+   "title": "Tether Invests in Ethena to Bring Tokenized Gold into DeFi",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPODAyZFpFWFFjVmFMOVlRZVByUDc5eTZJYzJkNHREQmFweHVrWEo4N0t5b0YtTkFUbzBRMnJpOUh6UWJIN2FkMHk1VTJRZUpIbENMUDh3TDFsVC0ycGQzSDR4dTZyQk0zZXNKWmlDaFppYVZRcUkzanJTMGIzdm5rWV8wckVxb05DcjZJM3RJR1hXLXM0RlE?oc=5",
+   "source": "KuCoin",
+   "published": "2026-12-08T15:06:39Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "fb9ce7ed162e",
    "title": "Bitcoin’s Descent Is Now Longest on Record as AI Fears Linger",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTklFQWx4MS1ySzZhUldvM2RBNGFwT0FMeDNXeDFmYURoeW9NZE5FWmhlUlEzaHYtOUtDa29aM1JKUVFPM09BRlZGVnU4RTVxdzVVNmM4RHhuV0EtVURKaUtLeUcySlExekR4VzlFcVFrZ0MxdFVUVlVuV3dsVUhJTXQ2andweGRiUDgzcHR3R0RIN1piSWxPQ0NPMDI1d0w5NkptSHA3X2s5UWdnc3duVzVR?oc=5",
@@ -730,6 +1315,28 @@
    "published": "2026-12-08T15:06:04Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "e43523078c70",
+   "title": "USDe Turnover Runs 3.48x Its Median With a +0.01% Move in CMC Data",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE43QllsV2JTcm1zd0luZC0xWTd1bTJYdzhnaGFQa0pheVhpak5WRWw1TDFDUUtISGxRb3EycGdJSDdkRmZEWFBNaEVuWl9Pei1SR3JrbFVuSHpOYkpHbG56b25pakR4OE5ISE15TFhRTWw?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-08T15:03:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "7e1330ba98af",
+   "title": "Ethena: Tether partnership aims to expand onchain lending for USD₮ and USA₮ - 08 Dec 2026",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNOUtUUlc3Z3IwUVowZkVlVG5BVTlGMkhxbmVhR0NZa2pCaDU5UlhlRG1QeEx2bk0tNExxeENOMjE4dkptVzA1b0ktbHhpN2R1Nmk4bHctRFBCaDVHcjJSWHdrTVBpMVpTbzNXczd4SHByTlhnN3NKSnpqUkdsV2Y3elRod1Jzdk9aWks3ZzZjT2c1UVoyWDBKSzhxWk5fbkZMcmhXUFlQSFhIRzhjSHBQM3dCWTlnSnYwV3NCUTBOamdCWmZWNzBZWTdjYVpDRnk0anR0Zm5PU3dYZzFCX2VQQlV3?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-08T15:00:37Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -745,6 +1352,17 @@
    "lang": "en"
   },
   {
+   "id": "999804721c70",
+   "title": "Tether to Invest in DeFi Protocol Developer Ethena Labs",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMkMtZXhxcm9JaEttLVBpa09PdUV0SzVxNVM4ZmhNb2VZOW8zUWZOd2dLQzZEeFRSdWEzRG1VQnMxTmQ5dXAwWXV6QlJBenMwVHFwcEU3aUFVNHlqWG9uelpCUjRfaDFkLWZGS3I5MFJHS3A5MUF2ai10Rkt6ZFdwd3FNOXNfdw?oc=5",
+   "source": "ForkLog",
+   "published": "2026-12-08T15:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "77b1af4966e8",
    "title": "Zcash Mining Arms Race: Why Are Miners Still Accelerating Capacity Expansion Amid Declining Profitability?",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE95RnB1RzBWOVNfZE1OUGJ0UFBYaWhKOUxxV1lubkpGb2tLZkl3NzZXUVZxZVVmTEdTajBBSHJzVXJwVF9wZkZtRGx0QUtFTTBuQkVvd0RGS0h4blJJcVF0Q3BnYVlkSUZUeVBuOVNR?oc=5",
@@ -752,6 +1370,28 @@
    "published": "2026-12-08T14:59:04Z",
    "coins": [
     "ZEC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "ea0884a4825f",
+   "title": "Tether leverages Ethena to turn tokenized gold XAU₮ into the yield-generating infrastructure of DeFi",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOM09lYWtleEphSDJiOUVtQTlkTDNfd3ZSd0JVanVGSU1sTV9SYVdiYm9iZE9OUzBwMUpHd2Q0QXpfN1pncURCM0M2VU9kRFVJY1FZTV9JS2pZWmQ2ZTZ0MzI2Z0pTQzJCcDBnZ1ZNa2tTajBiYXlaeUFDeUJLaGM1Z3g4M3B0a0kzQV92QVZyWDR0R1prR01lNVlEdFFtNVY5bFk4MnpnVGdmc3M1?oc=5",
+   "source": "深潮TechFlow",
+   "published": "2026-12-08T14:59:04Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "7f414ba800fd",
+   "title": "Ethena Tether Deal Targets DeFi Lending With 3% ENA Option",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQN3RQVWRSd2JWbkRRN1NGVkdpM1l4TmZ4cnp0WHFDQVpiUU1Lc09LWVJLVUpHcUN4MWw5djZ1Sld0OEdOLW9ScXNfVVltQWVja2kyZEY2MnN3M3ZyeFJLTy1rdHR0bFVvNUl4ZkNZR1p5dWxBcVlhNTJPT2ZkNzh3bUs3VQ?oc=5",
+   "source": "CoinGabbar",
+   "published": "2026-12-08T14:59:00Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -767,13 +1407,36 @@
    "lang": "en"
   },
   {
+   "id": "2db5672af3d2",
+   "title": "Tether Ethena DeFi Investment Plans to Expand Stablecoin",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5IWE56azAxeF9JbHoyUXE4alQ1MEZHYnd3WjBrcndwODhKVGZrU0dBYXBpX0F1NjF4NGVyQXVsODZnVU5HajduS1FOVTNNMW5JMWQ3a2VvXzV3QWNNZHVKMDFpNnBBV1E5Vzd0Tmo4QTFnT0I2NE1R?oc=5",
+   "source": "The Cryptonomist",
+   "published": "2026-12-08T14:48:12Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "f7104208e967",
+   "title": "Tether Invests in Ethena Labs, Expands USDT Use",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOckZVUnJUM2pTaHFkYmhYX0k2Qnl0UjVhbTJPWUpCRDZMeHZEZTVseXlZeXRWTHN5bjJ4QkF3NE0zZkZ3SnE2Z3V4bFlKTnVNcHczdWFvZ1IyS3dZb29nV0FQaGI5OW10WFpNNXYzX0dkbFJTT3kzTUY4Zl9JdUpXX3lQdVo?oc=5",
+   "source": "Wisevoter",
+   "published": "2026-12-08T14:47:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "16fa77879ac8",
    "title": "Ethena to lend USDT against bitcoin, ether and gold as Tether plans investment",
    "url": "https://www.theblock.co/news/business/2026-12-08-ethena-to-lend-usdt-against-bitcoin-ether-and-gold-as-tether-plans-investment-451491",
    "source": "The Block",
    "published": "2026-12-08T14:43:16Z",
    "coins": [
-    "BTC"
+    "BTC",
+    "ENA"
    ],
    "lang": "en"
   },
@@ -785,6 +1448,17 @@
    "published": "2026-12-08T14:43:16Z",
    "coins": [
     "ALGO"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "894bb59c8f5b",
+   "title": "Tether plans to bring stablecoins and tokenized gold deeper into DeFi with Ethena investment",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9aQXNyZUQ1NVNVVHpsREwxMmphdXFreEtUcDlPOUlGbmhzcnRQdy1mYjVPVmsxZlVDMVVrRF9KbkNEeDFSY2FLRkVhUmM0M1JNN2xIZA?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-08T14:39:11Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -811,6 +1485,39 @@
    "lang": "es"
   },
   {
+   "id": "5a5258c7f2bf",
+   "title": "Tether Invests in Ethena Labs, Pushing USDT and Tokenized Gold Into the Heart of DeFi",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBWSFBXdVBYYkYxNkJmRlZ4TlFOUWdIbjdJMDBwV1F5SGM3ZGlhTjZxQjhKTXdNRk9fa0tqNkNBUFBVbUwzMDFON1BzWnhhX1BSWHVYNmZHcHk4aVpsTU9yc0VhTm1Ncl9kLWFFNDhzYk9kLXpXbHc?oc=5",
+   "source": "BigGo Finance",
+   "published": "2026-12-08T14:35:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "1a8bd8eb7440",
+   "title": "Análisis técnico de Bitcoin: Bitcoin se mantiene entre el soporte cerca de los $40K y la resistencia por debajo de los $50K",
+   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNOUxacmh6MTVGMW8xQ1ptZUZjWmE0T3FLYWJUNVhaaGpkUmFNbzYzd1hWc2syelVXVnFPVGZwSVpFejFwSGxjalFSNnZIdjdwZVlQNDJFSXJyeTdhSUVGRFJRaTVJUDRySWt3cFpCSWZ1OXY2UTZBYTJwVU96RzBCWTY5dFBSTnRReFpiMkxWREp4TWcxMzNRVlM5MkpZWkNBdWVGVUp2bWxJLUFsYzFKUUlJMHNPSlZ3eHRkVmVBUU1oclMzTGU0WFA1LXZ0NUdOaEpaSmgtUGlsVUhLdlB6N2JDaGJQSmhDT2pZd1dHSTk4T3MtOUVN?oc=5",
+   "source": "investingLive",
+   "published": "2026-12-08T14:30:59Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "6d80dcb6495e",
+   "title": "Tether plans investment in Ethena Labs to expand USDT and USAT adoption",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOOFJ0SHFoemp6Z09rWmYyV1hPUnBjRFByVmlLSmFib0ZGZEkyalQzUERaSmZ0RElUTTJMWXk1WjhmWlFWRUkwdUtxVFNKd0I1Y0lPYzVIME1mWlVtMUJlTFlGelNFY1pDdWtuWGs4el9aUDJZN3ItX09zZlREbXdzOEx5MHJTRzEwbTRlRFlTTzBDRGJ1b2dN?oc=5",
+   "source": "Crypto.news",
+   "published": "2026-12-08T14:29:35Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "7dda13023ddb",
    "title": "Bitcoin ETFs Return to the Green as Fidelity Leads With $340M Inflows",
    "url": "https://cryptopotato.com/bitcoin-etfs-return-to-the-green-as-fidelity-leads-with-340m-inflows/",
@@ -818,6 +1525,17 @@
    "published": "2026-12-08T14:25:27Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "6ec6eaab4d12",
+   "title": "Tether plans strategic investment in Ethena Labs to boost DeFi liquidity",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE45WDBIRkVyaFlVUVlmUWF6eHdYUmpWcjBJT1I4dHROMkg2ZjdzdFJRem9IX2NEeXo0NjdlMF8xUnFZa1c1TWhtZzRWZEppSDR0UHdRRA?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-08T14:23:05Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -844,6 +1562,72 @@
    "lang": "en"
   },
   {
+   "id": "6ab17ee090a9",
+   "title": "Tether invertirá en Ethena Labs para aumentar la liquidez de DeFi con stablecoins",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQU3pDNXh4bU94VWhkWTR6SFFTbnVqc0lnQXVFTjVPQi1ZZmZSRmNBeUhIWXFHQmxfazA1bENfd21YbmE3cWphMEgtUUp4eXJPaHlOYlhxWEFiRXU3RHRwNWphdEtDZ1VIdEtiV1o0cUVPV0ZjRHVYaTRrSlVzVGNsWThfMUZxZw?oc=5",
+   "source": "blockchain.news",
+   "published": "2026-12-08T14:21:22Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "25dd46c3e6cc",
+   "title": "Ethena Says Planned Tether Deal Includes Token Option",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTThNajRsTmhwMXZ6Vjdmc3o2V3hyNWV6WDR1bGQ3UTAwdHFPLVhHQVM0Sk9fYVl1Y09sLXU5XzBYMmd0TTBYOFpvc3I3dkVjeWVncFRZYk1BRkpuM3lKM2R0Z2laSTFKTjRmRmp6ZU0wOVFvNDJlNXU4eXFPWUhxSmw0aWtKbm5Bb2dzRnJ3?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-08T14:18:57Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "3054c26f5271",
+   "title": "Zcash Holders Overwhelmingly Back Quantum-Resistant Security Plan as Developers Split on Voting Process",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE53eFNjMFptTXQ2cUt5SDAwOUJyZnJMZWdocFBhOGZ4VFYxOWppU2VfTTMwX25BVml3M25ULWhtLVRGZzBkNlFBeVU3QlZvRWMtZWpkNA?oc=5",
+   "source": "bloomingbit",
+   "published": "2026-12-08T14:15:33Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "1f5c4d2a7f65",
+   "title": "Tether plans Ethena investment to expand stablecoins and tokenized gold in DeFi",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQMHA3V2JmaHFnYnEzVDRORDg2Z1pJbnNxa252LW12NFBNdXpoR1prVlFmM1BkRkppZGUwTDNpREQ2WDNJOWN1QmYzblQzMnltWTRLeFFRNUlSbGdVX0Fwbm1UaWZ5emtFcEgwTWNTbHhQZ2xpVHVIS01mcl9wNzhJa3JTWGwyV0dpMV9WYjktaTU5cVN5bmJfSUl1M0d4TnY0MF9TTzREX0ZzdF9jNFhnbnN5bTU3YmNCRTlfbg?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-08T14:11:43Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "95e480e8aeea",
+   "title": "Tether to invest in Ethena with option for 3 percent token acquisition, Jacquelyn Melinek reports",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQX2RjazdDWWxvbHZnQktwRG1EcGQtMlVhTXpwZTRpUXVzZWV4TUlMSWR1Q3JpdTZweURQQUdRNVJERUhQVUdUR3Awd1VFYWx0Tnp4TTlkUE1LUU1jMjRGSlFzU2VuVHk2bk1YUGotY1RqZnRUMG9lVXM1QkJNXy00dHNORVVQMTEwWjZPUEp3c3Yya1U?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-08T14:10:46Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "089299acd666",
+   "title": "Tether plans Ethena Labs investment to bring USDT, USAT and tokenized gold deeper into DeFi",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTVhwSnRaaG5TR2JyY3pyQVZCMDA2dmc2UngtTkFPVXpNc0swWUFsMjNmYktabFBwdDJvMmN1OFd6OHJmSk5UWWFKeGZYRXdDMFZNbkJZZElyclUtS3YtUTdKcE5lR2psYWlOVGUxcVRIWV9oMWpndkN4MXhuekwyS3pva1c3ZzZTRnVHTlBNV1ItQ0tFODBLYUxiaU9FYkJnSjhvNXp3RkFoNGs?oc=5",
+   "source": "PrimeXBT",
+   "published": "2026-12-08T14:02:36Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "1fccb3be699e",
    "title": "Encuesta de Zcash: los poseedores de ZEC respaldan casi por unanimidad blindar la red ante la amenaza cuántica",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ZcDF4M0lsUW9DMjROTzFITmFOckhHeXVLci1GLUdNdGQ0dXdPaUlQb21icFVPWGtQNmtacE1EVUlYX3lyZDFpcUJfVEtVS1RiQWtXWmVhVFRhYUFOZFVabUJuZ3pBckFJRjktSUd3?oc=5",
@@ -853,6 +1637,28 @@
     "ZEC"
    ],
    "lang": "es"
+  },
+  {
+   "id": "8d92fe2a0e2e",
+   "title": "Tether invertirá en Ethena Labs para impulsar USDT y USA₮ en DeFi",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVi1yQjhpNDdjck9XR1lYallZSUJOVlJwWWZIZVpwb0ZpTHRvUllUeHpVeXRiTTVsM0xILTV3VlRPWGFlSXNyanVIa1htZlRXQUp2WHhlbklhekJFc0hDTzMyTVpJaEZHdFhVcW9VdlZ4Z1hWakZ0dFRTTVB1d0Rnbmo1MzJ6QXNidnV2ZHNkd0Y?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-08T14:01:30Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "828629f12f51",
+   "title": "Tether to invest in Ethena Labs to expand USDT and USA₮ adoption in DeFi",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPR0cxMGtjQWtVUUQ5eHJMa0tiN3BKU0R4RVpsQWY0YlMteUFIRVFXbXFPMkRSUVAyLVVCVURrN0U5cVdJY3Y4TVFaWGN5cmxPS3dnUUFQcXdnTF9kVVpKd1FPT21ETHR3bzA3T2xiZ1ZKZWRHQTUyUmhiNEh2aXlIWXV0RW1tOWV0anZDWA?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-08T14:01:30Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
   },
   {
    "id": "833cdb08230f",
@@ -873,6 +1679,17 @@
    "published": "2026-12-08T13:59:44Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "406d1aa14c20",
+   "title": "Tether planea ampliar la presencia de las stablecoins y el oro tokenizado en DeFi con su inversión en Ethena",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNLXVncW9TTkhPUWRSbWJyTVVTbnBFc1pBcHJVOE9qUy04WVZJLWZXRkp4V1l6UUpJcTNySktEYlVTajlSVEtjLWQ0VE1JU3N1QmpMYlRoT3N3Z1NXVDJCR0s4MjN3VW50d3lrVkFlR2ZvRjJnZ2trZHpwMzNONmc4RWZzZkJoeS0wa1QtbnhHblE1OUpndlltMWE5dGpPdG1pcC1wbVpwQmk3T0VLaWZYU0l1OWhUeFlsMjhIWXRmVmMxQndLc3ppQkt1aWtoYlRFSDJldW1Jbw?oc=5",
+   "source": "CoinDesk",
+   "published": "2026-12-08T13:56:53Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "es"
   },
@@ -943,6 +1760,17 @@
    "lang": "es"
   },
   {
+   "id": "10f2692e73cb",
+   "title": "Ethena Price Slumps Even as U.S. Expansion and Tether Deal Land",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSzkzTUs3VDhiQzhZSERZdlNsQmU4OHE5d3F5UjEzM0dQMDRtWThpV0RmY1lEeGVWOG96ZzhRYnV5TGltS2R4Y1dRSzJXYUpJXzBySFVya0FiWEhQM2Rzek8xelJtVUl6SExkV1pYS3ljWUY4RmdoeWxoX2dqR0paaHVnRXFKU2tkc0V4aTZHYWpRTkxQ0gGaAUFVX3lxTE56NUZ0cUxvY3l2UGRLdGxsc3FoX1pCV2NSbE00dExtTkpLdWRsNUNHNF83QnRTUXlSckNxX2JreVpmVG1wZ1Qxc0J4d1dPOWJwY0lJYnVPSXhibDNvb3VEQ2hHSHI5T0p1eFZ1N0djSi1Kb2hqTlIybzlIZW5yeVE0dXBKSU1SX2tWSk5UUmJZMlhZcFoyZzhBdGc?oc=5",
+   "source": "Coinpedia",
+   "published": "2026-12-08T13:41:34Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "531a83d41c6f",
    "title": "Bitcoin Long Liquidations on Binance Break a 5-Year Record by One Measure",
    "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-long-liquidations-binance-record/",
@@ -987,6 +1815,28 @@
    "lang": "en"
   },
   {
+   "id": "c5cadae08496",
+   "title": "Tether plans investment in Ethena Labs to expand DeFi liquidity",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5nZHltRm9GWXcxemtjeWVWSjBNeXc4cEp1RjN2a0hEb3BxUlJlTkVMMzJ6TGdpZnRqTlc2X0plVjJSMUYyUGNrSkJuazRZTHM4ZDZuWVRReHNZeENZOWJXVnpaNFlNdTZ1amJ1dXptNTgzYXEzX0E?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-12-08T13:20:49Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "e3ad88983170",
+   "title": "Tether Backs Ethena Labs in Push to Expand Stablecoin Adoption Across DeFi",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONWlJRkgwV2FQcGtzTHVTdnR6U2tjdXVtMDJNTkpuSWFITnVfOV83bW15aWEydUx6c054MllfMG5tR3FnRUZnR2lKVnRWb3dWVHB1UXZzR216WnVBNDh3eVN4c05neVEzVnR3c011QmxxSGp2cnRTWDQ0a28tekFfbTNNdEdQMlpGSkhwV3lJNF9iMTZLaFNfR2VB?oc=5",
+   "source": "Yahoo Finance",
+   "published": "2026-12-08T13:20:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "8282061033a3",
    "title": "Morning Minute: The Institutions Back Bitcoin’s Quantum Defense Plan",
    "url": "https://decrypt.co/384812/morning-minute-the-institutions-back-bitcoins-quantum-defense-plan",
@@ -994,6 +1844,50 @@
    "published": "2026-12-08T13:18:00Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "ae5fa6f92bac",
+   "title": "Tether to Make Strategic Investment in Ethena Labs to Expand DeFi Liquidity",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPUGU3TVdGZzRzaTBBUjJVa3JGRU9ieDV2cUNxM2t0VEpSMHNBN3ZIVlh3Qm9zZEZJVk84RWZmamZjTDBMbl9WUTVyMWxrbG0wanJOUVJKOEFYZXdMU2ZONllVOWtEaVl4RVNiaW02WVptVlpDbTQwR2VEQ3ZqWHh2TERJTDRJbFIwZHpRYkU1bG9aNW1KbkdWeGdfNDBmaHpVUDNLbE5LSnV2MlFUbnc?oc=5",
+   "source": "KuCoin",
+   "published": "2026-12-08T13:16:49Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "aa535652fa7c",
+   "title": "Perspectiva del precio de Ethena: el impulso alcista se mantiene por encima del soporte, pero se enfrenta a resistencia en $0,1311",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOa3JZMUI2N0RRcTNsZ0IzYXMyVHFQemRURE9JckV0S1JKNl8tYUpkTmNISENMU1ZRQ0hjS3JkcmJnR1had1p0Vzl0T0pFQTRGMkpHSGhZNkZsN0ltZU1fQ216bTBndkFUUlhyalgtWjB0Qnp3cFBMTEVPUHAwLUNJN082eDRyZ1JRa2R5S3poU2ViY05SSkRVR1pVbUJIWnZxb0VfWF9iZw?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-08T13:11:53Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "96acdb28ccef",
+   "title": "Ethena price outlook: Upward momentum holds above support but faces resistance at $0.1311",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWTF0T0hGOHYyZGswUUhpQU94YWtIYmstRDVDREk2a0hLdzhfMXRLSDRmZFhyQzNRVUtrYXBCSWM4bkJxTzE3Zkdsekc1NmxydnEzY0xOR1BoTFVfb2xjeUpDSXpvY1FtcDdxMnNTQ0FLXzRtOWZNNGRhYWVoQnpiVHZXMzR2ZnRHUHhLTGlyV1hRTXlndWhCVmtDTVRBT19aMjdv?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-08T13:11:30Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "420e07dec550",
+   "title": "Tether plans strategic investment in Ethena Labs to boost DeFi liquidity",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9jXzQycGhRWERhZXhydkpfMFlIdTV4UC1BZE9rZWM0Q1ZrOWNuaGVBYklvQTlMWS14RlZRbkxJWndfcHhUTFpaZzFUS2d6YzloYkxiQ0Y3ZGpxb0lWVktjdi1fUFc2MU15NGxMVWttV0FlQWs4OGhwcFQ0Tko?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-12-08T13:10:37Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -1027,6 +1921,39 @@
    "published": "2026-12-08T13:07:05Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "e1fcdacb874c",
+   "title": "Tether Plans Strategic Investment in Ethena Labs to Expand USDT, USA₮ DeFi Liquidity",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE81eUpnSHdrQzZTM1lVSU90M2J4Z2kza2ZXaHVWa1lsdzloa29MQjNnN1ZnbjdKYm15MUc5bXM2Nlh2R2dGbUJYTWVnYzczNEhoS0FDVg?oc=5",
+   "source": "bloomingbit",
+   "published": "2026-12-08T13:06:56Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "f422fdb36c92",
+   "title": "Tether Announces Planned Strategic Investment in Ethena Labs to Expand Digital Asset Liquidity Across Decentralized Finance",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPSFJSVWg3M0l5MU4zbExrN0dlR3RhcEE4X1JHVDQ5LWlkV1FWOE01eEpaelgzdDBydjRfQ3FDX2pLYVlnQlN4azhzLWFlS2J1emZ2bkNUSWdIZDIxcTMxY0tXSGluR3pPdzNQLTlZaGNVdG14ZUFpSGVyM09jbVdNUF9aMm5ROHJTblFUaFRoN0RWcWpSNkZPRG5hS1RBNnROYlpuaWxCdGhWeTJTZlNhbXFwdUtBdy1rWk1ILVRUbzA2amJvZnljVHRBcUc0TEY1bG04X19pQ0YtN1d3NHhzbA?oc=5",
+   "source": "Tether.io",
+   "published": "2026-12-08T13:01:56Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "6c5de56269bf",
+   "title": "Tether Plans Strategic Investment in Ethena Labs",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOR21nVmtXclhTZENfUXR0ZVdYU1IxaVRtLVByYUxWQW94eTBJaGJxN2UwOWctcWNlZDM1VDFHUUpHYmc0RnhXeFpUUU1RVXgyb3Q0Sm1HbktyMFNiUGE1TFlhR1hTWDRqYkVOT0RqaURGWF9oNjVPR3pOc1NYUjluejN4UzMzanFRZWNMaDdVYjl0cHRiaVNuSEIzZ0RvWTRkY1duTVhuV09zcGFwNXpNdg?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-08T13:01:27Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -1148,6 +2075,17 @@
    "published": "2026-12-08T11:35:00Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "1d58df19d849",
+   "title": "Ethena ENA: señales de presión técnica y niveles clave para el 7 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB6STBBclJpX1Itak9waGxFYzlfRHBvSGJ6Zl9mOHdfWWxvTXNtLUw4eVM1WnhTbGFacUNTak5VdHlkYVFtekdHTml2OHhJVGFHRVZVcTNHZVdUOVB4ckZz?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-08T11:29:36Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "es"
   },
@@ -1410,6 +2348,17 @@
    "lang": "es"
   },
   {
+   "id": "35552d7f2172",
+   "title": "Bitcoin repunta a medida que los esfuerzos de resistencia cuántica ganan impulso; ¿es este el inicio de un mercado alcista?",
+   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQSExUVFJHRXBKMWpmTEpKaHBCOGR4MnpHaXBCRE41RW1oMWQ1OXFwQTByazNBeVJkUnRDSUxuOWdpU1JqLTlzMmk1bTBNMTB2N1AwZks0YVhZSkliR2taa1VVTGNUSXdoWHhFZEdnODNabWs1MjRFU3RmYWNSVGF1WXp0ZzJZOUlPWXVCdHA4STZOR2pydWxtc2dRZy1YREN1R0hzSnZTX2pWdmEzVkFUQW16Mnp5YWF1YTVfQmZ3RTBzVXdwSXRKYWZHemxSLVdrQ0dMeUxlMXJpOXUtb2RZdGFLNG5Hdnhwbk05WlIwb1VsMnVlUGlN?oc=5",
+   "source": "investingLive",
+   "published": "2026-12-08T09:29:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "ba95f1a76418",
    "title": "United Bitcoin Fund (UBF) Has a Solana Launch and a Separate Base Listing",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdU1MdFpRcDJPMU4zRWRfVnlaUzloTDdENVAtei1WSk1fek9vcUFZV1c2WENYY1pfQzA1UHZjZlM2Mk9NUlM2OFMzOFRXaWw0NnhCdnR1T09mNXZVRU1YUF8tQmxKbk1ubEoxTFM1Ym05bEZOOXRod1lKTF82LVRpLVZfTDRmOHl5LWRTMnlsREhHN2owV1VPdy1QMFo0TDVGbkRVajRTX2VGOU1LaEdybURzWXZRMVk?oc=5",
@@ -1440,6 +2389,17 @@
    "published": "2026-12-08T08:31:57Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "f64ab57c76f5",
+   "title": "Tether To Invest In Ethena Labs As It Expands Defi Exposure",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNS0F2Sk9UWEREak1xV3hKM0tyTkY0dlRCNDZGS2JfajkxOTFydXZEU3JLbUNRU2xlRzdfbmlSSmpYQV9uWThBcHZnaERHdVNlUk5ucmhKTkk3a2dPRDN0M2swbEg5ZV9KVHFXM3lZekxoZFJhbGZjellwT1g3WGdPVm9qek1QTU1tUDI0UkhnbV9UR0E?oc=5",
+   "source": "MENAFN.com",
+   "published": "2026-12-08T08:30:09Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -1596,6 +2556,17 @@
     "BTC"
    ],
    "lang": "es"
+  },
+  {
+   "id": "feaf0cf41ce4",
+   "title": "Ethena USDe price: Inverse Finance adds four PT-USDe markets to FiRM",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOa0JVR001SVVmZVVkRUlEekYtSjh0Y2VDN0dhTXFyR1UxaGtVZGhoTkxwcHdHQUpINnNNd1JSbG1HMGFMdTBVOXJpZ3Npa1lHVFdPaFR6eWRoZ3RyMVh4T2lVTS1oejEwdFltY2hNT2l0NHJtUjdQdE40dDNQNm1XQUZudV9vMVUtY1N2bUpOX1RiS05Kc1JXSzRBVFBZYWttRXREdmNfZk0zUExrYVRwOWlFYTlzOVl3eDRDNURTMDlpbUhPNHUxZQ?oc=5",
+   "source": "ad-hoc-news.de",
+   "published": "2026-12-08T06:03:32Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
   },
   {
    "id": "611530a17c70",
@@ -1785,6 +2756,17 @@
    "lang": "es"
   },
   {
+   "id": "02e2f5f2ebef",
+   "title": "Wallets Linked to Kyle Samani Send 811,719 Solana (SOL) to FalconX and Wintermute, Lookonchain Says",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1XUHBqTUoxQmo2QVZEbU5PdWtmeEJBOTVhOTZWTjBqZGRnSkxXdGtEYTJyUzl2el9sYXBGbng5MzVpRVVzUHd2VmVOQVFhd25pdW1Qd1U4Y0xNdw?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-08T05:04:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "686fd6937653",
    "title": "¿Por qué Bitcoin cayó más que Ethereum por temores cuánticos? Tom Lee lo explica",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVWYwdGtqbHdJNnNrZHZmSk9pbm5CcEc3YzZWb0d0dl9YTlMtWm5GeWEweDR3aWJ0TmJPRzA3bGlvZ3ZJSmgzVXhzX2VGRUdvbmNKR2l4bk5lSUd2Y1hzUTB1czNNS3NNdlNQcC0yR3EzbFhMVzN5Q3VWREl4S0VPRlFobjBWM0VWLWRxNU9HRGRUN1FYRmRzcElpZmNJMnNuYlB2dA?oc=5",
@@ -1884,6 +2866,17 @@
    "lang": "en"
   },
   {
+   "id": "ca5458fb0189",
+   "title": "Ethena Pay opens in 31 US states, offering up t...",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9TMktMZDAySTRwcEF5ZThFZnZjU0FLVjhMeWo4T2M4UGlBS3FpbTZ0cUN4MWJITU5LVlg3a2pxRFkxTG5DaUNPVF81dHRBNVZDY18xS0laaUFGbUFrb1p4Z0JfM3BscGpEcmJEN2FuUEliT3dVNlRrZUVPNEM?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-08T04:07:26Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "25f02cd6c27e",
    "title": "Quantum FUD wakes up Bitcoin’s oldest holders – While Ethereum gains 11% against BTC",
    "url": "https://ambcrypto.com/quantum-fud-wakes-up-bitcoins-oldest-holders-while-ethereum-gains-11-against-btc/",
@@ -1968,6 +2961,17 @@
    "published": "2026-12-08T01:15:59Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "908d7c95744a",
+   "title": "Ethena Pay launches in 31 U.S. states with a Th...",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONXlWejlGb3NhS0hBaktKWWlubWU4a3lrVS1aYldabHBMRjNQTUx2RjBiUnhDTExwMnJHSXRZb3FrUHJiMXg4UzBDTXpIQ25oVUV4RWtheEJNUmpwZ0VxQ2JoV3lzRThLMkRqMHhhNUVSMmRDTFpOa1JhWDFiNnpEMkNXbjNyZFVWS0VyNlNkQzU?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-08T00:59:34Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -2304,6 +3308,17 @@
    "lang": "en"
   },
   {
+   "id": "01a0197971d5",
+   "title": "Ethena Pay Expands Payment Adoption As ENA Price Tests Accumulation Zone",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA1T0hqbnREUjgtNmYzRDYxMmI5OHZBdFotM3BKRER5ZWdBY29mUHYwd1dzYTV5ZVVBVkhHZGRiWV9IelNPdEk0UHY2Um5hb1JCekFkOWJZdzJoY01vaWFMTWEzelhwa2tJVURHTGZid3pHUkxEdHhIZGVR?oc=5",
+   "source": "TronWeekly",
+   "published": "2026-12-07T18:28:23Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "bed52ce995ad",
    "title": "Cómo CZ manejó la caída del 37% del precio de Bitcoin mientras Willy Woo y Kiyosaki salían del mercado",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPUi1TSmlYUTVZSWZUdDEzSkdteEQwclpNWEZHVWNlQ0xsdHY0Q3ZOYmN1UkpuX2RkLUMzb2Q2WXdJeFdieDEyanF2cGJIcWxQY1RJNHpIV0x6eG0tNDhNaGF2VEdMd1QwdllFTy1QTmh2N25BTWVJd0p6YzBlM3hLdGNpbHhUTDZkZ2YtN3UxaVk0QQ?oc=5",
@@ -2348,6 +3363,17 @@
    "lang": "en"
   },
   {
+   "id": "6551638f09aa",
+   "title": "Ethena ENA: señales de presión técnica y niveles clave para el 7 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRnRwc0RPNW9RM3VyXzFOYWdSZFVPZjRkb1NQV1p2d0RxR01qSU9zOVFOTFRBYmR5N0pqWmQzTHVMaklJZTlWV1o1akhaZ19vQmxudkZQcW5Hdm45S3dJb3FsUzdKLTdpTE9hd1c1NmVQem5PWS02dFVBSXpUSkNXaHNZaGxIT2FTajU1VC12bWRSWFpmU1JlbE5ZWHdNb0lUTk5XYzJkMGVBYmYyWC1PV3phTWtSRWptZGJyR2lzTG1ZQQ?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-07T18:01:10Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "dc71e73cd0ff",
    "title": "ALGO cae 8,86% el 7 de diciembre de 2026 y pone a prueba soportes clave",
    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOSU9keEpEcENTa3ExRGhOc2loOVBkU2dvczl2VTNGTUQ1U1hMWDVvQWZVSVhKT183dUk4LUVHbDJneFRRNGNaME9qUldmakFaQnRLUGw3UGc0My15ejZwbFZjUHZfOFZ1WHF5MThuMlRtbXAtaTRWaTNudGtQbC1adWtseWU3NmJBa0JGeTJJOWVDT0tYbVg0QXBlYnMwS0N5UUhSa0t3bkswTmpkSnc?oc=5",
@@ -2366,6 +3392,17 @@
    "published": "2026-12-07T17:46:04Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "5dd0d8bcb027",
+   "title": "Ethena USDe price: Ethena Pay launches in 31 US states",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMTZCellneVhVc2Jma2I0QXJsLUcwUkRvZTVNU3o5T3lGWENDXzZBMmdDM1Z5TmV0NV9PalFPNWJGZjRmYUNQek9vWE9mdEdTcGp2TWJGd0VBc0IzOW05MW1Ec2VKc0RiRGRFb0t4NFRJbGZ6YUVYUnRSWHBSby03eUhMN29udm85WmJKdXZvZS05TnlWUGVob3dfUlN5cjdqQTBOcjRka0JGa05HV1RSTC1KQ09rUQ?oc=5",
+   "source": "ad-hoc-news.de",
+   "published": "2026-12-07T17:39:31Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -2399,6 +3436,17 @@
    "published": "2026-12-07T17:27:01Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "1fe9037febf1",
+   "title": "Ethena Pay Brings Its USDe Payments App to 31 US States",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOeHZJT21GUy1UcTFPbjVqSXpxLURlZllzdG8zNDFZb3ZIS1Z1V3RvZGlGMkhVM09uLTlINWYybUJCZWNzV0FLcTF1MjA1Z3FjSUY0cTB0dndtNG1OY3JaS3BuTHdoTm4wMnBGbjVKSEVGUEgwTjJaNUlibGdzWWxUNVI3Zk1VOUhLc25yZXEwX24?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-07T17:23:47Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -2613,13 +3661,13 @@
    "lang": "en"
   },
   {
-   "id": "1be18743f633",
-   "title": "Deutsche Bank Warns Bitcoin Faces Perfect Storm",
-   "url": "https://u.today/deutsche-bank-warns-bitcoin-faces-perfect-storm",
-   "source": "U.Today",
-   "published": "2026-12-07T15:07:06Z",
+   "id": "05bc51ec11f6",
+   "title": "Ethena Pay expands its USDe payments app to 31 US states",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1ybnl5OTNvUlYwV2ZJOFNpVS1YQkh6N3g5WWhUY21BU29ON3V1aEhXck9yZmo0emhHZ1hrQlFSVFBZeXhzdmlya0dZUk1LaFBtZmcyUDFTbmJ6aFo4LVBVX3Nha0VPOTZiVlhPdQ?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-12-07T15:11:06Z",
    "coins": [
-    "BTC"
+    "ENA"
    ],
    "lang": "en"
   },
@@ -2644,17 +3692,6 @@
     "ALGO"
    ],
    "lang": "es"
-  },
-  {
-   "id": "dc49912c9008",
-   "title": "Bitcoin slips below $47,000 as quantum computing risk lingers",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeFF5eEMzZVJQTUowajlnTlJlZFVZSTREb0gycXVQUFBobmRsSVhEV2swNXZmQVhvXy1iVFZRMVkxT29QLXBoanVjZDFFSUtDVW1fWi1kaXREc1RhS1owWUNzcU9seTg4bHJNVlJTaVpaRkdIMTdYR1ZWdk9oWE9NZnF2cmRwaGlOWHVLZ2pNMXdGekw3NDg3ZmFSb3BIbmtqN09uNXpma3VoNFkwcHJFU2pWYnQ0QQ?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-07T14:56:43Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en"
   },
   {
    "id": "ae2d9fc5c9ac",
@@ -2686,6 +3723,39 @@
    "published": "2026-12-07T14:37:01Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "e694f0334660",
+   "title": "Ethena Pay expands into the US with cashback and balance rewards",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPV3dxakJQdS0wVWdyeTFBV1hVWmNrbE80NTNqMmlxbFlmTDJkaXQ0al9PQzNpeXhJR3NKdkhCQ3dMU1BVNU00SmwwaGl1SzN1UFVva2dlN2xyVmVtdHlnVVF4WC0ySWdPNlg2TVpZTWVJQmU4dzdFMnQ5QVh2TnZVM3NQeFE5a0JzQmJiSW5R?oc=5",
+   "source": "Crypto.news",
+   "published": "2026-12-07T14:34:45Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "670f17b1b178",
+   "title": "Ethena Pay Expands USDe Payment App to 31 U.S. States",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZkxKSXFiOFZuRWUwa3JBNFJscE5yenFPSjNvdUg0MElYQlNRQlc0Rk5BWG5GQ2RpTzBIUVpZZ2h5Q1BSLWRTdkV0Q1ZvZ2ZMWXpkRC1FamM5RFpiNUVsVzFpQ20xdWFOcFA4UjJBNjVmZVJJV25KYmdLamZPSHJ5VExtRHR3ZzhuNEVCakZxMDNnU2JuTkV2dUxaYXNZQkp5TTdqSWZ1QVRIeGZ2M0NTMW1LRUd2QQ?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-07T14:31:19Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "58147aae83b6",
+   "title": "Ethena’s Strong 5.25%-6.00% Fixed USDe Markets on Pendle",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1UYmFISTZnVlM3NUJROEJfbkg1WXFya0o2eGRkQmxiT0J3cUJLWm1UYndwbWtPRGlKeFlMN21DbzloZEFTNXB6Umxtam1GR2ZQdEJNU24wQW8tVkFyaHdZaWtiMTRGeDZOSWZOeDd6dXR5UXluOVJqdExrTQ?oc=5",
+   "source": "TronWeekly",
+   "published": "2026-12-07T14:30:00Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -2723,17 +3793,6 @@
    "lang": "en"
   },
   {
-   "id": "181694f44929",
-   "title": "Bitcoin se desploma: ¿qué necesita para sostener su rebote?",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPdnV2d2QwWm5uX1dLVlo4NVhxeE9aYXhic2MydjJUUDJkWG4xQXZxRWVlV2NIa0ZrOEF2YWROV0QtM0xSV0pVZVFkRDdtVkRNRHFqNFYyRUJVaW4zaXRObkR0cmdacy0xVkt1RkxIQ3RuTVVTUFhsNF9fMi13ZVVzMjFRY0o4VW1vVVdHV2pqMEE3dUlCU2VHVlJqUVRvOHI4V3JZb3Q3eEJqVWFGbVZHYlZZQzJ5YktWS0xDeFdjdmNBTkEyNGZTMjRES1dEaUZuRmJ2RXNmbVhjQ0FfOGRlUHN5Sk41QlFz?oc=5",
-   "source": "XTB.com",
-   "published": "2026-12-07T14:11:13Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es"
-  },
-  {
    "id": "9404c0b734ac",
    "title": "Fortitude Crypto mines 8,269 Zcash in November as hashrate hits 9.11 GSol/s",
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBMR3NaNGxxYmxtdjRQcU5iRF9hYmlXX3gtRGl5OFdQRkJBLV91azI5VlRtYVB0NldXOHlvZXV6ZXR4NWNDdi1CV0NoM3lGRmNrZnBkbm1GMTJLaTN0YTd6ejJ4U0xFNGRJSmNPUk9xRVV4dlFGRDNN?oc=5",
@@ -2755,17 +3814,6 @@
     "SOL"
    ],
    "lang": "es"
-  },
-  {
-   "id": "de034f25df7c",
-   "title": "Bitcoin Pares Gains as Concerns Over Cryptocurrency Outlook Persist",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUDc5S085WEx3ZkpGMDFuT2plLWNMZDFsVFVFb29GLThOdVdBc3RxQmYzQlhTUzNfa3RBdWl3SVo5THMyaXdTWVpCQmxSSnYySVlPOTJocU1JaVo1NmYwU0tfb1Vwc2xxRUhuS0JaUndNbU5MUW1TRk43NFgwZXdhVHNwbHhlTVVxX2EwckZ4YkR5bUV4dzhWSzM1WkFwWVdka0hoWXRTX3dyMkpJ?oc=5",
-   "source": "WSJ",
-   "published": "2026-12-07T14:05:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en"
   },
   {
    "id": "1eb678980324",
@@ -2790,39 +3838,6 @@
    "lang": "en"
   },
   {
-   "id": "1970c684fb51",
-   "title": "Bitcoin crash: Deutsche Bank says watch these 3 things before the sell-off ends",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQaGFkSWdqVS12SFFDTlUyQWkwbk9yOW1XSGNoVGQxVzdSVUJybFNEa2dLTWtwSkllWmJYTUR2TzhHTTZrU0FWeThHUy0zMHBlM3NiNEFBTEc3MkRkQTJVT1liel9rajRmMTZqb2t3cGc5R0FJUDFrTC1BSHYzTzJzeUdYWEVISEdoX01DdWZwV0JGRlNydEtBbDhLVnFJZWR5RlVYcXlSeEZMWjBZT2tCR0I5MFl5dF83M0hXcDRmQlVoZXpHWElBTVlkOG1KSWlGeHpaVE1SMG9GZw?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-07T14:00:17Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en"
-  },
-  {
-   "id": "33ea75aed828",
-   "title": "Operadores de bitcoin siguen en alerta tras una liquidación cripto impulsada por los temores sobre la IA",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSjZWWlRaeFRzZmhNRU9ycDlPVWpqdFVEYjJHdmFvZ29BcDlEOU5rckpoMG1VcDQ0VXg2ZXlSU0pGb0VXa1NjSXNSd0xvWVVaSGVJTXJ1MExtM0RQTkhndTQtUlZmWjYzOGVoZ3ROYldjWFdMRzE0Q25DVnJwWW5kanZjeExCYXd2bUZOZ2hGUlZCLUx2TERyTHdscHkxbmFKQXVPVnFqaDdzRUtZY0NwWjZ0bXYyVjJBdy1fdGlOTnk0OUHSAdcBQVVfeXFMUGVkUVVRTmZ1cmhyN0lVRDI5UXJock95MWszb2hDXy1rUkNBclhYd3RKWV9MS2JnTURnSGZ6Tk5qNWpLZEFNVjNtUTNoMFNPdlRjclhLZTA1Zk1KVlhWTDlZTHo0MnM3RmQzcUVmWE9FZVFKdnNaZE9SZUp5TW1vZG02bUh3ZVVWN1ByTUZRdHAwZE1yNy0wNmN3cGFiWlVab0oweGtfSnFFdGNLbWo5WDlkVWRaV0kyRk5zaFJrR0VBd3Atc3JRNHk4T3VUWnpKZElsazlTVTA?oc=5",
-   "source": "Bloomberg Línea",
-   "published": "2026-12-07T13:59:18Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es"
-  },
-  {
-   "id": "c065f3fc6123",
-   "title": "Bitcoin Price Analysis: BTC Eyes $50K as Recovery Gains Momentum",
-   "url": "https://cryptopotato.com/bitcoin-price-analysis-btc-eyes-50k-as-recovery-gains-momentum/",
-   "source": "CryptoPotato",
-   "published": "2026-12-07T13:57:13Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en"
-  },
-  {
    "id": "e814aca6ba24",
    "title": "Bitcoin Slips Under $50,000 as Starknet, Algorand and Nervos Outrun the Market",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1CLTcyTEpkLUlsa0lWd0hQeTNPSTdVUnR5TFp5a0o2Sy1yWU41YXJKbWVzRjc0TjhjbjZMSEtIbTM3dFJJV2dRdmkyYTBXbVNDZ29VRy1mWi1XVDMzU21WVjQtc1NlbUxVd0pDWUs1LXIxRlA1Ymc?oc=5",
@@ -2842,6 +3857,17 @@
    "published": "2026-12-07T12:49:08Z",
    "coins": [
     "ALGO"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "36f279dcd266",
+   "title": "Ethena USDe price: Earn+ capacity reaches USD 20 million",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOR1pnR1RMQ1d0SjZrN3Zhc0xIWjVPcEJOYmw4M2kwSTlfYlBHOXplbVRMWFluME02WUhfQmZ4RjBLOHo0elY4dDExS3ZOeW9LbWtXa091OUpnNmNrdVZxeXdtR2wxNWstWXVvSVd4dWl1eDlwbFlvV194ekI5cVZxT2pYT25IdEhvSGJVQlhGREF2LVZDLTNNMEdsdXZOYUxnSjBOYm5pck9BOUt6THVsQllYNm9qMFU?oc=5",
+   "source": "ad-hoc-news.de",
+   "published": "2026-12-07T12:11:31Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -3345,6 +4371,28 @@
    "lang": "en"
   },
   {
+   "id": "398da19205fc",
+   "title": "Ethena se acerca a la resistencia de $0,1014 en medio de una fuerte volatilidad intradía",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPckxHcktweU5oV1hzb0dIV0tBWm1QMmFYY1ItTGRoNE1wQUZOalRqWjkydmg3aXhLcU9hTzJlOTNOYThka29reUdjTmJncHBxUFFBWlJ5Y3JhdlJrWWlCTW84RjhhQW1iUUxKWHd3a1RUbzZLc2lybjIwdEVhWld0a0VkNUVtVkFCMHdFM2prbW55YlljbnlPaXROdFhsT2wydUtxQjYwRQ?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-06T14:38:39Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "4494fd4b2a39",
+   "title": "Ethena approaches $0.1014 resistance amid strong intraday volatility",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNc0E0N1pWWW9aSWtacXZWUjY0Y2hFNTVUVE9vWERuYy1pYk1SSnRTNWJCcmV0Tm1jMDdQbEdDb3RiU1ZnWnVNei1FX3JRMk1YbDhvczhYYzZfZVNsTVoyZUJaR1J5WnRGSGNOUURONXVha0hNcUs4LU9ZdkRRUE5BOC01SDRjRy1FY3Zvb0phMVkzV1lQd3NhYUdCcTloSlp0bHVB?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-06T14:38:29Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "d1ce18640207",
    "title": "Solana Beach-made Skydial watch launches Dec. 17 at Cedros’ Ethan Blu gallery",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPOGhEd0VRUDcydEYxSDhmTmFGOUpFWnc1YW41NWFvMldzb1BFLTdZTHhxNWJZcDc4Z3oyYTdyYjhpZFFDX0dXdEx3RTNHR1JSSk51akNFeUtkT1N5MFpCVk9uc1JTMzdRS1N2WmVjMVJQSGlvYm9qLW5IVXVDRkNJY1NXTTRqU29jUlJHMjhKVXlrSElHcEJHVURWaXlmMmwtclhmMUdtU1VXMWVNeXJoaFNtbkRBTk5ycnR6ZWVMVFhiQQ?oc=5",
@@ -3352,6 +4400,17 @@
    "published": "2026-12-06T14:14:36Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "6e46e7039fda",
+   "title": "Ethena (ENA) rose 4.29% in one hour to $0.0949, extending its 24-hour gain to 14.06%.",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBQRkZDX01nRUZNZDVnUkdjdFZXaEppY3plT3pieEI5dUR3MlV6UkpmSVVNWnVfbW1KbzF0UU54LV9zYVVYX1Jkb3dnMmhURGtQV0FUUkdySXZsd0x1bnNYMWR3THNQbGU2Mk94OFpKMGxfUG4wUnBReGZJaW8xUQ?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-06T14:07:08Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -3721,6 +4780,17 @@
    "lang": "en"
   },
   {
+   "id": "b645ebdd5871",
+   "title": "Ethena (ENA) avanza 1,68% el 5 de diciembre, pero sigue bajo sus medias móviles",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQbE8tcUFwdmd3Z2Y1NmpSVk1uNEM3MXdsSlJDV19nY3g3OXFjT3lWTnlXYzlRTURhSW9uQ2xNWnBaNG5jRWFjWnhfdVV4OU1ZeWxzOFdXaWp4czVjWk1rUXZseWJ3UHVDeVVXUV80bllkVnlmZlRSeVdKNnNTYjlrM1luWUdiRVE3NkZIZHpzSzN5Sy1UY1BSRlRnei1sYnJfbDFyLWxTakNPTkc0bW9CU2RYeGc?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-05T23:59:18Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "3ed9759eaded",
    "title": "Algorand (ALGO) sube 22,27% el 5 de diciembre de 2026: qué sostiene el repunte",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZ3JISkVLTXRlQmNIQl9RemZKLTFIc1lxc0k2dkxtX3ZpNk5hNmtVRWlLNi1sdkhYYTQzMWtJbVV6MDJId2pTMVRDdVNBUFhlajlLMWFqUFRBU05qQmhQV2F3MTVGZlpsbHB5LURXZnhsU05tYjBIWGtmNWFJWTlBUEpMbDl3eUhROHYtX1FQRjN1Q1NhckVOVnY3RnlpU3V3aTloTUxwXzlHNW4yVkJBWFJqZw?oc=5",
@@ -3899,6 +4969,17 @@
    "lang": "en"
   },
   {
+   "id": "793d96728955",
+   "title": "Ethena (ENA) rose 7.62% in four hours to $0.090...",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOaW5EcFdfeV92QWtQUVlhNnV0bmUtUVlBOWVSV0xSOVJvRXJQd1ppUHF0S3FwaVBGZWdxbU8wSTRPYzJQd2pScS0yNVhmU21fdnF4bTV1bllDQ3RsNHMzanc3UlljZ19TbUU2QmpBMmpXaGJhQU91TVhRcDlObGk3V2RxVEZBUQ?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-05T19:21:15Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "f3a00349df8b",
    "title": "¿Puede Solana mantener el soporte mientras la seguridad cuántica cobra protagonismo y se piden mejoras criptográficas?",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNaW1taUdPa2pFX3ZyMDdFTGRQcmdQY2ZiUFJZQmlXandjYXBFTWtJZnBWemVpWFBYQ2JPUVA0OEJKVHhrdU1iblVFYjE2X3B5M3dhbXlNVE92T2lvOG5rUU1oanA5ZHdUVGRxZ1JUYXZUMExVcWJjdmp4NUJyeFVoY3U4ZmotQi1ORVZpQ3BCOGU2VmtBQUFwMVd4bw?oc=5",
@@ -3908,6 +4989,17 @@
     "SOL"
    ],
    "lang": "es"
+  },
+  {
+   "id": "23d3305f61c6",
+   "title": "Ethena (ENA) rose 7.08% in four hours to $0.086...",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBXSEppUVNOLUxVWktKeDl1emF3aUVMYlgtbTFxS19JbGhiYnVzQlYwRTlwbUFHTFRaUVNuYml6ODU2eE9fUktpWTdhYmFNOHgzdlc3V2dRRW1HOGpKd2JkTGp5VzY1X1pvZGFhczF5NXNVTFc3VEpteGJQbF8?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-05T18:21:03Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
   },
   {
    "id": "4506bcf19c00",
@@ -3928,6 +5020,17 @@
    "published": "2026-12-05T17:37:09Z",
    "coins": [
     "ALGO"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "8e562a7d65ce",
+   "title": "Ethena Climbs 7% in Four Hours to $0.0862",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOTTlpcXdPQ1RtdV9UUFJZM3Joa0lxRzJzdWJfRHFORGFpWDdwdTFyOWJQY0pfQVJ1OEZPY1ltVEFRT194T2xWRG8yTzRNY2p4Q1FwRTBxYkxqNlBaMXZWQ2E4UGRlSGVEdjRuUUoxUVJzU3BzTVRJNC1EZUdGTkY4NU53?oc=5",
+   "source": "Wisevoter",
+   "published": "2026-12-05T17:35:00Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -4075,6 +5178,17 @@
    "coins": [
     "ZEC",
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "7d46eafcb461",
+   "title": "Ethena falls amid persistent seller pressure despite mixed technical signals",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQczFVYnBDQzZBandxbkdxRXljQXVtLW9sSzNLb1ZwemJLemtkNzBGTWt5c2hGRXFCZUtnNWd0dVNNQjJpT19MVkRPejhOWFdIRmFieGhpeGdvaU1yenpwYzlRSExYeTZhZ0tYMGpfLXE1WWNTdXZWQlMwQ0NLVzVKdDgwTlFnNzZqSnVTMWJsV1JnMkgzMy00ZVFXSFpoa1E2bVJsdA?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-05T11:54:00Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -4544,17 +5658,6 @@
    "lang": "es"
   },
   {
-   "id": "2926909d2672",
-   "title": "Algorand a EUR (ALGO/EUR) hoy | 1 ALGO a EUR: tipo en tiempo real y calculadora",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9LWTFFQVVyVTdMQUF1S0VyQlY1cUY2UWlKR2xWcHZ1OXNjdWItcGFWYTJhM3V5dXRQb3ZKZ3E4NHUxbGRaVnZyRFZIY3FJd2cwamZVY1JWb2w?oc=5",
-   "source": "Binance",
-   "published": "2026-12-04T17:11:36Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "es"
-  },
-  {
    "id": "a9c8e4e9c422",
    "title": "Zcash propone una alternativa de dinero digital basada en la privacidad y el control de los usuarios",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOR3RSWWtGVXEwX1FjM1Vpajl0bXFkeHl1OEtzV2FSY0M2cU5xVkdPQ3Q5a21oRllTdXRzbk1xdWhkTnI5VHRTM3dJYUFCOG1kRTlWTElCVGd0VGdwbGR4NHg5TlhVM0I1T3RORUVQMUZwNncyM1BkTWs5Zk8xcmZSeDdjUTJCWWZLNkgxWTk0dFB4WWlscmVnVk9GbE0yLWZOQ3Z4NUtpRW1aV1Q4LTYyU0pqcWtpODJjTWVsS2piWGwyRzRmT3fSAdMBQVVfeXFMUFY1cVdFUEQ3VnRRVFJIZmx4UzYybDJ1YTNpa1I5aVhHR25jQVFxVXB6bm5YSHVoOG44bWNnMl9lamRyRnd1YkgwMlJxeGlDZ0Z2SDRRTnJST0hDc3Z2TkJiaU80bnh6TlZYa05tcGdJeVRpX0NMZVF2UzdzMGNLVkFweUpyZ2tERVNzWWVBVmgwVGZVbmJZNEMtbEtReDBEZWF5UDRaUy16b25mXzk1QjRMNHR3RHR4VHRYemRtdTI5T08tNWdqa1FqSUxpTDdwT3FBYw?oc=5",
@@ -4585,6 +5688,28 @@
    "published": "2026-12-04T16:49:41Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "35222fec8929",
+   "title": "El precio de Ethena se debilita mientras la presión bajista domina la evolución a corto plazo",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNcVZwcEhaSGV5RC1kMnRLbU92MW1HOHZHTkptYzF5Vk40ZWcyMVZxRkdlVWRlcm1OQU1OX2pmZDVRX0VLUkhvclpxSUNXR0NNVUFJN2FXYXFKUXlZX0NrNC1DRDFhNUFlU1FZNXFSYllwLTg3dmhoWWhhcWE5bkd3LUdiQWh6M2ctMFhmTVo2dVhodnN3ZDhQOEV5NFZ6Z1FmTzJVSFZoRQ?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-04T16:46:51Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "484c69812997",
+   "title": "Ethena price weakens as downward pressure dominates short-term action",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNkk1OTlMZlo5LXQ2T0VkZllaQTgtb1ptTzhtWVNhMUdZcjdobGM3RG5DV1piYTN6STlGUUtzdnZpNi1ScTFqYlhrMWkwWHhfVFgxRU9pUkEwQnI0UmNtazBOLTRvWGZ2SnhxQVZRQ0VHd25XOF9PUUhCcE1FMkZtZURSNEtwQ0VPeHBHMloycUllVUxVWERrSG9LcVBJbkhIRmRz?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-04T16:46:37Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -4653,6 +5778,17 @@
    "published": "2026-12-04T15:43:34Z",
    "coins": [
     "ALGO"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "f04121afc9ae",
+   "title": "ENA a $0.095 cruza un nivel de precio aritmético en la última instantánea",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBVMHN0LVN6Q2JqTXZ5eFRVTTJzbUdObVBZYlR4RWYtVzNrd3FqeDBfdWNPQXIzMmM0ZFRYZWwtbU85ck5sX3RIRVV0V1ZNREF6Y1o3ckV4Q01rSkV6aG9UZlRuY093Q3VZT0IyNjM4WVQzVFpK?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-04T15:33:00Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "es"
   },
@@ -4789,6 +5925,17 @@
     "SOL"
    ],
    "lang": "es"
+  },
+  {
+   "id": "500483312df3",
+   "title": "Ethena USDe price: Pendle launches fixed-term credit markets",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMkJfdENzczl0cEp2UmdEZUl6SHVXM0ZHRXEzbl9xM21XMXhEZVd3Z1VPVHdETVZtMmxfYVdFM1EtbFd1WTBjQ0FtM2lRczBjMUJBWHlraUNRLTRLNjJEX1RTSUdpek1vNkhTcExhY3FCdVRPdlpBTmgwcldGRkdLZ2dpdXRrN09Sa3BxakhHNHZCZDRxZldzbEVfVEVuZnRET05PR1RMODgzakdabUpBV1NvaGh4RDVTRzhkbjFR?oc=5",
+   "source": "AD HOC NEWS",
+   "published": "2026-12-04T12:07:52Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
   },
   {
    "id": "51094a8f4a4f",
@@ -5073,6 +6220,19 @@
    "lang": "en"
   },
   {
+   "id": "da05026bfd4c",
+   "title": "Hayes Sees Bitcoin, Zcash and Ethena as Liquidity Winners If AI Lending Unravels",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA4a3llam80QzRpeWNkQWZYcm8tRTRKMDFWZ21Rb2Fzdkgzb1pxRW1sRzllVzd0NGZIQmtEUV82OTVFbVk0dzRrUERKTVYxdjVTeFdPbnRmamtMMG5FQ1o4VGdhMzE5Wkx4ckI0bjMyLWd2aDdndUE?oc=5",
+   "source": "BigGo Finance",
+   "published": "2026-12-04T06:05:00Z",
+   "coins": [
+    "ZEC",
+    "BTC",
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "5cc3b976b475",
    "title": "Solana sigue bajo sus promedios y cotiza en USD $67,44 el 4 de diciembre de 2026",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY1M3Rzd0ZTFhWlAyZmJmRU1tRVRMcU9tNnFrNWxXdlFEWTJTVW1LcDM4UGQ5cnBuUmhUQl9taThURy1xbFkwTDRxbFRxcjA0ZWdmUkpDVV80VFhiaFVnOWE3RXh6RUZqZG5jOFJRZmtJaFNuOXp6bjA2UnN1b0Zxb0E2eHd6NzRaRzFOeDM0TzVzakFGU2NGT1dCamtvQlFLWnREam8wN0JVWDZmZkV3MHdSZXRWUkQ0VVE?oc=5",
@@ -5278,6 +6438,17 @@
     "ALGO"
    ],
    "lang": "en"
+  },
+  {
+   "id": "4d733d1a2f4f",
+   "title": "Pendle and Ethena Launch Fixed-Term Credit Market",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZ2djRFpFcHQwMVVId2RCQlRmbjdleG5hbG5mR1AxUFBYX0s5Zno1dnNLOFNhOGtCdkt6M2gyMmcwdlRKUC1wS3BWQmt0bVJSOGNKNE5OS0xyVWtVdGZ2U0lzQ3ZKSjBFS1FoZ3QwME5EWG9wN3J5c0JweUdHdjBQakNKYmk1dFM1MWQtNmJ3M1lXVjlLLU43NWVTUEZiQ2hBVG94M2szUnNUS1ZJTU5lZg?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-03T23:10:51Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
   },
   {
    "id": "49e01cf01cf7",
@@ -5719,17 +6890,6 @@
    "lang": "es"
   },
   {
-   "id": "a8c05d61d9f7",
-   "title": "'Crypto Is Fighting the Fed': Solana Co-Founder Calls Panic an Opportunity for Upgrades",
-   "url": "https://u.today/crypto-is-fighting-the-fed-solana-co-founder-calls-panic-an-opportunity-for-upgrades",
-   "source": "U.Today",
-   "published": "2026-12-03T16:26:10Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en"
-  },
-  {
    "id": "d1f4f10f9f51",
    "title": "Zcash is flying as AI and quantum warnings rattle crypto — and bitcoin sinks to 2-year low",
    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNS0NBckJVc29Qc3JNRDZRVElYVGswbW5ENDNpXzY3bFdRcTgxcUh2ZlA1SElVSUdCMTh6b3hHTUpkbjZsVFNRV1d0dWVYV1ZkOWNLNDhuejVVekFzSjhiTDRZZlNLcDJ2TU93WnpFeUZHdk5uQTdfX1B3VGhUNW1OZ0k4Z29LRmZjSmZacEppajlMTmVLM1JBb0syTWoxN2w3bXBrd3RUcWNWRXhrSU1CaFdpNGh5bWhuSjEwZEE1VmtvR2xjcHVKVGtPTERoZUlWMXk4bkdTcldiNEE2eWUw?oc=5",
@@ -5762,6 +6922,17 @@
     "ALGO"
    ],
    "lang": "es"
+  },
+  {
+   "id": "eee849c12b18",
+   "title": "Ethena Price Prediction: Will the December 5 Unlock Trigger an ENA Rally?",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBqczdiUE1EemtPWE0xckJ4djk2VEpscGtTLVZYQzFvd25DRzFuYkZHXzV2d3kzOVFwdGwtcHRSWkhabXVqVHE1UUVCY2pydjlHS21fcDQ5aDJSekU?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-03T15:13:34Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
   },
   {
    "id": "b2da71101c51",
@@ -5826,6 +6997,17 @@
    "published": "2026-12-03T14:25:00Z",
    "coins": [
     "ZEC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "b8b92f5e4c97",
+   "title": "Pendle expands into fixed-term credit with Ethena, launching a USDe yield curve",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5mQ3Y1MGpVV3NMWEdvakxueWktNEIyRnA4QVhieVhISUk0QkNrejluTzJWUGJxMGpyaV9yeTItZmVRVERCcWpoOHpheFA0cWZJOC02VlZxWmtBOGQtU0ZYaDA2MHY1eU9sUXNpV2hmUWlBNjNjWmtqTlVn?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-12-03T14:14:18Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -5988,6 +7170,17 @@
    "lang": "en"
   },
   {
+   "id": "ce97b16a66d9",
+   "title": "Ethena USDe price: Pendle launches fixed-term markets as BUIDL liquidity expands",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPNFlRakFRd0FIYzRIZlRJTkxQYmo4bEhCVGZqS0d6Wm5CUk0tUzF3Zm50THZuaG5jRTU0NVRqTmZKa2hVWENaOWNZZVVHU3ZGQkdwVlRsZjBVcEw2Nk1xbWlXZENmcGpOV1c3eGdISXdqbllnZlNwTXk5U0RxWTJ1OUVhOU9POFY0VEh0V0Z6ZzdzbmRyUmVxcUM2VGI1bmQ3NUxiN3ppWnZ4YXVZLVNRS2U0SmNFX29HVzZYczRLUzk2VTk1MTByS1FBVGpYMFJ2aGh4RklhaUk?oc=5",
+   "source": "AD HOC NEWS",
+   "published": "2026-12-03T12:08:46Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "6ad4c6c98c36",
    "title": "Algorand Rallies 19% as Quantum Fears Hit Crypto and Bitcoin Falls Below $54,000",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUzVtbDFDR3FZOFJjWmpNYV9Cb0pCRWlHN1hWbC1TdmJkbHNZeTBvVk1wcHU0QjJLZDNoVDdKVHk1VE5Cc2pZTG51SVl2SDdrVDdUd3hCcU11V3Nnd04xekJ0d2ZjckJYM0NHUTFEOXJFOWoyd2dNU0hPNDgtb1VlOHBvaFpJa1l2UlVMWkoybVRHVXh4aDltdHJkb2h1TUlPM2J4N1VHUQ?oc=5",
@@ -6090,6 +7283,28 @@
    "lang": "en"
   },
   {
+   "id": "afc7a441cee9",
+   "title": "Predicción de precio de Ethena: ¿Desencadenará el desbloqueo del 5 de diciembre un rally de ENA?",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQN3g5RUNfZG1CMXNiaTFRWHVBeGJ5ZnRJWEhOV29lcUlZMXNJLXNBTFFXeDBIMEFJRjNCcjk5TEJGblZWWGxfMktUZjl1Vk5JemtOQ1pMY1BqZHZHek5FMmE3UGNyY1NhYzQxUENYbFE5T0Y0dVZMczVYRmw4UFhybDV6V0tRWmdVbXpBT24xVWptY3YxeHRVaXU0Y2lwdloya0VGX0V5UGNmZmw5eUR4RW1TY2pPaVdmVDVZdHBn?oc=5",
+   "source": "Coin Edition",
+   "published": "2026-12-03T11:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "94eb08e0d005",
+   "title": "Ethena Price Prediction: Will the December 5 Unlock Trigger an ENA Rally?",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbmJ1NE9NMXVJYktXbHVGS2hhUjc1RjJCaVpnaXduaDI5endxU0JOWmFYX3pGYUQ2MjRseWN4YzZnVDE1NEkzWTAxWG84QTRUNE1keXBlQ3dNOG5xcUVJM0w0Smt2SHpCejI4dm13ZzBSWVZoWGRPeXpEU3h6Vzc1SzFrdWJ2M0JVS1lRSFBTLTl0LUFQMFFNd3pHOHY?oc=5",
+   "source": "Coin Edition",
+   "published": "2026-12-03T11:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "fa0061f5bb70",
    "title": "Pronóstico de Algorand: ALGO repunta mientras el pánico poscuántico desencadena una venta masiva profunda",
    "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxNYmx3Q3BQTG8yNzA1aWZjd1RCakhxeHhzcEZfbXdBYkk2cUl0Z0hRU2NxTl9CaU9wWTdMYWhqdUdKSmNVX1h0N3p4Y1dDWmZxWHkyVVJ6MHFUbE9COEx4eHVBcmd1R0FIaW5JS1VvQ1JJaFkwT2htYTNtbHdzMlItUi03Y0l2Q2N2VXpOVmR5NnF0UTRmLVJyTnZqVlc2RkVwNWREYmpJUU13SllxTHpxYURqcVk2MHd1aTFEQmctWmRYcTV6cEdHbklSakZaaXV0eTFTbFpMYzhrVzUzeVlTVnN3aDREUE5ucjFmQmR4ZFdsMnQ2U0FtaTBHUWZNY2doY1FHbEpQd0NuYUhzRFJqOU9HOXc1MWJr?oc=5",
@@ -6121,6 +7336,17 @@
     "ZEC"
    ],
    "lang": "es"
+  },
+  {
+   "id": "567fd9a05885",
+   "title": "Ethena drops around 9.5% after ecosystem funding token release",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUmVESEtCR3pDMUV1RlRGY3pJZWZRbDhOMVVPTGFtNUZZNmVReTRrVXYySzgtOEJ2RWNkOURjTEllbHBMOU41Y1c5Q3VXZnlPdHBUbTRKT1JmaEg5VDVxUlFVWWlud29mclpTaF9xQUluZnhYTUk2cElEaVBPblFtSk9SYU9WQ0FDdG0wUEhPSzJzQTlxX0FaeE5maw?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-03T10:39:37Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
   },
   {
    "id": "82aa1cbed701",
@@ -6208,6 +7434,17 @@
    "published": "2026-12-03T07:48:34Z",
    "coins": [
     "ZEC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "a970ae33e8b8",
+   "title": "Ethena Pay Goes Live in 48 Countries With 6% Yield and AVAX Cashback",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZExQVjZyak82RU12dTRaRTRLQTJvdUtFcVRFSjI0bGVCOE1UVndpN0hvUEdfY3JySl9DYU9felp2TGQySV9QUkxUY05LUHNiWTE4UkZ6T2JvV1VKdWd0SUdFYm13UHJpOEtwUjRWTGZjYnhfRnNTN0hlX2d5aFI5MTN6Z1dBXzR1eFVaRmtBckhKZUo5YTdTWmN1VnFrUFZpMHpqQ3pxS3JCYkVtSm9OYUQ0NnlBX0E?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-03T06:27:27Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -6345,6 +7582,17 @@
    "lang": "en"
   },
   {
+   "id": "1987a757567a",
+   "title": "Ethena expanded USDe into payments, lending and...",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNZmh3dEZvMmYxdXg3TFk3bVY3NmF1cURERWxDellwUExtQ09kMDRkdnZIUXRSUDE5SkUzcjFzaDZrSTVXVnNiV3NVNjNVY2FOaWhUT1RwelY5TkVLTkdac3NweDgzQjliWmhjM0hReWhSSDRjZm1FSzl5SUN3bWNXMkkxcEl4Sm5OSVE?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-02T12:43:46Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "a5715059b738",
    "title": "Algorand Opens Solidity Compiler Access as ALGO Stays Below Key Averages",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9uYlZLemhSdmFLZm9KTWl2SDYyREhqUVEwYlJ1SHl1dU1WZTVkaEY1ZG82QnJlSVNieTNDeFd1eVVwaXItR1g4OTcwV2l3ZDE1UXIyNzFVMENzRXM?oc=5",
@@ -6352,6 +7600,17 @@
    "published": "2026-12-02T12:35:37Z",
    "coins": [
     "ALGO"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "65c527ca432f",
+   "title": "Ethena Expands USDe as Pay Card Spending Rises About 47%",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9Pa2ZxU3NwMUoyN0pzLV9lLVR5V0tUSHVvbFZLUWg0NGlWbW94akZLYi1yT3FSWGRvY1JUc01jR3hFRFdNS0JaUUVMWVJPZUtIczZTYUdMME4?oc=5",
+   "source": "www.tokenpost.com",
+   "published": "2026-12-02T12:18:46Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -6407,6 +7666,17 @@
    "published": "2026-12-02T08:00:00Z",
    "coins": [
     "ALGO"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "b6eb3c0b71b2",
+   "title": "Trade USDE/USDT Ethena USDe on MEXC Exchange",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBSSU1EQ1plTl9oa1ZrdGk0ZGJ3T3F5WlV6MTEzclMxWGdSRzV6X0VlWS1OaHQzR0E1dGgxRkhicjQwNTVabkJzMmp1c1hKLUZp?oc=5",
+   "source": "MEXC",
+   "published": "2026-12-02T08:00:00Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -6499,26 +7769,15 @@
    "lang": "es"
   },
   {
-   "id": "d81269223dbd",
-   "title": "Zcash y Hyperliquid rebotan con fuerza y ponen a prueba niveles clave; Cardano sigue rezagado",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPaXZpQW50OGFybjY5UjdZb1pzaWc3Q3NVcFM2MEpCS05VUXZrajA2dFpkVnREbTJpRFl4VnJmVnloampFMmJ3OE43Mml0Y1ZGWElwaFRzOG1TUzRsNGEySi1VOUpyYXFVZmZaZGc3NElkQ3hoMjNMaVRoWUtfQnJ0WmFjQm5LWkZVVUpGeXpGY1E?oc=5",
-   "source": "Criptotendencias",
-   "published": "2026-12-02T01:01:24Z",
+   "id": "8c1e16bc0090",
+   "title": "Ethena (ENA) el 1 de diciembre de 2026: señales mixtas tras una caída diaria",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOWUlOR3pvbEU0cWlRck40WFI3Szlvdm5aWk1WSGdIT1ZmQlNOWEJkRzlLZGxub1M4MnFEZGI0WW9IOFBtUHhLemd6bHhZRl9vSGxyaHFEdGdlYU51OXc4NWtNUU1zajJuZWI5cmkyTTVfcWxNaXphNlZ1T3BqQmNEbHlKam4tWUc3YUM3RUtkYjFlZW82SGRsU25KNXVOeFJvUGZUR3FJUWJyWFBPTEplVEdpQQ?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-01T23:55:20Z",
    "coins": [
-    "ZEC"
+    "ENA"
    ],
    "lang": "es"
-  },
-  {
-   "id": "3663e28e0cae",
-   "title": "Perps roundup: Ethereum, Marvell, Zcash and Advanced Micro Devices gain",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBYUDJJZk5hMmJKZjJlZTRGem1WYmc4MDNTczh2SDUycHlpWlZIaG50dzF3Y3lhU3lPczFjUnRHUWhpdHFZb19Kb0paQzcwdC15MUdyUDZWNzgyamswNEJpVkEyLVhYd2NMel9TUkhB?oc=5",
-   "source": "Kalshi News",
-   "published": "2026-12-01T21:47:26Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en"
   },
   {
    "id": "72a94ab918a4",
@@ -6620,6 +7879,17 @@
    "lang": "en"
   },
   {
+   "id": "b7be8b699163",
+   "title": "Algorand expands into EVM ecosystem with Solidity support",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5vaENIWHNKdDIwLUJpQ1RRSUNyd2RvQWdlN0h0Wm1INDE2QUVLckM5SmhlQ3NlNjMzV2FsQ1hiZWtzNkhZNmNVblZFZlh3NEFrU0NfUWdHZmFqUQ?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-01T16:37:45Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "13a73bf14d6c",
    "title": "Algorand adds Solidity support through Puya, wh...",
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOS1lObzJ1WmV2Zk02elhfeEJORnlzYjk2MVhIVGVVUFRXc1BmdmNaWjVpWUF6djJjbTloZjJwcnRfSkRMT0JjUnRXX2FGcGk5Q2pjaDRxTUVLZ20zWVMyRGw5MWRSZkxoMXVFVFowRHVzMGV5WGV1WXhpemhRcGJNRURXcXVEWDhkS0NOa2dhMmpOY2YwcUdn?oc=5",
@@ -6629,6 +7899,29 @@
     "ALGO"
    ],
    "lang": "en"
+  },
+  {
+   "id": "7e5ac8718c30",
+   "title": "Bybit Proof-of-Reserves Report Omits Ethena USDe as User Bitcoin Holdings Rise 13.56%",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1aaGROSnNXSU0zTEZ2SUN3VnB1WS1jSkNOOVpvU2dJQ1FVQVJWR0ozYzFCd2tVREJCTnp6M1BHaC1SdE1yaGoxd3hTT2VHeXBpR25GTXFGZw?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-01T13:28:01Z",
+   "coins": [
+    "BTC",
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "e618ef41096d",
+   "title": "Ethena (ENA) el 1 de diciembre de 2026: rebote diario frente a una tendencia aún débil",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRW00XzVOc1Y4czNJei0yeUdyOGFuSllmQ3VxN1c5UFpZTXJYbW1zNGVBaDFhOXA0Y0lnU01vbXdHUmNfSlNXaTBjdGg4dWhtZlVSSE96eWVZaUlXZERPalQ2cjRtaTRESWl2ejd1eTNXNTZ4MlFwUTlJcHE3QWEydGZNcHhkZm9waXFQcUFrM0tDR0FWTlU1bnhSYnlCZkF1NHpSRXNidmlSMkJjd0RVX3BHOGVJYWJ0RG5aNk8xWGI?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-01T11:36:40Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
   },
   {
    "id": "226abc07203a",
@@ -6642,6 +7935,51 @@
    "lang": "en"
   },
   {
+   "id": "27519a237c49",
+   "title": "Bybit's 42nd Reserve Report Drops USDe Data as User Bitcoin Balances Jump 13.56%",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE16V0xMTFlTZ1BWb3k2aGZmazVJbGhiQWpxWnNXS3g4akJrTzZYcmpNRExHb3Y5OHNsM2FfWEY1aVZtYjNiaElnYU83R29MQVdVb2J4bG9FMU9Fd09aZ3I0RjVEY296bDNRdHItaVVMVlhVWDVJckE?oc=5",
+   "source": "BigGo Finance",
+   "published": "2026-12-01T07:06:00Z",
+   "coins": [
+    "BTC",
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "e69741f862ed",
+   "title": "Ethena (ENA) el 1 de diciembre de 2026: señales mixtas tras un rebote semanal",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOazBhM1kydGRua08td2sydFpXeHpyTUNkYzhkWkI1d3hNdlg1UU0xYzJRRkIxNmVBWVhSWWlCaTNualJDeGJtc1lVeUZXdlZqcHJiWmpTLVhJakQyZWxDWWhZVzA4M1piek9SR0g5bnhXVUIwaG9nNkk5bWlyTWtvMG9tRjRUbDFkRU5ZcmN1Xy01dmhyMlBjd05lLVN4T1puNlRqMnNTbHp1bEN4MTlnaWF2VlI?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-01T05:34:56Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
+   "id": "5ac4989c517e",
+   "title": "Ethena's Synthetic Dollar To Land on BlackRock's Risk Platform",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPenZneHA5ZEhhamtjS1czQ2pjeFRaQVNXb0htczI1STdKbE1FRXg0NG9iOURZWmlLQ01YdFVWblZYRkg1b08wOGpmLXdvLTlwRjlPRkZvLUZXTXhpanFNTS1meHNXQTZuNnNoYWRuak52d3FvOVlVRXJkXzBQSmlENTh1eXlueE95U3lPNjhFWlRwZ2dlR2ZlWnFoang?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-11-30T23:48:59Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "676df6f07e75",
+   "title": "Ethena (ENA) Drops 3.7-3.8% Amid Token Unlock, Risk Off",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1UcnRIXzZzSWlFZUNYRFRWMm9oSDlYS0tTRFlSTUZtUXJiQ29nVE1qcUtrdGp6d09QdzZlQlpxQ29GcWV4UDh3OTlUTVR0Vm9QbXN0LWtJYlJUdnE1N0x4V3drb0tkck03bmlRZEt2ZzE?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-11-29T23:08:32Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "f2d7ff631a72",
    "title": "¿Comprar Monad (MON)? Análisis tras el mínimo histórico",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE55SFpTbmpsWmFzbHN4TVlzRWdGYVc2OXV5M2FhdVBhcXZNVzFfU1p5cE94b0dvYlJGS3FndlN5U0pwaUFqa2ItWmFWOU1FN0dHLUE5UU5WejlCTWF3MUNZR2c3VVgya1RhVDRud3JIampvUQ?oc=5",
@@ -6651,6 +7989,39 @@
     "MON"
    ],
    "lang": "es"
+  },
+  {
+   "id": "cdb647de0285",
+   "title": "Ethena Proposes ENA Buybacks and Overhauls Investor Token Unlock Schedule",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeWVRaVl2VlgyRFNRMFJKYmVPaWl2eHJ4anBNLVJ0enBGT2NMcGRSSE9HRkZuV3kzbXRZampuR0VnZTNIa2VYMk5LandxSGlQYXY4bWNyWUdBaWRzMlhlVGxMeHVjWG5CZUpqZ2tjQktoUkFOQThzSE1QZ2ptX0dkYlh0cTJjOWF3cjZwSlA5bVQ1bE5ycmEtVUlzby1Uekk1TGpJ?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-11-28T15:05:21Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "e34eff4a53c9",
+   "title": "Ethena USDe price: sUSDe cooldown moves to zero after risk review",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUnhJOTB4OWxhdURla1lvS1NKZ2g2SHhtQ2taQ1BpeTNTcS1fdTJFQjQwdXZyb1VNREVJV2ViX1VsY2J4TFpHUXg0U3VtSVREQnJ0MTVOTnFOVVN0ek1WbTV4bnFkeGtkUUx0R3dQWXowb2FIYkdWSkFpUTBsVVhHdWJzaDFxLXI3dkhxRldnS1FfZmxnb1A4akJDQnZ6SWp5dGltS0IwUTFaSEdjcGZJX25KT3l3c0ZTRWdMWTZITDBWbGta?oc=5",
+   "source": "ad-hoc-news.de",
+   "published": "2026-11-27T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "5013931f0200",
+   "title": "Ethena USDe price: Ethena outlines collateral safeguards after Binance exposure",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNTmVTN1dSNjF3aldZNmJXbTA3d0lTdElubHQwZHVWdkdMQVJla25iLUwtRkx6cWNxOUh4WHFRT1l6NFJvQzlBdktKbE5YcEtOeHNCV2RNeHgzRXlJa3gtZmlFY1lnYlFRWmhyZHlZeER4NHF6RnY2WldmNGFqaFhDMXhGNEY1YlplQkQtV2Z2blotZ19ybEtUd294SHdVTkpCUEYtOFRYWjFmY2J5NG5KVW5KN1B1Z25TekE0aEdEMU1YQmFQanB2S0xLTVhzdWFEUnZKb0RrSQ?oc=5",
+   "source": "ad-hoc-news.de",
+   "published": "2026-11-25T17:32:13Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
   },
   {
    "id": "96836cb0b4b8",
@@ -6682,6 +8053,17 @@
    "published": "2026-11-25T08:00:00Z",
    "coins": [
     "MON"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "ed88d9dd7ecc",
+   "title": "Ethena falls as short-term oscillators signal oversold conditions",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWXhLLXo5cF9ncnlXbEowT21peWgzNlp6SmFjRTVCLWljTnhpdXRXY3NNNHhiYUxyenhwQW15VkpLd3REYzl1RFJ5VHhCR0RBQWxiblZOaEJReGloWjZsSFlUZmhUVHhzRDBvTmJFS2taUTBXb2FOaDQ3RjhlX0NZM3ltZDM2N1o4bWxaUXozc2xlYXVISUIwdkhZYw?oc=5",
+   "source": "Traders Union",
+   "published": "2026-11-24T16:56:31Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -6719,6 +8101,28 @@
    "lang": "en"
   },
   {
+   "id": "24c183ff1b16",
+   "title": "Ethena Labs: USDe and Savings Infrastructure",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1zU2ZKZ0xQRG0wOE5XcS0yNm5QWW92NXBGVDM4eEw4VzlRYlNvU0s3dkJWX09tbXFwOEQweU1RT3pVVEE0eGRBdC1xM1RZbFQ3SzgzS1ROYTl0Zw?oc=5",
+   "source": "CryptoSlate",
+   "published": "2026-11-23T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "caa13543411a",
+   "title": "Ethena (ENA) se hunde un 48,5% en 30 días: un depósito de 20 millones en Binance añade presión vendedora",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9fa3ZzQ19zQkdzTlpEZldWU0ROT0NUeVZEbm5hR0h3WTB0bC1HR0IzQ0xMQ19PMHNmWHhVenlKUkladm5SQTJ5OE0wUVFwUFd2V1VrWnQyT0lqRlkyTXRMTTU0VVkwTGJIQUFldzV0RHIycnVrY0x3aA?oc=5",
+   "source": "Merca2.es",
+   "published": "2026-11-22T15:12:39Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "b3f433ffcaeb",
    "title": "Grass Token Surges Following Airdrop and New Incentivized Program",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOeFNLSDFqVHQ1ZndnNVdCOVFUMW9CNEx6WVM1Vlp1aVd6UXVvR2dMRGl0VnNFNHh3YS1GZTY5UnV1OUhVYzI5LV9DZnlmSGJqYWNfSWZjNWgxOVU5WFJCVUl5eW5EZzJ0bTVTNXNpY3VqcC1Pb0tBbFhQLU5wRXZyeXJXMXUwWkFRQVRJbTd0RFFyeFN3aS1DWHBDMVN1N3lGcmhEU3BXblY3SW8?oc=5",
@@ -6726,6 +8130,193 @@
    "published": "2026-11-22T10:57:03Z",
    "coins": [
     "GRASS"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "c51f60cbb996",
+   "title": "Will Ethena extend gains amid new synthetic dollar launch and sUSDe rollout?",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQQ3FlRnd6ZVhBaUJMcl83UkoxZlRsYXdTbTlDeUxjR1Z5VDhmMnI3SjJVWS1iY0kxZVdhallqdXhxNV9RVTBGQ1FHQlF4X0FIeHM5SEJ2ZExBUU1vc1RjR2pveTlmcWNrdkNValFaOVpNYXduZDVZV05tSUJfSlFMTUQ0amtUbFVoSWVCdUFZR01JS2NmMnFOdkZ6WU4?oc=5",
+   "source": "Traders Union",
+   "published": "2026-11-22T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "0007b5773f02",
+   "title": "125 Million USDC Transferred to Ethena From Unknown Wallet",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBLN2xrMHpZdl9ybmNEdUtTTGZwTS1CdVpSdzVmNGIzTHNLcXJBaC1zUllEUHFBS05jZENSWFNjUHk3dkxqV3VnMkRrb3k4clVBQjM1MnQ2NHU2Mmg3bVJQOWh2eEZYN0ZBeEFfTkx2d1Q?oc=5",
+   "source": "Kriptofoni",
+   "published": "2026-11-21T16:41:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "95e2bdde4be0",
+   "title": "Ethena USDe price at USD 1.00 as November 12 BUIDL facility expands liquidity access",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNVzRYMWZKRDNBakh2dWhpRzhsUnFFWENfUkNsUVRFZy01QVdhR002RFcyV3lJTGcxajZHdVA0RkJEbDE0elUyVlZDTzloVk9GVXhINTVQWHpfTzVMRFhNYkx2ZUxfN2RlTkxaUTlHNVoxd0tqd2R6RmJQRjVUdW5KRjRzS0loU1hQVEo1Y2phMWN1MEZhc184eDdqS09nWjlUYlpoTDh5LW8yUFluQXJrZEJFVWRsU044Y0trcVZoT3NIRTdqeUtzOVRKUFJDcDJuMmFQcGVNcXZ3RlV0aWxJ?oc=5",
+   "source": "ad-hoc-news.de",
+   "published": "2026-11-21T12:09:52Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "101a31171bd4",
+   "title": "Ethena Explains USDe Screening as USD 101.9 Million in North Korea-Linked Sky Swaps Raises Questions",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMWpCbl9HWWdvQnp0d2hjSHZtTExMNWxyb2JsWmZkYS1PTURCMDhXTVBha2hXcVI0b1FhbzFRNU9LajhmX24zZkIyYkQ1aWlacUVYeDFqRFVyVmROUHdYaDJOOE1iRW1wb2ZOaGF2ZXBUUGw0WGVnU1kwd0d4cTdXVHFIakUxckhVamxMbENfbDdNV3hWNVRuUzZHMUFKVEZxcGp5MXQ5c3hoWS1pNExkX1ZQX1d3M1g3N2t2NUhEczVNcEFRMGlJR0lGR2ZhX252U1VJ0gHgAUFVX3lxTFBYRThhYUdyeXlFdHhFeG8tZ1Bfem8zQ0FNVVAtaERINnJyMTRDTW96d05pekFXOVpDb3lUZU9DLWpDVi1tMlJyMko1QVFpaEV5Zjk0SWpYSlBXWDVBNmNOa2F3QmR3M2w1STJ4ZXdENm1VUC1oa3JPRExwYU01VnJnVzBYX1dSaTkyYjJ0dGtFa2tLUGZqQzVfOEtIc08xckQ1NXJrRGtucVZaN045OE44eXFZanNBb2ppWkY0TnVaQzY4TEl3azlsLUF0MjkxbGtNRVBoWWVuTTV2Y3VqNXMx?oc=5",
+   "source": "Analytics Insight",
+   "published": "2026-11-20T09:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "7a1c268446c2",
+   "title": "Ethena (ENA) Drops 5.8% Amid Broad Market Selloff",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9tNzAtbVNDOW8xOGtZcGxHdGxvalpwSnlxUWJGLTFRQk9hQzhOckdjQXgxYzVKb0QzS0pjOW9XYV93YUt0NW5SbXpmbnRvb0ZHLXlWN3BHYkFtc3hSazRQVlJzMW8wS1dEMlBrNzRyTUk?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-11-20T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "3d3d97f730fa",
+   "title": "Ethena Defends USDe Mint and Redeem Design Amid AML Concerns",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOb1ZEQld0LTg2UE9KVG1fb3U0M19rdVhmbEE5d3pyR0prMmNDSXRPS1pxbW56bHJnWm9ydk1RY3A3R2RScy1BbHgxMFdfZ0tva2RINXJDUGZvUnZWYnRSRW42TURvb0xOVW01ODdxZkZEUkMzRVlCQW5aelpSVHRXdlJCbmU4TEZvSkpXRnRLbw?oc=5",
+   "source": "CoinGabbar",
+   "published": "2026-11-20T06:37:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "4b82a703b8dc",
+   "title": "Ethena Launches USDe and sUSDe on Stellar With Three Integrations",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1MdzBQOEpYM2ZQM2k4Ykh6OU95Wi1mN1l6bUVreG9tQUxFSno3eWhUYTNRVVhrM0Q2TngwOTdQUUR2RDlldUdXREhpZDhhTXNteExsa3NNdVo?oc=5",
+   "source": "www.tokenpost.com",
+   "published": "2026-11-19T14:12:41Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "5fab4bdad26d",
+   "title": "Ethena goes live on Stellar with USDe and sUSDe",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5FZl8ySEVnN1ZUYjNYd093S0V4eFhqNmxabXFuclF4YS0zQk5FcXpTV2I5RnlGOG14TF9EdF9kamZKT3RhS1ZtaE1jQnFCR19HQ2p3anpzNDEtLUNuakZ5X2xMSmEyYmFHRXVncG5BWQ?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-11-19T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "137975e2aac5",
+   "title": "Ethena defends USDe mint design amid allegations of illicit activity",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA1X0xxZU8wQkU3cmxCNktlbFRfdkM3c2V6M2xNdUVneGl3OU5yTXl0Ml9WV0RRcHVJUldZV0RKSHNtU1YxVmItQ2x1YnpHSmFaOVBtZXh5TjJzLVBJTFI0ZU9Kd1dnNHVCNW5mbjFSWVhxT040VHc?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-11-19T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "186f5921e0cd",
+   "title": "Ethena details USDe screening after Sky swap allegations",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE00LVJ4a0JnZ0VHeGhGM2pXTHo1SE1QZEdyLTNWRDNMZ1dMV042SlZMUjRQVVRCcHFaSnJZbVBKYVp2cjNaOU1xLUFxNTJLLVVjRnNkWjVJRVJNUQ?oc=5",
+   "source": "Crypto News",
+   "published": "2026-11-19T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "86219cbdebd9",
+   "title": "Ethena Tightens USDe Minting Access After $101.9 Million North Korea-Linked Swap Report",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5CSlQtVy1NbTA5WlNMOHQzcjhKQWJxWlZNdlZuZU94QXYwUUVKZ3lxQnczWnBHTDEtVkpWMDZESGNESFJIeEhPVEhzVWZ5ZGhTMnBuWXNfNnNoUTBWZXBJS2hlRVR2S2hyLWI1Z3lrY29Od1hmQWc?oc=5",
+   "source": "BigGo Finance",
+   "published": "2026-11-19T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "11b93babd547",
+   "title": "One USDe balance, two jobs: earning rewards and backing leveraged trades",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWk0zYkVqQ2hhWDhXRzYwbDk2ZFd4eGxnaHU4Rlctc3BndEFBZUhIQ09GRDhpVm15Mi1sZWRCOXlLSHV2MndDOFZoQW96VUtUVkFfMG1BXzc1QzZ3bXRJMmd0d1JCMHBBRlhUaVRSaW1NTjFhZFlpaG9pWURJRlpta0dpOGdiLTdYWjJXYko4Sm00eDhCR0E?oc=5",
+   "source": "Crypto News",
+   "published": "2026-11-19T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "cd1063598cc9",
+   "title": "October Supply Contraction Puts Ethena USDe Price in Focus",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQa3Bod212LWNIdDVoOTVqZTM0WnZGVk4wSDk4SkRhRHQ5a1hRRzJnNlkzR1NzZENXbFpkWnVrWFpWLXZuUURQd3NaV2ZrX1VfOHMyeDlzbTZNSUNOWFJFak5LdXdjWnNTU2tBTXJaRGxfM2I0a3E3d1BFZ1VMZ3YwdjhFSFAwSVRaRDhxa2IzN0V2Zi1nWUxRT1VLakotUXg4US1iWWhqRGZfb2kzc2FTbUhGS0ZIeXhnMjJBbA?oc=5",
+   "source": "ad-hoc-news.de",
+   "published": "2026-11-18T17:40:55Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "5779b146f52e",
+   "title": "Pendle launches fixed-term USDe markets in partnership with Ethena",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB5SUV2MHJBNTRuTTJ3cDdtYnBxWXBSbFNoUFpxRURnQnpHN0tsWFFfalpnWFVpdUM0V3BoS09OZHVEMTcxVWZ1d21oejJZWWRUVlp5MW9hV1ZKUlhmY0EyMTBta1hGeWNhdzJLUUQzN0g5ZUk?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-11-18T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "7e7d026077a7",
+   "title": "How Pendle Is Building DeFi’s Fixed Income Desk with Ethena’s USDe",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9OM1dMQ2RPajItOWtmeFNMaHJaSkdtdXBRVi00bjJ4dU5FTVlMWnN2UnVObXlzRnNCRllZYWZUWnVvSWVxVDNIME5FdlRNenFqeWhnYlRlazFvYkhwWjl1enBheVd4WDd0dkNHZS1xUQ?oc=5",
+   "source": "Coingecko",
+   "published": "2026-11-18T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "8e2c0c8d15ce",
+   "title": "Ethena USDe supply on Avalanche crosses $100M – Yet ENA bears tighten grip below THIS",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaUVlWGVMNEVTdlhLQnZzQWVzRjZlRXlEZHZtRGYtMllJZzFsT0xxUEZVUTJYRFljTk9Ob0pmV0ZHcFE4dVN3alRfaEVKZm5FMXdRbG1ZSGxKaXVJRnYxUzYwSF9uNFN3aWFLSVpSN3ZnbDRCV3d5R3lnSlBVTnpHbDZZUURkWkZScklMX1NCbEwxQ2s2N3lVc1VHNGlXcE9uczBwcmsyd0U?oc=5",
+   "source": "AMBCrypto",
+   "published": "2026-11-18T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "d4947d54de0c",
+   "title": "Ethena USDe supply on Avalanche crosses $100M – Yet ENA bears tighten grip below THIS",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAwcUVYc1ZMRW0xaFZtQUJUQlhyYS04VlBXS2oxREg5dXZtaE1uV3Y2LUExNnRpa0VKZ2NoNHhtMmxhaHRyRW5ROXpoazItNVFRN0dRV1IzQk1XV1U?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-11-18T08:00:00Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -6741,6 +8332,28 @@
    "lang": "en"
   },
   {
+   "id": "3bc1b2c1fb01",
+   "title": "Ethena (ENA) Price Swings 3.07% on Whale Capitulation",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1WcGdEWlE3VXBMclJTX2RtX3ljYi10Y21ibnNwR2EtOEFqSlhNeVpJQl9BajhHZTdjdE1SRlRmak9SczVwa0xCNUx6Yk5YQkE3dDNRaFNTbDQtY2Y4SkZYVTg2RzN0QnZRSExybC1pMFQ?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-11-17T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "763bfd641258",
+   "title": "USDe Explained: How Ethena's Synthetic Dollar Really Works",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAyemMyenY0US1lc3o3a1Z1djZrbEg5M1R4MFNWQ1RDNGxYQTB2Uk5sXzgtd0ZKSDFmSXlBR3pfdkJjejJBOGUxdEVmMFMwbk1hRTRyMzlQckJsekNac1Z4S0FsbEtkZm5IaGROVXpZaUc5WkJmMFhn?oc=5",
+   "source": "Coin Gabbar",
+   "published": "2026-11-17T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
    "id": "10865e1e0aa9",
    "title": "Dogecoin Wants DeFi, Visa Picks Monad, and Meta Tests Prediction Markets",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9rZndmWUotdHRtYkdEV2g0ZjBzZnRGd0pucHk0TExySGdhWDdEay0zRXBGTUpSQWdlZXJPcy00c1VTUWtyak5BT2o4OGZRYnJCQjBKT0pQWnpCV0F3VmJV?oc=5",
@@ -6748,6 +8361,40 @@
    "published": "2026-11-16T08:00:00Z",
    "coins": [
     "MON"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "99dc3c477da5",
+   "title": "Ethena's ENA Falls 22% in a Week, Trailing BTC and ETH",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQOUJWOEYyNUFPb0lzQVlfOVVjdS1hbGE4RUJlbVRHT0JLeWdhLUluOS1IeDZVVHFhNTJrc0ZLU0VVdlNQbEV6ZDc2Yk13V3A1ekprYndOSjAzbHVTSkxtbmZ3cVRyZUx2MVFhZ3dJcDVmc0hYSGxDS1NLWGhIUmU4T05HbWNLMEhjU3g4MUxDSQ?oc=5",
+   "source": "The Defiant",
+   "published": "2026-11-16T08:00:00Z",
+   "coins": [
+    "BTC",
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "1d38b07e24fb",
+   "title": "Securitize launches BUIDL liquidity facility; Ethena USDe price quoted at USD 1.00",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPZXUzYm14RS1KZzlQRHZoTHUyV3M1bmtlSGtNSGIwVEo4NGxuRVVCdHIzeXRwQXpkM2d4VWtUNFBkd3U0Q0E0d1AwaUl5Mk9KbEw2RHM3aGNRdmZha19NREtJRjdOSGNHTHRiUDJkOFA3SXUzZUl4WTV0Vko0SUN6ZGMtTmZVQlZjYW5KdEtqd1Q1cEJfbVFzVlM2QXN5em1uMHIzZHg5WV9PU2lwS01TMmo1N1E5UGg2Z3FaUExuaVpYT1k5RXVjeThZSmlVNkFEbGV6eFRpZ3dDMlE?oc=5",
+   "source": "ad-hoc-news.de",
+   "published": "2026-11-15T12:06:26Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "f820ddd14db2",
+   "title": "BlackRock's BUIDL Gets $100M Crypto Liquidity Facility as Ethena and Securitize Enable 24/7 Trading",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPQXpHZHE2RmVXVWJSbElFX3Njc3ZjRTRUMG9VX3pKVkdZR2ttcjJhUG5zM0F5NWhzREhJWEdkSW5vYjF2dUhxQ2M2TlB4UlBKMms3RDFoOWRiVjBNa1VjSklZdTgtZGFUNzB6MHhTVGlsNEh1OXVLVVlwNVpDNGRXaTd3QWU3NXpfM1BiZXk2S2JWaURxYTBJdmJHMTNTTjV4SGtTd0xMbzdtODNqWVY0Sm5JYWI5TngzNkhyeUdrR1JaVG9kUkdF?oc=5",
+   "source": "Coinpaper",
+   "published": "2026-11-14T08:00:00Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
