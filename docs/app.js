@@ -70,6 +70,8 @@ function render(){
   $('count').textContent=list.length+' noticias'+(name?' · '+name:'');
   for(const i of list.slice(0,shown)){
     const li=document.createElement('li'); li.className='item';
+    const sent=(i.sentiment==='bullish'||i.sentiment==='bearish')?i.sentiment:'neutral';
+    if(sent!=='neutral') li.classList.add(sent);
     const a=document.createElement('a'); a.className='t'; a.href=i.url; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=i.title;
     const m=document.createElement('div'); m.className='meta';
     const d=new Date(i.published);
@@ -78,6 +80,12 @@ function render(){
     m.append(s,t);
     for(const c of i.coins){const g=document.createElement('span'); g.className='tag'; g.textContent=c; m.append(g)}
     if(i.coins.some(c=>newByCoin[c]&&newByCoin[c].has(i.id))){const nw=document.createElement('span');nw.className='nuevo';nw.textContent='Nuevo';m.append(nw)}
+    if(sent!=='neutral'){
+      const lab=sent==='bullish'?'Alcista':'Bajista';
+      const st=document.createElement('span'); st.className='sent '+sent; st.title=lab;
+      st.innerHTML='<span aria-hidden="true">'+(sent==='bullish'?'▲':'▼')+'</span> '+lab;
+      m.append(st);
+    }
     li.append(a,m); ul.append(li);
   }
   $('more').hidden=list.length<=shown;
