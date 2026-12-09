@@ -177,7 +177,38 @@ function placeOverlay(pos){
     const g=glows[c]; if(g){g.style.left=p.x+'px';g.style.top=(p.y+p.r*1.05)+'px';const d=p.r*2*160;g.style.width=g.style.height=d+'px'}
   }
 }
-function refreshAll(){ chips(); coinRow(); render(); syncBadges3D(); }
+/* ---- sentiment meter per coin ---- */
+function coinSentiment(code){
+  const list=data.items.filter(i=>i.coins.includes(code));   // newest first
+  const now=Date.now(), day=864e5;
+  const dir=i=>i.sentiment==='bullish'||i.sentiment==='bearish';
+  let pool=list.filter(i=>now-new Date(i.published)<=day&&dir(i)), basis='24h';
+  if(pool.length<3){ pool=list.slice(0,20).filter(dir); basis='latest20'; }
+  const bull=pool.filter(i=>i.sentiment==='bullish').length, n=pool.length;
+  return {bull,bear:n-bull,n,basis,pct:n?Math.round(bull/n*100):null};
+}
+function allSentiment(){ const o={}; for(const c of Object.keys(data.coins)) o[c]=coinSentiment(c); return o; }
+function meterLabel(m){
+  if(!m||m.pct==null) return 'No bullish or bearish news';
+  return m.pct+'% bullish · '+m.bull+' bullish / '+m.bear+' bearish ('+(m.basis==='24h'?'last 24h':'latest 20')+')';
+}
+function syncMeters(){
+  if(!data) return;
+  const all=allSentiment();
+  if(scene&&scene.setSentiment) scene.setSentiment(all);
+  for(const b of document.querySelectorAll('#coinrow .coin')){
+    const m=all[b.dataset.code]; let bar=b.querySelector('.meter');
+    if(!bar){bar=document.createElement('span');bar.className='meter';bar.setAttribute('aria-hidden','true');
+      bar.innerHTML='<span class="meterbar"><span class="mg"></span></span><span class="meterlbl"></span>';b.appendChild(bar)}
+    bar.classList.toggle('nodata',!m||m.pct==null);
+    b.dataset.mood=!m||m.pct==null?'none':m.pct>=50?'bull':'bear';
+    bar.querySelector('.mg').style.width=(m&&m.pct!=null?m.pct:0)+'%';
+    bar.querySelector('.meterlbl').textContent=!m||m.pct==null?'no data':m.pct+'% bullish';
+    const name=data.coins[b.dataset.code];
+    b.setAttribute('aria-label','Filter news for '+name+(countNew(b.dataset.code)?', '+countNew(b.dataset.code)+' new':'')+'. Sentiment: '+meterLabel(m));
+  }
+}
+function refreshAll(){ chips(); coinRow(); render(); syncBadges3D(); syncMeters(); }
 
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('tab-hidden',document.hidden));
 
@@ -210,12 +241,12 @@ function want3D(){
 }
 function start3D(){
   if(!want3D()) return;
-  const go=()=>import('./coins3d.js').then(m=>m.init({
+  const go=()=>import('./coins3d.js?v=m1').then(m=>m.init({
     canvas:$('c3d'),stage:$('stage'),coins:Object.keys(data.coins),names:data.coins,colors:COLORS,
     onPick:c=>setCoin(c),
     onProject:placeOverlay,
     onReady:api=>{scene=api;api.select(coin);document.body.classList.add('three-on');$('stage').hidden=false;syncBadges3D();
-      syncAlerts();},
+      syncAlerts();syncMeters();},
     onFail:()=>{scene=null;document.body.classList.remove('three-on');$('stage').hidden=true}
   })).catch(()=>{document.body.classList.remove('three-on');$('stage').hidden=true});
   (window.requestIdleCallback||(f=>setTimeout(f,300)))(go,{timeout:2000});
@@ -226,7 +257,7 @@ fetch('data/news.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   seen=loadSeen();
   const changed=detect();
   chips(); coinRow(); render();
-  syncAlerts();
+  syncAlerts(); syncMeters();
       if(changed.length){announce(changed)}
   $('q').addEventListener('input',()=>{shown=PAGE;render()});
   $('lang').addEventListener('change',()=>{shown=PAGE;render()});
