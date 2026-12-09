@@ -1,4 +1,4 @@
-// Escena 3D de monedas estilizadas (ticker, sin logotipos de marcas). Three.js fijado en 0.160.0.
+// 3D scene of stylized coins (ticker, no brand logos). Three.js pinned to 0.160.0.
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 
 function makeFace(code, name, c1, c2) {
@@ -42,7 +42,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 6); scene.add(key);
   const rim = new THREE.PointLight(0xffd080, 25, 30); rim.position.set(-5, -2, 4); scene.add(rim);
 
-  // halo de color para el destello de "noticias nuevas"
+  // colored halo for the "new news" flash
   const glowCv = document.createElement('canvas'); glowCv.width = glowCv.height = 128;
   { const g = glowCv.getContext('2d'), rg = g.createRadialGradient(64, 64, 8, 64, 64, 64);
     rg.addColorStop(0, 'rgba(255,255,255,.95)'); rg.addColorStop(.35, 'rgba(255,255,255,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
@@ -54,7 +54,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     const [c1, c2] = colors[code];
     const [texF, texB] = makeFace(code, names[code], c1, c2);
     const side = new THREE.MeshStandardMaterial({ color: new THREE.Color(c2).lerp(new THREE.Color('#ffffff'), .25), metalness: .7, roughness: .3 });
-    if (code === 'ENA') side.color.set('#b9bec8');  // canto plateado: separa la moneda oscura de Ethena del fondo
+    if (code === 'ENA') side.color.set('#b9bec8');  // silver edge: separates the dark Ethena coin from the background
     const face = new THREE.MeshStandardMaterial({ map: texF, metalness: .35, roughness: .4 });
     const back = new THREE.MeshStandardMaterial({ map: texB, metalness: .35, roughness: .4 });
     const mesh = new THREE.Mesh(geo, [side, face, back]);  // lateral, cara +Z, cara -Z
@@ -72,7 +72,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const vh = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), vw = vh * camera.aspect;
-    rows = camera.aspect < (items.length > 6 ? 3.1 : 2.6) ? 2 : 1;  // 7 monedas: 2 filas (4 + 3) salvo pantallas muy anchas
+    rows = camera.aspect < (items.length > 6 ? 3.1 : 2.6) ? 2 : 1;  // 7 coins: 2 rows (4 + 3) except on very wide screens
     const perRow = Math.ceil(items.length / rows), sp = vw / perRow, rg = vh / rows;
     base = Math.min(1.3, sp * .4, rg * .36);
     items.forEach((m, i) => {
@@ -82,7 +82,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     });
   }
 
-  const CYCLE = 6, ACT = 1.3; // ciclo del aviso de novedades (segundos)
+  const CYCLE = 6, ACT = 1.3; // new-news alert cycle (seconds)
   const ease = p => 1 - Math.pow(1 - p, 3);
   const tmpV = new THREE.Vector3();
   let selected = '', hover = null, running = false, disposed = false, visible = true, last = 0, t0 = 0;
@@ -100,19 +100,19 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
       u.tScale = sel ? 1.3 : dim ? .78 : (hover === m ? 1.12 : 1);
       u.scale += (u.tScale - u.scale) * Math.min(1, dt * 8);
       m.scale.setScalar(base * u.scale);
-      // efecto "noticias nuevas" continuo: ciclo de CYCLE s = salto+giro+destello (1.3 s) y luego brillo suave pulsante
+      // continuous "new news" effect: CYCLE-second cycle = jump+spin+flash (1.3 s), then a soft pulsing glow
       let jump = 0, glowA = 0, spinNow = 0;
       if (u.alert) {
         const cyc = ((((now / 1000) + u.alertOffset) % CYCLE) + CYCLE) % CYCLE;
         if (cyc < ACT) {
           const p = cyc / ACT;
           jump = Math.sin(Math.PI * p) * base * .75;
-          spinNow = ease(p) * Math.PI * 4;          // 2 vueltas por salto
+          spinNow = ease(p) * Math.PI * 4;          // 2 spins per jump
           u.lastSpin = spinNow;
           glowA = .45 + .55 * Math.sin(Math.PI * p);
           u.inAct = true;
         } else {
-          if (u.inAct) { u.rot += Math.PI * 4; u.inAct = false; }   // conserva las 2 vueltas
+          if (u.inAct) { u.rot += Math.PI * 4; u.inAct = false; }   // keeps the 2 spins
           const q = (cyc - ACT) / (CYCLE - ACT);
           glowA = .22 + .2 * Math.sin(Math.PI * q);  // pulso suave
         }
@@ -123,7 +123,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
       u.glow.position.set(m.position.x, m.position.y, -.4);
       u.glow.material.opacity = glowA * .85;
       const gsc = base * u.scale * (3.0 + glowA * 1.2); u.glow.scale.set(gsc, gsc, 1);
-      // la posición en pantalla del badge (arriba de la moneda)
+      // screen position of the badge (above the coin)
       if (onProject) {
         m.getWorldPosition(tmpV); tmpV.y += base * u.scale * 1.05;
         tmpV.project(camera);
@@ -134,7 +134,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     }
     renderer.render(scene, camera);
     if (onProject) onProject(projected);
-    // medición de FPS: tras un breve calentamiento, ~60 cuadros
+    // FPS measurement: after a short warm-up, ~60 frames
     if (!measured) {
       frames.push(now);
       if (frames.length === 12) frames.length = 0, t0 = now; // descarta calentamiento
@@ -153,7 +153,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
   document.addEventListener('visibilitychange', vis);
   const ro = new ResizeObserver(() => layout()); ro.observe(stage);
 
-  // Interacción: toque/clic con raycaster
+  // Interaction: tap/click via raycaster
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function pick(ev) {
     const r = canvas.getBoundingClientRect();
@@ -191,7 +191,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
       const m = items.find(x => x.userData.code === code);
       if (!m) return;
       const u = m.userData;
-      if (!on && u.inAct) { u.rot += u.lastSpin || 0; u.inAct = false; }  // evita salto brusco al apagar
+      if (!on && u.inAct) { u.rot += u.lastSpin || 0; u.inAct = false; }  // avoids a sudden jump when turning off
       u.alert = !!on;
     },
     getAlerts() { return items.filter(x => x.userData.alert).map(x => x.userData.code); },

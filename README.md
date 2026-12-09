@@ -1,12 +1,12 @@
-# Noticias Cripto
+# Crypto News
 
-Sitio estático con noticias públicas de **Zcash, Bitcoin, Monad, Algorand, Solana, Grass y Ethena**.
-Cada noticia muestra fuente, enlace al artículo original y fecha. Se actualiza solo cada hora con GitHub Actions y se publica en GitHub Pages.
+Static site with public news about **Zcash, Bitcoin, Monad, Algorand, Solana, Grass and Ethena**.
+Each news item shows its source, a link to the original article and its date. It updates itself every hour with GitHub Actions and is published on GitHub Pages.
 
-**Sitio:** https://apollonianascent-lgtm.github.io/crypto-news/
+**Site:** https://apollonianascent-lgtm.github.io/crypto-news/
 
-- `scripts/fetch_news.py` — recolecta RSS/Atom (CoinTelegraph, Decrypt, The Block, etc.) y Google Noticias por moneda; deduplica por enlace; conserva 30 días (máx. 150 por moneda) en `docs/data/news.json`.
-- `docs/` — interfaz (cabecera 3D con monedas y alternativa estática) y datos publicados. GitHub Pages desde la rama `main`, carpeta `/docs`.
-- `.github/workflows/update.yml` — actualización automática (cron horario) y manual (`workflow_dispatch`). Hace commit de `docs/data/news.json` y pide la republicación de Pages.
+- `scripts/fetch_news.py` — collects RSS/Atom feeds (Cointelegraph, Decrypt, The Block, etc.) and Google News per coin; deduplicates by link; keeps 30 days (max. 150 per coin) in `docs/data/news.json`. Each item has a `sentiment` field (`bullish`, `bearish` or `neutral`) from a keyword/phrase classifier (English and Spanish) that is recomputed on every run. On the site, bullish cards get a green outline and bearish cards a red one.
+- `docs/` — interface (3D coin header with a static fallback) and published data. GitHub Pages from the `main` branch, `/docs` folder. The interface is in English; the news items themselves can be in English or Spanish.
+- `.github/workflows/update.yml` — automatic (hourly cron) and manual (`workflow_dispatch`) updates. It commits `docs/data/news.json` and requests a Pages rebuild.
 
-Para cambiar monedas o fuentes, edita `COINS`, `QUERIES` y `OUTLETS` en `scripts/fetch_news.py`.
+To change coins or sources, edit `COINS`, `QUERIES` and `OUTLETS` in `scripts/fetch_news.py`.

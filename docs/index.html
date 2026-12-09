@@ -1,49 +1,49 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noticias Cripto · ZEC BTC MON ALGO SOL GRASS ENA</title>
-<meta name="description" content="Noticias públicas de Zcash, Bitcoin, Monad, Algorand, Solana, Grass y Ethena, con fuente, enlace y fecha. Se actualiza cada hora.">
+<title>Crypto News · ZEC BTC MON ALGO SOL GRASS ENA</title>
+<meta name="description" content="Public news about Zcash, Bitcoin, Monad, Algorand, Solana, Grass and Ethena, with source, link and date. Updated every hour.">
 <meta name="theme-color" content="#0b0d12">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <h1>Noticias Cripto</h1>
+    <h1>Crypto News</h1>
     <p class="sub">Zcash · Bitcoin · Monad · Algorand · Solana · Grass · Ethena</p>
-    <p class="upd">Última actualización: <strong id="updated">cargando…</strong></p>
+    <p class="upd">Last updated: <strong id="updated">loading…</strong></p>
   </div>
-  <!-- Fila estática (alternativa sin 3D): siempre disponible, se oculta si el 3D arranca -->
+  <!-- Static row (fallback without 3D): always available, hidden once 3D starts -->
   <div class="wrap">
-    <div id="coinrow" class="coinrow" role="group" aria-label="Elegir moneda"></div>
+    <div id="coinrow" class="coinrow" role="group" aria-label="Choose a coin"></div>
   </div>
-  <!-- Escena 3D (se carga de forma diferida) -->
+  <!-- 3D scene (loaded lazily) -->
   <div id="stage" class="stage" hidden>
     <canvas id="c3d" aria-hidden="true"></canvas>
-    <p id="stagehint" class="stagehint" aria-hidden="true">Toca una moneda para filtrar</p>
+    <p id="stagehint" class="stagehint" aria-hidden="true">Tap a coin to filter</p>
     <div id="overlay" class="overlay" aria-hidden="true"></div>
   </div>
-  <div class="wrap"><button id="back" class="back" type="button" hidden>← Ver todas las monedas</button></div>
+  <div class="wrap"><button id="back" class="back" type="button" hidden>← Show all coins</button></div>
 </header>
 <main class="wrap">
   <div class="controls">
-    <input id="q" type="search" placeholder="Buscar noticias o fuentes…" aria-label="Buscar">
-    <div id="chips" class="chips" role="group" aria-label="Filtrar por moneda"></div>
+    <input id="q" type="search" placeholder="Search news or sources…" aria-label="Search">
+    <div id="chips" class="chips" role="group" aria-label="Filter by coin"></div>
     <div class="row">
-      <label>Idioma
-        <select id="lang"><option value="">Todos</option><option value="es">Español</option><option value="en">English</option></select>
+      <label>Language
+        <select id="lang"><option value="">All</option><option value="es">Spanish</option><option value="en">English</option></select>
       </label>
       <span id="count" class="count" aria-live="polite"></span>
     </div>
   </div>
   <ul id="list" class="list"></ul>
-  <button id="more" class="more" hidden>Mostrar más</button>
-  <p id="empty" class="empty" hidden>No se encontraron noticias con ese filtro.</p>
+  <button id="more" class="more" hidden>Show more</button>
+  <p id="empty" class="empty" hidden>No news found for this filter.</p>
 </main>
 <footer class="wrap">
-  <p>Agregador automático (cada hora) de RSS públicos y Google Noticias. Cada titular enlaza al artículo original; los derechos pertenecen a sus publicaciones. Monedas estilizadas con su ticker (no son logotipos oficiales). No es asesoría financiera.</p>
+  <p>Automatic aggregator (hourly) of public RSS feeds and Google News. Each headline links to the original article; rights belong to their publishers. Stylized coins labeled with their ticker (not official logos). Not financial advice.</p>
 </footer>
 <p id="live" class="sr" aria-live="polite"></p>
 <script src="app.js"></script>
