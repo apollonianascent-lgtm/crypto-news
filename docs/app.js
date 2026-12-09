@@ -1,7 +1,7 @@
 (function(){
 const PAGE=40;
 const $=id=>document.getElementById(id);
-const COLORS={ZEC:['#f7c04a','#b5780f'],BTC:['#ffa94d','#d9690a'],MON:['#9b7bff','#4b2fc9'],ALGO:['#8f98a6','#3a414d'],SOL:['#b86bff','#14c9a0'],GRASS:['#7fe36b','#1f8a3a']};
+const COLORS={ZEC:['#f7c04a','#b5780f'],BTC:['#ffa94d','#d9690a'],MON:['#9b7bff','#4b2fc9'],ALGO:['#8f98a6','#3a414d'],SOL:['#b86bff','#14c9a0'],GRASS:['#7fe36b','#1f8a3a'],ENA:['#4b505c','#15171c']};
 let data=null, coin='', shown=PAGE, scene=null;
 const KEY='crypto-news-seen-v1', POLL_MS=5*60*1000, MAX_IDS=400;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -97,6 +97,11 @@ function totalNew(){ const u=new Set(); for(const s of Object.values(newByCoin))
 function detect(){
   // devuelve las monedas con novedades nuevas respecto a la última detección
   const before={}; for(const c of Object.keys(data.coins)) before[c]=countNew(c);
+  if(seen){ // moneda recién añadida al sitio: línea base, no cuenta todo su historial como "nuevo"
+    let init=false;
+    for(const c of Object.keys(data.coins)) if(!seen.coins[c]){seen.coins[c]={ids:idsOf(c).slice(0,MAX_IDS),t:Date.now()};init=true}
+    if(init) saveSeen();
+  }
   if(!seen){ // primera visita: línea base, nada se marca como nuevo
     seen={v:1,coins:{}};
     for(const c of Object.keys(data.coins)) seen.coins[c]={ids:idsOf(c).slice(0,MAX_IDS),t:Date.now()};

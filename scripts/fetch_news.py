@@ -18,6 +18,7 @@ CAP_PER_COIN = 150
 COINS = {
     "ZEC": "Zcash", "BTC": "Bitcoin", "MON": "Monad",
     "ALGO": "Algorand", "SOL": "Solana", "GRASS": "Grass",
+    "ENA": "Ethena",
 }
 
 # Contexto cripto exigido para nombres ambiguos
@@ -27,7 +28,7 @@ CRYPTO_CTX = re.compile(
     r"binance|coinbase|okx|bybit|upbit|exchange|listing|price|precio|ecosystem|ecosistema|nft", re.I)
 
 NOISE = re.compile(r"^convert\b|\bconvertir\b|live price|price today|precio (hoy|en vivo)|tipo de cambio|exchange rate|"
-                   r"price (live|chart)|\bto (usd|eur|brl|zar|inr)\b|cómo comprar|how to buy", re.I)
+                   r"price (live|chart)|\bto (usd|eur|brl|zar|inr)\b|cómo comprar|how to buy|calculadora|calculator", re.I)
 NOT_GRASS = re.compile(r"league|court|wimbledon|tennis|lawn|fescue|turf|golf|cricket|football|soccer|pitch|valley|carp\b|trailer|plane\b|garden|weed|cannabis|marijuana|franchise|season", re.I)
 
 def coin_tags(text, strict_ctx=True):
@@ -49,6 +50,13 @@ def coin_tags(text, strict_ctx=True):
     if not NOT_GRASS.search(text) and (re.search(r"\$GRASS\b|\bGRASS\b|\bgetgrass\b", text) or (
         re.search(r"\bGrass\b", text) and re.search(r"crypto|cripto|token|airdrop|depin|blockchain|getgrass|solana|binance|coinbase|staking", text, re.I))):
         tags.append("GRASS")
+    # Ethena (ENA / dólar sintético USDe). "ENA" solo en mayúsculas y con contexto cripto;
+    # nunca como subcadena (evita "HyENA", "arena", "escena"...).
+    if re.search(r"\bethena\b", text, re.I) or re.search(r"(?<![A-Za-z])s?USDe\b", text):
+        tags.append("ENA")
+    elif re.search(r"\$ENA\b|\bENA\b", text) and (re.search(r"\$ENA\b", text) or
+            re.search(r"crypto|cripto|token|stablecoin|synthetic dollar|defi|airdrop|unlock|buyback|binance|coinbase|bybit|okx|upbit|exchange|listing|price|precio", text, re.I)):
+        tags.append("ENA")
     return tags
 
 # (nombre, url, etiquetas forzadas o None)
@@ -84,6 +92,7 @@ QUERIES = {
     "ALGO": ["Algorand", "Algorand ALGO"],
     "SOL": ["Solana", "Solana SOL crypto"],
     "GRASS": ["Grass crypto", "Grass network GRASS token", "Grass DePIN", "GRASS airdrop", "Grass token Wynd"],
+    "ENA": ["Ethena", "Ethena USDe", "\"ENA token\" Ethena", "\"$ENA\" Ethena"],
 }
 for coin, qs in QUERIES.items():
     for q in qs:
