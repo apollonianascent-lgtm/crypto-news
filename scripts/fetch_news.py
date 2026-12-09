@@ -81,20 +81,20 @@ BULL = [
     (r"(new|multi[- ]?(year|month|week)|\d+[- ](year|month|week)) highs?", 1.5),
     (r"inflows?", 1.5), (r"approv(al|als|e|es|ed)", 1), (r"greenlight(s|ed)?", 1),
     (r"bullish(ness)?", 2), (r"rebound(s|ed|ing)?", 1), (r"recover(s|ed|y|ies|ing)?", 1),
-    (r"bounce(s|d)?( back)?", 1), (r"outperform\w*", 1), (r"accumulat(e|es|ed|ion|ing)", 1),
+    (r"bounce(s|d)?( back)?", 1), (r"reclaims?|reclaimed|reclaiming", 1), (r"outperform\w*", 1), (r"accumulat(e|es|ed|ion|ing)", 1),
     (r"buys? the dip", 1), (r"buying (streak|spree)", 1),
     (r"pump(s|ed|ing)?", 1), (r"outpac(e|es|ed|ing)", 1), (r"outrun\w*", 1), (r"leads? the market", 1),
     (r"extends? (its )?(gains|rally)", 1), (r"upside", 1), (r"optimis(m|tic)", 1),
     (r"(return|returns|back) to (the )?green", 1.5),
-    (r"invest(s|ed|ments?|ing)?(?!igat|ors?)", 1), (r"launch(es|ed|ing)?", 0.5), (r"partnerships?|partners with", 1), (r"adoption", 1), (r"bucks?( the| broader| wider)?\s*\w* ?(downtrend|sell[- ]?off|selloff|decline|slump|trend)", 1),
+    (r"invest(s|ed|ments?|ing)?(?!igat|ors?)", 0.5), (r"launch(es|ed|ing)?", 0.5), (r"partnerships?|partners with", 0.5), (r"adoption", 1), (r"bucks?( the| broader| wider)?\s*\w* ?(downtrend|sell[- ]?off|selloff|decline|slump|trend)", 1),
     # español
     (r"sube|suben|subio|subieron|subida|subidas|subiendo", 1.5), (r"al alza", 1.5), (r"dispar(a|an|o|aron|arse|ada|ado)", 2),
     (r"repunt(a|an|o|e|es|aron|ando)", 1.5), (r"rebota|rebotan|rebote|reboto", 1), (r"maxim[oa]s?( historicos?)?", 1.5),
     (r"alcistas?", 2), (r"recuper(a|an|o|acion|arse|ando)", 1), (r"ganancias?", 1), (r"gana|ganan", 1),
     (r"aprobacion|aprueba|aprobo", 1), (r"acumulacion|acumula", 1), (r"entradas", 1), (r"en (verde|positivo)", 1),
     (r"optimis(mo|ta)", 1),
-    (r"invertir|invertira|invierte|invirtio|inversion|inversiones", 1), (r"lanz(a|an|o|ara|amiento|amientos)", 0.5),
-    (r"alianza|alianzas", 1), (r"adopcion", 1),
+    (r"invertir|invertira|invierte|invirtio|inversion|inversiones", 0.5), (r"lanz(a|an|o|ara|amiento|amientos)", 0.5),
+    (r"alianza|alianzas", 0.5), (r"adopcion", 1),
 ]
 BEAR = [
     # inglés
@@ -123,6 +123,9 @@ BEAR = [
     (r"debilidad|debil", 1), (r"deslista\w*|eliminacion de listado", 2), (r"temor(es)?|miedo|panico", 0.5),
     (r"corrige|correccion", 1), (r"cede|ceden|cedio", 1), (r"vientos en contra", 1), (r"en rojo", 1),
     (r"robad[oa]s?|robo", 1.5),
+    (r"compromised?", 1.5), (r"breach(es|ed)?", 1.5), (r"drain(s|ed|ing)?", 1.5),
+    (r"outages?", 1.5), (r"halt(s|ed|ing)?", 1), (r"reject(s|ed|ion|ions)?", 1.5),
+    (r"delay(s|ed|ing)?", 1), (r"crackdowns?", 1.5),
 ]
 
 # Frases compuestas: se evalúan primero y su texto se borra para no contarlo otra vez.

@@ -51,29 +51,35 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
 
 
   // ---- sentiment meter: small 3D pill (green = bullish share, red = bearish) + label, under each coin ----
-  const GREEN = '#3fb950', RED = '#f85149', GRAY = '#3a3d44';
+  // ---- sentiment meter: 3D pill under each coin, 3 segments (green bullish / gray neutral / red bearish) of the 10 newest items ----
+  const GREEN = '#3fb950', RED = '#f85149', NEUTRAL = '#555', EMPTY = '#3a3d44';
   const pill = (g, x, y, w, h) => { g.beginPath(); g.roundRect(x, y, w, h, h / 2); };
   function drawMeter(cv, m) {
-    const g = cv.getContext('2d'), W = cv.width, H = cv.height;
-    g.clearRect(0, 0, W, H);
+    const g = cv.getContext('2d'), W = cv.width;
+    g.clearRect(0, 0, W, cv.height);
     const bx = 6, bw = W - 12, bh = 34, by = 6;
     g.save(); pill(g, bx, by, bw, bh); g.clip();
-    if (!m || m.pct == null) { g.fillStyle = GRAY; g.fillRect(bx, by, bw, bh); }
+    if (!m || !m.n) { g.fillStyle = EMPTY; g.fillRect(bx, by, bw, bh); }
     else {
-      const gw = bw * m.pct / 100;
-      g.fillStyle = GREEN; g.fillRect(bx, by, gw, bh);
-      g.fillStyle = RED; g.fillRect(bx + gw, by, bw - gw, bh);
+      const wg = bw * m.bull / m.n, wn = bw * m.neutral / m.n;
+      g.fillStyle = GREEN; g.fillRect(bx, by, wg, bh);
+      g.fillStyle = NEUTRAL; g.fillRect(bx + wg, by, wn, bh);
+      g.fillStyle = RED; g.fillRect(bx + wg + wn, by, bw - wg - wn, bh);
       const sh = g.createLinearGradient(0, by, 0, by + bh);   // soft 3D shading
       sh.addColorStop(0, 'rgba(255,255,255,.38)'); sh.addColorStop(.45, 'rgba(255,255,255,.05)'); sh.addColorStop(1, 'rgba(0,0,0,.38)');
       g.fillStyle = sh; g.fillRect(bx, by, bw, bh);
     }
     g.restore();
     g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2.5; pill(g, bx, by, bw, bh); g.stroke();
-    g.font = '700 40px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = !m || m.pct == null ? '#8b909a' : m.pct >= 50 ? '#7ee08a' : '#ff8a84';
+    // compact label "6▲ 1▼"
+    const y = by + bh + 34, up = m ? m.bull + '▲' : '–', dn = m ? m.bear + '▼' : '';
+    g.font = '700 44px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+    g.textBaseline = 'middle'; g.textAlign = 'left';
     g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 6;
-    g.fillText(!m || m.pct == null ? 'no data' : m.pct + '% bullish', W / 2, by + bh + 34);
+    const gap = 18, wu = g.measureText(up).width, wd = dn ? g.measureText(dn).width : 0;
+    let x = W / 2 - (wu + (dn ? gap + wd : 0)) / 2;
+    g.fillStyle = '#7ee08a'; g.fillText(up, x, y);
+    if (dn) { x += wu + gap; g.fillStyle = '#ff8a84'; g.fillText(dn, x, y); }
   }
   function makeMeter() {
     const cv = document.createElement('canvas'); cv.width = 256; cv.height = 92;

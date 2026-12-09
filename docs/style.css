@@ -91,10 +91,12 @@ body.tab-hidden .coin .disc,body.tab-hidden .glow{animation-play-state:paused!im
 
 /* ---- sentiment meter under fallback coins ---- */
 .coinrow .meter{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;margin-top:2px}
-.coinrow .meterbar{display:block;width:100%;max-width:84px;height:7px;border-radius:99px;overflow:hidden;background:var(--bear);
+.coinrow .meterbar{display:flex;width:100%;max-width:84px;height:7px;border-radius:99px;overflow:hidden;background:#3a3d44;
   box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 2px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.18)}
-.coinrow .meterbar .mg{display:block;height:100%;background:var(--bull)}
-.coinrow .meter.nodata .meterbar{background:#3a3d44}
+.coinrow .meterbar>span{display:block;height:100%}
+.coinrow .meterbar .mg{background:var(--bull)}
+.coinrow .meterbar .mn{background:#555}
+.coinrow .meterbar .mr{background:var(--bear)}
 .coinrow .meterlbl{font-size:.66rem;font-weight:700;color:var(--mut);white-space:nowrap}
 .coinrow .coin[data-mood=bull] .meterlbl{color:#7ee08a}
 .coinrow .coin[data-mood=bear] .meterlbl{color:#ff8a84}
