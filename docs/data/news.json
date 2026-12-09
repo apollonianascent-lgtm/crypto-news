@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T00:02:15Z",
+ "updated": "2026-12-09T01:22:50Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -17,6 +17,28 @@
   "GRASS": 4
  },
  "items": [
+  {
+   "id": "8842935e53e0",
+   "title": "Gamestop Exits Bitcoin Entirely With $328.7M in Cash Sales",
+   "url": "https://news.bitcoin.com/crypto-news/gamestop-exits-bitcoin-entirely-with-328-7m-in-cash-sales/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-09T00:52:36Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "6bd035bb8298",
+   "title": "Bitcoin Could Lead a Wider Crash in Gold and Stocks, Bloomberg Analyst Warns",
+   "url": "https://beincrypto.com/bloomberg-mcglone-gold-bitcoin-peak-fed/",
+   "source": "BeInCrypto",
+   "published": "2026-12-09T00:49:42Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en"
+  },
   {
    "id": "1da8a9041d52",
    "title": "Algorand (ALGO) cae 12,87% el 8 de diciembre de 2026 y pone a prueba soportes",
@@ -2801,28 +2823,6 @@
    "lang": "en"
   },
   {
-   "id": "0a28473fca79",
-   "title": "Bitcoin faces its biggest crisis yet—and is running out of time to solve it",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBGb0w3UkNtUXJhdFRkbWI2Vm0zM0c4ZmFqNkVqQnd0LTRfMkIwTHpNZTB5WUt3d29RTzR3dEdFQmlKYmtHbXlRLU9zcXN6N2tfdW1COHV0a1M3QW5RdEl6QVl3Mk1SNjRrMTdra0tFTS1NTVZs?oc=5",
-   "source": "Fortune",
-   "published": "2026-12-07T13:57:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en"
-  },
-  {
-   "id": "a1a8136189dd",
-   "title": "Shiba Inu (SHIB) and Dogecoin (DOGE) Need to Hit Zero for Bitcoin to Bottom, Bloomberg Strategist Says",
-   "url": "https://u.today/shiba-inu-shib-and-dogecoin-doge-need-to-hit-zero-for-bitcoin-to-bottom-bloomberg-strategist-says",
-   "source": "U.Today",
-   "published": "2026-12-07T13:56:40Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en"
-  },
-  {
    "id": "e814aca6ba24",
    "title": "Bitcoin Slips Under $50,000 as Starknet, Algorand and Nervos Outrun the Market",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1CLTcyTEpkLUlsa0lWd0hQeTNPSTdVUnR5TFp5a0o2Sy1yWU41YXJKbWVzRjc0TjhjbjZMSEtIbTM3dFJJV2dRdmkyYTBXbVNDZ29VRy1mWi1XVDMzU21WVjQtc1NlbUxVd0pDWUs1LXIxRlA1Ymc?oc=5",
@@ -4927,6 +4927,17 @@
    "lang": "es"
   },
   {
+   "id": "563eefcbc947",
+   "title": "Zcash: qué es y por qué sube y baja tanto su precio",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOMUdUMjBhak1ReVAyOUw0aDdHaW52TC00V3pUcExXWlFicnF6Y3RVa0tHaFV6QWs2TjRNQmZ0QXdjT3VsUmhtb01lYWJQZzkzemF2YlR0eGt4dHU1NF9HY0E0Q1p5ZkhGTUdvQ2VxS19rMVpobk1WeHBPbVYxNWhjdW9weFZUc1k0WmlTVWgtT0lTbHo4X3JtbFpua19TUQ?oc=5",
+   "source": "Rankia",
+   "published": "2026-12-04T09:58:44Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "c8136aac2120",
    "title": "Solana quiere resistir a los ordenadores cuánticos en 2027: ¿están tus SOL más protegidos que tus bitcoins?",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNZ1Ixa3lXbmdwVFA5NVBDamJlZ1N5VlpoUmFLY19MeG5uWXdseVdDc3lFMnA1bHVZV1ZRWDdONXhZRkhQM09aM2xlcGswRkw3Ykh3Q1hwNFNLV05VTjBiSzI3SEgyQlF6Z0lhVmI1SmRjU2Uwd1p1WFVjY1F6d0YzakNRcTh5TU9uVHlaTG5hejRKZ2V5QlctbkpRb1lpaElQWm5LM0tILWZZRHFNbXhGb003eE40c2FVNFNOLXFScFE?oc=5",
@@ -6508,17 +6519,6 @@
     "ZEC"
    ],
    "lang": "en"
-  },
-  {
-   "id": "d93d15244555",
-   "title": "La propuesta de bloques de 20 segundos de Zcash obtiene el apoyo de 98,5%: ¿por qué se dispara ZEC?",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZEN4d3paRmZXUUY4VWNoZlQzcnpFcHMzdGhIcFpyS3dNSGF2bkxRTW96bE9YYzB2RXMxOXNGVWtqTlNFSmRkYUFyNHo3VFV3X3BDbjluUFhrcXNTZkRrRDZ6cWlIT1pmdTdEbzAxV1hwMVhqX0tuNUVrbzQ4QkN6Z2YzUTZscEk3dGhxNzBDdmNtRGdMRExORDdEM18?oc=5",
-   "source": "WEEX",
-   "published": "2026-12-01T21:44:55Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es"
   },
   {
    "id": "72a94ab918a4",
