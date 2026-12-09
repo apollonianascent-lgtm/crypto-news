@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T02:39:00Z",
+ "updated": "2026-12-09T03:13:50Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -20,6 +20,17 @@
  },
  "items": [
   {
+   "id": "d929b2990991",
+   "title": "Bitcoin may have hit cycle bottom as capitulation signals reach historic extremes — K33",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPM3A5ckN2VkxZNXJkTkJRZE5UWGRSVzNXRWZzUEdxeDJGeGszM09jY0U1SDFjLURGYTJ6ZW42OEtXT1hOYUx6RFoyM1liZ29waXVVQmREVXhWa3dvdHJxVEI3enFCWG5pdC1DWUlZZ3ZiNGJSTmhpN1QyODdHNUhxWU5VVlV1d2tBZllXaFdLV1kzczBrUXJVaEwzSDEzN0JzZkFfZnFBTS1oazJaRF9QQWtVejZUWkE4SXJaSnlmU1hzbF8tVlkxRjJadTkwYVhyY2tzWWJtV3paNXBfdnBqTkhDcktVdw?oc=5",
+   "source": "tmgm.com",
+   "published": "2026-12-09T03:06:41Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es"
+  },
+  {
    "id": "862266fd1784",
    "title": "US Finalizes Landmark 401(k) Rule Easing Barriers to Bitcoin Investments",
    "url": "https://news.bitcoin.com/regulation-and-legal/us-finalizes-landmark-401-k-rule-easing-barriers-to-bitcoin-investments/",
@@ -29,6 +40,28 @@
     "BTC"
    ],
    "lang": "en"
+  },
+  {
+   "id": "1e6a8ee409f7",
+   "title": "Stop Trying to Call the Bitcoin Bottom, Benjamin Cowen Says: Here Is His Plan",
+   "url": "https://beincrypto.com/benjamin-cowen-bitcoin-bottom-dca/",
+   "source": "BeInCrypto",
+   "published": "2026-12-09T02:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "9e71243ce03c",
+   "title": "Deja de intentar predecir el suelo de Bitcoin, dice Benjamin Cowen: este es su plan",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPeldnOG1TbHVROU55MXVXclZBLXdEVHRreFZ1X0M5S3BIQnhuU0FzM3V0SnVpWWI5eEp3c0ExRkdWVHVxYmcwRjFWLTFPblNKb2E4elRuaHIyc2JFUzluLWs1Y3l5VVdETTVCVTFTeUlXeUtIblpFQnFlVTgxYktZbU5JVXpBV0tUTmVjWDBPRmViczQ?oc=5",
+   "source": "Yahoo",
+   "published": "2026-12-09T02:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es"
   },
   {
    "id": "5a06ac90207f",
@@ -863,6 +896,17 @@
    "published": "2026-12-08T18:38:21Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en"
+  },
+  {
+   "id": "66cf52fc233b",
+   "title": "Tether plans to invest in Ethena Labs to expand USDT, USAT and tokenized gold use across DeFi.",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOLThMWnVtMy1xRHJLaUYwemd6RjZTZWg0YXZlS0dGX2Z2alZwQXY4ZjdjSm1hWEYwUVRfUXNhak8xRUNraVBETVpLRUNXbXBrWWk4cmZhanJWdUpWSlF2MWJ4eFdmcXdpZDYxSXRpeUVWOFRJOWpMZ3B3cGxzZDRDc0R0NlU4M0FYX0xWczdLMGhST19OLWZYdmVEQWtxSWxaMkVwd0dBRDhCbzQ0Ri13UQ?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-08T18:35:47Z",
+   "coins": [
+    "ENA"
    ],
    "lang": "en"
   },
@@ -3637,39 +3681,6 @@
     "SOL"
    ],
    "lang": "es"
-  },
-  {
-   "id": "576dfa6d7042",
-   "title": "Bitcoin (BTC) Posts Biggest Daily Gain Since February",
-   "url": "https://u.today/bitcoin-btc-posts-biggest-daily-gain-since-february",
-   "source": "U.Today",
-   "published": "2026-12-07T15:45:18Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en"
-  },
-  {
-   "id": "0c7123f0f968",
-   "title": "Cathie Wood Drops Bold Bitcoin Prediction After Brutal Crash",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPcFFCR0dUQ1hsdFkzQ3RxN3FCaWUwMTAyMjBYbFFRMW1JSHdZc1dsaHNzak1fYncyOGFvaDNnQUtyOTB5MDFfYWlDZ2xGd0pHbEtkeFJBWE5ZYTE1NXQtWXl1MVF1T01WejVyNW9TMGNKVEdtS201VFpRVTNkWDVWYzBpWnUtQWJsVHNkaUxDZFFWWXdVcVoyOWQyVQ?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-07T15:44:52Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en"
-  },
-  {
-   "id": "760ea003b62b",
-   "title": "No New Bitcoin Mega Treasury: Tesla and SpaceX Scrap $3.4 Trillion Merger",
-   "url": "https://u.today/no-new-bitcoin-mega-treasury-tesla-and-spacex-scrap-34-trillion-merger",
-   "source": "U.Today",
-   "published": "2026-12-07T15:31:30Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en"
   },
   {
    "id": "db98e02160ff",
@@ -8359,17 +8370,6 @@
    "title": "How Pendle Is Building DeFi’s Fixed Income Desk with Ethena’s USDe",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9OM1dMQ2RPajItOWtmeFNMaHJaSkdtdXBRVi00bjJ4dU5FTVlMWnN2UnVObXlzRnNCRllZYWZUWnVvSWVxVDNIME5FdlRNenFqeWhnYlRlazFvYkhwWjl1enBheVd4WDd0dkNHZS1xUQ?oc=5",
    "source": "Coingecko",
-   "published": "2026-11-18T08:00:00Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en"
-  },
-  {
-   "id": "8e2c0c8d15ce",
-   "title": "Ethena USDe supply on Avalanche crosses $100M – Yet ENA bears tighten grip below THIS",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPaUVlWGVMNEVTdlhLQnZzQWVzRjZlRXlEZHZtRGYtMllJZzFsT0xxUEZVUTJYRFljTk9Ob0pmV0ZHcFE4dVN3alRfaEVKZm5FMXdRbG1ZSGxKaXVJRnYxUzYwSF9uNFN3aWFLSVpSN3ZnbDRCV3d5R3lnSlBVTnpHbDZZUURkWkZScklMX1NCbEwxQ2s2N3lVc1VHNGlXcE9uczBwcmsyd0U?oc=5",
-   "source": "AMBCrypto",
    "published": "2026-11-18T08:00:00Z",
    "coins": [
     "ENA"
