@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T03:41:36Z",
+ "updated": "2026-12-09T03:43:30Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -8902,6 +8902,18 @@
    "sentiment": "bearish"
   },
   {
+   "id": "db6f0011b388",
+   "title": "Ethena (ENA) Volatility: 3.2% Move Explained",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE81Wm95RmZ6dUEySzJOMFZhN1Y4UGFoRlBVZE5xZTBPSzZxNDBDMDJqU3NtNzRFVVpsMUZ5VUswVUlCa3JDOGZzbmhKY1NHQVU4X20xYnV2NjlNRjF1UDcxaGoxc2VRMWxweDdlNTRXSWs?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-11-24T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "fcbdc3044253",
    "title": "Monad faces $190 million insider token unlock larger than its market cap as MON hits record low",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ReF8tWEpWd1ZTelozUVIzT1k1VHplWGlMMXVDcTJwOEJ1MlNQNkdtOHZmRjkwZzNxdWU3ejQ2MWpDX01yNEdWbG1IZ1BTSFlpc2xiMHd1Uk9wQQ?oc=5",
@@ -9123,18 +9135,6 @@
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWk0zYkVqQ2hhWDhXRzYwbDk2ZFd4eGxnaHU4Rlctc3BndEFBZUhIQ09GRDhpVm15Mi1sZWRCOXlLSHV2MndDOFZoQW96VUtUVkFfMG1BXzc1QzZ3bXRJMmd0d1JCMHBBRlhUaVRSaW1NTjFhZFlpaG9pWURJRlpta0dpOGdiLTdYWjJXYko4Sm00eDhCR0E?oc=5",
    "source": "Crypto News",
    "published": "2026-11-19T08:00:00Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "cd1063598cc9",
-   "title": "October Supply Contraction Puts Ethena USDe Price in Focus",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQa3Bod212LWNIdDVoOTVqZTM0WnZGVk4wSDk4SkRhRHQ5a1hRRzJnNlkzR1NzZENXbFpkWnVrWFpWLXZuUURQd3NaV2ZrX1VfOHMyeDlzbTZNSUNOWFJFak5LdXdjWnNTU2tBTXJaRGxfM2I0a3E3d1BFZ1VMZ3YwdjhFSFAwSVRaRDhxa2IzN0V2Zi1nWUxRT1VLakotUXg4US1iWWhqRGZfb2kzc2FTbUhGS0ZIeXhnMjJBbA?oc=5",
-   "source": "ad-hoc-news.de",
-   "published": "2026-11-18T17:40:55Z",
    "coins": [
     "ENA"
    ],
