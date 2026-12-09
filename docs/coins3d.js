@@ -7,7 +7,7 @@ function makeFace(code, name, c1, c2) {
   const grd = g.createRadialGradient(S*.35, S*.3, 10, S/2, S/2, S*.62);
   grd.addColorStop(0, c1); grd.addColorStop(1, c2);
   g.fillStyle = grd; g.fillRect(0, 0, S, S);
-  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 9;
+  g.strokeStyle = code === 'ENA' ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.55)'; g.lineWidth = 9;
   g.beginPath(); g.arc(S/2, S/2, S*.43, 0, Math.PI*2); g.stroke();
   g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 3;
   g.beginPath(); g.arc(S/2, S/2, S*.37, 0, Math.PI*2); g.stroke();
@@ -54,7 +54,7 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     const [c1, c2] = colors[code];
     const [texF, texB] = makeFace(code, names[code], c1, c2);
     const side = new THREE.MeshStandardMaterial({ color: new THREE.Color(c2).lerp(new THREE.Color('#ffffff'), .25), metalness: .7, roughness: .3 });
-    if (code === 'ENA') side.color.set('#b9bec8');  // silver edge: separates the dark Ethena coin from the background
+    if (code === 'ENA') side.color.set('#d3d7de');  // brighter silver edge so the dark Ethena coin stands out on black
     const face = new THREE.MeshStandardMaterial({ map: texF, metalness: .35, roughness: .4 });
     const back = new THREE.MeshStandardMaterial({ map: texB, metalness: .35, roughness: .4 });
     const mesh = new THREE.Mesh(geo, [side, face, back]);  // lateral, cara +Z, cara -Z
