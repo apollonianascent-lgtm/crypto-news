@@ -1,5 +1,5 @@
-:root{--bg:#0b0d12;--card:#151821;--line:#252a36;--tx:#e8eaf0;--mut:#8b93a5;--ac:#f7b731}
-@media(prefers-color-scheme:light){:root{--bg:#f3f4f7;--card:#fff;--line:#e0e3e9;--tx:#161a22;--mut:#5d6575;--ac:#b86e00}}
+:root{--bg:#0b0d12;--card:#151821;--line:#252a36;--tx:#e8eaf0;--mut:#8b93a5;--ac:#f7b731;--bull:#3fb950;--bear:#f85149;--bull-glow:rgba(63,185,80,.30);--bear-glow:rgba(248,81,73,.30)}
+@media(prefers-color-scheme:light){:root{--bg:#f3f4f7;--card:#fff;--line:#e0e3e9;--tx:#161a22;--mut:#5d6575;--ac:#b86e00;--bull:#1a7f37;--bear:#cf222e;--bull-glow:rgba(26,127,55,.20);--bear-glow:rgba(207,34,46,.18)}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .wrap{max-width:860px;margin:0 auto;padding:0 16px}
@@ -73,3 +73,9 @@ footer{color:var(--mut);font-size:.8rem;padding:10px 16px 30px}
 @media(prefers-reduced-motion:reduce){.coin.burst .disc,.coin.hasnew .disc,.glow.burst,.badge.pop{animation:none!important}.coin.hasnew .disc{box-shadow:inset 0 0 0 4px rgba(255,255,255,.18),0 0 20px 6px var(--c1)}}
 /* pausa de animaciones CSS cuando la pestaña está oculta */
 body.tab-hidden .coin .disc,body.tab-hidden .glow{animation-play-state:paused!important}
+/* ---- sentimiento: contorno de la tarjeta (alcista verde / bajista rojo) ---- */
+.item.bullish{border-color:var(--bull);box-shadow:0 0 0 1px var(--bull),0 0 12px 1px var(--bull-glow)}
+.item.bearish{border-color:var(--bear);box-shadow:0 0 0 1px var(--bear),0 0 12px 1px var(--bear-glow)}
+.sent{display:inline-flex;align-items:center;gap:3px;font-size:.72rem;font-weight:600;opacity:.85}
+.sent.bullish{color:var(--bull)}
+.sent.bearish{color:var(--bear)}
