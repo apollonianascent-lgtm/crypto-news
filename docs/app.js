@@ -6,12 +6,12 @@ let data=null, coin='', shown=PAGE, scene=null;
 const KEY='crypto-news-seen-v1', POLL_MS=5*60*1000, MAX_IDS=400;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let seen=null;                 // {v:1, coins:{CODE:{ids:[...], t:ms}}}  null = primera visita
-let newByCoin={};              // CODE -> Set(ids nuevos sin ver por el visitante)
-let freshIds=new Set();        // ids que fueron nuevos en esta sesión (etiqueta "Nuevo")
+let newByCoin={};              // CODE -> Set(new ids the visitor hasn't seen)
+let freshIds=new Set();        // ids that were new in this session (label "New")
 
-const fmtFull=new Intl.DateTimeFormat('es',{dateStyle:'long',timeStyle:'short'});
-const fmtDay=new Intl.DateTimeFormat('es',{day:'numeric',month:'short',year:'numeric'});
-const rtf=new Intl.RelativeTimeFormat('es',{numeric:'auto'});
+const fmtFull=new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeStyle:'short'});
+const fmtDay=new Intl.DateTimeFormat('en-US',{day:'numeric',month:'short',year:'numeric'});
+const rtf=new Intl.RelativeTimeFormat('en-US',{numeric:'auto'});
 function rel(d){
   const s=(d-Date.now())/1000, a=Math.abs(s);
   if(a<3600)return rtf.format(Math.round(s/60),'minute');
@@ -22,7 +22,7 @@ function rel(d){
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 
 function setCoin(c){
-  if(c) ack(c);      // tocar una moneda concreta = ver sus novedades ("Todas" no limpia nada)
+  if(c) ack(c);      // tapping a specific coin = seeing its new items ("All" does not clear anything)
   coin=(c&&c===coin)?'':(c||''); shown=PAGE;
   chips(); coinRow(); render();
   $('back').hidden=!coin;
@@ -36,10 +36,10 @@ function chips(){
     b.innerHTML=label+'<small>'+n+'</small>';
     b.onclick=()=>{if(code)ack(code);coin=code;shown=PAGE;chips();coinRow();render();$('back').hidden=!coin;if(scene)scene.select(coin)};
     const nn=code?countNew(code):totalNew();
-    if(nn){const bd=document.createElement('span');bd.className='badge inline';bd.textContent=nn>99?'99+':nn;bd.setAttribute('aria-label',nn+' noticias nuevas');b.appendChild(bd)}
+    if(nn){const bd=document.createElement('span');bd.className='badge inline';bd.textContent=nn>99?'99+':nn;bd.setAttribute('aria-label',nn+' new news item'+(nn===1?'':'s'));b.appendChild(bd)}
     box.appendChild(b);
   };
-  mk('','Todas',data.items.length);
+  mk('','All',data.items.length);
   for(const [c,name] of Object.entries(data.coins)) mk(c,name+' ('+c+')',data.counts[c]||0);
 }
 function coinRow(){
@@ -47,14 +47,14 @@ function coinRow(){
   for(const [c,name] of Object.entries(data.coins)){
     const b=document.createElement('button'); b.type='button'; b.className='coin'; b.dataset.code=c;
     b.setAttribute('aria-pressed',String(coin===c));
-    b.setAttribute('aria-label','Filtrar noticias de '+name);
+    b.setAttribute('aria-label','Filter news for '+name);
     b.style.setProperty('--c1',COLORS[c][0]); b.style.setProperty('--c2',COLORS[c][1]);
     b.innerHTML='<span class="discwrap"><span class="disc" aria-hidden="true">'+c+'</span></span><span>'+name+'</span>';
     const n=countNew(c);
     if(n){
       b.classList.add('hasnew');
       const bd=document.createElement('span');bd.className='badge';bd.textContent=n>99?'99+':n;b.querySelector('.discwrap').appendChild(bd);
-      b.setAttribute('aria-label','Filtrar noticias de '+name+', '+n+' nuevas');
+      b.setAttribute('aria-label','Filter news for '+name+', '+n+' new');
     }
     b.onclick=()=>setCoin(c);
     box.appendChild(b);
@@ -67,7 +67,7 @@ function filtered(){
 function render(){
   const list=filtered(), ul=$('list'); ul.innerHTML='';
   const name=coin?data.coins[coin]:'';
-  $('count').textContent=list.length+' noticias'+(name?' · '+name:'');
+  $('count').textContent=list.length+(list.length===1?' news item':' news items')+(name?' · '+name:'');
   for(const i of list.slice(0,shown)){
     const li=document.createElement('li'); li.className='item';
     const sent=(i.sentiment==='bullish'||i.sentiment==='bearish')?i.sentiment:'neutral';
@@ -79,9 +79,9 @@ function render(){
     const t=document.createElement('time'); t.dateTime=i.published; t.title=fmtFull.format(d); t.textContent=fmtFull.format(d)+' · '+rel(d);
     m.append(s,t);
     for(const c of i.coins){const g=document.createElement('span'); g.className='tag'; g.textContent=c; m.append(g)}
-    if(i.coins.some(c=>newByCoin[c]&&newByCoin[c].has(i.id))){const nw=document.createElement('span');nw.className='nuevo';nw.textContent='Nuevo';m.append(nw)}
+    if(i.coins.some(c=>newByCoin[c]&&newByCoin[c].has(i.id))){const nw=document.createElement('span');nw.className='nuevo';nw.textContent='New';m.append(nw)}
     if(sent!=='neutral'){
-      const lab=sent==='bullish'?'Alcista':'Bajista';
+      const lab=sent==='bullish'?'Bullish':'Bearish';
       const st=document.createElement('span'); st.className='sent '+sent; st.title=lab;
       st.innerHTML='<span aria-hidden="true">'+(sent==='bullish'?'▲':'▼')+'</span> '+lab;
       m.append(st);
@@ -92,7 +92,7 @@ function render(){
   $('empty').hidden=list.length>0;
 }
 
-/* ---- detección de noticias nuevas (localStorage) ---- */
+/* ---- new-news detection (localStorage) ---- */
 function loadSeen(){
   try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1&&o.coins)return o}catch(e){}
   return null;
@@ -103,14 +103,14 @@ function countNew(c){ return newByCoin[c]?newByCoin[c].size:0 }
 function totalNew(){ const u=new Set(); for(const s of Object.values(newByCoin)) for(const id of s) u.add(id); return u.size }
 
 function detect(){
-  // devuelve las monedas con novedades nuevas respecto a la última detección
+  // returns the coins whose unseen new items grew since the last detection
   const before={}; for(const c of Object.keys(data.coins)) before[c]=countNew(c);
-  if(seen){ // moneda recién añadida al sitio: línea base, no cuenta todo su historial como "nuevo"
+  if(seen){ // coin newly added to the site: baseline, so its whole history is not counted as "new"
     let init=false;
     for(const c of Object.keys(data.coins)) if(!seen.coins[c]){seen.coins[c]={ids:idsOf(c).slice(0,MAX_IDS),t:Date.now()};init=true}
     if(init) saveSeen();
   }
-  if(!seen){ // primera visita: línea base, nada se marca como nuevo
+  if(!seen){ // first visit: baseline, nothing is marked as new
     seen={v:1,coins:{}};
     for(const c of Object.keys(data.coins)) seen.coins[c]={ids:idsOf(c).slice(0,MAX_IDS),t:Date.now()};
     saveSeen(); return [];
@@ -120,14 +120,14 @@ function detect(){
     const known=new Set((seen.coins[c]||{}).ids||[]);
     const set=newByCoin[c]||(newByCoin[c]=new Set());
     for(const id of idsOf(c)) if(!known.has(id)){ if(!set.has(id)){set.add(id);freshIds.add(id)} }
-    // si un ítem salió del feed, quitarlo del conteo
+    // if an item left the feed, drop it from the count
     const present=new Set(idsOf(c)); for(const id of [...set]) if(!present.has(id)) set.delete(id);
     if(set.size>before[c]) changed.push(c);
   }
   return changed;
 }
 function ack(code){
-  // marca como vistas las noticias de una moneda (o de todas si code==='')
+  // marks a coin's news as seen (or every coin if code==='')
   if(!seen) return;
   const codes=code?[code]:Object.keys(data.coins);
   for(const c of codes){
@@ -139,13 +139,13 @@ function ack(code){
   saveSeen(); syncBadges3D(); syncAlerts();
 }
 
-/* ---- efectos y badges ---- */
+/* ---- effects and badges ---- */
 function announce(codes){
-  const parts=codes.map(c=>countNew(c)+' de '+data.coins[c]);
-  if(parts.length) $('live').textContent='Noticias nuevas: '+parts.join(', ');
+  const parts=codes.map(c=>countNew(c)+' for '+data.coins[c]);
+  if(parts.length) $('live').textContent='New news: '+parts.join(', ');
 }
 function syncAlerts(){
-  // el efecto sigue activo mientras la moneda tenga novedades sin ver
+  // the effect stays on while the coin has unseen new items
   if(!data) return;
   for(const c of Object.keys(data.coins)){
     const on=countNew(c)>0;
@@ -198,7 +198,7 @@ function startPolling(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
 }
 
-/* ---- 3D diferido: solo si el dispositivo y las preferencias lo permiten ---- */
+/* ---- lazy 3D: only if the device and preferences allow it ---- */
 function want3D(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   const nav=navigator, conn=nav.connection||{};
@@ -234,5 +234,5 @@ fetch('data/news.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   $('back').onclick=()=>{coin='';shown=PAGE;chips();coinRow();render();$('back').hidden=true;if(scene)scene.select('')};
   startPolling();
   start3D();
-}).catch(()=>{$('updated').textContent='error al cargar los datos'});
+}).catch(()=>{$('updated').textContent='error loading data'});
 })();
