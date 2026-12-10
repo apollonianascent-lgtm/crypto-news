@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T02:54:52Z",
+ "updated": "2026-12-10T02:56:55Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -2410,6 +2410,18 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "ff7bcf96be27",
+   "title": "Noticias sobre stablecoins: Tether apunta a la expansión en DeFi con su plan de inversión en Ethena",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOVlFnMEhRS1g4Qzd2RnktNHh3UVltMXVWNUlTWDlhZ0dpRXJYZmRoWmUySmdrQkw4UVdoR2xTSmloLV9IcGVqcm5VUkg2Q21NbW82TmRhRkZCYmZlNDFmZmpldVo3VndtZjZsSnpSUVh2c1ZUQUM2QUhWTktfSWZWVU11Wkh6X2NCbFhLUmlhWkhKNGt0V0tEOG5zdGgzYkgwanc1UlJvYTNOcHZLSVFFZDRTck9iZ3N3eGVUQk1hLUFlaWlHWTdSQmxXWkJDMEpCT3lnYWpWZjZ3TW80amc?oc=5",
+   "source": "The Market Periodical",
+   "published": "2026-12-09T06:58:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
   },
   {
    "id": "36dfbb7e9ccd",
@@ -5922,18 +5934,6 @@
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZkxKSXFiOFZuRWUwa3JBNFJscE5yenFPSjNvdUg0MElYQlNRQlc0Rk5BWG5GQ2RpTzBIUVpZZ2h5Q1BSLWRTdkV0Q1ZvZ2ZMWXpkRC1FamM5RFpiNUVsVzFpQ20xdWFOcFA4UjJBNjVmZVJJV25KYmdLamZPSHJ5VExtRHR3ZzhuNEVCakZxMDNnU2JuTkV2dUxaYXNZQkp5TTdqSWZ1QVRIeGZ2M0NTMW1LRUd2QQ?oc=5",
    "source": "TradingView",
    "published": "2026-12-07T14:31:19Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "58147aae83b6",
-   "title": "Ethena’s Strong 5.25%-6.00% Fixed USDe Markets on Pendle",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1UYmFISTZnVlM3NUJROEJfbkg1WXFya0o2eGRkQmxiT0J3cUJLWm1UYndwbWtPRGlKeFlMN21DbzloZEFTNXB6Umxtam1GR2ZQdEJNU24wQW8tVkFyaHdZaWtiMTRGeDZOSWZOeDd6dXR5UXluOVJqdExrTQ?oc=5",
-   "source": "TronWeekly",
-   "published": "2026-12-07T14:30:00Z",
    "coins": [
     "ENA"
    ],
