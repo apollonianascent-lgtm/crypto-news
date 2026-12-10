@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T23:59:41Z",
+ "updated": "2026-12-10T00:07:49Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,10 +11,10 @@
  },
  "counts": {
   "ZEC": 150,
-  "BTC": 205,
+  "BTC": 203,
   "MON": 42,
   "ALGO": 150,
-  "SOL": 154,
+  "SOL": 155,
   "GRASS": 4,
   "ENA": 151
  },
@@ -417,6 +417,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "1672db53663c",
+   "title": "Zcash Launches Bonsai Testnet Amid NSA Quantum Warning, 99.9% Vote for Upgrade",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQanNxLVNBSHBDUmFLY200dEJmTGtlcEZPMm1mLTRXZ1FmQ1BxbHhtSWkwV2loXzBfRUZpZnpyVVE5VEFtU0o3dHhDZm1sU0pmQkRBS0djUWQyaTJKX3p2YUtBNy1DNGExaktVd0FHYk9hNDZIbUxVNU04aHRlaFpRN2VRRGxWQV9iX0pwbklDNnVKNWFnd2VlZWprelYxLVhuSmNYeXl4Q1N3eGFja2pN?oc=5",
+   "source": "KuCoin",
+   "published": "2026-12-09T19:19:47Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "e68e3dadbb2d",
    "title": "Meteora launches DLMM Pro liquidity management platform on Solana",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9tVWJCNDdjQmVGVEVtOEtMYVJHaVNhQW1ucGU3Skk2U3FrRVJUZGkxaDVIYXZua3hhOUIwLXJLek9idzUySUdwNmdNdDFHaFdtN0YxQWFjZF96VEVELVpic1lkRm01ak0zQV8wVw?oc=5",
@@ -582,6 +594,18 @@
     "BTC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "9d8fa7000ab3",
+   "title": "BOXABL (NASDAQ: BXBL) Announces Launch of Tokenized Shares on Solana Blockchain",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNd2duR0pkbUthcUVlTFlYLTJvclVqZEJmYU80ekw1cHdSUTR4X2tmZ3JlZklDMGhXM01QUkFtTDMzalVjS1Q0QjNrN21mTlE0eTBoSWpheDRud29lVDZKcVJQb3o3YnN2WUk5WEJUSmhUOTM1amJ6WHppMFRiSjZRN1NPcm8zblFUTmIwNHFKY0dOM0NjcXpMRlk1VnZQN2h4M041elFtbmNRdjFONWNtSXF2UjQ0dnoyWVhwSGE2eVFNcnI4b0dkdE1IT2NwVDJKZ3NB?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-09T17:44:07Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -3022,6 +3046,18 @@
     "ENA"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "bf390ea3f222",
+   "title": "Ethena anuncia una inversión estratégica de Tether",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5XTDdCNEozNzZlZ0pJWHlRWnd5VFExR1duMnRBaTJfVkVhVEl1YVBhbkpNaV9HR0dHY2o2Mzd3aHpWamZJQ0ZmbFpKc0E0aWhLbnhyblE0ZEYwZHZHZUlLVEdqRjRlZ2pRSlVVdjRydUtsUXlUUHcza3FUUQ?oc=5",
+   "source": "Crypto Economy",
+   "published": "2026-12-09T01:22:28Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -6523,18 +6559,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "6e46e7039fda",
-   "title": "Ethena (ENA) rose 4.29% in one hour to $0.0949, extending its 24-hour gain to 14.06%.",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBQRkZDX01nRUZNZDVnUkdjdFZXaEppY3plT3pieEI5dUR3MlV6UkpmSVVNWnVfbW1KbzF0UU54LV9zYVVYX1Jkb3dnMmhURGtQV0FUUkdySXZsd0x1bnNYMWR3THNQbGU2Mk94OFpKMGxfUG4wUnBReGZJaW8xUQ?oc=5",
-   "source": "Pluang",
-   "published": "2026-12-06T14:07:08Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
    "id": "7b87948aec54",
    "title": "Solana y TRON aceleran su carrera cuántica con metas para 2027",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOeG5MdXh2NzhGSThvNGc5UWFyMG9jRFF1c01fTGVLOUNlS2pXRlhJcHJXR1U5eUxFTVU4MHJMVWMxS3FpNkYtLXJmVURlS1Q3MkxPNlVsakxPMEhZVk83RTFiUTdrZHNzZDdGaFVLcWprLVI3S2lqQTFuN0J4Mm5wN3huNWlITEZrOVI1bHBNa1hIMjhNOXVMaE1MVkJmLTBvYWJ5Z1h3?oc=5",
@@ -7002,18 +7026,6 @@
     "SOL"
    ],
    "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "d06667ed7dbe",
-   "title": "Solana or Ethereum: Which Crypto Could Recover Faster After a 70% Crash?",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTDZpcVUyUmNxbEdDMWJ0WFJSS29iTHZZUmtld0cyMWRjSkJrQTA0bFRNRmZtV19ZV3JMYmRqMl9sRlRKRmRHRkZRWFBQbXdiOUlDdEJjX2tSTXRQTmF6UG1jWWtwb1NNMUpSX3FlV2RzNXFkcjMzNGRId0hFZkhRenlyVE1MeWdkcjVWUU5SQWtzd1dLLXR4NDZtRm1TanZlVkVBZDdTSkt0a0hzT3JzNzNEblgzMjdOY2p3cHVWM2hEWF9CSEE0?oc=5",
-   "source": "24/7 Wall St.",
-   "published": "2026-12-05T21:39:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
    "sentiment": "bearish"
   },
   {
@@ -8101,6 +8113,19 @@
    "sentiment": "neutral"
   },
   {
+   "id": "da0b87fb1865",
+   "title": "BNB Chain, Solana y Zcash avanzan en sus planes de seguridad poscuántica",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdVoyd3ZKblhnTkF1YlppWjZSdnZPX1pWczBxOGgzZFdhOEYtLV93djRxZ2xHbENocVZ3OEVSbkRsbEdTd1ZWbHh6NnZZcHpnUlNrdzBBU2xNVXpMZWZVOGQ2d2lpNHFaQzhGc3hwQVRjaGpfZFhsX08wSUk3WS14Q1JJM2I1TzMxM3dHaG9RMjF1RXN3NDRTb0VQS0ZPOXFfTXhWN2Q3MTFsSF9tUHFWQ0NyR1hQNW5mVUZyOWxsWDY1Zw?oc=5",
+   "source": "www.tmgm.com",
+   "published": "2026-12-04T01:40:21Z",
+   "coins": [
+    "ZEC",
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "357e01b0bf0d",
    "title": "Multicoin Capital Adds to ZEC, Says Zcash Is What Bitcoin Was Meant to Be",
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWWpETWZTOGxPcGo5RGxIOFlkWnpxV3hGa0x1clRCYkQ1a2ZZMURuTDhXN3gyeGptQmJtUU9Bc3dBODZ2SkJEa211QU8xZkpwajgwRjd5MkdEWWp6NGRwb05CdEtVNDdMV0EtcGtOdkhNVGxaNTJndVdOb3BjNkpKb09RRHNzRGZ6dV9PR0NFWXhaSG1xM1I3dHNsZkdORkY3eElFc2J1NEoyc1c2SGJ3NGZWTVZUZ0gxQVJzOHZnM0FiZmxybHE3OGlQZ0ZWZlR2?oc=5",
@@ -8321,32 +8346,6 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
-  },
-  {
-   "id": "8798a5186b90",
-   "title": "Zcash Pumps as Bitcoin Crashes, With a Quantum-Safe Upgrade Due in Weeks",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbno4OWVCbmcteFlKNG9KUmFCR05SOGo4Z3U0MW5WVzhRaVdIaVZsZzEyeFBUeWJ5TXdDc0w3YW55YTRDaXVMbGVCYl9DYWI3S21TajNMNHMtZjJkMUlFMkRCR0xsOU94YnJQU1NncHhJdURtXzZ5N3NSSWlDZ19ndUhsSU1taG1MOFg5elU4OFNBRnY5Zk5VTE5taEV2amRmb0E?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-03T20:36:28Z",
-   "coins": [
-    "ZEC",
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "eeee33a71057",
-   "title": "Zcash Pumps as Bitcoin Crashes, With a Quantum-Safe Upgrade Due in Weeks",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4wNnNlMHh5V1gwZjh1ZWQ1Mnh3T3VGQS1ZakhjdVFsVjNubC1UUU5YNVNTZnFRelhqb200cExTX2NfVlMwUUF5T2VNZWJlRS1UTV80YURDbmQ4a193R0JycDN3N0pPZzV3R2c0MUZUQ25QOVZfa0FLSG9GZ0pNSDg?oc=5",
-   "source": "Decrypt",
-   "published": "2026-12-03T20:36:28Z",
-   "coins": [
-    "ZEC",
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "0f3282bed001",
