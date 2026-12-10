@@ -178,20 +178,20 @@ function placeOverlay(pos){
   }
 }
 /* ---- sentiment meter per coin ---- */
-const METER_N=10;
 function coinSentiment(code){
-  const list=data.items.filter(i=>i.coins.includes(code))
-    .sort((a,b)=>new Date(b.published)-new Date(a.published))   // newest first, by date
-    .slice(0,METER_N);
-  const k=x=>list.filter(i=>i.sentiment===x).length;
-  return {bull:k('bullish'),bear:k('bearish'),neutral:k('neutral'),n:list.length};
+  const list=data.items.filter(i=>i.coins.includes(code));   // newest first
+  const now=Date.now(), day=864e5;
+  const dir=i=>i.sentiment==='bullish'||i.sentiment==='bearish';
+  let pool=list.filter(i=>now-new Date(i.published)<=day&&dir(i)), basis='24h';
+  if(pool.length<3){ pool=list.slice(0,20).filter(dir); basis='latest20'; }
+  const bull=pool.filter(i=>i.sentiment==='bullish').length, n=pool.length;
+  return {bull,bear:n-bull,n,basis,pct:n?Math.round(bull/n*100):null};
 }
 function allSentiment(){ const o={}; for(const c of Object.keys(data.coins)) o[c]=coinSentiment(c); return o; }
 function meterLabel(m){
-  if(!m||!m.n) return 'No news yet';
-  return 'Last '+m.n+' news: '+m.bull+' bullish, '+m.neutral+' neutral, '+m.bear+' bearish';
+  if(!m||m.pct==null) return 'No bullish or bearish news';
+  return m.pct+'% bullish · '+m.bull+' bullish / '+m.bear+' bearish ('+(m.basis==='24h'?'last 24h':'latest 20')+')';
 }
-function meterShort(m){ return !m||!m.n?'–':m.bull+'▲ '+m.bear+'▼'; }
 function syncMeters(){
   if(!data) return;
   const all=allSentiment();
@@ -199,14 +199,11 @@ function syncMeters(){
   for(const b of document.querySelectorAll('#coinrow .coin')){
     const m=all[b.dataset.code]; let bar=b.querySelector('.meter');
     if(!bar){bar=document.createElement('span');bar.className='meter';bar.setAttribute('aria-hidden','true');
-      bar.innerHTML='<span class="meterbar"><span class="mg"></span><span class="mn"></span><span class="mr"></span></span><span class="meterlbl"></span>';b.appendChild(bar)}
-    const n=m&&m.n?m.n:0;
-    bar.classList.toggle('nodata',!n);
-    bar.querySelector('.mg').style.width=(n?100*m.bull/n:0)+'%';
-    bar.querySelector('.mn').style.width=(n?100*m.neutral/n:0)+'%';
-    bar.querySelector('.mr').style.width=(n?100*m.bear/n:0)+'%';
-    bar.querySelector('.meterlbl').textContent=meterShort(m);
-    b.title=meterLabel(m);
+      bar.innerHTML='<span class="meterbar"><span class="mg"></span></span><span class="meterlbl"></span>';b.appendChild(bar)}
+    bar.classList.toggle('nodata',!m||m.pct==null);
+    b.dataset.mood=!m||m.pct==null?'none':m.pct>=50?'bull':'bear';
+    bar.querySelector('.mg').style.width=(m&&m.pct!=null?m.pct:0)+'%';
+    bar.querySelector('.meterlbl').textContent=!m||m.pct==null?'no data':m.pct+'% bullish';
     const name=data.coins[b.dataset.code];
     b.setAttribute('aria-label','Filter news for '+name+(countNew(b.dataset.code)?', '+countNew(b.dataset.code)+' new':'')+'. Sentiment: '+meterLabel(m));
   }
