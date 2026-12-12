@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T12:13:56Z",
+ "updated": "2026-12-12T14:30:00Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -10,8 +10,8 @@
   "ENA": "Ethena"
  },
  "counts": {
-  "ZEC": 152,
-  "BTC": 191,
+  "ZEC": 153,
+  "BTC": 193,
   "MON": 38,
   "ALGO": 150,
   "SOL": 151,
@@ -19,6 +19,66 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "4cbe9efeb729",
+   "title": "Bitcoin’s Cryptographic Future Sparks Revolt Over Sidelining secp256k1",
+   "url": "https://news.bitcoin.com/featured/bitcoins-cryptographic-future-sparks-revolt-over-sidelining-secp256k1/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-12T14:15:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "5d27b821a0f9",
+   "title": "Zcash Vote Backs Quantum Protections",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQlVnaHZSME02NGUzS0c3ajlJMU5JamxwanRoQzFYS29fOWQ5U3JzS3pvcjdNRVk1ZklVck9zSm9nNlctcUNBUDRsaE5fT2RWMjhldTd0QnM1TjhLNXVibzg1eGZPMW5wVzltWEUzckVPaTN1MnZ4NUR4SGpJd3Z3QnBBb2RvODdLaXJXRndncjZkQQ?oc=5",
+   "source": "Briefs Finance",
+   "published": "2026-12-12T13:30:00Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "f3bde683e474",
+   "title": "How a Bitcoin income ETF lost 23% in November even after paying investors",
+   "url": "https://cryptoslate.com/how-a-bitcoin-income-etf-lost-23-in-november-even-after-paying-investors/",
+   "source": "CryptoSlate",
+   "published": "2026-12-12T13:00:26Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "3b4f3329c034",
+   "title": "Tether to Acquire a Stake in Ethena Labs as It Expands Its DeFi Footprint",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNLVdmRnQ4ZGVaZXpyWG5WNE14SGcwUVpxT2Z1Y095bEZtZTRqbUxBOWZ5blNYRVRoQVVWNFowX1pwc1RicW8wVHhUd182dVo5SzhxejR1bkVCMUpHRDRoQTVFOUJ3NUJmT3pqbTJNcDZUenpJOFdfa1dRSklUclBqOG14aWlRWmxoUWdhNGU5WWMzQQ?oc=5",
+   "source": "Briefs Finance",
+   "published": "2026-12-12T12:30:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "134783a64576",
+   "title": "Arthur Hayes Buys More HYPE, UNI, and ENA, Betting the Fed Is Printing Again",
+   "url": "https://cryptopotato.com/arthur-hayes-buys-more-hype-uni-and-ena-betting-the-fed-is-printing-again/",
+   "source": "CryptoPotato",
+   "published": "2026-12-12T12:20:49Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "1c880485eeea",
    "title": "Trump Media Sends Another 150 BTC to Binance as Its Wallet Shrinks by 39%",
@@ -394,6 +454,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "b272206cb946",
+   "title": "Bitcoin (BTC) recupera 1,99% el 12 de diciembre de 2026, pero la tendencia sigue bajo presión",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZVBGYXdpc0lUZWtuNEdFam95ME13ekIwQzd4QWFSMVFXWjVlQ0YxY3NKZHFTNmpfbmZWVjVZRjhRM0FTX3oxMUUyYlR5azQtQVdBNGd3NXM2SGFSeDJLN1p2cXlzRko1d2oxVENZZlFKb2daTFpPcXZGUlVLdDJxZkl1YUFJb1M3WlNvVEtOcW01TlhEUUNSSFhWUUtkM1dUZjB1eG9Dc0hIc2J6OXN6OXZEeGhmVXFLdzNrLURXSVFXZE1tZGhN?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-12T05:06:35Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
    "id": "269ef868e365",
    "title": "Ledger Users Warned: Older Firmware May Expose Bitcoin Taproot Private Keys",
    "url": "https://cryptopotato.com/ledger-users-warned-older-firmware-may-expose-bitcoin-taproot-private-keys/",
@@ -487,6 +559,18 @@
     "BTC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "7c2dfcb20bce",
+   "title": "Zcash activa NU8 en la red de pruebas con un esquema de firma poscuántico",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMzNyZk5tT3RZRE80UTF6b3pYWXJHQk4wOU5VWi10QTI0cnJKVHNfNmlrQUJuYXktSXVkTmNSVDVINEp3SU15bTdrV2d6ZkN0NlVCS3JFaEZFYjl6dXhfZ3I3VWd6Q09XZzVqb2xIYlBBVGE5cTJreWEzcDU4NHBzQy1RNUNCZFppWjJMcWlRZ1dTMmNTclV6M1BtcHR1eWdXRkFGWHk5MWc2SEZZNEtUTDZYNA?oc=5",
+   "source": "Bitcoin News",
+   "published": "2026-12-11T23:45:00Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -1868,6 +1952,18 @@
    "title": "BTCUSD - Ledger says Bitcoin Taproot flaw was patched in November",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOMWUwaV9RRE9MQVZFd3BwX3FCZ3pJTTlvX0ZpRUw1SXVpX21YODdVdi1wNTczTUo5XzBTLU1Ua1BJbEU4clNtZG1mUDMwLXFBbGRvZnBUSy02cThwcXdSOHg1X2ZCYWdXNDFNUEcteXpoTE1MQThpOHhDUEI5WnhNdjRIbC1YSDF0a2xycHloUHRpR2dWVWRrSFpLTFhORDRxWmpyNjY3aVB0WXdscHM1X0RNT1ZhV0VCMW9XbVNR?oc=5",
    "source": "mx.advfn.com",
+   "published": "2026-12-11T11:52:08Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "5110c8fd2302",
+   "title": "Ledger afirma que la falla de Bitcoin Taproot fue corregida en noviembre",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE00R1NMMF9KOVN1RksxbmsxUkk3RnZ1eDZ6RDBIU1ljanJsMjJmams2YXZ3QjVYSXVGUTl2ODR1QjZ5dzRrTFpwN0p0U0FuUkd5Z1VZaktjQmEtMnp6UGp4eUhpT3NjLUphdmNHbXQ0UQ?oc=5",
+   "source": "TradingView",
    "published": "2026-12-11T11:52:08Z",
    "coins": [
     "BTC"
@@ -3527,18 +3623,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "f26b417cf9bb",
-   "title": "Upbit Moves $9 Billion in BTC as Bitcoin’s Rich List Gets a Major Makeover",
-   "url": "https://news.bitcoin.com/featured/upbit-moves-9-billion-btc-bitcoin-rich-list-major-makeover/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-10T16:30:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "d04c795cabdc",
    "title": "The Fed Just Hiked Rates Again. Here's the Potential Impact of Higher Interest Rates on Bitcoin, Ethereum, and Solana",
    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOb3BJUndvX1ROUURienF0ODNhdEhWaExYX0pyYXRoQ2otY0RqM2N0SlR6d2dGLXA4bndrRlBYdm10bGhYbDZHV1BkNkNVdGVGRnpRcDU2Nkc4RjJyOVFaOHZka3k0anhrNXVVakc1ZWplZDhLMDBQQ3ZRaHVlQlpKMzRPTzhBbjh2MHNpTkQtVllFaWMzclhhb1NoaEpPZzhUTl9xZ3g0SlRRcVZLSXVXdkpSblVkMEFlT2pMd2RyQXdpQXRWUmlzNlM0YjdoUzVtNTQtWHZCSENMU1lRa2YtaFlhVTlwR2xmNjJNT1dn?oc=5",
@@ -3559,18 +3643,6 @@
    "published": "2026-12-10T16:06:42Z",
    "coins": [
     "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "a6458e266fdf",
-   "title": "Bitcoin’s Worst Selling Phase Over or Is $40K Next? (BTC Price Analysis)",
-   "url": "https://cryptopotato.com/s-bitcoins-worst-selling-phase-over-or-is-40k-next-btc-price-analysis/",
-   "source": "CryptoPotato",
-   "published": "2026-12-10T16:05:27Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -7031,30 +7103,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "4b0c8a36aba9",
-   "title": "Tether Invests in Ethena to Bring Tokenized Gold into DeFi",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPODAyZFpFWFFjVmFMOVlRZVByUDc5eTZJYzJkNHREQmFweHVrWEo4N0t5b0YtTkFUbzBRMnJpOUh6UWJIN2FkMHk1VTJRZUpIbENMUDh3TDFsVC0ycGQzSDR4dTZyQk0zZXNKWmlDaFppYVZRcUkzanJTMGIzdm5rWV8wckVxb05DcjZJM3RJR1hXLXM0RlE?oc=5",
-   "source": "KuCoin",
-   "published": "2026-12-08T15:06:39Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "e43523078c70",
-   "title": "USDe Turnover Runs 3.48x Its Median With a +0.01% Move in CMC Data",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE43QllsV2JTcm1zd0luZC0xWTd1bTJYdzhnaGFQa0pheVhpak5WRWw1TDFDUUtISGxRb3EycGdJSDdkRmZEWFBNaEVuWl9Pei1SR3JrbFVuSHpOYkpHbG56b25pakR4OE5ISE15TFhRTWw?oc=5",
-   "source": "CoinMarketCap",
-   "published": "2026-12-08T15:03:00Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
    "id": "77b1af4966e8",
    "title": "Zcash Mining Arms Race: Why Are Miners Still Accelerating Capacity Expansion Amid Declining Profitability?",
    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE95RnB1RzBWOVNfZE1OUGJ0UFBYaWhKOUxxV1lubkpGb2tLZkl3NzZXUVZxZVVmTEdTajBBSHJzVXJwVF9wZkZtRGx0QUtFTTBuQkVvd0RGS0h4blJJcVF0Q3BnYVlkSUZUeVBuOVNR?oc=5",
@@ -7938,18 +7986,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "5476f66820fc",
-   "title": "Zcash se dispara: desarrolladores prevén firmas poscuánticas en semanas",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9Dd0VMX19ZYzBPYUV3OHZMNVFiWnZodEhFbnRZWUZIaHdaNUJhbjZ6bHp4QWVIOVlJSnJKRzlLWDdKbS00akdsU2MxYTRTcVI2Nm5jZGs5bVlaNE9qeEE?oc=5",
-   "source": "Cryptonews.net",
-   "published": "2026-12-07T09:15:26Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "bullish"
   },
   {
    "id": "e9e5a07892f2",
