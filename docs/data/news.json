@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T01:34:29Z",
+ "updated": "2026-12-12T03:29:12Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,30 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "c040a6f42b03",
+   "title": "Zcash Activates NU8 on Testnet With Post-Quantum Signature Scheme",
+   "url": "https://news.bitcoin.com/technology/zcash-activates-nu8-on-testnet-with-post-quantum-signature-scheme/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-12T02:30:00Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "8980e6c42c37",
+   "title": "Bitcoin treasury firm sold £27.5 million in BTC and is now raising thousands to buy it back",
+   "url": "https://cryptoslate.com/bitcoin-treasury-firm-sold-27-5-million-in-btc-and-is-now-raising-thousands-to-buy-it-back/",
+   "source": "CryptoSlate",
+   "published": "2026-12-12T01:50:03Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "d49a7573ef4d",
    "title": "Baltimore Sues Bitcoin ATM Operators Bitstop and Express BTM Over Alleged Scam Profits",
@@ -51,6 +75,18 @@
    "published": "2026-12-11T23:45:00Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "a53e57cd4b8a",
+   "title": "Zcash Activates Quantum-Resistant Signatures on Testnet; New Sapling Deposits Frozen",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9wcVl4bDRUblRKSC04LVIzX3VkNkh4d09rNDB5WmloT1paZHVhYTBQZVRTR0FPZ1RVYjlScWM4NXB2U2ZhQWZ4azFYclVkaHRfYUlqb0pPdHBqcERTWFNGVUtFbTJEbDVUajRfckxlcmJ1b3Fjd1E?oc=5",
+   "source": "BigGo Finance",
+   "published": "2026-12-11T23:35:00Z",
+   "coins": [
+    "ZEC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -2346,6 +2382,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "9e4fb203a576",
+   "title": "Solana Scores Another MoneyGram Win",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWVZ2VWxtSklZNFlLYUIyZF80WWhNNEE0UV9sZjZPNEpCQzhlNWloVzIwRUllYXBRZXBYOG9SQW1aRDNJZC1OOUhfamxpWWtuWW9CUUw0Q01lSEtjSFNUUnVuWlYtdW0xc2d1M0ZFeGxjdHBDMm1qWV82c2ctbV9PcnNDN1UzQUNEMmVBWG1MUlJLT2lQSC03Ng?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-10T21:31:34Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "ad96dad222cc",
    "title": "Coinbase sets January deadline for Bitcoin quantum security upgrades",
    "url": "https://cointelegraph.com/news/coinbase-targets-january-deadline-to-protect-bitcoin-holdings-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -2998,6 +3046,18 @@
    "sentiment": "bearish"
   },
   {
+   "id": "4836d271e30e",
+   "title": "Solana’s largest DAT secures $141M in loans, pledges SOL as collateral",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUVlNb28xckdHNF8yTVMxYXVBTlNLTHNVRE9yOVR0MEY4Qkp2blBrTXd2b3BpRXdOc3B0ajgzYWRzbUxZRk1Qd0JhUmJsSUN1STVFcTQyQkdfb3M5T3FiX0lCMmNjbXJQV1JrOG1lTmlDTDUzZjVGOHY4aG4tQWRzdkh0SmYxc1p5d0JWdXlUM0U5UDd2QU92WnBERQ?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-12-10T14:50:21Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "3c512afb268c",
    "title": "Fidelity led three days of Bitcoin ETF inflows totaling $809 million",
    "url": "https://cryptoslate.com/fidelity-led-three-days-of-bitcoin-etf-inflows-totaling-809-million/",
@@ -3381,18 +3441,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "0b834eaa9f13",
-   "title": "Bitcoin Price Forecast: BTC recovery stalls as Fed raises rates and signals further hikes",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQTkhRVDFibGFiRkJ2bEFXc2tjWjlRbEVudDByWGFaUlVXX0h5MVJHWFE4aGZaaDhyS0ZfeHk0M0FnMmo0a3VhSUFVVnNDMDExM25JMmNaLV9oQ2N4TlBKSUx1eXJuNHF2czVSX0RpQVY5TEhlOWQ4M1ZPdHFMZDBlVDBERFpzLTJEZjRGTmFIQUJqUTF6eU1xMnU0cjRSRDJ1Yk92d09ma29hVDFzR2xfQWR3VzAyMy0tc1BPNF9LODV4TWZWc0xDLXl6OENmeHNZVDdZcHlqZUtxZk9oaTJ0Z21QN0lDT3ZncUE?oc=5",
-   "source": "tmgm.com",
-   "published": "2026-12-10T10:57:28Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bullish"
   },
   {
    "id": "c1e8c97ea078",
@@ -4471,6 +4519,18 @@
    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOT3hxNV9ndjFhWHZvZkl4bVRPbzRrR082Z0h4Q2ZwMFRtby1qMFJZa2JiWmFvVEViVEptcjJHSUpOX2FUUWc4ZVRId2Y1YzQ3RlBDWFJTdk1fMWhoc3B6ZW9nYl9LT05yUDhJUjB2dW9OWm85OHRFZ2xVM1lvNzVwZWVrcDJyakVGajVHdF9YMVV3ZTdXelFKTXU1OGFUX0FyeXZ4UlctLXdMYXN2dXFEa0FuaDVsQ2hwMnQxTHhyV19RVWZrVmNsLXNQYWFRdzBTNFHSAY4CQVVfeXFMUGxPNlUxbkw3cGpLc05kRnd0ZXJjaGg0TWtCdExxZVo2UmpyVUc3UkJtR2E1cUVZWWhXSi13SVpxRmFlRTJfMVIyaGMxbk8zbjRYZDRfQ0huWVZwT0w0MjBXX3UxQlFOTXZTS0tleVZpdWhZeEcxQlZhTFA0Z1dLRFU0eUZ5bWszYXEtYmhpR3VRUm5ISWZuZDlhOTkxcVp1R0ZTdDRremZlaG1jd0hKS2xVWlhubHA0d2pfRzVDUU9FTmlzOFdMZmNJUFVtZlY2XzljQnJYQzRUb0RLLVU3T04tbnNfdUZFcEstazl1NDdoREtJc1lNR2pPTzNwRUg5VnhVQk44czFBMjY0TkVn?oc=5",
    "source": "Coinpedia",
    "published": "2026-12-09T13:23:28Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "59bc7019ff3b",
+   "title": "Ethena Price Pops 15% as Stablecoin Giant Tether Plans Strategic Investment",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZlhmM1F6OGRxaUdhWE1adXJONG1ZaGdjdGFPUTQtOTZvOGo5V2JLQjZ4WEJRRXFQaVBDa05lYW5PRUNHV1ROZ0dKOWs4TW5jXy0zLWFzT1M2MmcxSi1UQW03a1BucWNUNFdJYTZ3SUNMSWJFU1J5My1McTlEdFhhT0o4ZTQtbjlQYTA0Q3F0Q3RzZkM0QTY0Wmt3cFZFUXpjZlM5bHpLaEtIMGRaRHk1TQ?oc=5",
+   "source": "CoinCodex",
+   "published": "2026-12-09T13:06:00Z",
    "coins": [
     "ENA"
    ],
@@ -6775,18 +6835,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "f7104208e967",
-   "title": "Tether Invests in Ethena Labs, Expands USDT Use",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOckZVUnJUM2pTaHFkYmhYX0k2Qnl0UjVhbTJPWUpCRDZMeHZEZTVseXlZeXRWTHN5bjJ4QkF3NE0zZkZ3SnE2Z3V4bFlKTnVNcHczdWFvZ1IyS3dZb29nV0FQaGI5OW10WFpNNXYzX0dkbFJTT3kzTUY4Zl9JdUpXX3lQdVo?oc=5",
-   "source": "Wisevoter",
-   "published": "2026-12-08T14:47:00Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "388a9702ce27",
    "title": "Algorand Expands Post-Quantum Security With Multichain Wallet and Cross-Chain Technology",
    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMl95VXNjX2RPREZkel9XT1k4NmV0SjJLS0U1NnhhTlZhYWVVVlc3ZjZVWjhfWlkwajlubzVDNW5sS2d1LVI5alVoUmxGY0oxVU5NbmNiYl9kUEJUR3pUMWZEV0pJODRCUVBkcHBBbFpkYl9HMzhuSGloc3lWUmFJZGZRRTl2NGNHY3hlSHFNRWd1OEZCMDRTZmtXTGtkWGJMZS1tdE1jX1A4cWkxT1JoWHlwSFJoNm14RkhKM0Fhd2c5ZlpQNGZYeENmUXNFMDJLRTJBeWRFYTVBWVlRNmVGSjdPUmdxdw?oc=5",
@@ -6979,18 +7027,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "722ee1ba3435",
-   "title": "DeFi Development completa 13 semanas comprando SOL mientras sus acciones caen",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBwU3g3S1JZaDNLajI2QUNoNXJ3YzI5WWhReHNHUmVleE5fX3hSeC1heUJPcDVPSXBWeXJQVlpuQ2ZFV3FsQmhpNFhhWG5ySVFPSE1vUHVsNUd6YWFWckE?oc=5",
-   "source": "Cryptonews.net",
-   "published": "2026-12-08T12:31:58Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
    "id": "5fb0c66d22ca",
    "title": "ALGO retrocede 3,20% frente al cierre previo el 8 de diciembre de 2026, pese al volumen elevado",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNamp6OFRGd2FtMUU5TjNIQTE5STUyckJQNU45QnVFU3R3ZlAtM0I5VWMwOUFLOFFmamZhQXZ5MW9nOU02N1NZUlprTTZ0UGtEVGlJOG1RLW9oWHVRN2pqcEM5bl8tZmxnMk5iTE04cFJzZG44UHpUWTNaSmhIaERRV0xweE43Ukhnb3dOZjNoVXZvNWxzeFZHV0s4b3ZFUDVINlMxQnBINVQ1VjBYMXdJMHcxYzhRb3BXX0plakRQZlJMVE5abFhfRWZPQTk?oc=5",
@@ -7012,18 +7048,6 @@
     "ZEC"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "fb6d0fbce749",
-   "title": "Previsión de precios de Solana: ¿Puede SOL superar 65 dólares tras su nivel más bajo desde 2023?",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQM0I4dk5TQnY2aFBJS3VDVUQwZUppMzZ1SWlsczN3VmlZWS1IRFBaTzZTSnFOT1hKUmg4XzItc0JuX2pCLU9YXzVVMTFuRW1EOFNWT2R0dndUUk5GSFVRS1h3b1BOcXdiRWxlN043aU10OExRRDJJdFprdEVrSE5xTzFFbjE2b2RKUmpUZEU0Sk1mRnFGZ084TmVESEpEdmh6RVl1WmNCQ0daUUxuaVM5Q2JVWVNuUzkxM2otRmlB?oc=5",
-   "source": "Coin Edition",
-   "published": "2026-12-08T12:00:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -8459,18 +8483,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "dd0a2e49d9f7",
-   "title": "La actualización cuántica Bonsai mantiene los problemas de seguridad de Zcash en el centro de atención y aviva el interés por mitigar amenazas futuras",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQY25kb2QwcTBpdExFVlhQaVJtTUxFeVdmQXZYdDd3Nl9XTUdQbnpOMm9LUFY0a3A5NnVtUnlXdGMyeXhONm9HS2YwTE1sT2J6VlZXNk1xNnZXWWtwdmxxckswTmxpSkNUWExfUjFuTzhBRWpLTEdCaXR6VVRjV01fWk5MR1ByV0k2MzEzb21kR2RsZVdaVXFZNWhhdDU?oc=5",
-   "source": "Traders Union",
-   "published": "2026-12-05T17:14:15Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "6fabb8fcfedf",
    "title": "Algorand Rises 17.77% in Four Hours as 24-Hour Gain Hits 26.52%",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5GZWRGX1RtY2NVaEk3dzJBRU0xRE40TGFkR1RLd2tUeHlFREpXcTRZNWpDWFlMaS1IRG1jQ0VNcWZSVTEycFpScjNKejVycXlNNWV1WTI1ZG96dw?oc=5",
@@ -8481,18 +8493,6 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
-  },
-  {
-   "id": "a715f5978783",
-   "title": "Ethereum Foundation researcher warns of elliptic curve attack risks to Zcash",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBiQTgyUjJmQmlSc09LTGxYY2dqX255Um5uUWhmOFFSY0otN1ByeGkwQ3dOM296QzktYXZKb2w3V3J3TjhJbHNfR1JrZHh0cUJlNEhaTE1BTk9lZHpOc2xVN1BYb2p0ZlRURHc3b3ZxelJuZzk4?oc=5",
-   "source": "Crypto Briefing",
-   "published": "2026-12-05T16:15:32Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "2f6c86a3e538",
