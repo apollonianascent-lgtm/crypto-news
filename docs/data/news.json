@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T19:12:20Z",
+ "updated": "2026-12-12T21:04:10Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -10,8 +10,8 @@
   "ENA": "Ethena"
  },
  "counts": {
-  "ZEC": 154,
-  "BTC": 190,
+  "ZEC": 153,
+  "BTC": 191,
   "MON": 38,
   "ALGO": 150,
   "SOL": 151,
@@ -19,6 +19,90 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "67395d8dd11e",
+   "title": "Stop panicking over OG Bitcoin wallets – Moving BTC doesn’t mean selling",
+   "url": "https://ambcrypto.com/stop-panicking-over-og-bitcoin-wallets-moving-btc-doesnt-mean-selling/",
+   "source": "AMBCrypto",
+   "published": "2026-12-12T21:00:40Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "f5a01f9a3886",
+   "title": "Can Tron and Solana Benefit From Ethereum’s Shrinking Stablecoin Market Share?",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQcnhvaTVOQkJTa1o5OGQ5RU1qdjJRNzA0Q2xmVVl5SjFaTU9RSHdXSTFzYXVXalY0dFFlRDVvbHZtM0ZseXZyWjRyajdRNkE3OS1PQzNUdlotQmx2aG1GSWpxWDBOaDFNeFhPci12ZEFiOVNxQTlkWE05TDVPX1FZX1RKSldTcEpuM3VNdmdSWVRlMlVKbjFFcjRrV2lZNGx5OWJvUmVkVm1FbWZkYUZrcldnWkt6UU9INTIwLVA1ZG1VdEd6N1JaUDl2R3lUOVdr?oc=5",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-12T20:41:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "ee3e95d8aa85",
+   "title": "Solana y BNB Chain concentran el 67% del mercado de acciones tokenizadas",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUHEwZkRmWTN3bzFUVkI4c1JjbHh5UnVaMzRqS2VYOXF0RGd1ODJBaFM4TmZQYzNUVkozMzdTSWtoWFdZNUpBbWdpdzBwRk4zNnBPWHdQbUI1b2ZvLUJ1SXExY2FKQzlpSUoxR1dSV3FVOXA4QS1DRFhGWTZnUmsxcWpURnZZazlONFpGUERFa1JKV1lZNzZtdEk4VWwtcm0zVUF6NlFaODYzakF5QkNYMGJiRQ?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-12T20:37:18Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "af70bc773769",
+   "title": "Bitcoin’s Mining Difficulty Drops 7.18% as Miners Fight for Survival",
+   "url": "https://news.bitcoin.com/mining/bitcoins-mining-difficulty-drops-7-18-as-miners-fight-for-survival/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-12T20:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "c9850eb1554c",
+   "title": "Is Bitcoin Mining Still Profitable? Miner Pay Just Hit an All-Time Low",
+   "url": "https://beincrypto.com/bitcoin-miners-record-low-hashprice/",
+   "source": "BeInCrypto",
+   "published": "2026-12-12T20:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "8be6b7c6f469",
+   "title": "¿Sigue siendo rentable la minería de Bitcoin? El pago a los mineros acaba de alcanzar un mínimo histórico",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYURpTmxEanM0ZXA4TnRYMG5XeDlkNzZmUTlIaUxNQ0FIQ1h1WVlhMHJXMVNhb0l2c3N5UWRLcHRaN0VOZDNURjJFLWNwb0huR1RTb0hTYXAxVWxXQUliVXNmWFBRQjduUWNpUWpYV1dJbElaSjlMTnlNLUpLMmstUC1rbkwzMVJmaTVGZkFMekExU3RkQmo2YUFTVQ?oc=5",
+   "source": "Yahoo",
+   "published": "2026-12-12T20:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "293d5aa47f88",
+   "title": "Muneeb Ali Warns Scientists Won’t Share Crypto Flaws With BTC",
+   "url": "https://news.bitcoin.com/crypto-news/muneeb-ali-warns-scientists-wont-share-crypto-flaws-with-btc/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-12T19:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "9a5c8539ef64",
    "title": "Bitcoin ETFs snap six-week outflow streak with $571 million weekly inflow, despite Friday losses",
@@ -380,6 +464,30 @@
    "sentiment": "neutral"
   },
   {
+   "id": "c9dcc16ce202",
+   "title": "Is the Bitcoin Crash a Buying Opportunity?",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE11RXg3QVZXWVNLX2JkOUJHQ0FvNS1LVUtmaFphTmI0MHJMeXN6WjhSV0RCdnVKQ2lsbVBHdnhnSlFyWlBHeHpVbFNRSklRLUJpQkRyNlR2Q1VBWTBoemV6SzBib3pGZHdyTVd3MFppOUg0Zw?oc=5",
+   "source": "Nasdaq",
+   "published": "2026-12-12T13:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "2fa171c6f321",
+   "title": "Is the Bitcoin Crash a Buying Opportunity?",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMzRBdjJuTnI0cUJzcFh1QWxPdFdtcG5fcEE5Q3A0ZzU5c1BBTTc2WHhjSUlQblBSWmxTYVVUeFlEMWoyM0tXVHloRVNmeGFKbHY0Z2M2TDUwQl9Kalc1YThqRXN3MFE2RkRsRXQyTV9FNWkxQVZ0OUpCSnRHR3ZJS0c2WHhJRE1ReS1uMw?oc=5",
+   "source": "The Motley Fool",
+   "published": "2026-12-12T12:40:01Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
    "id": "4461c9d78a07",
    "title": "Zcash starts public trials of quantum-resistant Bonsai addresses",
    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTWkzWTlPMnBrZlE0R3dsMWZYMVdlUEh5WllDNWcta0R0V1hnV212VXA5U2t2WTdXYkplRFRQdHQ3d2pIQjNab3VrSUxqTWRLd1c5a2p3bnc5U3RLUllFRG5PZ0E4UVNZanhRZmVVN2g2TWRBMkVLN2pkX210ZEpKMA?oc=5",
@@ -397,18 +505,6 @@
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNLVdmRnQ4ZGVaZXpyWG5WNE14SGcwUVpxT2Z1Y095bEZtZTRqbUxBOWZ5blNYRVRoQVVWNFowX1pwc1RicW8wVHhUd182dVo5SzhxejR1bkVCMUpHRDRoQTVFOUJ3NUJmT3pqbTJNcDZUenpJOFdfa1dRSklUclBqOG14aWlRWmxoUWdhNGU5WWMzQQ?oc=5",
    "source": "Briefs Finance",
    "published": "2026-12-12T12:30:00Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "134783a64576",
-   "title": "Arthur Hayes Buys More HYPE, UNI, and ENA, Betting the Fed Is Printing Again",
-   "url": "https://cryptopotato.com/arthur-hayes-buys-more-hype-uni-and-ena-betting-the-fed-is-printing-again/",
-   "source": "CryptoPotato",
-   "published": "2026-12-12T12:20:49Z",
    "coins": [
     "ENA"
    ],
@@ -3657,30 +3753,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "28d04c2076ae",
-   "title": "JPMorgan Leaves Bitcoin Out of Its 2027 Outlook, Weeks After Tipping It to Beat Gold",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOaVJhbFBqZ2FkOWNMdlEzQU1sSlZvQ0ZhMDBYY1I5NHRLY01mWGxxcmpLZ19RSXJ6XzlNUDdJejJkSzNnalc1ZHBuNGtiaC15NzZ0SFF2NnZBc0x5NmJXdUd0ejRuMWNKM1k2alRSU29HUDZZdW9fdHlERm9ZUlM1RlpubVRiTVQ0ZkZPanZORm05aGRRWENveDlGNWlhUlUtUDJR?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-10T20:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "3a04aafe1e13",
-   "title": "Coinbase Aims to Make All Its Stored Bitcoin Quantum-Resistant by January",
-   "url": "https://decrypt.co/384980/coinbase-stored-bitcoin-quantum-resistant-january",
-   "source": "Decrypt",
-   "published": "2026-12-10T19:46:03Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "ef03d648178c",
    "title": "Previsión del precio de Algorand: probable consolidación con sesgo alcista hacia la resistencia de $0,1103",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWWY2ZktDMG5FMU02cmxEUXQwbHpjbFNKaVo2dkNxaTVUVGJoMExPUGg0SjVia2wyYXRkYjlMV0lwb2tRSEVWVjlWTlRhRTgzSVhmcjFFdVRmUWdGakxxakwtV2VNcWF5RnZrT0JsUUxuVTFPRGhiR2h1WUw3VDQyem8tNnE3NHJWQW9zVExiZVNIVXQwMnJGS1h5bWYxbHZoejI1dmJKZ0RWdw?oc=5",
@@ -3730,30 +3802,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "8faf7744393e",
-   "title": "Strategy Stock Trades at a 32% Discount to Its Bitcoin Holdings",
-   "url": "https://www.newsbtc.com/bitcoin-news/strategy-stock-bitcoin-holdings-discount/",
-   "source": "NewsBTC",
-   "published": "2026-12-10T19:11:47Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "c8a3d3fa2792",
-   "title": "AmericanFortress pitches free quantum shield for Bitcoin, with blind spots",
-   "url": "https://cointelegraph.com/interview/americanfortress-pitches-free-quantum-shield-bitcoin-blind-spots?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "published": "2026-12-10T19:01:26Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "6dc238267e9b",
    "title": "Ethena Pay se expande a EE. UU.: ¿Puede una app de stablecoins competir con los bancos?",
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSXFLUHdhYlNPWmtNT0VRVkJBdS1iOUhzcGFVOUJFMlJVdTJhRWZVY3B1ZXU5RTlscWY3VUx1V2ZMaGtlN0V2Q0RoQXR0SEQ1Rk90OWZ1R2NBcWVmOEhLRWlFVXp0aThNZXlpR0ZUNTJDRHNLR2VQMHFPdnQwdWJHNTZPeXBCa0tZV3ZscUJiUFVzeWNE?oc=5",
@@ -3763,30 +3811,6 @@
     "ENA"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "20f9141ad081",
-   "title": "Bitcoin long liquidations near $10 billion in Q4, second-highest on record",
-   "url": "https://www.theblock.co/news/markets/2026-12-10-bitcoin-long-liquidations-near-10-billion-q4-second-highest-on-record-454274",
-   "source": "The Block",
-   "published": "2026-12-10T18:57:02Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "a1cee2bb72cc",
-   "title": "The Bitcoin Senator's Final Crypto Bill Takes On the Quantum Fork Threat",
-   "url": "https://decrypt.co/384971/bitcoin-senator-final-crypto-bill-quantum-fork-threat",
-   "source": "Decrypt",
-   "published": "2026-12-10T18:36:04Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -5435,6 +5459,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "cda02e0e8890",
+   "title": "Precio del Algorand a BRL (ALGO/BRL) hoy | Tasa 1 ALGO a BRL",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1waWI2OE9mQ3VjVGFvX2Fkbno3OThLSzVUbElLTkFFbDEzcGtvTDQybnZpX0ozOVR0UVIwMDBMeENKbEptX3pOdk9DR3RmWnVjcFJFbmpKZ2ljcHpf?oc=5",
+   "source": "Binance",
+   "published": "2026-12-09T10:46:57Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "2694ba2dcb2b",
    "title": "Solana Forma un Grupo de Defensa Cuántica de 60 Miembros con Coinbase, Mastercard y Stripe",
    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbk5lNHd1cHRYWjQ4LTVGVlljS3NNaDRwR0pDd3daTTlidldTcjRDeFBIWVg4Vk9ZTXJGV2ZTWEhNdnRCcm5QbHdpbHpYSm42aGREZGMzS3NBVENZY0ZSWE5iM2JNbUF5WDFxWF9XejJNSUtRVWl4VXVFS21zU0F4X0h6el95RGpEOFdneHJmVEpkZG94OGl1ZGlPU3JsTDl0bldSLWNrcVZqenB1OEp4cWN2YmI1SkpNMUd0bmp4bXh4TmlMREhySjBSbUNYVzVLc29reVVTNA?oc=5",
@@ -6646,18 +6682,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "52ab5fd4aab6",
-   "title": "Watt ve posible que Solana adelante su plan de seguridad cuántica",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUE0wXzNOVHh4V19EMTZ3RkpNelhwRE9wTGNFX2lrVlBaaG4xaUtaY2xSc1RzZzNoOGdZbS1YM0hGT1BSZ3hTVkRQeXZxVTl2QU1QQTZpR2FiZzR2bUtvZldzTUswOGQ2UHU5eTlWeVNnNTBQbEVlRFQtQ3lyempuQ2pxOS0xZmJLY2lENC03SzM5bUFyeXJCaDBSQlFmalJnTVY4bEV5Zkw3VlE?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-08T22:36:33Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "0bf12c292a6b",
    "title": "Tether to Invest in Ethena as Stablecoin Giants Deepen DeFi Ties",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMzJ1STJfYVc4V2dkU0Y2djh5R0hFNklndEhfMHU3WlljOWhFdko3NWdjdlMwWmYxTFpCM1owRlZlNmZvN0thNWZWTU50XzVkYjAyNi0yY1V3Sllla3c5aGpMS0dsYVc4YWdUSE43SW5lcmIyNzBPUm1NOVJXRVFpTzlqNnlSWFVBSk10OVFNR29udUYyUFRYbndXRQ?oc=5",
@@ -6691,18 +6715,6 @@
     "ZEC"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "07097a5c292e",
-   "title": "6nRjkx...VHTC8n (Solana)",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTHJxTzRqVXdLTTZlVHl1dVRiUmJ5MFNFYUhBa0VjZGlvWnVVcGVHMUZ1RHRRTWs1OGpzZkFCS0dESkVFWnJ4UlBBcUdIWk5DVUZjNDBhMjFyRGFqaGFxeEtGM0RLb1FtcEJDeDBrOGk1TmtBOUxzZGtETUR4bGxqX3ZKWWw?oc=5",
-   "source": "Arkham",
-   "published": "2026-12-08T21:34:25Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -7240,6 +7252,18 @@
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORWZwX01SRzNqaU1kS1dGTkpGYkVBdXFkQmJDa1BRd1BNYWZEeUREVll0SW5OcXhKMGJrc3FxRVVqVFVtRnFNcGc3T0paUHdFQ0psSzU3czBnY0J2V1k0ZURVOVliNUtNUzJMb244dllhM2FDZjFDcTlUV3Z2WUhXWWpmaGduMGViT25GeFhEQndJQ0Fr?oc=5",
    "source": "FXDailyReport.Com",
    "published": "2026-12-08T16:05:17Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "d6cfd520291e",
+   "title": "Tether plans to bring stablecoins and tokenized gold deeper into DeFi with Ethena investment",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNeFJQaFlFSVZ4c2pENXVscVh3WHNxX1BseE1HdkdqNHRqM1kwbk4tY3FVMHJzaVJxU1Aydk1qVXRRMDEtdExBaUJ3QXBVSUhUY2NNeEhwZWZPdExhVlJHTzV1cDVMTHp6TkxSbjlQLWFuNm15RXNueEFIb3BMMTZpY0ZEVEMwY05lTDd5N2VpcUZSUlBHclJkdUVja1VUQ1h5NGJndFVTeGdONVhtNUFYbFZmMnhETmU0TFVfZUZjOGdINzlqbS1wN3pSckZkd21VYURz?oc=5",
+   "source": "CoinDesk",
+   "published": "2026-12-08T15:58:54Z",
    "coins": [
     "ENA"
    ],
@@ -8940,19 +8964,6 @@
    "source": "www.tokenpost.com",
    "published": "2026-12-04T12:37:47Z",
    "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "60197522f793",
-   "title": "ZEC, STRK and ALGO rally on quantum-resistant crypto demand",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRXZRcG1FSVZNa0ZISDlCRzFiTlE3alE1V0R0U19YR3FtYXJMcmpsUmhYNkVGVHhWendXSG9KWl9pbWNld3Y0T3h2Y2VoMEFOZ3lFU283OENZVXgyWFBPa0FFMmFSWXp0dGxCTEwwd1cwWVdSeS1JMjZzLTFtdU5pcjMwaTJFeXY3QWkyVWhTaWNLTW45bDhnakVqbEx2YXhUN3czXzZiNHlGcWY0Wk5KMGE0TXhPS0QtbEE?oc=5",
-   "source": "FXStreet",
-   "published": "2026-12-04T11:41:00Z",
-   "coins": [
-    "ZEC",
     "ALGO"
    ],
    "lang": "en",
