@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T21:04:10Z",
+ "updated": "2026-12-12T22:17:14Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 191,
+  "BTC": 192,
   "MON": 38,
   "ALGO": 150,
   "SOL": 151,
@@ -19,6 +19,42 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "75b592e34a9e",
+   "title": "Algorand Promotes Pera Wallet for EVM Users as Crypto",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB2c2VHVHozejUtTHYtOGpWVjVTNXhPSHBtbkdiZW03Q3N2Yl84SHZWTWw5QS1adk55eThpeEdpamF3SzM2LWYwdFVENWoyNDFVb3Z0ZXpjdWZKQXk0?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-12T21:39:46Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "33d552150978",
+   "title": "Bitcoin cryptographer says moving to new signature cryptography ‘has to be Bitcoin’s top priority’",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046",
+   "source": "The Block",
+   "published": "2026-12-12T21:12:07Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "256bef88a061",
+   "title": "A Ledger user says they lost 150 Bitcoin Ordinals from a single wallet",
+   "url": "https://cryptoslate.com/a-ledger-user-says-they-lost-150-bitcoin-ordinals-from-a-single-wallet/",
+   "source": "CryptoSlate",
+   "published": "2026-12-12T21:10:11Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "67395d8dd11e",
    "title": "Stop panicking over OG Bitcoin wallets – Moving BTC doesn’t mean selling",
@@ -113,6 +149,30 @@
     "BTC"
    ],
    "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "803b0388ee59",
+   "title": "2026 WSOP Solana Showdown Bahamas Invitational",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNb0FTdmZCbW1pS2lueUxibDdFUlpudU9QNjZ1N2RyRTJNYWg0Yjg4cVJIZ0x0Q3VHVVRGQW9KR0RwZ3RrZGd3ZlU5S2RBaTdsN2NXNTZ5MTRycTdHMFNMdG5rc2ZBWTVWZy0zZllnS1V0UEU4UVpUR19hZXJfVXNjQW1VOGdfMTg5OUJKT1ZHZVgyRjgzeTBvN3JxcFRzdHFhX0pHZ3NQYV9wWEVhVDBqZTIwa3B5Sm5nT0RvcHd0SkdZemVNYjR5djF3?oc=5",
+   "source": "PokerNews",
+   "published": "2026-12-12T18:58:28Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "64959ef8ce19",
+   "title": "Los depósitos de Babylon, pionera en el staking de bitcoin, se desploman un 92 % en 17 días con la salida de Kraken",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPT19DQk1XQmdIemtrMXpXRHlnZ21hTEFpMXFiOHlIcU55V2h6SWNMczNWODNEcWw5Y1pjQ3o2UC1Bb2RiS0RpbzdGcVYtQmNIYlEtR1BxUUJ5clI2VS1WTVExdDBLbGVVU3VTN0pUQkZMRGV3S1ozYlk1dWZmZV9BRlBIV3VmY2k5R2lOeGdobVNfZnhMb2xFb0pGb2lqcTJiUldDWUw5ODlORmVuV0FuQ2k3eWtnZHpabzRyN1c4ZGJsdWZmelhCQlNn?oc=5",
+   "source": "CoinDesk",
+   "published": "2026-12-12T18:55:27Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
    "sentiment": "bearish"
   },
   {
@@ -500,11 +560,35 @@
    "sentiment": "neutral"
   },
   {
+   "id": "763021292fc1",
+   "title": "Zcash inicia pruebas públicas de direcciones Bonsai resistentes a la computación cuántica",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPbHBGNEx4dHBmSU9NNklZSUxSNTgtRUZQbGV6T2ZDRWhXR0tZTEt5NUlNN3VvR00zUEpXTFNTRzVkN25Cd01vZ1BUMHVJMXF0U25pdS1VSE85cmVUT1V1anJyeEZlaDFleVhrVlFlOFkzVHlzbUZ0cTNNZ1JOcUVMMG1uS0Y?oc=5",
+   "source": "Cryptopolitan",
+   "published": "2026-12-12T12:39:22Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "3b4f3329c034",
    "title": "Tether to Acquire a Stake in Ethena Labs as It Expands Its DeFi Footprint",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNLVdmRnQ4ZGVaZXpyWG5WNE14SGcwUVpxT2Z1Y095bEZtZTRqbUxBOWZ5blNYRVRoQVVWNFowX1pwc1RicW8wVHhUd182dVo5SzhxejR1bkVCMUpHRDRoQTVFOUJ3NUJmT3pqbTJNcDZUenpJOFdfa1dRSklUclBqOG14aWlRWmxoUWdhNGU5WWMzQQ?oc=5",
    "source": "Briefs Finance",
    "published": "2026-12-12T12:30:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "134783a64576",
+   "title": "Arthur Hayes Buys More HYPE, UNI, and ENA, Betting the Fed Is Printing Again",
+   "url": "https://cryptopotato.com/arthur-hayes-buys-more-hype-uni-and-ena-betting-the-fed-is-printing-again/",
+   "source": "CryptoPotato",
+   "published": "2026-12-12T12:20:49Z",
    "coins": [
     "ENA"
    ],
@@ -3717,42 +3801,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "e4ca4d72632f",
-   "title": "JPMorgan Leaves Bitcoin Out of Its 2027 Outlook, Weeks After Tipping It to Beat Gold",
-   "url": "https://beincrypto.com/jpmorgan-2027-outlook-gold-bitcoin/",
-   "source": "BeInCrypto",
-   "published": "2026-12-10T20:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "fd42cb81e2c2",
-   "title": "JPMorgan deja fuera a Bitcoin de su pronóstico para 2027, pocas semanas después de sugerir que superaría al oro",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVHFTNW8wV1FGU2UwLTYxWmd4Vzh1YVgzaFNOcXdSZW1uRFh4b3k2SXVZbXZsaW5FYUJFMmtrMUI1bjRWeHRjV2FXX0Jib2ZVOHhGVXQwaVUyQXdQcU9EZ3NoTWp2LUE4SkxXSC01LXJwWU5aR2lDajQ2eHBJNUlhc1k1cmlEUFdhRHNJclI0UXJRVnVKdDN6di1tMA?oc=5",
-   "source": "Yahoo",
-   "published": "2026-12-10T20:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "8337a853add1",
-   "title": "JPMorgan deja fuera a Bitcoin de su pronóstico para 2027, pocas semanas después de sugerir que superaría al oro",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9PRjNLWjdUU1FsdklpR1BpNllEdnVmaFE1VW9ySUFxLWxLQS1URTRaeWtWbDVSLW1GSmN1aVZzTjdlcjZlVjBaNGtZQUhBTVN3R09UcXhER0hzQWl1T2FSRTdEamNRcXU5ZjA4N19xNE9Ud1U?oc=5",
-   "source": "BeInCrypto",
-   "published": "2026-12-10T20:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "ef03d648178c",
    "title": "Previsión del precio de Algorand: probable consolidación con sesgo alcista hacia la resistencia de $0,1103",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWWY2ZktDMG5FMU02cmxEUXQwbHpjbFNKaVo2dkNxaTVUVGJoMExPUGg0SjVia2wyYXRkYjlMV0lwb2tRSEVWVjlWTlRhRTgzSVhmcjFFdVRmUWdGakxxakwtV2VNcWF5RnZrT0JsUUxuVTFPRGhiR2h1WUw3VDQyem8tNnE3NHJWQW9zVExiZVNIVXQwMnJGS1h5bWYxbHZoejI1dmJKZ0RWdw?oc=5",
@@ -6658,18 +6706,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "66c8e1655563",
-   "title": "Ethereum vs Solana: Which Has Historically Performed Better in December?",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTzRCNmRBVkoxYU9xcDFKcGVtelBaM2hwXzMwc2hGUmp0M0hrVFc5RVk3VUdzdUJhYzlTUmhSRzJ1bTFJYXhvYU9hUHl3RndKU0tjU3p5N05BdVJ1Nm9rMVFsRVh5b1V6LW52YTdFUV9BWWtONmRPY2RfbUVXRUI4TFRUNTVfbVZJdzk2bS1URzl2RjZsSGc2U3lna1ctVnVwNUpQNVFUNEcxYWsyQnBDai01MjRWSklkLUEyYnN1VGRreU1UaGNTRQ?oc=5",
-   "source": "24/7 Wall St.",
-   "published": "2026-12-08T22:47:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "92c257404545",
    "title": "Tether invertirá en Ethena mientras los gigantes de las stablecoins estrechan sus lazos con las finanzas descentralizadas (DeFi)",
    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQNURLeG9YMFN1T3ZwSlFaZ3dVVy1kVWo5ZEJKR21sLTRVaWJHZHk1cGtLazRCOVJ6b2tHdUVjc3R6ejNhWnh4WW43YjBYYUx0NW50R3NsNGJTMjdydjRzaXpoTnRZZXNRek9idTM3LUpDTGVNMUIzNnhxbWthbnBxOVNjaFp3WUdkNlc4cGJQbnRRTGpLUTdyN1UtZ1BMM3c1bjFnOWJRWGNUM2pRTnJsUUlRU3hJZ21VWXdORlc2TjJHZDRGLTNMWllRNlhOY1R4Z00tYzNwTVFhMmpwYW5xY3ItZ0ZNbi1MWjRLaW5jRTBoUQ?oc=5",
@@ -7259,13 +7295,13 @@
    "sentiment": "neutral"
   },
   {
-   "id": "d6cfd520291e",
-   "title": "Tether plans to bring stablecoins and tokenized gold deeper into DeFi with Ethena investment",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNeFJQaFlFSVZ4c2pENXVscVh3WHNxX1BseE1HdkdqNHRqM1kwbk4tY3FVMHJzaVJxU1Aydk1qVXRRMDEtdExBaUJ3QXBVSUhUY2NNeEhwZWZPdExhVlJHTzV1cDVMTHp6TkxSbjlQLWFuNm15RXNueEFIb3BMMTZpY0ZEVEMwY05lTDd5N2VpcUZSUlBHclJkdUVja1VUQ1h5NGJndFVTeGdONVhtNUFYbFZmMnhETmU0TFVfZUZjOGdINzlqbS1wN3pSckZkd21VYURz?oc=5",
-   "source": "CoinDesk",
-   "published": "2026-12-08T15:58:54Z",
+   "id": "b17061769953",
+   "title": "Algorand Price Prediction: Can Quantum Security Hype Drive ALGO to $0.152?",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeXAxQ0hNSHdDbER3Z29zakJCM3pSaEhoTFowMG4zVDFHN0wtczhrOExKX05IOHdPY1RMZTdBc3luT1VILXNaNUNzT25XZkRuRzNxRU9FcjZrTGQtbnplM3lXSko3dVg3akp0N2hCU1JJLVpIZk03WnhCN1hVSUFqQ2FfM2pnOF9ZTE1NdWRnUkxrWTRMQmM3TWdUbmY?oc=5",
+   "source": "Coin Edition",
+   "published": "2026-12-08T16:00:00Z",
    "coins": [
-    "ENA"
+    "ALGO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -7949,18 +7985,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "2ca3720a209e",
-   "title": "Zcash Quantum-Resistant Transparent Addresses Expected on Public Testnet Within 48 Hours",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQdWJCNjd4NDBxUzZZalZqYjRTRkVqbFpUVmgwcm9uekZfc3R5RkxiOUJwZWdUSng3MmlLcnhMWEdDU2R0SDVEdERqZHlpRV95NWFONjItbkVLMWxNOGxoLUZaRGlkNTE5SE9zaVhTaXBNYW9aTkl3NmpWQWFYX0NlVnJZYWZpVC1DMVFmQUNwdXBfMlpjd3NZRFZZVDhYWUpLd2JZSk9ZUDkzRjg4c1RqOEtYUVBPbXdwcnVFSXg1RU1Oa3F6UXJtYW9ZR0ZRZWVGYVZqejRiT0RxSVIwNU9JdlR3NHY?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-07T16:27:06Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "e76e483a7d66",
    "title": "Algorand cae alrededor de un 12,5 % mientras los vendedores perforan una media móvil clave",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWnA4RE1GTFpISUloUmk2d2g3UnFJOGYxY2QzekZXaDdPSFVaaVhzaEwwemJtQWFOLXhwUTZGVG82OTdua0R3TVUtVFAxVVJYcnlobGx0d09kbkdkZEhhOXJfT2FnaDBGbTI5Z05WWU1jSjM4WGg1aWNRT1hPM3JJTUhpelB6MGdvOVZEaGxzZzd6cTMzQ2J1bGZrMjhQOG4xeTRj?oc=5",
@@ -8360,6 +8384,19 @@
     "ALGO"
    ],
    "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "87e09b50363a",
+   "title": "ALGO Moves +11.83% Against Bitcoin's Daily Direction in CMC Data",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rMnR2cnlSdnY0TDlUWUtpSW9kUzhraUR4VW41ZWRjc2FvUU5mOHZEa2lUTDhQMHhCNzl5R2Q5Q3BHZlEzLTlqSGM2Z3N3clBfX29ySHNwajZLUVhhTVZ0OVFjNDVwUTIxcnRhS0k3azY?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-06T08:03:00Z",
+   "coins": [
+    "BTC",
+    "ALGO"
+   ],
+   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -8932,42 +8969,6 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
-  },
-  {
-   "id": "5f799fab408c",
-   "title": "Algorand Falls 4.47% In One Hour, Trading At $0.1025",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1VUzByVjVkTGhHc3lPOHVEQWlyREhxVG1oZEdMbTdzVmNiMjU5ZWV5NUZkd045ZHd2SUlSVFNYVDM1VGZKWjhfalN5ajU5UzRxdnRtTWtSbVhtUQ?oc=5",
-   "source": "www.tokenpost.com",
-   "published": "2026-12-04T13:37:47Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "3149f92bf7ef",
-   "title": "Algorand Jumps 30% as Quantum-Proof Roadmap Draws Buyers While Cardano and Ethereum Slide",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5fV2FwaVBEcHBmZ3BtVUkxQTZfLXJyd2ZwN0ZsMHJtSVp5eDZrbWd3eGhmM0FwYl9jQXZaS3N6ZTBmTGgtSXlRVlhYZVZNR0hCcVNzVFJ3VEMyQmJPWUtMR2RwOFFncTVIbGMyV19sRWdzS0ZPemc?oc=5",
-   "source": "BigGo Finance",
-   "published": "2026-12-04T13:25:00Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "aa4a7b7c24f6",
-   "title": "Algorand Rises 9.0% In Four Hours, Reaches $0.1073",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9UbFByZWZZXzM4VV90aFJKalpPSjFMOGpiT1FvS2FFX1hzdHl4a1V4MWJtN3hPY05pcDJTY0dTRVlMaW82THZNd0RteWlyNE9FVTlQUzhIR1UyQQ?oc=5",
-   "source": "www.tokenpost.com",
-   "published": "2026-12-04T12:37:47Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
   },
   {
    "id": "dd5a934dddc3",
