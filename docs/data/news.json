@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T11:06:32Z",
+ "updated": "2026-12-12T12:13:56Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 152,
-  "BTC": 190,
+  "BTC": 191,
   "MON": 38,
   "ALGO": 150,
   "SOL": 151,
@@ -19,6 +19,90 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "1c880485eeea",
+   "title": "Trump Media Sends Another 150 BTC to Binance as Its Wallet Shrinks by 39%",
+   "url": "https://news.bitcoin.com/crypto-news/trump-media-150-btc-binance-deposit-wallet-down-39-percent/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-12T12:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "02c6326edd24",
+   "title": "Investors Poured $769 Million Into Fidelity's Bitcoin ETF. Then the Fed Hiked",
+   "url": "https://beincrypto.com/fidelity-bitcoin-etf-outflows-fed-hike/",
+   "source": "BeInCrypto",
+   "published": "2026-12-12T11:50:51Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "82ac0ea0a858",
+   "title": "Popular Altcoin Crashes 34% While BTC Price Reclaims $47K: Weekend Watch",
+   "url": "https://cryptopotato.com/popular-altcoin-crashes-34-while-btc-price-reclaims-47k-weekend-watch/",
+   "source": "CryptoPotato",
+   "published": "2026-12-12T11:40:46Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "a54bdce6c3a3",
+   "title": "The Fed is raising rates as America loses jobs, trapping Bitcoin in a different kind of bear market",
+   "url": "https://cryptoslate.com/fed-raises-rates-us-job-losses-bitcoin-bear-market/",
+   "source": "CryptoSlate",
+   "published": "2026-12-12T11:30:40Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "38a5ac8b3db7",
+   "title": "ZEC sube 0,98% el 12 de diciembre de 2026 mientras el volumen pierde fuerza",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNOXBWZmJ5QmM0Vmc3QUxvdkUwN0V6WVRDcHJQd25PNVJDNmRBMHp3SVRSaVlkanEyR0VDY0JtNEdjbll6SmJid0xqUWF4X2hsdUtxcnVBc2JOU0V0UG1UWGlZQmU0YlVtT2tCVXBjTUF4Ukp2UnZxQ24tWEZ6YzRJbHVSNTVNR3FIUWFVLUhWSVc1TUlSRm14aFVxN2lidThKemU1MU11M1lDa05lV2ZjV1BJOA?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-12T11:17:04Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "63092ceae811",
+   "title": "Solana (SOL) el 12 de diciembre de 2026: presión técnica y cautela en el mercado",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQVZkYzBUS3puRnZMeTY5Si1yZnpnNHdOMHR1VEZkaTZhZ1k0MGd4UWR1REpQazFxZFVpMVRCUWRtOTBPeEpuSGRoM3VPZVJJWGJUS1JGZUtjdC1MTEQxRXliUUxVTHhPWXZjbnh5d3lYUFpmY1hUX0FzZS1uOWN3NTJQYk1pbUxxajBLYXY4RGJSYU01UDBRc1BxemlRdWZXbElmYW9mUmhPSVkwd1lfVlEwQVc2ZXYt?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-12T11:17:01Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "27cd20558006",
+   "title": "Satoshi Nakamoto's Final Public Bitcoin Post Turns 16",
+   "url": "https://u.today/satoshi-nakamotos-final-public-bitcoin-post-turns-16",
+   "source": "U.Today",
+   "published": "2026-12-12T10:55:14Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "6e25c7bf9b35",
    "title": "'Bitcoin Changes You,' Anthony Scaramucci Says Amid Market Rebound",
@@ -30,6 +114,19 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "8c4a6a660a4f",
+   "title": "Delphi Digital pronosticó el crecimiento de Zcash y señaló los principales riesgos para Bitcoin en 2027",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOMzlBejVtWUtDUldvSHp5REpqU09FYjdwTHZQTTB4cUJSSlpPdDF0V3hOR2lPT2xaQ3ZCOWVsX0N1aG45OUY5clpSNGJZSUh5Vk5YWXplLWtFTWxzM3E5NmpNM250OHFxRk93RnVFc2VBU0N1aEljOWlLcDY4MEpYM3J6YnFkM0dGbllzbHltVjhQZUlvUEg5TnBmRDU4YXo5NWVwTU9hU3JZR09RVGd6T1BXN2tKQ04wZEE2ZXgxYkZpZjNOUTR2NQ?oc=5",
+   "source": "Incrypted",
+   "published": "2026-12-12T10:46:40Z",
+   "coins": [
+    "ZEC",
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
   },
   {
    "id": "59f3b6e704ce",
@@ -536,6 +633,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "0f0d543fc717",
+   "title": "Solana Price Forecast — SOL-USD ($57.40) $65 Upside Target on ETF Inflows and 63% Rent Cut",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSlc5S3lUZjVHVVkxLXhOclRhdkZfYVRoTFdNTnNLNTZJckduUzZBT01pc0Q0ZnVoaktKWnNOZUJ4am5MWFZvNlJrcUxyaWU2SC1tR1ptX1JQaVdrWFV4bV9FUlBDc1ZFeDZqVWdDNmtaU09MTDdHZjV6MUNSRW1LTGRTMmRFODRBVWxaa0JiWXRGLUFLUGg3Qk5zQW5PNWd5d2l2VlVMWXhobHdCWmcyRjJfUVFrSnhDUEt5cEp6MkI?oc=5",
+   "source": "TradingNEWS",
+   "published": "2026-12-11T21:26:05Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
   },
   {
    "id": "574cdf18127c",
@@ -3467,42 +3576,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "ce45116e3596",
-   "title": "Coinbase Gives Itself 40 Days to Quantum-Proof Every Bitcoin It Holds Amid New Warning",
-   "url": "https://beincrypto.com/coinbase-40-days-quantum-proof-bitcoin/",
-   "source": "BeInCrypto",
-   "published": "2026-12-10T15:41:28Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "0997b687d47a",
-   "title": "Coinbase se da 40 días para proteger frente a la computación cuántica todos los Bitcoin que posee tras nueva advertencia",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbFcxeVF3ZldXVlVHcmVRYWM4ZmlmemJiaDRlNVU3MkNmTW5nX0J2VFJLZUJYUFBZNWlBRHh1ZUh4b1JRcmxKakxCMTgxZ1A5djRNOTdzNHBNQ0RQNVUzaVplZ0dVUGl2RVAtblpEUWtYdEpGdnlLQVVaZTZHeHN4VURmYlJSdnpKdzlQQ0VROFRGV0Yx?oc=5",
-   "source": "Yahoo",
-   "published": "2026-12-10T15:41:28Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "e7c6a69427ea",
-   "title": "3x Leveraged Bitcoin and Ethereum ETFs to Hit US Market",
-   "url": "https://u.today/3x-leveraged-bitcoin-and-ethereum-etfs-to-hit-us-market",
-   "source": "U.Today",
-   "published": "2026-12-10T15:35:53Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "4b19c1c3f1a5",
    "title": "Algorand (ALGO) Validators Rise to 1,571, Highest in 30 Days",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9Ea1pXX2Jyd2l3WTR6eVl3UlFWME9QRU1QRlVPc09sWWRiR2NMQldDZFR5MXFvZll2aHpZRVZQODJUZTYxUi03ak5iM2FCTVVST29KcUMxVUZKQQ?oc=5",
@@ -3510,30 +3583,6 @@
    "published": "2026-12-10T15:31:08Z",
    "coins": [
     "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "8b2885edfc13",
-   "title": "Binance Flags 7.12M Bitcoin With Exposed Keys as Quantum Fears Mount",
-   "url": "https://news.bitcoin.com/security/binance-flags-7-12m-bitcoin-exposed-keys-quantum-fears-mount/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-10T15:30:06Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "6808343bd913",
-   "title": "Japan’s Remixpoint Approves Another ¥500 Million Bitcoin Buying Spree",
-   "url": "https://u.today/japans-remixpoint-approves-another-y500-million-bitcoin-buying-spree",
-   "source": "U.Today",
-   "published": "2026-12-10T15:27:02Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "bullish"
@@ -6777,18 +6826,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "cac77112da54",
-   "title": "Anza CEO says Solana’s quantum upgrades won’t significantly disrupt mainnet",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1qUHlGeHNrMzd2VG5ENTBVeFYtS0Fndms0UnB1aUFMM292Qjk2Szg5ZmhibEk5UjFFUU13Z2xQU0RpTnZxWWlFa18zU2FvNWhUQlpUYVlvX3JBMjhPQ0o3R2RqakdEUUNES0R3Nl91YXFQeGJNTV9jcA?oc=5",
-   "source": "Crypto Briefing",
-   "published": "2026-12-08T18:04:43Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "f95ddd139db8",
    "title": "Tether Plans Strategic Investment in Ethena Labs to Boost DeFi Liquidity",
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZnU0UFd3Tmg4ZTlIN0pnN3puU0pPXzNmTVNGajdzelJtbkRqR2ZzSWxfQmpzSnJuLWpvVlpPenRKQTdrNUtCTnNBVFdfTnhtNGs4aW9TRjdCeXRISXZhNE40N1NVZUpCeU9SYWtjdGtmOWlJWDhrMEZaNnpKelZORGJDdFBaaE1JSEQ1OUlrV0F1cmVucVUxWk5R?oc=5",
@@ -6810,18 +6847,6 @@
     "ENA"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "5fade96922a5",
-   "title": "Kyle Samani says Solana fee demand will drive SOL value",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9rVVMtSS1USExWUUpYOVZJWm5EbHFsODEyYXNQVWJUSzdlZFhuWjJUaW5WZzJtYkVLdmFxS3RaeTRBMXBGci10clhUVlY4clFlY0RvNVhJYXdabElnRVBBT3BaZEJnb3VXdW84eFhLamNEdw?oc=5",
-   "source": "Crypto Briefing",
-   "published": "2026-12-08T17:34:15Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -7977,18 +8002,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "e45d549b3e22",
-   "title": "Zcash cae aún más mientras la presión vendedora persistente mantiene el riesgo bajista en primer plano",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSnZCRmoyaHBoZUNIODNpaHAxN0dNTWxpWDdlTkplTmxCYVpkZDJFeW81VXpqQkJQWHA2UDVseWRIVlFtQXBZZnlxajlQUGZ6dDR5Tzdwc004d2lNWkRiQW5oYTc2N2hwTFhORjZYWlNqRWZHSmd0cXRnbGxCRU1HR0pnSF9YZVhQVkU0V0tOX1NpSzhDQk1kcml2S1BycjB5cF85S3N3?oc=5",
-   "source": "Traders Union",
-   "published": "2026-12-07T07:13:43Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
    "id": "e7f1bbdaf541",
    "title": "El volumen de ALGO alcanza 4,80 veces su mediana histórica en la última instantánea",
    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9lbVRUekp4dkNBeHd3TGF6OTl6bm50Ymd4b3hlYmcyODVXb1drUzdWOHVtQWhOWFZiOFpXVnM4UDlaZHVicllpZlI2UUhwQktVSlhVWFlCc0VWVGx2ckx6a2RUTEpSelRBcmJBWEdVOTltbkow?oc=5",
@@ -8056,18 +8069,6 @@
    "published": "2026-12-06T20:13:05Z",
    "coins": [
     "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "0f2bd918ecc6",
-   "title": "Zcash Lab Rejects Coinholder Vote on Quantum Fixes, Says Engineers Hold the Reins",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE92LUJLWmhvNkZTUmYyN0pqSmNGWTJqSzhOSEZubzNqRjFtMDRJamdDNDZiRDFOdllfaHpENWVPaXVuRkRLY2N1VmNrNVNiTExmd1pHNXVXQmMtVF9MeEdwRXctbVR2aTc5dmtvdm1YcWxsdGxYRWc?oc=5",
-   "source": "BigGo Finance",
-   "published": "2026-12-06T18:05:00Z",
-   "coins": [
-    "ZEC"
    ],
    "lang": "en",
    "sentiment": "bearish"
