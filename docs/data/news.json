@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T00:05:34Z",
+ "updated": "2026-12-13T01:47:40Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,18 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "774ab543a965",
+   "title": "‘Your coins aren’t yet quantum-safe’ – But Bitcoin miners have started to test defenses",
+   "url": "https://ambcrypto.com/your-coins-arent-yet-quantum-safe-but-bitcoin-miners-have-started-to-test-defenses/",
+   "source": "AMBCrypto",
+   "published": "2026-12-13T01:00:03Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "84bb87a5aebf",
    "title": "Algorand (ALGO) cae 7,74 % frente al cierre previo el 12 de diciembre de 2026",
@@ -265,6 +277,18 @@
    "url": "https://news.bitcoin.com/featured/chainalysis-30b-bitcoin-quantum-vulnerable-addresses-galaxy-604k-btc/",
    "source": "Bitcoin.com News",
    "published": "2026-12-12T18:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "ca91d76b3a45",
+   "title": "A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer error",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQcVViekViNUhraUtFTHBqQUt3R29GVTJZeWI5Mlpjbm9QQ0VsaUhPR2VQcGlNekxjTFFwRDZfR1c3LUVSX3Vwcm12dXF2V0VoRlppMlJpYzNEdS1Ra0lneU5TWUVWNGpnUmpnbGJqSHlIT2RhaDd0c2hranhXazJ0MGl2alBQRndjSmk0b3FONndYNFJDOVgxbmtoYzJMYmxRU0xnM1plNTVPVEI1dGRCV2FILTFSRWN5U3BkRTNpdjVYa09lMjlCanZqX3c?oc=5",
+   "source": "CoinDesk",
+   "published": "2026-12-12T17:48:38Z",
    "coins": [
     "BTC"
    ],
@@ -812,18 +836,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "fd9424ad4c1f",
-   "title": "Arthur Hayes Doubles Down on 4 Altcoins, Saying Fed Has ‘Restarted Money Printing’",
-   "url": "https://news.bitcoin.com/price-predictions/arthur-hayes-doubles-down-on-4-altcoins-saying-fed-has-restarted-money-printing/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-12T10:00:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "6d342ad45898",
@@ -1750,6 +1762,18 @@
     "BTC"
    ],
    "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "f6b44553c298",
+   "title": "Are Investors Starting to Pull Their Money Out of Bitcoin and XRP ETFs?",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZlRGWmhkaUY4RzVzVUZGODlNQ2dkT2RzVFJhaVdCUjVkUnhaTldSV2doeVpYdHdaQlBWM2lRQkRkaUpTejlHcnhOSGotR2FNSU1NNEVteUItMXZyNTZyUGxqRzlRbnF5YTFyX2VRWFdHZkxEX1pmTHVrY18ya1Axd24tbHJqWUt3Q1hhaTVQWVRPMXhWNHJ3YUJkeEJzTjVyTGM5Tw?oc=5",
+   "source": "Yahoo Finance",
+   "published": "2026-12-11T17:43:33Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -3753,30 +3777,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "ad96dad222cc",
-   "title": "Coinbase sets January deadline for Bitcoin quantum security upgrades",
-   "url": "https://cointelegraph.com/news/coinbase-targets-january-deadline-to-protect-bitcoin-holdings-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "published": "2026-12-10T21:29:16Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "59ee8dcb6db6",
-   "title": "Bitcoin’s Rebound to $50,000 Falters as Fed Signals More Hikes",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZHhNMHI5ZVBXbGhPN1dISURHNHU5QWIwMFJra1RUeGZaUi04VHFvWlBUdmMxUUJ5RkdaQ2RXY3czcEZHUmh5eUxaSm5NTGpDMU5qZjlKQlJTR0VWZFViWW9QWVRUbFVUSUg5OGdJLWZOSkZoeVFRU0xEbzRnWE5QcDd3aDF3XzFmcG1YMm4zOXJ4cEY1dVd6T0s4NGpxTUpUVHAtSmdzZUxzQ19KSzZaUGhB?oc=5",
-   "source": "Bloomberg.com",
-   "published": "2026-12-10T21:21:44Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
    "id": "f4b7ad927541",
    "title": "Solana (SOL-USD) Holds $59.75 After 14% Rebound From $52.10; Quantum Roadmap and $63 Break Put $65 in Play",
    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPMjhPbXk1Z0xSbVhzSmllQ19ldlRmVERsMVhMT2M1R3FnSHdXVFEwdGNIU0JyTjNaaDVTTnppX1Q5UHhTb1pmU1ZCZi1xQkpKSWctc3ZJaW90LWhydmJNclUtTkZXbjVCbFVDUjdUVktQWjFKNXA0OTl0SV95cElMWUVtTVF1RnNjdndaRnNzLUlBYkRhM0dKaURBVi0zekhSNzdRcHZHRGU3anVBbUEyV3ZpVldsamdNaFM1cFNYQjNnY2tiTk9RT3hSQXluSEdEOGFFaDBuTHpqaVU?oc=5",
@@ -3787,18 +3787,6 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
-  },
-  {
-   "id": "bbb2205a806f",
-   "title": "Bitcoin y la liquidez mundial: lo que revelan diez años de historia sobre su desplome",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNbm91c2NZLUdHQnRqNlFFd3ZtLVpreGE5MzZRSnlYbUlRYXIxSE01c1lwOXBZNEk1aHR5MWsyVzgwNm9uV0FqN0k3U3Q0c28wc1BRTFZFY0RwUlR1a1dsZHJBMHZydjBRaUV2VFBWQ3hyWVU2TWgxMGtJOHlkY09PRmowQVFxQWZaemdGSWNHWmNBVVFpYmRqVGxUY2IyRHlYV0tTMlZkNDFoOHNRRjM0WFJCTE1oaGFQNGU1dzlTcFpMR3FfVWs3M0RUcVlacTA5TmZ0aFdEMkFpeEtmMUcxSw?oc=5",
-   "source": "XTB.com",
-   "published": "2026-12-10T21:02:44Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
   },
   {
    "id": "b6f3f924cf3d",
@@ -7993,6 +7981,18 @@
     "ZEC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "2ca3720a209e",
+   "title": "Zcash Quantum-Resistant Transparent Addresses Expected on Public Testnet Within 48 Hours",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQdWJCNjd4NDBxUzZZalZqYjRTRkVqbFpUVmgwcm9uekZfc3R5RkxiOUJwZWdUSng3MmlLcnhMWEdDU2R0SDVEdERqZHlpRV95NWFONjItbkVLMWxNOGxoLUZaRGlkNTE5SE9zaVhTaXBNYW9aTkl3NmpWQWFYX0NlVnJZYWZpVC1DMVFmQUNwdXBfMlpjd3NZRFZZVDhYWUpLd2JZSk9ZUDkzRjg4c1RqOEtYUVBPbXdwcnVFSXg1RU1Oa3F6UXJtYW9ZR0ZRZWVGYVZqejRiT0RxSVIwNU9JdlR3NHY?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-07T16:27:06Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
