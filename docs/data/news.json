@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T03:47:36Z",
+ "updated": "2026-12-13T06:02:37Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -20,12 +20,73 @@
  },
  "items": [
   {
+   "id": "c689bbdfd70c",
+   "title": "ALGO el 13 de diciembre de 2026: señales mixtas y cautela técnica",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQYm5MNW1jZENsTWlMYVpxOS0wdTVSaTZOVWlsOVdvNFVRNThrYmpSa3RUQ2J2bzJ6Q2pMZWp6X3RENkJjMmR0UEY3MlhacnVGQkZtZkkyS2tCMGplYzdJUG1lcGd5ay16Ui1RYVplRHBfdHpYblNyVUJLMDVKaVNSdlFWMFYzdUhiQ2hYdXBMZy1qUWNnR3hnaDg1dURlNGEwVlQxV0lHWQ?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-13T05:51:16Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "02c74cc8a83c",
+   "title": "ZEC avanza 0,88% el 13 de diciembre de 2026, pero sigue bajo sus medias clave",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVlFBWTJ6aWtldHZUYUFyWkhVdlVFa0ZPdlE5VUNldlk5TzhNZ3lQSUNSNTc4aHNjaEliS3JCWnduUXo2Uk1GazhzdXpNcDdmNWJ4V051cHlsaFcwY0Fmd3FoRFp0V0dqYmpfcm93UmpZd3dXVEtEV0FqdlU3eE5zbHEySldob29mMDJWZllKaWdKUVJLcVlkQmw5ME5HeWZZTUtCTmh1dG5HWEFmMm13ZE1vZGo?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-13T05:26:15Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "d5cdd51811f7",
+   "title": "Solana (SOL) el 13 de diciembre de 2026: precio estable y señales técnicas débiles",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPTzZTQU03eTV4dThVVkhrTjRKcEJJbFBFV05TQUVIYWMxbmlKVHpTX1dtVGpWVWhqaXlSVjF2WjdqQ3MySzYzaDhqQ01XZnd0WGcwV3AyZnBsMFlyWWtGbU1MbHJ4MnNTZWkxUkJEbnZSZ1VzaVY0dzRibnQwNXo5SVdEamFobm1ESFc1LU5ZYVN0UldXaUNUUzdmc1dTanZnRHVLTEUxSlNRQWphZFdwcXlvTUFaYVVPYUs0?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-13T05:15:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "bc81b34a26fd",
+   "title": "Bitcoin Selling Pressure Eases? Short Term Holder Inflows Drop 77%",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-exchange-inflows-short-term-holders/",
+   "source": "NewsBTC",
+   "published": "2026-12-13T03:53:22Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "09c70aa65e91",
    "title": "Bitcoin ETFs Shed $197 Million, Hedge Funds Add Shorts Again",
    "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-etf-cme-short-unwind/",
    "source": "NewsBTC",
    "published": "2026-12-13T03:42:21Z",
    "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "75006a5e7d3f",
+   "title": "Is $Zcash (ZEC.CC)$ insurance against $Bitcoin (BTC.CC)$",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUjJqQzA3UTl2LVlGRFVTRTRDUzBjSFhvZHRBa3g0U2RjLXdqOW5oMHBuVHYxYjVZZU42Yi1oOE9rbk1lSlFUbkl2aUIxS2pWNjNEdkRfdVBsMWpmZFNWOXFJUzJ5d3pKbndVcUJ2RXluMlJTSGRwNXE5VDZndWVWN0ZVTTNDaGdYX2pOMWFrQjRWX2N6WmppSlpIMFh1NWdCa19NRTJmaHl3dGJ5?oc=5",
+   "source": "Moomoo",
+   "published": "2026-12-13T03:19:42Z",
+   "coins": [
+    "ZEC",
     "BTC"
    ],
    "lang": "en",
@@ -3561,18 +3622,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "e5548f837ee7",
-   "title": "Bitcoin Transfers to Binance Reveal Where Traders Turn During a Crash",
-   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-transfers-binance-crash/",
-   "source": "NewsBTC",
-   "published": "2026-12-11T02:44:22Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
    "id": "5e5c54c89135",
    "title": "Zcash Spot ETF Posts $36.1 Million Net Inflow in December, Rebounding From November Outflows",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9JTTdVbWtnaXJrMXNRanRUaHBHNmRCWTh0UGxnbmJ4UnNuWUtPSUFLcjhqczBsMnpha0wtanlsYkpxaEtUT21GVzBoQUFLdXp4bDRockdkMzlFMUpHZFZjOG1ockpvYV9FUWZ5YURhZ2JOOFVXMUE?oc=5",
@@ -3630,18 +3679,6 @@
     "SOL"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "6650fdcf9e3b",
-   "title": "Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading",
-   "url": "https://cointelegraph.com/news/triple-leveraged-bitcoin-etf-sheds-first-day-trading?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "published": "2026-12-11T00:55:47Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -3920,18 +3957,6 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
-  },
-  {
-   "id": "ecbc146ba83a",
-   "title": "Bitwise: Crypto Market Could Hit New All Time Highs on One Condition",
-   "url": "https://www.newsbtc.com/bitcoin-news/crypto-market-quantum-upgrades/",
-   "source": "NewsBTC",
-   "published": "2026-12-10T18:25:54Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
   },
   {
    "id": "20e2c1c7b783",
@@ -6320,6 +6345,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "e1ef57851d7e",
+   "title": "Ethena Price Forecast: ENA rallies on Tether’s partnership, eyes further upside above $0.10",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbGppR1VBWS16N2h1cF92aXlTRWdzdGlQX1czbWxjUE9SRlBnSnktVjNNMWJfVmk5VU1KNXF6ZTNscHoxYkpmTkttSGtpTE5UeFpweEpiaGFTV2xsV2Jkb3JNSW9uMnlGQ2F3OENJMExDNDhEdFFIN01aOVE2V05KcW9naw?oc=5",
+   "source": "Mitrade",
+   "published": "2026-12-09T05:53:58Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
    "id": "0bdf2a769c12",
    "title": "Arthur Hayes Says Bitcoin May Have Bottomed at $41,000, Plans to Buy More Zcash if Fed Eases",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1pRnQ5Y2QzdmxGOGJRSmRSSUJrNzhpdEM2UkJKTzR0VXhrUTB2QnVIekMxWkcwajR3WG5pYm1zZ29uSHRVREd2REVNM3NGZ3JKOXA3dg?oc=5",
@@ -7294,18 +7331,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "d07aa905376e",
-   "title": "Tether Plans Investment in Ethena Labs to Expand DeFi Liquidity",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORWZwX01SRzNqaU1kS1dGTkpGYkVBdXFkQmJDa1BRd1BNYWZEeUREVll0SW5OcXhKMGJrc3FxRVVqVFVtRnFNcGc3T0paUHdFQ0psSzU3czBnY0J2V1k0ZURVOVliNUtNUzJMb244dllhM2FDZjFDcTlUV3Z2WUhXWWpmaGduMGViT25GeFhEQndJQ0Fr?oc=5",
-   "source": "FXDailyReport.Com",
-   "published": "2026-12-08T16:05:17Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "b17061769953",
    "title": "Algorand Price Prediction: Can Quantum Security Hype Drive ALGO to $0.152?",
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNeXAxQ0hNSHdDbER3Z29zakJCM3pSaEhoTFowMG4zVDFHN0wtczhrOExKX05IOHdPY1RMZTdBc3luT1VILXNaNUNzT25XZkRuRzNxRU9FcjZrTGQtbnplM3lXSko3dVg3akp0N2hCU1JJLVpIZk03WnhCN1hVSUFqQ2FfM2pnOF9ZTE1NdWRnUkxrWTRMQmM3TWdUbmY?oc=5",
@@ -7965,30 +7990,6 @@
    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Vd0dHWHlCZlVGY3lJVm8wLW1lM0FxMHY5Wld5QkxGeWVWNHgyZmw5OHpmQV90SHpDSWQwaVhIY0p5cnNfaXk2NUJpdnZROUpEVGxEMHdjMHluQl81RjRpdmQyQ3pjaWM?oc=5",
    "source": "Crypto News",
    "published": "2026-12-07T16:38:16Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "86f643cfd861",
-   "title": "Fortitude Crypto minó 8.269 ZEC en noviembre, equivalente al 19% del hashrate de Zcash",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOQTExc25mQzJVRkc2dHZPb1dDUVVwXzB3Z29YQXpwRzl3X0xGbWxVdjQwTDFmOEJLbmhVZFZqa182a0lLSFRMOFhsZlFyaDkzQXM1c2VQaGR2YVJPNno4dFVsVzV6UVlraHNsWWRDdHI3bkdnMUoyYm5GRG9oa3dIT05MTU5SeEdRcWtHQ3M4M1IzTGJ0MU5jOWpoUi1KMFNDeFdta1ktTEJYblR5M2FmODVweldVYnp6eE01aWpETHBVUlRXWmV0M0Nn?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-07T16:36:08Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "4782744d41b9",
-   "title": "Zcash Labs to bring post-quantum transparent addresses to testnet within 48 hours",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNMEhHdC1IY3l2YUxJMXoybkZfeFByVnk2NTIyX185TDBuMFVVdzJLZko4N3V1NWo2YzMzNTR5ZGhIWXpfTEo4eXVIaHRQVUFYY3FHa2VpUGtmeVNNTnZPWXdTcDFPZWVKTV9iQmp5TVhpaC01UlpxckFvcmExeXdfM3pn?oc=5",
-   "source": "Crypto Briefing",
-   "published": "2026-12-07T16:30:33Z",
    "coins": [
     "ZEC"
    ],
@@ -8956,18 +8957,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "dc12632fc7fc",
-   "title": "Algorand’s Chris Peikert to Discuss Post-Quantum",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8xTkxaS1NHOW5OS25jVkRicHQ2bXZIcFdneTdlLXNkdkJodWhISGhNSWxhSnNtY0U0enk5YWZiUXZCTEcwZU5DbklPOUpEalRWeXRpV2Vnd1ZHdw?oc=5",
-   "source": "Cryptonews.net",
-   "published": "2026-12-04T15:48:34Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "dd5a934dddc3",
