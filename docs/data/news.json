@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T20:59:03Z",
+ "updated": "2026-12-13T22:08:22Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,14 +11,39 @@
  },
  "counts": {
   "ZEC": 154,
-  "BTC": 192,
-  "MON": 39,
+  "BTC": 194,
+  "MON": 40,
   "ALGO": 150,
   "SOL": 153,
   "GRASS": 2,
   "ENA": 150
  },
  "items": [
+  {
+   "id": "6136a729ffbd",
+   "title": "Bitcoin Gains 2.6% in Turbulent Week as Zcash Reverses Quantum Scare Rally",
+   "url": "https://news.bitcoin.com/market-updates/bitcoin-gains-2-6-in-turbulent-week-as-zcash-reverses-quantum-scare-rally/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-13T21:45:00Z",
+   "coins": [
+    "ZEC",
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "096d407d9948",
+   "title": "Why Bitcoin’s ‘mild’ 66% crash could be BTC’s deepest bear market yet",
+   "url": "https://ambcrypto.com/why-bitcoins-mild-66-crash-is-actually-btcs-deepest-bear-market-yet/",
+   "source": "AMBCrypto",
+   "published": "2026-12-13T21:00:50Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
   {
    "id": "7212c494cd86",
    "title": "Could a $50,000 Portfolio of XRP, Solana and Ethereum Fund Your Retirement?",
@@ -548,6 +573,18 @@
    "sentiment": "bearish"
   },
   {
+   "id": "627c71e97fa1",
+   "title": "Mike McGlone Sounds Alarm On Bitcoin, Warns Of A Silver-Style Crash: Could BTC Fall Back Below 2021 Price Levels?",
+   "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQXzA4M0RRTjI1bDBSV2FwMC1XVmtHeEEwMTg1THBidVVRdWJjczZXUUJnN1JIcjhUMk9NY3AwNW40WHBscTRtRURGUl81Vm1vWXgtbE5rcy1waGtJdGVuV2ZybXFQbnJvM1pIdFRKa3Y3V1ZhSkNyb0tfUER3QnVnRkdDYm93ajVDdjRvSVhKNzVna0tuV3A3RFFremhLSU9XZnJPeE12ZmJoWnRpZ1RVRGRxYnZ1SnZfSHZfcUI3RUZqQ0JtVXFFcEZnQm0tZkV5QTY5QjRMRzV6Ui0wME9yTGxLbVBuanIwQjljVjdIX3pybFVHWWx5ZmNjZ2N0Nzg?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-13T07:41:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "1e415b9d56cb",
    "title": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
    "url": "https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -705,6 +742,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "2c59ced62ef7",
+   "title": "Precio de Monad hoy, datos históricos y capitalización de mercado",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE44dTdOcDBOeFZvZER1WVlsdm5IZ1RqZnZQamdZRVFCRk5EMzhJcVhLbmhNQkJqSVNNOFgtdkFSckhyVGJNbkhoT2tZX1BscGZVQWl4UXQ1UjVMWEVWS0MwNWc4YW9reFNqRHVua1YtYlJhcms?oc=5",
+   "source": "Bleap",
+   "published": "2026-12-13T03:11:00Z",
+   "coins": [
+    "MON"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "297d458afa6e",
    "title": "Faze Adapt Bests Chess Queen Botez to Win WSOP Bracelet in Solana Showdown",
    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOLUhHbGxkWmNYRHlsSlR4UnlaZFhoR1YtWlozNkxqVWZBeFBwY05yd2IwZXh3Z2tNQ3NkS21OT1c2Y1JKMEJhT1V2UW5VZUxicUN1U3NqWFR6dWc0LWRpQ21IcUp2cDZ3ZGRuVmFJQ3Y1S1JWeERGdGpxWEF2R19nR0JIbTNJUmhvdUgyLVRQQnpMRUZtNm5rTC1n?oc=5",
@@ -775,6 +824,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "dd148d684cea",
+   "title": "Hylo Says Stolen Funds Moved From Solana to Ethereum and Were Converted to USDS",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPQ3YyM1ZoQ2dsaWFvSzJ2Q1BzZ1lVTjg4RHBZSElIMzZsWGc5N19GMVRST3pkLUliNV8zd1VESGFnM29lY01XQ0UtOGoyODhBaDd4N0k4R2JUY2J1WU42dzMxLUpwMlZVMnBjcW9hcHJIWm9ZVzNuQ25jbGFNSXdMRWdIc0p5NUkwT0VRQXJOX195RlpUUW9jZUUwVzlFMWY3YWV4VE5DandiTXd1ZUVyb2V1N3pFR19UYVFOalZBUW9kVTlnT05UVm5TTi02MGttZ25wbWE3ckg?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-13T01:49:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
   },
   {
    "id": "112facaf336c",
@@ -2447,6 +2508,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "96eb0cb8d147",
+   "title": "Bitcoin se acerca a los 45.000 dólares pese al repunte de Wall Street",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWXVZdTVNNWowQ3RnMU8yb2d2TDBOSnJtSjlJRWJQMENEVFZKYWNyd1lZaWM4T0lHYjBuajJ4bERMUUpueG1ONHJVdl9vaURfMHZzakRsdWxWUlNHaXJ2dG05ODRCczJpcTZTOVN5c1ZsZFl6TkQ4VE1ibXJSQ0ZqWTh0UDJ4S3pxVDYxeXk5RjlDdmFTNm1VeDZ5aTFsVFlPcWNN?oc=5",
+   "source": "Cointribune",
+   "published": "2026-12-11T19:40:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
    "id": "16765d82c8e7",
    "title": "Ethena Partners With MoonPay To Connect USDe To Bank Transfers",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1RR1IxcjdmdXJsVlZzWXpodWl6MlZIV1N5OG1RNkpSSnZfOFF6Q2xCNWxCa2Z0Y1NXNDVIRV9yRzRHN2g0ZTR4a2hIRnVzZUJpOXRzWUotUFNyelNoOW5nb0VCWXRIejI3Vmk1UWc5eXdPTnBXaEE?oc=5",
@@ -3290,18 +3363,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "c7476e92a5c8",
-   "title": "Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today",
-   "url": "https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711",
-   "source": "The Block",
-   "published": "2026-12-11T13:14:57Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "8fd7fdbe8a4e",
    "title": "Bitcoin ETFs Bleed, Ethereum, Solana, XRP Ride $40 Billion RWA Boom: Main Crypto News This Morning",
    "url": "https://u.today/bitcoin-etfs-bleed-ethereum-solana-xrp-ride-40-billion-rwa-boom-main-crypto-news-this-morning",
@@ -3325,18 +3386,6 @@
     "SOL"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "b7cf09440fa9",
-   "title": "Satoshi’s $52 Billion Fortune Looms Over Bitcoin’s Quantum Fight",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMFRGVHhKWHhkYUlTNWR4ajFEeUxFWGhnbXhKLWVuNGFmcUgyTS1KWjNLWnEtRGNXODlYUkNhd1Ywc0dmWTVRODVrOXhGcVctMlpKYlpfd0pMT3BmUnVib0tVZXdnSXg2dDYzUlE4RUZNSTBKcUpCbEQ1TEZZNlB3NmFXRHE0dnV4VlhpLWhDV0hIamRjdm9PeS1MZW9RRVNkOFpkMTZNMjAyc3l1V3d6Q0ZIX2g?oc=5",
-   "source": "Bloomberg",
-   "published": "2026-12-11T13:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -6010,6 +6059,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "eea90b451c4a",
+   "title": "ALGO al 9 de diciembre de 2026: avance diario con señales técnicas mixtas",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSkxMZFBGWi1qSlpEcG9LamY0M1ktS2tmN2JHei1LU1JvcTl6MmVoX1MxSkRESXp0dmVMUVJOcVJZODFmOVlYZXpya3UyUmlHZzJTdHpSZktiZ000UTRzZU5RaC1qWDlhQ1k0Uk5ubldvQzJYZ01raGRqamFhcUt6TVRDVUZiZkdkVWNUc0pmNG9ha1lfVkw5RVdXMWF3RzU2TjZFdDRLVVZlbmpfSU9DWDZB?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-09T11:51:33Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "b97737364c0e",
    "title": "Algorand (ALGO) cae 7,63% el 8 de diciembre de 2026 y pone a prueba su rebote",
    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE53aERuTlBmTHVXQUZ0dmFObHpyNWQxZnE0amtiQTNJaWtLaXlMYWdwSDF6RU5OVjh6T09xcV9FWXctR0Jhc1BuQ1FaZXdkU0hjcFJWcWpmcTVJLTg3MUt3?oc=5",
@@ -6142,18 +6203,6 @@
     "ZEC"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "3069ea43e34f",
-   "title": "Solana hoy: ¿colapso a $50 mientras los inversores de ETFs huyen?",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPaEVGcVRiMVdmdWZDQlZoQTBqVFdBX0twTU4tNGxrWHo4TEJnc2E4SXJzbkdoWkt4aDNsc0xYWFE1d1dRaUtCSEotTzFtNThfT0J4dmE1ZHhoSEJsUlhLOVJqSERFV0Y1YjBGNGtWLVVRY3BJS0tOZ0xmenNOd25LR3hkRHYyZk1XZW1NRDBTSE1ZT0xPbmxIS2VSYnlMcWRRMXhkbUhVd1VvWXZ4NUJv?oc=5",
-   "source": "Invezz",
-   "published": "2026-12-09T09:42:21Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -8162,18 +8211,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "5ef369538004",
-   "title": "XRP vs Zcash: How Much of Their 2026 Rallies Have They Given Back?",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPT21GTnJJVjhYbTNSV3F3Rm85YUc4UXZBUjc2TWNlTS1uVDlpbzViekNKdk1nODU2cmlHS2h2OGJ4R2poeG45TzFTaUxJa25weXloWXdMOHZYSnVfMHRGY2FrS3NBZjBMYlFKWkkyS2VOaHRwSTNfaWJyTllUdkdxNUFVVEtzbG41S2hHa3lpTm5URFBoRWp0ZE8tTmdMcDR2VVktNkljVWFYT0FaWFBSMUpFcFA5NFA0S3FWX1F4eUU?oc=5",
-   "source": "24/7 Wall St.",
-   "published": "2026-12-07T21:49:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "7d1d534751a0",
    "title": "Algorand Jumps 61% in a Week as Crypto Selloff Hits Broader Market",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0tdmFpNXdhUFJoLTlVZjJPY2R3MkxNb3czUExzN3BLajd1U2JBY1htMEsteGh0UU5naFFNbTVnOUZXV1A5SzZFRXB4d3N1WEljcVl4NWIzOWZ3Vzg?oc=5",
@@ -9024,18 +9061,6 @@
     "ALGO"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "99751557d082",
-   "title": "Algorand weekly forecast: Support at $0.0953 in focus as buyers test limits",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNR002eUNvWm5qS3p6QThRUG1NVk9zcV9vVmwxeFBSSkdMTmhlcERzZS1LWmM0QUN6clFYTm8zRm9UNG9BQjFBdlYtZWNWR3dlcXNMa0F2eHY3NUxkY2lKMklGUi1kbXNYX0R4ckpBR1dZVUhzcjVYN3NvanlsUUdqN3N3Z2RHVDFrOUc4dTV5VkFwTmdONlBScFZUMDhvWlRtTjFZ?oc=5",
-   "source": "Traders Union",
-   "published": "2026-12-05T06:59:32Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
