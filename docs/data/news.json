@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T22:17:14Z",
+ "updated": "2026-12-13T00:05:34Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 192,
+  "BTC": 191,
   "MON": 38,
   "ALGO": 150,
   "SOL": 151,
@@ -19,6 +19,42 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "84bb87a5aebf",
+   "title": "Algorand (ALGO) cae 7,74 % frente al cierre previo el 12 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUDRDbjZCa190Y0hSYm5QVlRqZ1NNaXlQUm1mbW1NM3BCSlV6aE9nZGZYRWp1cFJOSGNDQVBRSHNCQUpZcjhZcC1TNF9xTGxEWXhTeTVZT1lFZnJfRHpZemdTM0dLQ29fZzBkWXRESjcxZy04RFhlV1RaeF9VZnN5Q0hzTVEtdmpDVGt1OVpPQ0I3dEdZU0QwcmpRVFIyTVk2X1R6V3FwT1h1VE9oUHlITjFB?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-12T23:43:36Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "001f6ae19e94",
+   "title": "Solana (SOL) el 12 de diciembre de 2026: presión bajista y señales técnicas mixtas",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTjMzelluampwMHhPbkQ0VnA2c0pVVFVTV19LLXBtN0RMbEV1THpYaThvTkFTWXN2UkxST245cVY5dDNtNnRKMTB3clRCZ2JwWGtuWHZrbUUxMEU3X1RxYVgza0RiU1dHNG1HVGU1UG9xN09aVjE2UUdOMnJhV05EYkktTkdWanhIdHRuMHcycUpydGxRQnhIZmpDRGlzNUw0N01BNU9zSkxkVzhMVTN2dFZYZFppTkx3SS1Z?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-12T23:16:55Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "dd50cb3dfd32",
+   "title": "US spot Bitcoin ETFs took in $571 million this week. Fidelity alone drew $606 million",
+   "url": "https://cryptoslate.com/us-spot-bitcoin-etfs-took-in-571-million-this-week-fidelity-alone-drew-606-million/",
+   "source": "CryptoSlate",
+   "published": "2026-12-12T23:10:21Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "75b592e34a9e",
    "title": "Algorand Promotes Pera Wallet for EVM Users as Crypto",
@@ -761,6 +797,18 @@
    "published": "2026-12-12T10:25:39Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "f6e918fbfd61",
+   "title": "Bitcoin Drop Has The Bull Case Changed For Strategy Stock (MSTR)?",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbjZPV1NTQXpuY2xaRy1pTXp2M3h4bW1uS3dURUVwTEs1MzBOcE9vdWNTaDFPeURNQ1dNUnozblVlYkpzdkViRkZPbUdNVFl1anEtYS1BaTBQbFNYc3EzelQzMVhLa0ZWYldFSG5pVXRXbmtfS2toTDJMYTdCRnpvV0U5ZEwzWnh2WVh1YVl5aEFMUGtRZFN2ZG1saw?oc=5",
+   "source": "Yahoo Finance",
+   "published": "2026-12-12T10:13:16Z",
+   "coins": [
+    "BTC"
    ],
    "lang": "en",
    "sentiment": "bearish"
@@ -3765,18 +3813,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "287de944efa6",
-   "title": "Nestlé confirms data breach as hackers demand $80 million in bitcoin, monero",
-   "url": "https://www.theblock.co/news/business/2026-12-10-nestle-confirms-data-breach-hackers-demand-80-million-bitcoin-monero-454288",
-   "source": "The Block",
-   "published": "2026-12-10T20:40:56Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
    "id": "bf7e2b8a7292",
    "title": "Ethereum, BNB Chain, Solana y otras redes: la batalla por la tokenización",
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOSDVDc1paNm1RVUhGMEZhSWw4OG9Wb01yWFNka1BGSGFTclRCVHBsZExUa25DYjF0VzQ1WWJjamZld3NoeXdTUGhLYUFNRXRrRzZyaFB0Nnd1eFdQX3luQWxZU1FwdjlmeEVka0FSSVZCaVhXNUtPNWdDX016eW05OWg5ZUNlazB4UVVKd3YtU3F3cTlmUDRuNFRHYTBUakRk?oc=5",
@@ -3786,18 +3822,6 @@
     "SOL"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "23e773700099",
-   "title": "Bitcoin Is Headed for Its First Back-to-Back Losing Years. What Comes Next?",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPSkZ6Wko0RWh6ZllHdTU3UnllUjY1Sms5aFdXeElTcnl2OVJJTndiYXJ4VEpQSXJZX1JOUU8wQ2YxSHZRdUZyRU9oal9kQ2MwYkRGdWRjRFZYWVNiVTBxbHlielVYWng3ZVoyTHAyaXBHX1J2VnBHYWxYcU03X003ZWctazdWNnQyQTI4cUVsSTVmZGVnR3ZYZDIzYw?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-10T20:13:58Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -4803,6 +4827,18 @@
    ],
    "lang": "es",
    "sentiment": "bullish"
+  },
+  {
+   "id": "ed22f4fbfd7c",
+   "title": "Solana (SOL): FTX Wallet Sends 258,450 SOL Worth $15.65M to Binance",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5lR3lzRDF2RTdZSElsaEtib0NCTEpVN0t0bTM4bmgxc0QxN0NQZTExdTJPWEIwV1cxV3cwMHpDcEVkTVN3U3RMSHpaNFl2eXM1V1drM3c0SQ?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-09T21:00:27Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "3fa18c213917",
@@ -6176,6 +6212,18 @@
    "sentiment": "bearish"
   },
   {
+   "id": "0dff5a0bf0fa",
+   "title": "Solana Price Forecast: SOL struggles as ETF outflows return",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNcl9CTmFuSGZTeE1RejBjS3BpanZTR2plM3k1R1RUWDdPVS15Z256YUlHX0Jlcjd6eWdHWGhBcjQyX1dXeDRaRTNveWN0NnpHWmxpLVRKUlJnRDR4Ym1zUG1LaWl1NUx0ZFNqbWpTSDIzckYzVXc4aElMalFXT2lQaWp6ZXVQaTRKa1NGMzBjRWZqV1NuMzJiamdzdi15ZnRYallod3I3M2xndzFNdHpjMmZ0ZGFfWnY5eEczcmpHc2c3UQ?oc=5",
+   "source": "www.tmgm.com",
+   "published": "2026-12-09T06:14:28Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
    "id": "4f37717e7975",
    "title": "Ethena USDe price: Tether investment expands DeFi plans",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNLVljb0k5VWFSSXh4T3R2Sm9HekxNUWlOUFVVd0NuS0Y3eUtiSWhUNFdNanhBOVpkN3hQREJ2RDZkYnprNjFwa2V2dWJLZUpvZmtQbV9PdUx0anRPSDdHRm5JUk5hdGtOay04ekZYQ1lrOVU4aUNxY3FyRWZjbEFNdXV4RHRJVWtXN184SWdCSzBaeThINUJyUkJNMkttYjJ2dG5tRUFDdHNQYVpBazlrd0p4N1o5RWs?oc=5",
@@ -6621,18 +6669,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "566447ccac19",
-   "title": "Ethereum vs Solana | Blockworks Intel",
-   "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5HSldtc1JiNUVmd1pYRWw0Y3NfZTU4Sy1DQjFhUEpXamE0ZnRLMk1wM0t3b09RNWtsM1lPelJYYjI3TzM0MjJaTDItaWhqbUNNc1ZPOWRtZkpNcVF3YXZYaVBLdw?oc=5",
-   "source": "Blockworks",
-   "published": "2026-12-09T00:18:19Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "1da8a9041d52",
    "title": "Algorand (ALGO) cae 12,87% el 8 de diciembre de 2026 y pone a prueba soportes",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOb01oTnJBM3VvbV84bmxwSi1iZHZwa0MtMl9DQmtMY0hGelNzTC1mZmZ4Qm5jejFWTE9DYmZ6T090OE16T0xBdklVRFFnRWVzUDN5VEk4Z1hSREE3aVVWWTdmU2JzQWNOSjFoTjRLTkFLaGtsdDZPZEo5TVVBVGRKS3JUNE02NGJFcHZaalpxcHVvd3VqTVp1MTVENGZFQTJ2b1hUb054VDNHVm9EV0FUQm1iOA?oc=5",
@@ -6669,18 +6705,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "015d2abc0c35",
-   "title": "Solana (SOL) el 8 de diciembre de 2026: rebote diario frente a una tendencia bajista",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQSUw3Wl95RzFlZTZ1SFdNci0wWFB5R2l6eUREalZRdWVYSXZ6WmZqZ2xFV2t3S0sxSUhOek90cm1JcldyNlBJelhUZl9jNGJXV0JjMUR5SUlibFMyUFN5V2VoZk9idkpCMWdzc0dxWkI1NkhwdEYyRHV2NThsOHZ2MXpwOUo5VExUc25zbGJDQkI3bVJ4dnFlaldTZWZXcFN0aTVscnZvWVNCckZfWEZwaHlnMmgxWUl5S1BLWXNB?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-08T23:11:36Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
    "id": "5793a5b3256c",
    "title": "Zcash Eyes $860 Recovery as Post-Quantum Vote Gains Attention",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1hZ29JeVNLcDUtdnhZZGswc1N1dTFfS2hJcTBiMVNteDRueFRjeDdnM3I5YUUzRnQ5V1h2XzlFSkxPNjVUZXRwTVc0S09laXNtTlI5TmFJbW1TMTA?oc=5",
@@ -6691,19 +6715,6 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
-  },
-  {
-   "id": "9fd48af0f96e",
-   "title": "Crypto Solana SOL/BTC Chart weekly",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBZZU0zQ0FFczZCR0lLbU5OdmRNcmNvS3gxNU1QUTRNczRoSjFiUFlhWUxpM25fbV9YRFRWWUR1emUzYk50YUZEU3VtdWluQ2RVWGJnWHJCY3FwaVJ5VllDNVhlOGUwQU0?oc=5",
-   "source": "Finviz",
-   "published": "2026-12-08T22:48:35Z",
-   "coins": [
-    "BTC",
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "92c257404545",
@@ -8956,18 +8967,6 @@
     "ALGO"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "21d22d6f1225",
-   "title": "Algorand y Chris advierten: es urgente la migración",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPeVRxWmpQYlNRLUdIM2l5Z3VZVFk5aVdfLVkyRk1yNTNwUlBPTVA4dTBVdGRxMlV1WTBWNDN6NXFFcDJKaERmRzIzZnNLZWlTNHVDTVJUek5mSWJsZDRNbWYydy1CZmdTMmRRRG1VQktaTUI2c2JSdW02NzB1RXplajhvSE8zNGdPWGpGUFN1Yw?oc=5",
-   "source": "Coinfomania",
-   "published": "2026-12-04T15:43:34Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
