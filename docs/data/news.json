@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T17:11:06Z",
+ "updated": "2026-12-13T19:11:19Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 154,
-  "BTC": 193,
+  "BTC": 195,
   "MON": 39,
   "ALGO": 150,
   "SOL": 153,
@@ -19,6 +19,78 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "a7ce0c0f36ac",
+   "title": "Bitcoin Realized Price Near $50,000: ARK Sees a Bottom Signal",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-realized-price-ark-bottom-signal/",
+   "source": "NewsBTC",
+   "published": "2026-12-13T19:00:32Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "d4e6bea8c454",
+   "title": "LND moves closer to letting Bitcoin merchants reuse one Lightning QR code at checkout",
+   "url": "https://cryptoslate.com/lnd-moves-closer-to-letting-bitcoin-merchants-reuse-one-lightning-qr-code-at-checkout/",
+   "source": "CryptoSlate",
+   "published": "2026-12-13T18:30:58Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "a615dcaf0720",
+   "title": "Bitcoin Cryptographer Urges secp256k1 Exit as Critics Demand Proof",
+   "url": "https://news.bitcoin.com/featured/bitcoin-cryptographer-urges-secp256k1-exit-as-critics-demand-proof/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-13T18:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "aaaf6acdc7dd",
+   "title": "Why Goldman Sachs Quietly Pulled the Plug on Its Bitcoin ETF Just Before Launch",
+   "url": "https://cryptopotato.com/why-goldman-sachs-quietly-pulled-the-plug-on-its-bitcoin-etf-just-before-launch/",
+   "source": "CryptoPotato",
+   "published": "2026-12-13T18:25:19Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "e0e521456c4f",
+   "title": "Cathie Wood Raises Concerns Over Bitcoin's AI Readiness",
+   "url": "https://u.today/cathie-wood-raises-concerns-over-bitcoins-ai-readiness",
+   "source": "U.Today",
+   "published": "2026-12-13T18:21:45Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "87292300201d",
+   "title": "Algorand (ALGO) el 13 de diciembre de 2026: rebote con señales técnicas mixtas",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaUNqMlZCV0lJejVDbGY1cnJ5dFJzZFhkazBpREFJNzVEMDVQRUkzOG5tM1dzdThMSXRFbVFKZUV4U2RVSlo5Z2E3a2N4blpNWXBjWXlSSlJuc1NKMHQ0MFVDZWpUSFB3VDZ4aHZ3dVV2ZFNMWFptR2xrZHRTdXBocmRyaTlQX1BrZ2dqQzliUGpXYTdscW9PdzlfNUMwQmFzdkdrTGpuaEZEejZVc19xUDRIRE5sUQ?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-13T17:52:03Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
   {
    "id": "1fd8741bd7d5",
    "title": "Solana cae y pone a prueba soportes clave el 13 de diciembre de 2026",
@@ -32,11 +104,35 @@
    "sentiment": "bearish"
   },
   {
+   "id": "6269bf34c3fa",
+   "title": "Bitcoin Whale Moves $28M in BTC for the First Time in 15 Years",
+   "url": "https://cryptopotato.com/bitcoin-whale-moves-28m-in-btc-for-the-first-time-in-15-years/",
+   "source": "CryptoPotato",
+   "published": "2026-12-13T17:06:53Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "86e267aa659b",
    "title": "GameStop confirms full Bitcoin exit in Q3 filing: 3,858 BTC sold for $328.7M",
    "url": "https://cryptonews.com/news/gamestop-bitcoin-exit-q3-filing/",
    "source": "CryptoNews",
    "published": "2026-12-13T16:44:37Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6092717ee195",
+   "title": "Bitcoin ETFs Finally Break Painful Streak, but Ethereum Funds Keep Bleeding",
+   "url": "https://cryptopotato.com/bitcoin-etfs-finally-break-painful-streak-but-ethereum-funds-keep-bleeding/",
+   "source": "CryptoPotato",
+   "published": "2026-12-13T16:38:45Z",
    "coins": [
     "BTC"
    ],
@@ -77,6 +173,18 @@
     "ENA"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "8b8d4db92c67",
+   "title": "Noticias de BTC: vinculan piezas de colección de bitcoin poco comunes con transferencias por 30 millones de dólares en pleno debate sobre la computación cuántica",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdUlTcXFqMld5NXpfdmdNeW9neUh0NWdzY0JOQjJuaFFvZldvYnNVdjJUYUMwRi0zNEUyUjhSU1cxc1hwbGZ0ZGd3ZDFIbzRkeXZDNG1ibmdodkVGaDZXWkdyaEY5M2M5NDB3WVBuVXllSkN0TWtVbGVmUTBjUFdtaWk5Zmd5N1Z0WmM0REVyZjk5a09sUlotSTRkZmdLQ2NlWU1UaE9DUkNndndhVnlBZUk2b3BzeWFoSFhPeTMyblpKRjRn?oc=5",
+   "source": "CoinDesk",
+   "published": "2026-12-13T15:31:17Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -140,6 +248,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "50b54d240f49",
+   "title": "¿ESTAMOS ante la QUIEBRA de BITCOIN? Con Alberto Mera",
+   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE95TWotdlhaMkMtRHdwellyT0I4OFM5UHR0S1pqNGJ0QVlBdWxVU1pIa0FPWTNXdHZ6UHFN?oc=5",
+   "source": "Howl.Link",
+   "published": "2026-12-13T15:00:28Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "612bcbb427d5",
    "title": "Bitcoin Faces a $12B Christmas Options Expiry as Traders Turn Defensive",
    "url": "https://news.bitcoin.com/market-updates/bitcoin-faces-a-12b-christmas-options-expiry-as-traders-turn-defensive/",
@@ -162,6 +282,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "253e1d51bb4b",
+   "title": "Trump Media faces $25 million margin call after Bitcoin drop, report says",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9zbThkRUhUeEJldnJYc2JSTHQtbmh0VWZMQzlfN05RVlBDLUJ1cjk2OVB2N0pRNU1kUzAxbXBvQWNyY3hfSHdPWE5KN0diVkdmSDJleUc5U0xKOERqTjZZbDlZNEdDODJyUmxIajhJYmZkbENUYW9qeWUzZXp6Zw?oc=5",
+   "source": "Mashable",
+   "published": "2026-12-13T13:49:56Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
   },
   {
    "id": "be0d3f3cf012",
@@ -402,6 +534,18 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "d520e801e8a0",
+   "title": "ALGO cae mientras el impulso a corto plazo sigue siendo mixto",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNXAwX0hMcVRBVXgzM3phNDI1Y0pQazNrXzNBd3E0SmZLWDFxOW1sV2JSc3NOTVNaRURtQ01IZUJWdDVoVWRRNElEUmRCODNsNnFTcEhyWjBXYUNGQ1Rjcl9qbWk4WHJYTGZ1REp0RThra0FLUVB2OTBnWDRFQlpnalBZMWxjd1JOcmVwaG01QTQzeDRKcE1UbDRRVGhuYzdGVWQ1UWgwN3p5TjQ?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-13T06:13:39Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
   },
   {
    "id": "15a5e20065dc",
@@ -1269,11 +1413,35 @@
    "sentiment": "neutral"
   },
   {
+   "id": "66fc57d9ec84",
+   "title": "Algorand impulsa Pera Wallet para usuarios de EVM",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT2R3VjFGd2JJdnB2Q0txM0ltbDd5U0pfREEwd2FlV2RjSEQ0elhVMjd2dWtGTjdrRlh2Uy1kbGRzeUxNOW1UWHVvVW5tQVZ5bEE3S0hLSGpYSU1Ia3REbWQ1R29MWVNIRE84NkJ6STVLc3YzamUwcGFGcE9SWUhucDNfSlVPRGFmMTltSg?oc=5",
+   "source": "Coinfomania",
+   "published": "2026-12-12T12:35:15Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "3b4f3329c034",
    "title": "Tether to Acquire a Stake in Ethena Labs as It Expands Its DeFi Footprint",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNLVdmRnQ4ZGVaZXpyWG5WNE14SGcwUVpxT2Z1Y095bEZtZTRqbUxBOWZ5blNYRVRoQVVWNFowX1pwc1RicW8wVHhUd182dVo5SzhxejR1bkVCMUpHRDRoQTVFOUJ3NUJmT3pqbTJNcDZUenpJOFdfa1dRSklUclBqOG14aWlRWmxoUWdhNGU5WWMzQQ?oc=5",
    "source": "Briefs Finance",
    "published": "2026-12-12T12:30:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "134783a64576",
+   "title": "Arthur Hayes Buys More HYPE, UNI, and ENA, Betting the Fed Is Printing Again",
+   "url": "https://cryptopotato.com/arthur-hayes-buys-more-hype-uni-and-ena-betting-the-fed-is-printing-again/",
+   "source": "CryptoPotato",
+   "published": "2026-12-12T12:20:49Z",
    "coins": [
     "ENA"
    ],
@@ -3292,54 +3460,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "55d078421e12",
-   "title": "Ledger says Bitcoin Taproot flaw was patched in November",
-   "url": "https://cointelegraph.com/news/ledger-bitcoin-taproot-flaw-patched-november?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "published": "2026-12-11T11:52:08Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "0a0734d87703",
-   "title": "BTCUSD - Ledger says Bitcoin Taproot flaw was patched in November",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOMWUwaV9RRE9MQVZFd3BwX3FCZ3pJTTlvX0ZpRUw1SXVpX21YODdVdi1wNTczTUo5XzBTLU1Ua1BJbEU4clNtZG1mUDMwLXFBbGRvZnBUSy02cThwcXdSOHg1X2ZCYWdXNDFNUEcteXpoTE1MQThpOHhDUEI5WnhNdjRIbC1YSDF0a2xycHloUHRpR2dWVWRrSFpLTFhORDRxWmpyNjY3aVB0WXdscHM1X0RNT1ZhV0VCMW9XbVNR?oc=5",
-   "source": "mx.advfn.com",
-   "published": "2026-12-11T11:52:08Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "5110c8fd2302",
-   "title": "Ledger afirma que la falla de Bitcoin Taproot fue corregida en noviembre",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE00R1NMMF9KOVN1RksxbmsxUkk3RnZ1eDZ6RDBIU1ljanJsMjJmams2YXZ3QjVYSXVGUTl2ODR1QjZ5dzRrTFpwN0p0U0FuUkd5Z1VZaktjQmEtMnp6UGp4eUhpT3NjLUphdmNHbXQ0UQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-11T11:52:08Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "4dffbcc87380",
-   "title": "Baltimore Sues Two Bitcoin ATM Firms as Crypto Kiosk Crackdown Spreads",
-   "url": "https://decrypt.co/384997/baltimore-sues-two-bitcoin-atm-firms-as-crypto-kiosk-crackdown-spreads",
-   "source": "Decrypt",
-   "published": "2026-12-11T11:35:15Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
    "id": "5ce0932047b8",
    "title": "Zcash Activates NU8 Update, Bringing Quantum-Computer Resistant Payment Infrastructure, on Official Test Network",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9xWEpQclpIVVcxOThod1lxQ1hrV2FobnF2Ti1BV3pTV01LUlBGdHhnY1Zmd0tPb2NiNnB5YlVXdzU5dG00ZWR2dmFDMmdCZUttbVd6ZFN5ZmdVdw?oc=5",
@@ -3388,18 +3508,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "cebed09188ea",
-   "title": "Satoshi Nakamoto’s Identity Revealed? Fresh Theories Reignite Bitcoin’s Biggest Mystery",
-   "url": "https://cryptopotato.com/satoshi-nakamotos-identity-revealed-fresh-theories-reignite-bitcoins-biggest-mystery/",
-   "source": "CryptoPotato",
-   "published": "2026-12-11T11:20:15Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "5fc84e5abf56",
    "title": "Criptomonedas Predicción del Precio: ALGO, Bitcoin y Cripto – Resumen Europeo 11 de diciembre",
    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQRHNCeVpobFdFQWxkT3ZiOGVqa0w3SVVKLXdwNXVvTHlYbzNmWkd6a2hLd2N1ZFpTZ2tQOU1sR1h2U0Z0aHg5NzVueGlkOXhJNkFDdkF6eXNqUmtNcHZBRU9RWUUtSl9IQ0lKc1Vud2Vta2VEcGozVFhnVm9ha011b0p4VE01WFluaGx4eTFGYW1lRlJpdV9kRk9OUklsWWFYeEZxYzJTTElFemlTQVhXUE8wOU04RDQtZHZfMGhEMWtlYll4WkJ6MmNRRWszckREbWswalR6ZkZLU3JzU2dOcm5R?oc=5",
@@ -3421,42 +3529,6 @@
    "coins": [
     "BTC",
     "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "e1031d1f4d92",
-   "title": "Bitcoin Drops 4% as Fed Warning Sends Crypto Stocks Tumbling",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZTBjVkttY3d1UWJidDhfOGo2YXhuR0tyTjhST284WUhFUEJlSFE2ZVVPOWZWQVcyQnFXN09rYmYycTN0UURERU0yMUZWdXFVc1lMNS0zSGRfaFRqdEZ2d002ODhTSmpzbW1qTFo3NHNYN1JfNkk1dTZ4Z255V0EwZVhIODlwbWZHZDY3VGZOWEtjTXZwQUxmSk9Kb1lOekFFVk5XSl9oR2JwWVNCMlE2RmFKQnBLQU5DYUE?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-11T11:11:11Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "3a977dd62cd5",
-   "title": "Bitcoin, a punto de marcar un récord con su décima semana consecutiva de caídas",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOGREd0lmZ1NWWXF1SmNmSFE1eU9RNDR3SzlLalJOQ3NMc0EtbXV5eWdjQk5Fd2libnBpNE4wbTc3Tk1GNlBCb3dIdXVMLVVvRVc1SkhfNzVBZFpfbmVwSjhUWGwzb1hjdWpnNWIwQ2VFY0tjY2l0WlVBQjlzNl82Y05jcy1VckZZM0RjWEZ3SnFvWlVUNHEzdU5UQWkzd19VTzZURzVZU0IxQndiOEd6b1B3QllVZVJTNjg5UUJYWWMzWWlEZ2hfUw?oc=5",
-   "source": "CoinDesk",
-   "published": "2026-12-11T11:02:33Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "fc7e38fa73e5",
-   "title": "Bitcoin is close to setting a record 10th straight weekly loss",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQZG9NRkl5ZXQyY0R4OWItckFzQUo0d2hyOXpXckNEWW9MMm13ZU1MZnJTWFlBdDlVZ1ZJem9qZEVUZTB4MGNGTGdWUF9hMFhzeFp0RUdzZFF4R0VlV0F3WUxXVjdaV3RCQnhvbngwclBMZ21FNEk4eThWQV9heVFFSUc3SjFoMDNpT3RiQkMyYmFVaDF1NWFlc0dnV3VydFlKd012RXR5Qy1jQTlmV0Q2anU1WkVFczExcDg5YUxhZVBteU52?oc=5",
-   "source": "CoinDesk",
-   "published": "2026-12-11T11:02:33Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -4800,6 +4872,18 @@
    ],
    "lang": "es",
    "sentiment": "bearish"
+  },
+  {
+   "id": "3ab278f61219",
+   "title": "Tether’s Ethena deal faces a cash-out test for USDe holders",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA2WEFaMFdfUVZCQUZ2TzV4TDh6dGJodnhFMHdVTkJmdHRuMnFENFYtcmw5Q1VSelNJcUJoZHR4TVp6cnkyMGFVVlFvNXJ1XzRNQVp3cmNfNjlwZw?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-10T04:44:15Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "ac9259ae0351",
@@ -7389,18 +7473,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "66cf52fc233b",
-   "title": "Tether plans to invest in Ethena Labs to expand USDT, USAT and tokenized gold use across DeFi.",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOLThMWnVtMy1xRHJLaUYwemd6RjZTZWg0YXZlS0dGX2Z2alZwQXY4ZjdjSm1hWEYwUVRfUXNhak8xRUNraVBETVpLRUNXbXBrWWk4cmZhanJWdUpWSlF2MWJ4eFdmcXdpZDYxSXRpeUVWOFRJOWpMZ3B3cGxzZDRDc0R0NlU4M0FYX0xWczdLMGhST19OLWZYdmVEQWtxSWxaMkVwd0dBRDhCbzQ0Ri13UQ?oc=5",
-   "source": "Pluang",
-   "published": "2026-12-08T18:35:47Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "66f5fa9b34e5",
    "title": "Algorand (ALGO) cae 7,63% el 8 de diciembre de 2026 y pone a prueba su rebote",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOMmxwdXhJSWZka0J2OXRVRHcxRm44M25CcmtzQzA5SDkwSlJOT2dRODh3S19rTkozaDluQms5bG40T1lWazZGTWZ2TzRSU3RYazlZMWgtNFZRRUNvbEt5TWQzaUU0VldENGcxSG5Hbl9WdXVHOUt4NVhVZnExLUlKTTBmOUM5SUpDeldxTW9XLWZRcWRpeWtqOVh1eDFDSUhEeW40cm10VmZFMUp3TUM3d3pXMA?oc=5",
@@ -7422,18 +7494,6 @@
     "ZEC"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "4f8a6a9dd098",
-   "title": "¿Por qué ha subido hoy el precio de Ethena un 15,4 %?",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTlpxZm8yTFhIUGN4Z0lrN2hpelJubkVNSGtqSDRmR0lUcllmcEd4R2NVSC1VVDlXQk54eEhwSDd6N0JpQ1d5U0g4NlBwY3RTa1dFRnZuS29kWmRBSkp3eEhkOGl6dHV1eGNkakh6YWgxUFJTZ1RjYlpSMmFGMDEweVZfWUtDNW14ek9BZ2VEQ3VsZTUyNi1oZGFtdEtmVzNGS1kwQ3FDZ3o?oc=5",
-   "source": "Traders Union",
-   "published": "2026-12-08T18:18:46Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -7615,6 +7675,18 @@
     "ZEC"
    ],
    "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "46542490240d",
+   "title": "Zcash holders back quantum security proposals in near-unanimous poll",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5NeWRvSVU0TUVXTTVXRDJpSnU0a0lka3BvY3VFckV2TW5RWUU4dDZfY3B6T29oRTVIV0cxS3BkWGxpVklnSlBIQ3lKM2dfZm12bjZFQjl0dEppcU5aekstYzk4dHB6Zzg1bHhBQlpkNEFaX1B4VHhzb1F0WWw1UQ?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-12-08T13:52:29Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -8113,18 +8185,6 @@
    ],
    "lang": "es",
    "sentiment": "bearish"
-  },
-  {
-   "id": "7df612858eda",
-   "title": "Zcash apunta a lanzar en dos días su testnet postcuántica",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWVd1RXhYU2p5Nk1oUDVxMG1nWXpGU2VoTzlUT0lHTjlja0lqcnNWNF93WVNGbHlWaVJYX21JMkhIQnR4X0s1U0xvS3hjSFhVdURsbFR4OXpkbHpRNXlocnI4eU5FVFJWRG5pN0JVSTZUNmx4WFpDYVFDY3JhOXpadEdSUEFGTWVQZTB2UE1nRm1PTzFfdnhxc0xRSVZQXy1m?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-07T17:21:08Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
   },
   {
    "id": "e76e483a7d66",
@@ -8980,42 +9040,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "142ce30c03e2",
-   "title": "Algorand (ALGO) el 5 de diciembre de 2026: volumen excepcional y señales de sobrecompra",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQ1pUbVYwZ1FkUFVCbWVrd3pCRU1rbWdRbWdYNlA1d3FDRnp5RDhtbEZHcUxtUEp0MnZRUFhvcG53Ty1pYi1NenBRZDJPM2RlbWFTektoRU5qOGFYOVFHNXRYa3JLc3hianU1VVJ1VjJoTDN1N18zek8wWTlWN1RUMUw4SllnSzNBODlfZUJocGI1VDE3bVBWRUh1d2FpaEdaNDlobU9ERmtGWFp1VzljVXdOclFWUkFKNWZIRTNfaWMzQQ?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-05T05:30:11Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "ede1b49678ab",
-   "title": "Algorand Launches Multichain Wallet with Post-Quantum Security",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9maldTM053MFlZQ2kxOXlqX3BTNmt6a0JCVlY1UEY4c2xzcTlhUDJLZHRHX1NNbDFBQldmY09udk9iU18xb1J6Y2pKX1gxdENyVkVPR2dHYi1ldw?oc=5",
-   "source": "Cryptonews.net",
-   "published": "2026-12-05T02:53:34Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "731b70272581",
-   "title": "Algorand presenta su billetera multicadena con seguridad",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNMVFOUWtDZ0VmdzZmUElTUU9Na3BsUFc5MXB2YmdJQWhZT1JQaVdTLWtKV2pNLXV1RUduQTJWWlJnQ1lqT0d2TDA1dkIwRGNaZVZlVVRVSDh4bE5yUmE0QWtXS0d5YmI4RDFKblBqNnM4RTNSOW1TTzh6V0lsRElhQVkxeVJ0Z04yN1l4U25zUDRvY3FSVndSVw?oc=5",
-   "source": "Coinfomania",
-   "published": "2026-12-05T01:52:49Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
   },
   {
    "id": "a3392665e943",
