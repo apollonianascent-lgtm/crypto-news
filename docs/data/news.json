@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T22:08:22Z",
+ "updated": "2026-12-14T00:00:07Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,67 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "d8ae979e0b29",
+   "title": "Bitcoin Gains 2.6% in Turbulent Week as Zcash Reverses Quantum Scare Rally",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1KZTREOHRaSGVJbjJQZHZ0dFRtTEVPMVF6MVMwcERpenNTZE51XzdGbDBkT2ItZ3pKU3k4UkQ4dE9zZkt0RThuTjFYYjg2X3gzdk80c0UtVVpZS1E?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-13T23:52:23Z",
+   "coins": [
+    "ZEC",
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "84022f4228e4",
+   "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
+   "url": "https://cointelegraph.com/magazine/vitalik-not-selling-og-bitcoin-devs-back-urgent-fork-and-p-521-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-13T23:16:27Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "9b74f34a019c",
+   "title": "Where Could XRP, Solana, Cardano and Stellar End 2026?",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQQjd1M1Izbk11dkxTY0lnQXVzTHNIYkg5YUNXdXc3RXBkTksxbUhZU2FzbUkwdURvUlFLcHpLV0F3bnFyaWs3dDJTaE5PS2NmM19oOGo5N0owemY3MV81a1VjV0pBMkJ5UmNHSU5uMUZaMHdCbUJzRUZkLTB0R2JoX1hvVXNtT0dzVDhmdUM0S1d6T2RnbWFYT1VCTTN2Wk5SdFJpU2FZWWpydjM1WEE0?oc=5",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-13T22:39:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "5302d52ca859",
+   "title": "Ledger Bug Fallout Deepens as Bitcoin Thefts Mount and $37M in KAS Moves",
+   "url": "https://news.bitcoin.com/security/ledger-bug-fallout-deepens-as-bitcoin-thefts-mount-and-37m-in-kas-moves/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-13T22:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "bc3e84d51778",
+   "title": "Bitcoin Price Crash: What an 89% Drop in Trading Volume Really Means",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-price-crash-spot-volume/",
+   "source": "NewsBTC",
+   "published": "2026-12-13T22:20:20Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
   {
    "id": "6136a729ffbd",
    "title": "Bitcoin Gains 2.6% in Turbulent Week as Zcash Reverses Quantum Scare Rally",
@@ -1064,6 +1125,18 @@
    ],
    "lang": "es",
    "sentiment": "bearish"
+  },
+  {
+   "id": "141eb0f9a177",
+   "title": "¿Alguna vez los agentes de IA pagarán en Bitcoin? El caso de Brian Armstrong vs. los datos de Coinbase",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNmFPSDVFanBDNjZJRlFaUWt0N3lCWFY2d0VXV0N6LTVoNEgtZEVvWXJ3RHh3UzE1Y3plbmFXaVlnOVVKTkM3NkE4b2RpUnB3MHpNcnhGTTVMbjR5a3g2OG90MDk5R3dNS1dBY1dUVjFRRjlLWlRpZ3ZuMW1EYWxHN2NtTQ?oc=5",
+   "source": "BeInCrypto",
+   "published": "2026-12-12T20:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
   },
   {
    "id": "293d5aa47f88",
@@ -3243,42 +3316,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "aa601378bac2",
-   "title": "Ledger Confirms Taproot Bug, Urges Users to Move Bitcoin Now",
-   "url": "https://news.bitcoin.com/security/ledger-confirms-taproot-bug-urges-users-to-move-bitcoin-now/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-11T14:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "1bccb68e4b9a",
-   "title": "¿Por qué Goldman eliminó su fondo de Bitcoin “Boomer Candy”? Un analista de Bloomberg opina",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcEJEVVVua210WGl5QXBDb0FYT3JXdmV5dE41cV95YjFuXzlleEdteV9vSm5rTmMySEc0TnJNSzBPT0VIaHFpUGg5ZVhoSFNhcHliREpWaW85dWk3aXl1azNmbTQzMFZyUl9MVk5mX2lQSTVZeWFnN2Z3dWR6QVVia2VBcTlVWm9mS2VJ?oc=5",
-   "source": "BeInCrypto",
-   "published": "2026-12-11T13:51:49Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "7b1dcc1aebad",
-   "title": "Reusing a ‘bc1p’ Bitcoin Taproot address on an older Ledger could put the whole account at risk",
-   "url": "https://cryptoslate.com/reusing-a-bc1p-bitcoin-taproot-address-on-an-older-ledger-could-put-the-whole-account-at-risk/",
-   "source": "CryptoSlate",
-   "published": "2026-12-11T13:50:55Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "abaec28fe06e",
    "title": "Previsión semanal de Solana: el MACD sigue en negativo y la volatilidad, elevada, mientras los vendedores mantienen el control",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNU5wdkpjeWppZlhpRWxXdC1LQjZJdWRfX0hNSlhLMGFTN2hXRTdYWkNsMndnYXprU0h6WXhCRHE4enJmelJQYWVJVWU1Q0pSMlpJYzFEdFpSUkhxQkIxRWZ3ZDNGajU1UVNwSE5NUTI3WTYwWkJzeUMzbEJvX0FzcWVnVXdiSnJJZlFSWDBpeDBnU2dUS1VYdnJqaWhFMEl3azRrQjJB?oc=5",
@@ -3300,18 +3337,6 @@
     "ZEC"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "09bace262c82",
-   "title": "Baltimore demanda a dos empresas de cajeros Bitcoin por presuntas fallas contra estafas",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOcm5BeXB2d09SODVNNmM5WU5ObktiRUFMX0pCNGdveElxNmxwZXl1NXQ4dUJpeDlDX2JVVF9EUWdPTXZ4UVRpSVRNWVVvQlRlTEZuSzVFSHUwVDVIX0dBcWJYVW5NS3ZjQmk0NHlzaEhTYXJzRVVVVEZoSFBiSFRZVnVJdWNNS0NwdE9XSUw5Yl8yOTVyb3ZnNkxmU0NiZlZKWUpyN053RVpiWjRWREM5NlN6UDZHQ1l2NUt6QnpjZVN2VmdlcW9HSA?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-11T13:30:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -3346,18 +3371,6 @@
    "published": "2026-12-11T13:21:19Z",
    "coins": [
     "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "d4ff82156cd4",
-   "title": "Current price of Bitcoin for December 11, 2026",
-   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9FR3EtalNIdlBTUy1CWDRKVGRmUkQxV3lady1QdDlSWUt3SVJReU9xZmxIT0d3RUNMbExzZFlROE83OHFHcFFwMEswQXQ5V2o1dGF4VGFtYlhxald0cFpEbzlTbW8wS1U?oc=5",
-   "source": "Fortune",
-   "published": "2026-12-11T13:15:00Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -4803,6 +4816,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "5c10c1d052b2",
+   "title": "Zcash: ¿pueden los avances en firmas resistentes a la computación cuántica mejorar el ánimo del mercado?",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUkQ5aDcxa1h1WDVMWE5jMlNkaHVsU2hyaE9IZnh2OGJBaWRxbk5vU2JvQ3RzMEVSMXBLQVYyRFFZeWZaMDF6aGtEei1ER1VhVDNKcC1IdDFPNjdkUTFXNEhlX1A1LVd6c180Vk1NcFMtQkd4bTZsTFdid3RHaUFuU2liSmdQU3JnekFhRDY1VDE3NDZHaDRzbHlwOXdfc28?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-10T08:32:20Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "f60a9a613e03",
    "title": "Solana Price Outlook Ahead of Major Post-Quantum Security Upgrades in 2027",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQbXJ5SHBxMGMyYTB4SENGcWRhVEtqWTJMTUlrWno5bjVPazRuOXpZZmM3OHhfOGtMeU9LY2NCdzZRRFlPSF8tUHZ6eDdNOWpXb01MOVktb1lxelRUbFFVVGlab2dMVVp5LTRHRVVBWlVNNXhqM0M1YTdfcmxVN05oY0NHNks4bHJSVmpqekdMbHJNSjk5YTdJdWFURVhQckYwclBjTjJ2OA?oc=5",
@@ -6139,18 +6164,6 @@
    "published": "2026-12-09T10:46:57Z",
    "coins": [
     "ALGO"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "2694ba2dcb2b",
-   "title": "Solana Forma un Grupo de Defensa Cuántica de 60 Miembros con Coinbase, Mastercard y Stripe",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbk5lNHd1cHRYWjQ4LTVGVlljS3NNaDRwR0pDd3daTTlidldTcjRDeFBIWVg4Vk9ZTXJGV2ZTWEhNdnRCcm5QbHdpbHpYSm42aGREZGMzS3NBVENZY0ZSWE5iM2JNbUF5WDFxWF9XejJNSUtRVWl4VXVFS21zU0F4X0h6el95RGpEOFdneHJmVEpkZG94OGl1ZGlPU3JsTDl0bldSLWNrcVZqenB1OEp4cWN2YmI1SkpNMUd0bmp4bXh4TmlMREhySjBSbUNYVzVLc29reVVTNA?oc=5",
-   "source": "WEEX",
-   "published": "2026-12-09T10:46:03Z",
-   "coins": [
-    "SOL"
    ],
    "lang": "es",
    "sentiment": "neutral"
@@ -8175,18 +8188,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "65e2f6656f20",
-   "title": "Zcash Slides 7.9% as ETF Redemptions and Long Liquidations Pile On Pressure",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9xTFpYU3B3Z0ktVjJXbEJtRnFfT2F5UUtKRlZCY2tkWXNUbDZQejROekw3aEIyZUNkN2FNRzV4aTgyZ2hYcFAzMUJEYzhJSlVBQ2w1UjVOOHZWMkhOeGlFWl9Rd2hrWWNibjJIYUFWNDFXZGJ1ZlE?oc=5",
-   "source": "BigGo Finance",
-   "published": "2026-12-08T02:06:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
    "id": "30c3de77a69b",
    "title": "ALGO cae bajo presión tras un rebote semanal el 7 de diciembre de 2026",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWUlYeTRqWDJmbWdnR1VsNEw2WGVQVDdvT3ZoUmE5d3pVaEVycEV3TE8wY0tVeG80RHJMYzlCbHNfNkJ5OE1pOWU5YVZhY2pTeHhxT013OHY2SFFCdy00MmR2ckdvMkZHOThTUVZKejJvRnJmOXNkUk1RMFBTSjRTREJnMmNMejJrcm1pWlY5dktDSC1YSFZJb0tkNF81T185UUVFWmpUNFNLUl9MWjBJ?oc=5",
@@ -8197,18 +8198,6 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
-  },
-  {
-   "id": "73b15dd0beaa",
-   "title": "Zcash falls 6.41% over 20-hour window, reaching $746.19",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPbTB4amt0NFBEVkVrR1NOcFdCZlU0eUwxSTFSaExLc0V0Q212SFNDQXVBcUEyMGpCYjQ0WnFLcUw0bjZHNXdkY2dKd1dJdjBrVFpOZFhDQ1Yyc3o4YkJrNGZDOUd2NUVQRDFxeG5GdWZha1BLalA1enlsd1pXOGR5ZE5vclRNYms?oc=5",
-   "source": "Global Banking & Finance Review",
-   "published": "2026-12-08T00:11:55Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "7d1d534751a0",
