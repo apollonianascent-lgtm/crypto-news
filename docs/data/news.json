@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:00:07Z",
+ "updated": "2026-12-14T01:40:22Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,42 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "aad38d08e499",
+   "title": "Did AI really crack Bitcoin? The truth behind BTC’s 26% December slide",
+   "url": "https://ambcrypto.com/did-ai-really-crack-bitcoin-the-truth-behind-btcs-26-december-slide/",
+   "source": "AMBCrypto",
+   "published": "2026-12-14T01:00:54Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "946770dcaad4",
+   "title": "Bitcoin’s Million-Block Countdown Begins With the 2028 Halving in Sight",
+   "url": "https://news.bitcoin.com/featured/bitcoins-million-block-countdown-begins-with-the-2028-halving-in-sight/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-14T00:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6d7cc9b07977",
+   "title": "Bitcoin snaps 9-week losing streak with nearly 3% gain",
+   "url": "https://cointelegraph.com/markets/bitcoin-snaps-9-week-losing-streak-with-nearly-3-gain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-14T00:02:43Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
   {
    "id": "d8ae979e0b29",
    "title": "Bitcoin Gains 2.6% in Turbulent Week as Zcash Reverses Quantum Scare Rally",
@@ -3206,42 +3242,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "d523eece1b6b",
-   "title": "How Bitcoin traders can get liquidated even when their bets break even",
-   "url": "https://cryptoslate.com/how-bitcoin-traders-can-get-liquidated-even-when-their-bets-break-even/",
-   "source": "CryptoSlate",
-   "published": "2026-12-11T14:50:02Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "a12fd02a970e",
-   "title": "Bill Gates Warns AI Could Break Bitcoin",
-   "url": "https://u.today/bill-gates-warns-ai-could-break-bitcoin",
-   "source": "U.Today",
-   "published": "2026-12-11T14:47:15Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "0b70ce80f489",
-   "title": "Las noticias sobre la muerte de bitcoin siempre se han exagerado mucho",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcUdWRkR1a01NN0YwOFA2VjZVQ0NRd0NHRXRaVEZpVmt0bHo2TmhDUkxfOHhXakpiRUl6cEZrWXlxbFR6ODEtN2YxMDNwZFh2MEtZZHc2M1dyVU1la3Zkb0Rma29OOXlFVDZXb3NDMGwzZnJjWTlFWnFhNW5BU0cxeDh5UC10eHBHSzJScXRMeElDS2t0SUJFa3k0WWVFTGdQSDlObWFNdldTV2tCUXpF?oc=5",
-   "source": "CoinDesk",
-   "published": "2026-12-11T14:45:41Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
   },
   {
    "id": "9786fec5f05f",
