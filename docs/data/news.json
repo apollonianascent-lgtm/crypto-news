@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T22:06:25Z",
+ "updated": "2026-12-14T23:30:38Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,13 +12,97 @@
  "counts": {
   "ZEC": 153,
   "BTC": 197,
-  "MON": 41,
+  "MON": 42,
   "ALGO": 150,
   "SOL": 153,
   "GRASS": 2,
   "ENA": 150
  },
  "items": [
+  {
+   "id": "357e411817fb",
+   "title": "Zcash Hits Lowest Since Aug. 21 on Kraken",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNc0ZNNW1nSkFHdkgyeTlIYVJyZzlsTy13NTlUYlZUc210bEVITG4xQldaR0Q3T0NLczZ6dVNoZ2IwSGczazRya05US1IyU1d3RGNzVkdVZjNOMW80NjFpNExyZG9nYTFGcnJTd3Rxbm90TmdIVjVBZ1hUM0FvU3p0Mw?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-14T23:24:08Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4bc1b5156d86",
+   "title": "Bitcoin cae 4,36% el 14 de diciembre de 2026 y deja a los compradores ante una prueba decisiva",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNXY4YVVneFJ5RTBXUHgwZ0pxUlY5bXRyVjAxbVZUOGpVc2tyRU94LUtCT0pnTXVhcGdka3o0bGtOUjVuUlU5NjVZOV9OYmtidG1ramV6NVZUdUFjNUd1a2tkMm9ZTTJVMzJtR21ONUFtNXhPcVFIaTN2ZHByZlRjSFNCWW80dDRfZFdtYVJ2MnFsb2F6N0tyZE52MzE5elVOaHRBNzM0RlNFbGgxQmF3RGhIUExjQzRLb1AtRXh3ZTJ2QjRTdUp6Q19VeGE?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-14T23:05:14Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "c325be723374",
+   "title": "Clavicular promised to solve Bitcoin’s biggest mystery and now refuses to reveal his findings",
+   "url": "https://cryptoslate.com/clavicular-promised-to-solve-bitcoins-biggest-mystery-and-now-refuses-to-reveal-his-findings/",
+   "source": "CryptoSlate",
+   "published": "2026-12-14T22:50:14Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "443726e37b39",
+   "title": "Bitcoin Traders Keep Paying Up for Downside Protection Ahead of $9.8B Christmas Expiry",
+   "url": "https://cryptopotato.com/bitcoin-traders-keep-paying-up-for-downside-protection-ahead-of-9-8b-christmas-expiry/",
+   "source": "CryptoPotato",
+   "published": "2026-12-14T22:44:20Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "cd2d58c8e04e",
+   "title": "Bitcoin Price Rises 2.5% to End 9-Week Losing Streak",
+   "url": "https://news.bitcoin.com/market-updates/bitcoin-price-rises-2-5-to-end-9-week-losing-streak/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-14T22:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "2aa14378d83b",
+   "title": "Monad (MON) DEX Volume Jumps 25% to $1.16 Billion in a Month",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBSdFctTDR6XzFoSzJCY1dwUXU4Ym1LTGV5OTJJdW8yLVZra0RCM1hYa2V2QWxNcGd0VjZGT2FPdV9VMkNXYWF6d3hDc1F2TGJRQ250aA?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-14T22:22:55Z",
+   "coins": [
+    "MON"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "0913dc907315",
+   "title": "If I move my Bitcoin off an exchange what happens to the photos of my passport used for KYC?",
+   "url": "https://cryptoslate.com/i-can-move-my-bitcoin-off-an-exchange-who-still-has-a-copy-of-my-passport/",
+   "source": "CryptoSlate",
+   "published": "2026-12-14T22:20:12Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "64e5014264b5",
    "title": "Bitcoin’s Buried Treasure Emerges With 3 Rare 100 BTC Bar Peels and a 38,301% Gainer",
@@ -66,6 +150,18 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "b049d91a8a4a",
+   "title": "Bitcoin Fails to Gain Traction as Weak US Demand Persists",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObEEwWVVUZ1dOeUcyZEZQeVJ0dTc5ZnhMS0hadHkzM2hsR05RZUtZbDRidFJLbVNrR3prWjU2cTQ2MzBzV2o4NlpwR0dpajA4dVRUWHY4MEt0c0d0a0JUQ0k2M2tjYWJGZmExcGRQdFBtVk5MN1FNVktqS1YxR2tueExTYjJ5VEVBZHVNRWNnVno3WURRUThJS3BqcVJUX3pqZHptSkw0TENBQmU4?oc=5",
+   "source": "Bloomberg.com",
+   "published": "2026-12-14T21:09:22Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
   },
   {
    "id": "47139ce75bf1",
@@ -387,6 +483,18 @@
    "published": "2026-12-14T15:25:00Z",
    "coins": [
     "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "8e48304d6571",
+   "title": "Velocity Winds Down Solana Perps Exchange, Once Known as Drift",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPakR6ckZsd3hTaGhCU29YVDlNUWdRdmlQMTVYeFRXRWllbWZpbW5URWVMUUdfYm04X2ctRG9XYjVNSTF5Um5jWDBJbjZLWjR6THREdUVWMDZtRU5QOGEwdm5ZdjNtaGh3ekwyVkV6bUJYazFTSVVWQkV0YTFKYXdMbUROWm5ldC1yYlRoaWxSa0l4N2JLaTZGYlRuYnFHQQ?oc=5",
+   "source": "Yahoo Finance",
+   "published": "2026-12-14T15:17:45Z",
+   "coins": [
+    "SOL"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -2655,42 +2763,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "5ea8c6caae78",
-   "title": "Bitcoin's Bear Market Could Bottom Between $18,930 and $31,550 if History Repeats",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNclJ3R0dhQlp6X1V1c0IweFAxVGg0WjRNc2VKUUR5TW5yTEF3aEdGdk9IMHhvUVJGMzhsNVkzeGpnaTNwMUNVMU9TOVlXRHRPamM5UXkzS183RFdJNDdsRDVTZUZ1Z183T0l5RkJxTEZNZHBPLXZqVUdWRW1zQlBBMFFELU54cGh1dWNqY3ZLQXJKcjd0bnQ5cVhVSjNaYU52VWRjYUFDaUJEdEpw?oc=5",
-   "source": "Nasdaq",
-   "published": "2026-12-13T01:05:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "774ab543a965",
-   "title": "‘Your coins aren’t yet quantum-safe’ – But Bitcoin miners have started to test defenses",
-   "url": "https://ambcrypto.com/your-coins-arent-yet-quantum-safe-but-bitcoin-miners-have-started-to-test-defenses/",
-   "source": "AMBCrypto",
-   "published": "2026-12-13T01:00:03Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "5e9f85276a7d",
-   "title": "AI Fears Push Bitcoin’s Rebels Into an Unlikely Alliance With Wall Street",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNX1dMTTN3OXVkNU5Jd2pCR1NMdjZ4QjNzbVc2WVZTbUdwWkoxVTVZWUp1cnY4N3hkNkFJbUNIVFJENWtOSlFnWS0xN1hlZktNZEVrRlMwaDdKNThDLXFlLWNVLXlVNVhhY181NnQzZHYtcVRsMEtTNU1taFdENGZvUF82d3RWWTR3aVQtam02NGNNX3diMGVyaUJHell1dlFlQVd1T3hYaVpCSUZWbGJGd1NJWWE5ZXNDQnJlRA?oc=5",
-   "source": "WSJ",
-   "published": "2026-12-13T01:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "84bb87a5aebf",
    "title": "Algorand (ALGO) cae 7,74 % frente al cierre previo el 12 de diciembre de 2026",
    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUDRDbjZCa190Y0hSYm5QVlRqZ1NNaXlQUm1mbW1NM3BCSlV6aE9nZGZYRWp1cFJOSGNDQVBRSHNCQUpZcjhZcC1TNF9xTGxEWXhTeTVZT1lFZnJfRHpZemdTM0dLQ29fZzBkWXRESjcxZy04RFhlV1RaeF9VZnN5Q0hzTVEtdmpDVGt1OVpPQ0I3dEdZU0QwcmpRVFIyTVk2X1R6V3FwT1h1VE9oUHlITjFB?oc=5",
@@ -2739,18 +2811,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "dd50cb3dfd32",
-   "title": "US spot Bitcoin ETFs took in $571 million this week. Fidelity alone drew $606 million",
-   "url": "https://cryptoslate.com/us-spot-bitcoin-etfs-took-in-571-million-this-week-fidelity-alone-drew-606-million/",
-   "source": "CryptoSlate",
-   "published": "2026-12-12T23:10:21Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "c5dca18abce8",
    "title": "El protocolo Hylo de Solana, víctima de un ataque mediante préstamos relámpago por valor de 5,19 millones de dólares",
    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNakFITVIwQnNka01hSmRVdV9jRWhTOHhhaWxRQ2R5VWh6bV9XQ0h3ekVDbWhTdTdKcVRFWFF5dDYwc2RJLW1nWW91OXY3Unh0Z3VJckYyeEdENFQwcU1uaWFmNFQ2cTUzZ0lKTDZKTkN2TmtOVk5oalN1V3RuUm5EUW5rWnBiTDJKUDRUY1NwZmhrVjZvVllPTnBZVkY0aTAxZy1vM21fd0dCRktoaG1QbUVTcGpWNjlmR0NrR2RGS053Qm5QalIxN0o4T3dqMkxHM3lRYjFWblpHUndBV1I3b2NLVWNmTG1u?oc=5",
@@ -2763,18 +2823,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "8ef6dd0a30df",
-   "title": "How Much Bitcoin Would You Need to Become a Millionaire?",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZjBkVy1rRTk4LU1ZLXZLNXpoVFdaU2hLczUzaXN2bWJISHJteG1HZDByeDVFZ2FaS2diekpURjl5RmkwY3dZT2FnSDRhUUR4S1NfY2wyTk9EUF9LNkNfOTl5RVpCS0F2SHFvVE9WSW1CUmlZQk81UDJmeko4WGpLUlJZVlFnYzBYLS1yTUtNYkpxS2JzbnBNN0o3amU?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-12T22:09:25Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "75b592e34a9e",
    "title": "Algorand Promotes Pera Wallet for EVM Users as Crypto",
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB2c2VHVHozejUtTHYtOGpWVjVTNXhPSHBtbkdiZW03Q3N2Yl84SHZWTWw5QS1adk55eThpeEdpamF3SzM2LWYwdFVENWoyNDFVb3Z0ZXpjdWZKQXk0?oc=5",
@@ -2782,18 +2830,6 @@
    "published": "2026-12-12T21:39:46Z",
    "coins": [
     "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "33d552150978",
-   "title": "Bitcoin cryptographer says moving to new signature cryptography ‘has to be Bitcoin’s top priority’",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046",
-   "source": "The Block",
-   "published": "2026-12-12T21:12:07Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -6179,18 +6215,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "fbe641898683",
-   "title": "SOL y ETH siguen bajo presión bajista pese al poco impacto del hackeo a Latitude",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVUdFQ3V0Z0xqSHlGWkdEUUpXT0tLSWRpaXlxeXUzV3lZZG9DNGYzbWtqb2pycWhyVzI1a1QxaUZFemEtX0VqS3NUa081TXBFQ3JOaGxuaFVTSWtab0ZVOVlhbWpTdUlBT1ZwNllpMHdrTXU4am1ybmIyejdZeXhIaFViRmk4VVg2UmVFcG13?oc=5",
-   "source": "CriptoNoticias",
-   "published": "2026-12-09T22:42:13Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
    "id": "e2174aae7c21",
    "title": "Ethena vs Monero: Which Rally Still Has Buyers When the Hype Fades?",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1VYUdvTTRXeTBoZGwyWkNDcV9YUE5RUkhKSTJkbG5Ja0tlQ19CU21iZWpieEppV2NYVXIzQm9PTGJFVzJzVUF0NWxTaHlLV0ZxZzJMbjZkakpxdw?oc=5",
@@ -8097,18 +8121,6 @@
    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQeUY5NC1zTW5ILVhHQk4xanVkT1U3b21ESkxfb3dHendScnBnZFJwRzZxb3hUY3NMZ0lnaDdORGNJT0FaeGJJMlIzWktCOWVwUUVlcVFfT2dlUGFsLTNOaWlpRFVOeU0xNWF4SW9UZ3hCYmcxenlLbU1aelE3a3Q5YUhHTmZ6SnpWVzFPa3FxX2JwWkU?oc=5",
    "source": "cointelegraph.es",
    "published": "2026-12-08T14:35:56Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "14ae41d02f0a",
-   "title": "Zcash Community Passes Three Proposals With More Than 99.8% Support for Post-Quantum Security Upgrade",
-   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPTm1xa0M4eGpGc284S0ZXMkc1ZHpFWkRwemVCZW9zRGxLWHN3ZUNjdGNuUk1YbXdSQnFjTUdqSG1tajlKdmVEZ3d0WnMxWFNWaFlrczBrdkpTZkRILWl1VHdicFFOV3NiSFpZdTdrWGE0WFFGeERGNEFlWmNDQmpLNFBrY0MxQ0ZYQ2RRU3BYTUtaUF9fOUhiNVpCS19WUC1FTTFDbVBsb0ZWaUdKNm82QzRiRmZlcFcybVRSX3RWNDdWTi1CZGV6ZmMzSWtZdTN4QXF0bjJSM3B5YXpBeEZJM0ctOWIzcUlYWnlfR1V2dW1FcFR0?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-08T14:28:25Z",
    "coins": [
     "ZEC"
    ],
