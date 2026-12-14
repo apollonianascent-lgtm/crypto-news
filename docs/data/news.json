@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:20:51Z",
+ "updated": "2026-12-14T20:24:03Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,54 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "374b2f46fade",
+   "title": "Analyst Who Nailed Bitcoin's Drop Raises His XRP Price Target",
+   "url": "https://beincrypto.com/xrp-price-target-4-5-dollars-2029-analyst/",
+   "source": "BeInCrypto",
+   "published": "2026-12-14T20:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "ac2aeee872cc",
+   "title": "El analista que predijo la caída de Bitcoin aumenta su objetivo de precio para XRP",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcENZMC04eEY2Q1dwcVA3TjBoTXEzcllicjdPc3RLQWNxb0NWTVhVeUlOU19iajhta3YxODV6UkpQQk42OVRzaVhKUEh4VkRJMjJteG1FMnQwZXFROXJOZk1GZVhsVm83VnRDWUVVbWZnc1VISUozNS12Z2szejNkT0g2bF9TWS1zMlVocEdlZlk3T3NBUm85Y05BZVA?oc=5",
+   "source": "Yahoo",
+   "published": "2026-12-14T20:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "43f4455d0e4b",
+   "title": "Bitcoin shorts have tripled, but two catalysts could turn the tables on the bears",
+   "url": "https://cryptoslate.com/bitcoin-shorts-have-tripled-but-two-catalysts-could-turn-the-tables-on-the-bears/",
+   "source": "CryptoSlate",
+   "published": "2026-12-14T19:10:08Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "eb08a17043e3",
+   "title": "Bitcoin’s Post-Quantum Upgrade Faces Debate Over Signature Safety",
+   "url": "https://cryptopotato.com/bitcoins-post-quantum-upgrade-faces-debate-over-signature-safety/",
+   "source": "CryptoPotato",
+   "published": "2026-12-14T18:34:38Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "f5859254077f",
    "title": "Bitcoin OG crypto wallet moves $185M after 6 years – Should BTC holders worry?",
@@ -49,6 +97,18 @@
    "url": "https://decrypt.co/385076/bitcoin-wallet-trezor-more-customer-data-exposed-breach",
    "source": "Decrypt",
    "published": "2026-12-14T17:46:03Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "b34a5ec440ee",
+   "title": "Jack Mallers pushes back against freezing Satoshi’s bitcoin: ‘We do not confiscate people’s property’",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-14-jack-mallers-pushes-back-against-freezing-satoshi-bitcoin-we-do-not-confiscate-peoples-property-455324",
+   "source": "The Block",
+   "published": "2026-12-14T17:40:15Z",
    "coins": [
     "BTC"
    ],
@@ -162,6 +222,18 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "f70d81334cb6",
+   "title": "¿Qué es un ETF de bitcoin? Cómo funcionan la creación, la custodia y las comisiones",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOQWZNaU9ieGVUU2xTa0hYdnFieUtoa09WRE9ZcmhzVjBOQjBRYjBiWlhVdEVWZEhSNVhKdzlSdGY5cjJ3enJ5eDF4S1VJMFJWNVNxQlRrVnJoeUFUMmgwNmluWF9FMkd0SDJfSF9heG9fUDE1ZWQ0ckR2ZEhYNXNadHlhLWRKNmg2SXYtRzVfb3BwUW9SYW1DV0szXzJsbUVZdWFNQkZaQUpYdDRLWlVRcFBjZzJVMlUxUl8zSg?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-14T15:59:16Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
   },
   {
    "id": "4252b9be9453",
@@ -1717,6 +1789,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "29ed5e9cbb5f",
+   "title": "Tiempo en Solana, Florida por horas",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBfWlpmWEVvV1h0ZDJJMnFWM2JEd0FUMjNHN0xzYktmQ2RuXzlXaDZHN054NkVSYjd2ekVKRjZiLS1Xc3dYT1M3STJCcFBKY29kT1lyOTM4Ukt2Nm8?oc=5",
+   "source": "SpaceRef",
+   "published": "2026-12-13T16:46:29Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "86e267aa659b",
    "title": "GameStop confirms full Bitcoin exit in Q3 filing: 3,858 BTC sold for $328.7M",
    "url": "https://cryptonews.com/news/gamestop-bitcoin-exit-q3-filing/",
@@ -2666,42 +2750,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "141eb0f9a177",
-   "title": "¿Alguna vez los agentes de IA pagarán en Bitcoin? El caso de Brian Armstrong vs. los datos de Coinbase",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPNmFPSDVFanBDNjZJRlFaUWt0N3lCWFY2d0VXV0N6LTVoNEgtZEVvWXJ3RHh3UzE1Y3plbmFXaVlnOVVKTkM3NkE4b2RpUnB3MHpNcnhGTTVMbjR5a3g2OG90MDk5R3dNS1dBY1dUVjFRRjlLWlRpZ3ZuMW1EYWxHN2NtTQ?oc=5",
-   "source": "BeInCrypto",
-   "published": "2026-12-12T20:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "293d5aa47f88",
-   "title": "Muneeb Ali Warns Scientists Won’t Share Crypto Flaws With BTC",
-   "url": "https://news.bitcoin.com/crypto-news/muneeb-ali-warns-scientists-wont-share-crypto-flaws-with-btc/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-12T19:30:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "9a5c8539ef64",
-   "title": "Bitcoin ETFs snap six-week outflow streak with $571 million weekly inflow, despite Friday losses",
-   "url": "https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042",
-   "source": "The Block",
-   "published": "2026-12-12T19:01:02Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
    "id": "803b0388ee59",
    "title": "2026 WSOP Solana Showdown Bahamas Invitational",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNb0FTdmZCbW1pS2lueUxibDdFUlpudU9QNjZ1N2RyRTJNYWg0Yjg4cVJIZ0x0Q3VHVVRGQW9KR0RwZ3RrZGd3ZlU5S2RBaTdsN2NXNTZ5MTRycTdHMFNMdG5rc2ZBWTVWZy0zZllnS1V0UEU4UVpUR19hZXJfVXNjQW1VOGdfMTg5OUJKT1ZHZVgyRjgzeTBvN3JxcFRzdHFhX0pHZ3NQYV9wWEVhVDBqZTIwa3B5Sm5nT0RvcHd0SkdZemVNYjR5djF3?oc=5",
@@ -2712,18 +2760,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "64959ef8ce19",
-   "title": "Los depósitos de Babylon, pionera en el staking de bitcoin, se desploman un 92 % en 17 días con la salida de Kraken",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPT19DQk1XQmdIemtrMXpXRHlnZ21hTEFpMXFiOHlIcU55V2h6SWNMczNWODNEcWw5Y1pjQ3o2UC1Bb2RiS0RpbzdGcVYtQmNIYlEtR1BxUUJ5clI2VS1WTVExdDBLbGVVU3VTN0pUQkZMRGV3S1ozYlk1dWZmZV9BRlBIV3VmY2k5R2lOeGdobVNfZnhMb2xFb0pGb2lqcTJiUldDWUw5ODlORmVuV0FuQ2k3eWtnZHpabzRyN1c4ZGJsdWZmelhCQlNn?oc=5",
-   "source": "CoinDesk",
-   "published": "2026-12-12T18:55:27Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
   },
   {
    "id": "cb7119e0c497",
@@ -2772,30 +2808,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "75462fa253e6",
-   "title": "Bitcoin Quantum Debate Splits Over Urgency, Signatures, and Old BTC",
-   "url": "https://cryptopotato.com/bitcoin-quantum-debate-splits-over-urgency-signatures-and-old-btc/",
-   "source": "CryptoPotato",
-   "published": "2026-12-12T18:01:55Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "e67b1d9efd1b",
-   "title": "$30B in Bitcoin Fled Quantum-Exposed Addresses in a Week, Chainalysis Reveals",
-   "url": "https://news.bitcoin.com/featured/chainalysis-30b-bitcoin-quantum-vulnerable-addresses-galaxy-604k-btc/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-12T18:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "0ab99adc3e5e",
@@ -6173,18 +6185,6 @@
    "published": "2026-12-09T20:59:54Z",
    "coins": [
     "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "16ec3add4bee",
-   "title": "Anza Says Solana’s Third Rent Cut Is Live on Mainnet",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxObzc2NFNSZkdzT2t1RXlJZE9FZ2JhQjlhZGRrVmtzcEpKejVyWnk3N2hZdUx4YUdQSVZIVnA1SkxZTkZvbFk1RlFuOXlmTVpZc1lwVDNqMllyOEZQVjRDWTFDTlhNcnE5akxrTVFBYV9PcEZ4dGoycDkwQTdlRUhwUmxrZlRGRHBxZzVPZnpmbEJVV0hvLXc?oc=5",
-   "source": "The Defiant",
-   "published": "2026-12-09T20:19:38Z",
-   "coins": [
-    "SOL"
    ],
    "lang": "en",
    "sentiment": "neutral"
