@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T05:51:43Z",
+ "updated": "2026-12-14T08:20:37Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 195,
+  "BTC": 197,
   "MON": 41,
   "ALGO": 150,
   "SOL": 153,
@@ -19,6 +19,90 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "55fe9b9d76c2",
+   "title": "Worst December in 13 years? Three things to know in Bitcoin this week",
+   "url": "https://cointelegraph.com/markets/worst-december-13-years-three-things-know-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-14T08:13:59Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4b6d8b01c8a1",
+   "title": "Bitcoin ETFs draw $571M in first weekly inflows in seven weeks",
+   "url": "https://cointelegraph.com/markets/bitcoin-etfs-first-weekly-inflows-seven-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-14T07:36:02Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "73f53b0f3d6c",
+   "title": "Bitcoin Price Forecast: BTC recovery stalls as $570 million in ETF inflows meet rising Iran tensions",
+   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxORTZreE5YbzFMMzV0a0daai0zREFQbHJQdkNIRmRiZWVDOEp2bkRzNnEyUTRHN0JaR1E5QjZwVzhua01uY2hYY2JNWjBOQWdtaUp0MUU4N3k5LW1hdUstM2xLaXlPeTlwTjNRRThzQjBCSkdrX1M2TUxncnBMRXVzdXkzcmZZbEp3TTY1ak5lQ2FsTGdTVGVnUUJIMUZfOFFsSnhZb3ljallqTm5rS1NRanVVa0s0WnBfWHhkQUk1LVdCek5SR2FYZHU3Qmxnd1NtMGNEbjZrbkJFQ0RJRkFETXJyWEdFZklSelY2M2R4Mm5GVmVLS0hv?oc=5",
+   "source": "tmgm.com",
+   "published": "2026-12-14T07:21:50Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "1496c915c4ea",
+   "title": "Bitcoin Faces Another Big Week: 5 Events That Could Move Crypto Markets (Dec 14-18)",
+   "url": "https://cryptopotato.com/bitcoin-faces-another-big-week-5-events-that-could-move-crypto-markets-dec-14-18/",
+   "source": "CryptoPotato",
+   "published": "2026-12-14T07:01:12Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "aa7746119333",
+   "title": "Bitcoin $100K in 2027: Grayscale Finds 28% Odds ‘Strikingly Conservative’",
+   "url": "https://news.bitcoin.com/featured/bitcoin-100k-in-2027-grayscale-finds-28-odds-strikingly-conservative/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-14T06:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "f745cb4c88ca",
+   "title": "Ethena USDe price: Castle Labs ranks sUSDe yield among stablecoin returns",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNN01fU25MMkpzNk1wM19zdTlmQ0JyZFdkTVZhSDlOSngtaUxvM3dpeS13cHduc08wNUFlSnlma2NqcVBVRjFsSFhjX3o5a3U3NUFEaFRHakJSaW9zZDdLcXVJUjVVaEhqZk9McWZnWTJuVktQdk9oUHhsX2VBUmY1MUJYTjRwa0VkaTJSUmZEUnhCVmdGc3F6ellzQ25lYUJhQlNDYW5WZHBaQ0s3QzJkVndlRVF2SldoUkZ4Q3dQRkNwRmJMOHAwNk5XdlNHUmc?oc=5",
+   "source": "ad-hoc-news.de",
+   "published": "2026-12-14T06:07:21Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "8cc5d89e9554",
+   "title": "Bitcoin Open Interest on Binance Returns to Levels Last Seen in 2024",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-open-interest-binance-62-percent-drop/",
+   "source": "NewsBTC",
+   "published": "2026-12-14T05:53:43Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "9038a4238906",
    "title": "ALGO el 14 de diciembre de 2026: rebote moderado sin catalizador confirmado",
@@ -271,6 +355,18 @@
     "BTC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "1e01551c7ed9",
+   "title": "Cathie Wood cuestiona el acceso de los desarrolladores de Bitcoin a la IA",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWGV5emlYWUlQZ0ZRM29odTJ1bXh4NjJCOGhxZGl3Ykw2RkQ4ZmpwRkNnRi1oR1prQXVOdC03eFRIMDIxbzdWell5Vkc3VHpQRFB4RFVTUzBmR3lXTnVpM1A4cDBidXpuZ1BISllfczRkVm9jeDVkSm1meTRxM1FxUTJJaVJ4ZDA5TTJCd1ZnOHViT3A2eEttOS0zeERYZ1MtQWNz?oc=5",
+   "source": "Yahoo Finanzas",
+   "published": "2026-12-14T00:20:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -1345,6 +1441,18 @@
    "sentiment": "bearish"
   },
   {
+   "id": "ad4645a8fe2b",
+   "title": "Solana Foundation Sets March 31 Deadline for Quantum Protections",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZElfWm9lcXp5bDRuSE03RzluYlN3ZFBiOXc1LVQ1b2JyNVpVMjJLbEZHazNJV29TdlJJc0F0MWk1N1BEU2ZvWHdNODVqZkI4MDRrcnZkZllvWWo4UWhyTHVEN2FqbjJJb2k5MHFURzlmdWl0TGV0RklGWnBoMTNDYnR0SWFJbWd1ai1OdndUeUZHQQ?oc=5",
+   "source": "Briefs Finance",
+   "published": "2026-12-12T23:31:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "001f6ae19e94",
    "title": "Solana (SOL) el 12 de diciembre de 2026: presión bajista y señales técnicas mixtas",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTjMzelluampwMHhPbkQ0VnA2c0pVVFVTV19LLXBtN0RMbEV1THpYaThvTkFTWXN2UkxST245cVY5dDNtNnRKMTB3clRCZ2JwWGtuWHZrbUUxMEU3X1RxYVgza0RiU1dHNG1HVGU1UG9xN09aVjE2UUdOMnJhV05EYkktTkdWanhIdHRuMHcycUpydGxRQnhIZmpDRGlzNUw0N01BNU9zSkxkVzhMVTN2dFZYZFppTkx3SS1Z?oc=5",
@@ -1979,6 +2087,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "9f148f7d5b9a",
+   "title": "Is the Bitcoin Crash a Buying Opportunity?",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNLU5jWkd5dVVQUzk0M1dKaHVVNW9EcHJlNnk3d2drUGZDX3RlSzNpM1dJWkJCeTF1TFlEanZyU2ZQZnpuZGxKOHBCUThXYmgzdG1HbENTV1Z0d292blB4Z1h5S3JNRXVQWEFJdlctZ2oxRlc0bTNDekdCYTBGakdTdHhWdG5yQ0dEWWJUVGtCYWpGbHVRZ0V3cWwzdHVVdw?oc=5",
+   "source": "Yahoo Finance",
+   "published": "2026-12-12T13:00:01Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
   },
   {
    "id": "c9dcc16ce202",
@@ -2979,6 +3099,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "5663b9e6a407",
+   "title": "Solana Forms 60-Member Post-Quantum Working Group",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOS2dVeGNHSk50QjhFX2FaUG1QSjEtZFFKaE03TDVObndWdEtBSHhfSmJ2YTdNYlBBVlY2dG1SRU1mZ2p3MDZ6MjVIS3B3VjdqTHJzV1I0dGhyTk4tXzFCU3JfTWFZdnlGZVZKYnA3bE1nQ1NGVWpoOVc3X1pYN19HNzRVNjZ5ZlFhS0N1X1hUakRZQQ?oc=5",
+   "source": "Briefs Finance",
+   "published": "2026-12-11T20:00:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "dc1105ebde1d",
    "title": "¿Inverse Cramer vuelve a acertar? Traders de Bitcoin temen lo peor tras su recomendación de compra",
    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE96OXpQNmFSaDlMVXVHQ0ZGczV0RHVHQmFnakQ2cmZjLUJsQlhSYmRmRHl5dHc3blR6WjJCcDJ5TUNlSXFBSmlTbDMxZkhiMmxCRWZLSkh0TmVlZ0toRGxvaU1JbjNmY3lxSWV5SzRDYi1MWm9rQU5Ja0hR?oc=5",
@@ -3039,18 +3171,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "1638ad863406",
-   "title": "Goldman Sachs Abandons Plans to Launch Bitcoin Premium Income ETF",
-   "url": "https://news.bitcoin.com/finance/goldman-sachs-abandons-plans-launch-bitcoin-premium-income-etf/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-11T19:15:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "cddc92d6a1e4",
    "title": "Ninguna firma es para siempre: Algorand convierte la lección cuántica en arquitectura",
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMVpNQnFna1ViNkhSYzVSZVhWNW5qM1ZLT1ZVRFhmVUNEYVZQZllNbHJHeEVBRlFUUjVueXE0UHJKcEVsdWsxdEFDN3dNb0ZaM2NrUllsRkc5eTRJU3hBVDFVUTJadmtBenZwdWVMYm5HRXlST25ralRFQXJmUHBBNmlObG9QeDJPbUl6Wk50QzJTdE5kZGsyaHdGaDFwdXR3T1lVVjZhOUhhYkt0Q0JBaDh1YWc5SlBQTmJMY1BBdlk4UQ?oc=5",
@@ -3061,42 +3181,6 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
-  },
-  {
-   "id": "0f5a70cd51fd",
-   "title": "Bitcoin: TD Cowen recorta su meta de 2027 a USD $104.038 mientras Brekken responde con USD $250.000",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPb1V5UjFOQXpoNjdwN3I5REVlWVRMTGJJUzVNN0dJTjE1bDVQdGJQMUFBQzJBd3JKWG5od3VyTzgwWkdiZmRNSk1qQ3BCVVVydUpqNXlFVVFiWjhnWk54bFpJazFFZUxFNHhjMmxIRzhuNnFLR2VRbnB0LVAzLUYwN0J2UTBzUVhFT0ZYQksyaGJBNWd1bmc?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-11T19:01:45Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "54e2289dba22",
-   "title": "Trezor: Bitcoin Finally has Quantum Proposals but the Real Fight is Over Satoshi’s Coins",
-   "url": "https://news.bitcoin.com/opinion-and-analysis/bitcoin-finally-has-quantum-proposals-but-the-real-fight-is-over-satoshis-coins/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-11T18:55:07Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "85fbf6f65ad1",
-   "title": "Bitcoin would recover ‘pretty fast’ if hackers stole and dumped Satoshi’s coins, BitGo CEO says",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-11-bitgo-ceo-says-bitcoin-would-recover-pretty-fast-hackers-stole-dumped-satoshis-coins-454761",
-   "source": "The Block",
-   "published": "2026-12-11T18:39:21Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "1e41a94dba89",
@@ -3195,30 +3279,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "684f71480ed9",
-   "title": "Bitcoin Price Drops Below $46K as Analysts Warn of Another Move Lower",
-   "url": "https://news.bitcoin.com/market-updates/bitcoin-price-drops-below-46k-analysts-warn-another-move-lower/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-11T17:57:27Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "de034f25df7c",
-   "title": "Bitcoin Pares Gains as Concerns Over Cryptocurrency Outlook Persist",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUDc5S085WEx3ZkpGMDFuT2plLWNMZDFsVFVFb29GLThOdVdBc3RxQmYzQlhTUzNfa3RBdWl3SVo5THMyaXdTWVpCQmxSSnYySVlPOTJocU1JaVo1NmYwU0tfb1Vwc2xxRUhuS0JaUndNbU5MUW1TRk43NFgwZXdhVHNwbHhlTVVxX2EwckZ4YkR5bUV4dzhWSzM1WkFwWVdka0hoWXRTX3dyMkpJ?oc=5",
-   "source": "WSJ",
-   "published": "2026-12-11T17:55:21Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
   },
   {
    "id": "0e1657c9487b",
@@ -5961,18 +6021,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "16946634db77",
-   "title": "Solana joins Tether-backed FASE for stablecoin aid",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE15dUFWZkdDVURfUG1NbDNYOGpIMzRKbG0wQ0JCLWNzQzJyMDdLLTFPX0lUV2xTM3h2bWQ0YVhFdm1INkVsQVNoc0t5dFFqLVAwVDVqUTBEXzdJTWM?oc=5",
-   "source": "Crypto News",
-   "published": "2026-12-09T16:33:34Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "3c3439c6f1a4",
    "title": "Zcash answers the NSA’s quantum warning with live Bonsai testnet: What’s next?",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAzZm1sNzZYNElOVjR3NXAxQ1J0VXpBeXluQkQ0Vmt4aWVmcUgydGVVZjF2ZmFQRGtMUy1GZ011WDJDOWJrNDd3Y1o5bDRRWGdMclRQcXlvOXFSMms?oc=5",
@@ -5985,13 +6033,13 @@
    "sentiment": "neutral"
   },
   {
-   "id": "0bcc9871dfd6",
-   "title": "Mark Zuckerberg’s Meta AI Predicts a Wild Solana (SOL) Reversal: Is It Close?",
-   "url": "https://cryptonews.com/news/meta-ai-predicts-solana-sol-reversal/",
-   "source": "CryptoNews",
-   "published": "2026-12-09T16:20:05Z",
+   "id": "6438292b063d",
+   "title": "Ethena now offers fixed-term PT-USDe markets powered by Pendle",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9aQ1hzc2tZaWlPYTg4REN5ZTVjOFVaMEhqZm82dHQ5OUxoTEp6Y0UyR3NZUWxVb1dJYmpnSGpXT09VWHFrRklITUlKWGNtZ3drcU95YQ?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-09T16:29:31Z",
    "coins": [
-    "SOL"
+    "ENA"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -6913,6 +6961,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "e834c45a23bf",
+   "title": "Ethena Price Forecast: ENA rallies on Tether’s partnership, eyes further upside above $0.10",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQVWVlSEpLNDBfNFJhMnRFTzRqTEtBM3F5UGVkaFpkT09JLU5BLWdqXzQ2Rnl0Y0lQSVJCZlNRdGhpMjdtSnNzQTYzVHN2eHhOSUV4UGdURi1XazloX0c4blRBT28wNWs4YXFFR0FPTUtJU1VRU3VyeEJVdHFDcDl5RmpsS0lkMUkxYWFIVzFleldmVWlWT1dqQTNZNXJQOHJiQ1ZmTW8yYXFYYkl3cjBoclI4UEN2dUVnbWVGWXJ4WjVpTlZ0cHRTalA5aXlwNHF4SXdnYXBnTzRDOUJRdnVBcE9FQy1NMWc?oc=5",
+   "source": "www.tmgm.com",
+   "published": "2026-12-09T05:04:07Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
    "id": "646a5e0df219",
    "title": "Ethena Price Forecast: ENA rallies on Tether’s partnership, eyes further upside above $0.10",
    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxONnJCTWRHZ2c4R0hrdHRXVDY2UTA3QTYtQUJIV0NERFNiZXF5VWJma3htNVhjSlJUWlE2d3NHTDRKZHRXbDF0RlFaWW8zQXdBTmE1dC1mdjZNclRSMG9nbnd2UHJvMGFsZno3S1FVTUExWFNyck0yWlc5ajlldVRqSFYteFN1VHgxT2lVcFEyalBUeW1QY21hSTd5cTU2R0kzSmtQMGdNU3RnYTVwdVdMVEs5VFpRWFAxZE1zZ0o4UWxxNWs5OGFGVzNLd1NlbnltQTE2T0xhbzEtUDBCZUMwRlJRc2hRWFE?oc=5",
@@ -7590,42 +7650,6 @@
    "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOeVFsTUREZThhWHNmT3c3a2VLYWJDOTBRUE1hT1dQMzY1SXF1MHJoa1g2Uk9zNHFhTF9nQmNJa2NKSlZ3Qlc0bERqbmQyNFNncU1GbnJvRmxQWUhub01zcUprNHVPZkEwdGk2bFZWaG9RdWhEcXA1LXU3S0daUkszb2ZBWEp3YTF4LUxzVnprOElkUHNpMlJmdjR4c1czQXF5aHFKSFY4aFIyQlRDQTloQ2xFQ0F2bUVGb0ltQW1NVEZTbUFfVVJYTHZsMEliRTQzeFdBRlk3Q0FhWDBGOXdOeUZVRjdNaUtFakpXWEFiQW44ZEdOTWJ2cVUtNnFhTkV4?oc=5",
    "source": "TradingView",
    "published": "2026-12-08T19:39:05Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "e39c7cd75cad",
-   "title": "Tether plans stake in Ethena Labs to widen its DeFi reach",
-   "url": "https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "published": "2026-12-08T19:36:24Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "680bd1ab1576",
-   "title": "BTCUSD - Tether plans stake in Ethena Labs to widen its DeFi reach",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPd2RIYVJjTkhxMmw4WDVNSl9GR3FvbXpOTE45YW82UGEwdThiQWdOQ0ZUWFgtMFpWNWpBZlMwTzM1NFM3YW55UHBZTzA0aVBoRTA4X0xTMHpOWEVUdHA3ai1pOWtxLThJQWNCODdPdjJsWVRMbnZ4b04zSHh6V2VYLWc3YWtVaFU0Q1hPTDh2RTcxSncyaFBRQ01MY3psbktRT1dqMWVXZWVBdElKR0ZoTXZEUUZiaE95Y05YeHdR?oc=5",
-   "source": "mx.advfn.com",
-   "published": "2026-12-08T19:36:24Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "04eb36744236",
-   "title": "Tether plans stake in Ethena Labs to widen its DeFi reach",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOR2RSOGZJbXNsYTFjV0h0Tlh1MW5hOEQyT0xON3dGcEpvbW56RnZsTmhETUZZTDgteU9leTU4M256aE4tRm1kZThyYjBWN0d5UmZyM0pqWVZkYklSclF3SG5yVHJtbDN4djdtMkRneld0alRDc19yT3RMZXhST25pQXo0ekYwZlRwUkE5Vjl4WHlxUXoyMnpxdkppdHg3VlpfRmg1djJOMVU3ODhfbU80Zkw2eG4yT1ZZS0ZDY3pB?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-08T19:36:24Z",
    "coins": [
     "ENA"
    ],
