@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T01:38:02Z",
+ "updated": "2026-12-15T03:41:19Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 196,
+  "BTC": 197,
   "MON": 43,
   "ALGO": 150,
   "SOL": 153,
@@ -19,6 +19,42 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "d501d0777809",
+   "title": "Bitcoin home miners could bypass mining pools with a new proposal",
+   "url": "https://cryptoslate.com/bitcoin-home-miners-could-bypass-mining-pools-with-a-new-proposal/",
+   "source": "CryptoSlate",
+   "published": "2026-12-15T03:10:25Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4796acbe8c62",
+   "title": "Benjamin Cowen Warns Freezing Satoshi's Coins Could Change Bitcoin Ownership",
+   "url": "https://beincrypto.com/freezing-satoshi-coins-bitcoin-ownership/",
+   "source": "BeInCrypto",
+   "published": "2026-12-15T03:06:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "562c272a6f11",
+   "title": "Bitcoin Shorts Look Crowded as Bearish ETF Jumps 7.56%, Strategist Says",
+   "url": "https://news.bitcoin.com/featured/bitcoin-shorts-look-crowded-as-bearish-etf-jumps-7-56-strategist-says/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-15T02:05:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "205b358e4353",
    "title": "Strategy Spends $2 Billion on Buybacks, Over 5x Its Bitcoin Purchases",
@@ -258,6 +294,18 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "80fe401f0b9d",
+   "title": "Squads prueba firmas resistentes a la computación cuántica en Solana",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQS0prbk5uQ1pwS0wtUkhIYVFvaFVVaHI2YkRydmFydWpmRkIwaGJST0VxR3Q0WHB4OUN5TlNsRzVVZVVWZnFpajU5RzAyRnRSYlpMMDIzUkI4RjduQmhJM0hqa0RYQkptNUlPN0o2WHNpMkJDcEFNaUZNdnFOb0ZhbTFwLXRNLWh5Z1ZJMHBEZ2wxUV9zZlUxOWkySDhmNjdPN182VjNaRTRfV3R5bkxR?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-14T20:05:14Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
   },
   {
    "id": "374b2f46fade",
@@ -596,6 +644,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "af00a9e0559b",
+   "title": "Cathie Wood's Bold Bitcoin Call Hits Major Roadblock",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZjV0NmdTRkFNUkRtOHpSVUNZTEZadTlrUzlBZDVhY2J2Q2NVcEE0bDJNX2VRZlQyODM5WEVIVDh4YlRUZEpKTV95NkZLTFhjeDhtNTB5Q084RVlrMEk2amZGT0lmLTJ2Y2w4MklwYk5MY0cxV3FHZmpHM2ppQTNxd05rVFQzUTFVZ3ppUVpVa01kMFVKVXgtTVJtclByYTlpR2Nud3YtcGI0c0xGaDAycw?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-14T15:12:03Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "432118a2f116",
    "title": "Bitcoin falls below $47,000 as traders price in more Fed rate hikes",
    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVHUwSWl6UVZZNUt4MEw3el9JbFY4VGZoWkxFTEFHaC1lZncyd01meENKZjkyTGZVTERYVEtPMFdqMV9jZGVVYWg3VFlkOWhmRXYyLW0zOHMxV1g4dzc4b1M4Vi1DVTZxQmtNZTc0SU5hOXZtNHB2YUxKQlNnWm9Ob29kd3ZEc2F6SmgyaVBJMGwtNTJ4aGhNNTBsdl9MaUlDN3dsWktYZWc2MmF4QlI1SWFibEIwUWZBaU0zVnQ0QU5KeEtnUFNmcHNJLTZVdHNfcEFr?oc=5",
@@ -606,18 +666,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "cdf4c071c010",
-   "title": "Why Is Hyperliquid (HYPE) Price Flat While ETF Money Returns?",
-   "url": "https://beincrypto.com/hyperliquid-etf-inflows-second-week/",
-   "source": "BeInCrypto",
-   "published": "2026-12-14T15:00:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "28d8e087a597",
@@ -1461,6 +1509,18 @@
    "sentiment": "bearish"
   },
   {
+   "id": "41c98d0826b1",
+   "title": "Bitcoin Bottom May Be Near as 2018 Signals Return, But Wallet Risks Raise New Concerns",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPc2tUOGQwSjhhUFQ2eFFCR25LNm4tVTk1V0JwUVA2ek1kREctekZxMHhQRm9vRUZGMm5YamJPRTM5Y05LWVREdmNGRC1XOF93VU44WXZJUVJjaHkxWTU0QWFuVG9Xd1l4Q3dzN05URURkRFNoTFBZel8zUGdpOXNoTktwV0piRFBNVW1pYzRab3U1VWJsMmV3VlJkX2VSem1TSkhMVXpMa1lTVmRFaFEwelBHUFlQTGE0dzZ2djVCclpvTWg1SDlBU0lCMXN4V21yV1JSTWRzQUdvRC1Y?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-14T06:08:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "f745cb4c88ca",
    "title": "Ethena USDe price: Castle Labs ranks sUSDe yield among stablecoin returns",
    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNN01fU25MMkpzNk1wM19zdTlmQ0JyZFdkTVZhSDlOSngtaUxvM3dpeS13cHduc08wNUFlSnlma2NqcVBVRjFsSFhjX3o5a3U3NUFEaFRHakJSaW9zZDdLcXVJUjVVaEhqZk9McWZnWTJuVktQdk9oUHhsX2VBUmY1MUJYTjRwa0VkaTJSUmZEUnhCVmdGc3F6ellzQ25lYUJhQlNDYW5WZHBaQ0s3QzJkVndlRVF2SldoUkZ4Q3dQRkNwRmJMOHAwNk5XdlNHUmc?oc=5",
@@ -1495,6 +1555,18 @@
    ],
    "lang": "es",
    "sentiment": "bullish"
+  },
+  {
+   "id": "a6ca12a8acb2",
+   "title": "Bitcoin could 'shoot itself in the foot' over SHRINCS, Belshe Warns",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQNHdpWk9EUDQwcmJwS2VpRjlIRjYyRXpvR1JQWGljODc3MF9VWURzNFF1QWdFX2R6dWlnOUlaMmFob0NLUTEyQXpja3phUEl4cVRPbkNjTkxjRlVtMmEyZzdpclJLSklWekdfTVZSbHdqbmhfZW5haEJUMVphdlBIeTRpUVl6LTRaX3B3VFhLbU1OWTlUSDc0RXNPZUtEcFRrc2VSRC0xUlpzQ3pWRmE3VTB6Rm1EYlZ0X0RFTFJTZkNYbmZlWkR5ZEln?oc=5",
+   "source": "CoinDesk",
+   "published": "2026-12-14T05:16:13Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "abba91dad12a",
@@ -2630,18 +2702,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "8e2545eabbe2",
-   "title": "Ripple CTO Emeritus Raises Key Bitcoin Adoption Question",
-   "url": "https://u.today/ripple-cto-emeritus-raises-key-bitcoin-adoption-question",
-   "source": "U.Today",
-   "published": "2026-12-13T06:27:39Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
    "id": "d520e801e8a0",
    "title": "ALGO cae mientras el impulso a corto plazo sigue siendo mixto",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNXAwX0hMcVRBVXgzM3phNDI1Y0pQazNrXzNBd3E0SmZLWDFxOW1sV2JSc3NOTVNaRURtQ01IZUJWdDVoVWRRNElEUmRCODNsNnFTcEhyWjBXYUNGQ1Rjcl9qbWk4WHJYTGZ1REp0RThra0FLUVB2OTBnWDRFQlpnalBZMWxjd1JOcmVwaG01QTQzeDRKcE1UbDRRVGhuYzdGVWQ1UWgwN3p5TjQ?oc=5",
@@ -2714,30 +2774,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "bc81b34a26fd",
-   "title": "Bitcoin Selling Pressure Eases? Short Term Holder Inflows Drop 77%",
-   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-exchange-inflows-short-term-holders/",
-   "source": "NewsBTC",
-   "published": "2026-12-13T03:53:22Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "09c70aa65e91",
-   "title": "Bitcoin ETFs Shed $197 Million, Hedge Funds Add Shorts Again",
-   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-etf-cme-short-unwind/",
-   "source": "NewsBTC",
-   "published": "2026-12-13T03:42:21Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "75006a5e7d3f",
    "title": "Is $Zcash (ZEC.CC)$ insurance against $Bitcoin (BTC.CC)$",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUjJqQzA3UTl2LVlGRFVTRTRDUzBjSFhvZHRBa3g0U2RjLXdqOW5oMHBuVHYxYjVZZU42Yi1oOE9rbk1lSlFUbkl2aUIxS2pWNjNEdkRfdVBsMWpmZFNWOXFJUzJ5d3pKbndVcUJ2RXluMlJTSGRwNXE5VDZndWVWN0ZVTTNDaGdYX2pOMWFrQjRWX2N6WmppSlpIMFh1NWdCa19NRTJmaHl3dGJ5?oc=5",
@@ -2770,30 +2806,6 @@
    "published": "2026-12-13T02:43:00Z",
    "coins": [
     "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "7eb23b062f42",
-   "title": "Interest in Satoshi Nakamoto Skyrockets Without Bitcoin’s Creator Saying a Word",
-   "url": "https://news.bitcoin.com/featured/interest-in-satoshi-nakamoto-skyrockets-without-the-creator-saying-a-word/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-13T02:30:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "a2e473913bba",
-   "title": "Bitcoin Whales Stay Active Below $50,000, but Are They Buying?",
-   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-whales-below-50000/",
-   "source": "NewsBTC",
-   "published": "2026-12-13T02:18:55Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -8030,6 +8042,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "c2fc1336b814",
+   "title": "Zcash Holders Back Quantum-Resistant Upgrade: Can ZEC Price Rally Further?",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMWtfaWVhZkdfS3E4YWVXUlpvbElpYURxN2RQWFliS3pIcnV1S2RlVU9MUnZuR0hXMVhIam9GMlNGRTBBb0wyNlpucmhxaHhQWXFxei1ybl84STdscHRLcDVjV0FqLWhLQ0RGc1hjRV8xWWZ3UmdZX1FaQmdRaUc3RHVFdjFwLTEySXRsTlp2Qi04U2FIa3RvdE1GbXptTGtlY1FWWW5vNWptdWJKN1NR0gG0AUFVX3lxTE1qa2o2VmRzZlZ6Q0JabGJPdzhMaExLT194TmtYRFRmT1UtelhWOTk5b2pzX1BTUVhRX3c2aHBPRllTdnUyV21IZ1pueU9QQ3o1Q2k0QVdkMzVjc2s0bWVVNWxJQlBRVmtBSkM2UFpXNVl6QjlLNV9Ody1hTkxTN0JEMGFJU0kyTi1JZkxPUWZ5dmlLR0t2U2hodlY2Zk1nSTYwQjM5cFpQQkxyN1IwTi01aUxSdQ?oc=5",
+   "source": "Coinpedia",
+   "published": "2026-12-08T17:31:00Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
    "id": "db89c4a07dbf",
    "title": "Zcash Holders Back Three Quantum Security Proposals in Near-Unanimous Vote: 7 outlets compared",
    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPNjZpN1IyNndaelhZVE9yY1FYZzV4OFNKWUJLMFZWakxIbzhfY1YzZzVWNW9oUjhQNmRrYXRRYlcyQjhEdFRZOEhjZ1RiUjZOSTBFYTNOYkI3OWhIUV81Z3lzYmVyWk5ZYzNqcEc2WlZUZm54S0U3eEU3RUdXZ1NBUllob0d3OHFOdlBvWThPbXRNaUZrLTFJdmZIU3lVY3dWd1dmQ0JBcFA1X0I2SUFqWnpqU3ZRQTJnVy15Q0xXSDY5OHFoLU45eFJ4N005dEFlZzlLTU9RdEtRN1RDNlA2YUxn?oc=5",
@@ -8087,18 +8111,6 @@
     "ALGO"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "e7af1e3ff6cc",
-   "title": "Zcash holders back post-quantum upgrades and shielded pool safeguards in near-unanimous vote",
-   "url": "https://www.theblock.co/news/ecosystems/2026-12-08-zcash-holders-back-post-quantum-upgrades-shielded-pool-safeguards-near-unanimous-vote-451502",
-   "source": "The Block",
-   "published": "2026-12-08T16:35:39Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
