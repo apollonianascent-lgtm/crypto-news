@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T12:53:29Z",
+ "updated": "2026-12-16T13:56:49Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -20,6 +20,54 @@
  },
  "items": [
   {
+   "id": "9dd17da030a7",
+   "title": "AI-generated research claims new theoretical advance in breaking cryptography used by Bitcoin, but method remains impractical",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-16-ai-generated-research-claims-new-theoretical-advance-in-breaking-cryptography-used-by-bitcoin-but-method-remains-impractical-455792",
+   "source": "The Block",
+   "published": "2026-12-16T13:55:46Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "a6e29c5d3576",
+   "title": "Will Bitcoin Price Hold $40,000? 6 Past Retests Show What Comes Next",
+   "url": "https://beincrypto.com/will-bitcoin-price-hold-40000/",
+   "source": "BeInCrypto",
+   "published": "2026-12-16T13:30:35Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "896b69e727f5",
+   "title": "$2.1B in Bitcoin Leaves Exchanges in Biggest Weekly Exodus in a Year",
+   "url": "https://news.bitcoin.com/market-updates/2-1b-in-bitcoin-leaves-exchanges-in-biggest-weekly-exodus-in-a-year/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-16T13:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "35e98de25e1a",
+   "title": "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
+   "url": "https://cointelegraph.com/news/ai-paper-cryptographic-advance-no-bitcoin-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-16T13:05:34Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "fe195585dbdb",
    "title": "Bitcoin ETFs Lose $782M in 4 Days as Bitcoin Price Slips Below $44K",
    "url": "https://news.bitcoin.com/market-updates/bitcoin-etfs-lose-782m-in-4-days-as-bitcoin-price-slips-below-44k/",
@@ -27,6 +75,18 @@
    "published": "2026-12-16T12:30:00Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "9f85062cd701",
+   "title": "Zcash continues to face strong macro headwinds as it readies quantum-resistant NU8 mainnet upgrade",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOWmlXQkdtREVkMG1Kbl9WQnptZ2UxNDVSNHZTZlVidUxHRmxockNDQWFfVWozeFo4ZWNiRkZlRlJkTE53a3NKbUZHc2hFcUdQZEMwX3JXYnZEN3EwQzduOU1mTGxMQ2NwMWstbUdCWWZscEszOU5JdS16M1IzVzZyeTRrbVV3WG5YVEVNcXEwbnFYMEVBMzAxeUlNSkF1Tm1wMjFxMGhWa1NIdGhYMHhvWjlzUnZFWWpLdlVCV3NKQldSbEwzMHVmWTN0MjhGQzFHVE80RGFOSQ?oc=5",
+   "source": "investingLive",
+   "published": "2026-12-16T12:15:33Z",
+   "coins": [
+    "ZEC"
    ],
    "lang": "en",
    "sentiment": "bearish"
@@ -104,6 +164,18 @@
    "sentiment": "bearish"
   },
   {
+   "id": "489ce5c4a61d",
+   "title": "Zcash NU8 Upgrade: What Changes for ZEC on December 17?",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPYW9hZ1N0Y1FQUlFBb3Q1WG5FbDdUUFN2UmhGSlczR2pEU19SeGdtR3lfOW5GaUpoTUNiRkJfa2hDQzNSZmZVeWxnUmpXTWVkTEJMbHJBVnMxWjl4aFZ2UHU3SGRzZFJhWUdIVGtQVlpSWlp1S0g2MFcxUWFwTnlDRnFjN1N2R2gxcTF1TDdsbHVaUQ?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-16T10:44:14Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "1741f7f1f026",
    "title": "Bitcoin Safe for 279 Trillion Years? New Report Dismisses AI and Quantum Threats",
    "url": "https://cryptopotato.com/bitcoin-safe-for-279-trillion-years-new-report-dismisses-ai-and-quantum-threats/",
@@ -137,6 +209,18 @@
     "BTC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4880ad39b063",
+   "title": "SUIUSD - Strategy admits STRC overissuance, eyes cash for Bitcoin downturns",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWnJPUG9ZUnp0WWVsSDhFV01rdnFTYnVsbVVGTG9qOEUxVzdoR2hwbUpNcDNwUXZHYUJNTHc0NWJTRXdXc05sWnMtQnBhTWh2QmE0Q05scE1EQWpXNWRjN1JxRVR5eXh5UXNWOV9zanNrNktXRG43V2lzaTYwUEJsV3ZXa2NvbGhQQjdoQVRvS3F3alFrRS04dmh5NVFJLVp6endaMUFrc3lNajMwZWVjUDdZcDRtUE9CZEVVNA?oc=5",
+   "source": "mx.advfn.com",
+   "published": "2026-12-16T10:05:34Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -353,6 +437,18 @@
     "BTC"
    ],
    "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "0abd002484b8",
+   "title": "BTCUSD - Bitcoin could bottom at $40K or sink to $30K, CryptoQuant CEO says",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMThIV25BdzhPU1phSnFCemh1dUJScTMtaHdPbG9qSXdiYVJqb0Zsck5Nbk41QnJUMjcyZHo2MlloSTlROTFIY2tBS3VRT25qR0pLcWhfaG9Pa0NUN0xJN0JsSVh3NmxYZDl2VDhla2YzOVFpYTJaalBPZXBRN1ExaHZzbFZHZlA5QkJTaDh0ZEg2REFDejNrQldWU2dVVFZubUkzd2VfVWNvUm1CcEZWaWhCZjNCR3dUMXc?oc=5",
+   "source": "mx.advfn.com",
+   "published": "2026-12-16T08:43:09Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
    "sentiment": "bearish"
   },
   {
@@ -1942,6 +2038,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "ecbc9eb51c76",
+   "title": "BlackRock y Fidelity unieron esfuerzos para proteger a Bitcoin de las amenazas cuánticas",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeU1QNUpmbkZjMEpqRGQ5V2tWMTVpNm5sMTRaM2dwQm1lckg3VExRNFNWVWlsOUdSX0hpeFRNQl9URHlTNlFjUzQwTDlIRzZudGdWYmtwRE5KeFJZc2tZY3BqazIxbzFFNEtHcVN6YmhDaTlUVy1CcnJFT01rWnVKLS1PSXowWWlPMjNoaWJ1VHVkUzN0RjFhMXUtc3JwcFRjOGprODEtbWk2d1hCVzQ3Nkpub0Q?oc=5",
+   "source": "Incrypted",
+   "published": "2026-12-15T12:13:28Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "70a3b188a2e9",
    "title": "Predicción del Precio de las Criptomonedas: Ripple, Zcash y Bitcoin – Resumen Europeo 15 de diciembre",
    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPY2hjMjRJTXAzMUd3WFJRMEZ3eU4zNnRSZVY2S2VHQzZRTURTc2hVMTlsQ1RINUNWeWdxdV9XeWtkMUJ1azN4ZnBtYW9zaU1CR1FlNkZXV2VOYXZBODZqZzJDblg3dTJobVM0ODJsUHVGSHAzZ1YweWw5ZWVVZjdJb21PQmptZGRmSTlxb2d3TE5fT3dsem1aQk5QY3hOT0RzTFl0UWxrQWtjM3NvN09VNDlMejA3ejNmS05LV0otX3JKdDV5OTk3ak4tQTFBWGRhN2xlajVXbmdjSHNaOE1Ca3lHLVN3LVhiWkgyaA?oc=5",
@@ -2671,6 +2779,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "c74d7a3decee",
+   "title": "Zebra 8.0.0 apunta a la activación de NU8 de Zcash en la red principal",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNkFOMDVxaEJDTEljY0NtbjUzWnFuR0RFa3MyM2oxN0JnRmtKaGk3WHdIcVdXZHRhZ1FZTUJlTDU2aFZVUkFfN3BWczdyS0ZlNmVteldnVnpEaWRacUVJeFdwbllyVEVkaTEwLXE1cWh1UGR3UGxTTzI5MGdiZFpuUkxHRGdKUXVDbWs5VFJZWGI3WlpWN1dUUUEzSExFdjY2c2h2VDBhSl9PTXA4QmxGemRUbmc?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-15T05:54:14Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "53723a360c64",
    "title": "US Spot-Bitcoin ETFs See Third Straight Day of Net Outflows as $288.94 Million Exits",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE54TjlBMmpKaENtUlgxTXZDMGNZWVdaN1lwNWgxanpIMGoycXJna0hmc0JicDdHTjZWRHdDRlI2NEpPc25TeVR3UElGTDhpRVo4S1NFMQ?oc=5",
@@ -3007,18 +3127,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "562c272a6f11",
-   "title": "Bitcoin Shorts Look Crowded as Bearish ETF Jumps 7.56%, Strategist Says",
-   "url": "https://news.bitcoin.com/featured/bitcoin-shorts-look-crowded-as-bearish-etf-jumps-7-56-strategist-says/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-15T02:05:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "f5578654732b",
    "title": "🚨 ZCASH (ZEC) — SHARP CORRECTION! IS A RECOVERY COMING OR MORE DOWNSIDE AHEAD?",
    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE11OUxPWFNkNWpOcDlOYTJtVXF5M1BPUkp4bE81MklRMTVtNzdad3RfakwxOG91YkIwMWNtNk52cGtrTllyLXh1akxYN3hTZkhoclpfTUNXOWRQcUpkS3hwVFl2OUo?oc=5",
@@ -3026,54 +3134,6 @@
    "published": "2026-12-15T01:44:51Z",
    "coins": [
     "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "038346ea6236",
-   "title": "Hyperliquid (HYPE) retrocede mientras bitcoin pierde terreno el 14 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNclZCMHRpeEJBSURyTllyNG5MdFozakpubDJUSFhvelIzSDF4dXFSSWFYbmVoX1VkZ2tzOHdBSkRRNGhEeURZZmVxQ242TnhzVEkzTDVaVDRwdTJhaGI3VjJXX1NjaHhzaG00cWNQMUhfREViY3cwSzNiTEIyNnpaUS1BdEdLOEpWNWZ4TVhfNkNoVnNiRHZPN1VhZXpVS3F4UWk2NHY4Q1FYNFJVckJwbkpWanBIREdmNkFhbWRka1VPY2c?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-15T01:01:37Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "205b358e4353",
-   "title": "Strategy Spends $2 Billion on Buybacks, Over 5x Its Bitcoin Purchases",
-   "url": "https://news.bitcoin.com/finance/strategy-spends-2-billion-buybacks-over-5x-bitcoin-purchases/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-15T01:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "def5446d366c",
-   "title": "Bitcoin Drops Below $47,000 as Crypto Selloff Triggers $145 Million in Liquidations",
-   "url": "https://u.today/bitcoin-drops-below-47000-as-crypto-selloff-triggers-145-million-in-liquidations",
-   "source": "U.Today",
-   "published": "2026-12-15T00:25:21Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "50459a676f69",
-   "title": "Bitcoin’s current crash is worse than FTX – Here’s what BTC’s recovery needs",
-   "url": "https://ambcrypto.com/bitcoins-current-crash-is-worse-than-ftx-heres-what-btcs-recovery-needs/",
-   "source": "AMBCrypto",
-   "published": "2026-12-15T00:00:52Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "bearish"
@@ -3113,30 +3173,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "1d2820a26f3d",
-   "title": "Bitcoin Price Falls to $45,000 in Evening Selloff, Erasing Last Week’s Gain",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5MODNkQm5kUmZhdEZNR19ab0FHeDhTSk5zTmJNYWg0YWZVSUFXZkdSNDl4cjFLVHNuZEswOWV5a2FGSTJlWXJyNDhTR2d3Y2k1aktLOG1ycHhaSnZQUmoyTm9TczJYRGtrYU9sY3pXRHl5UQ?oc=5",
-   "source": "Bitcoin Magazine",
-   "published": "2026-12-14T23:10:24Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "4bc1b5156d86",
-   "title": "Bitcoin cae 4,36% el 14 de diciembre de 2026 y deja a los compradores ante una prueba decisiva",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQNXY4YVVneFJ5RTBXUHgwZ0pxUlY5bXRyVjAxbVZUOGpVc2tyRU94LUtCT0pnTXVhcGdka3o0bGtOUjVuUlU5NjVZOV9OYmtidG1ramV6NVZUdUFjNUd1a2tkMm9ZTTJVMzJtR21ONUFtNXhPcVFIaTN2ZHByZlRjSFNCWW80dDRfZFdtYVJ2MnFsb2F6N0tyZE52MzE5elVOaHRBNzM0RlNFbGgxQmF3RGhIUExjQzRLb1AtRXh3ZTJ2QjRTdUp6Q19VeGE?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-14T23:05:14Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
   },
   {
    "id": "9da96eccd89d",
@@ -3298,6 +3334,18 @@
    "id": "1a2baf1424f6",
    "title": "Actualización Bonsai de Zcash apunta al 17 de diciembre para su activación en mainnet",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZXVHSVV4OVF2ZnN6cUh5eG15elh2dzdKRS1mbFJJMG1LdEZhSmpGblhnOEFNcG5xVGR2aWgwR1dLbnJScG5kNzFzcFpJZDNPczl3VWt4WW81bUM2VkNlb09GS3pSeEpOcDA2cEQtUkpvMURuTElEM1BMUk1kU0huNEFjamp6eFBwcU1aRHFWclo0a1JZOW1CSUhGOW9lcldBbFhtQ2x5LUtYakxidWxSRnNaUFd0V2lWN0xMUQ?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-14T19:54:00Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "26b8ff05baeb",
+   "title": "La actualización Bonsai de Zcash apunta al 17 de diciembre para su activación en la red principal",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVmlQbzJlVmhUMmFnOEVTbVlMcktCRGZXWncyc25zeDFYX0R4XzlHeTk3RHJrQi1yTFRpbEdZTFBNR1NqUGVJQlVwNWhjQmFIRTlTZVhZa1V2b1VmSDhhQlFmUDVrWm9CelB2dEV2UGlDWUZmWkZCRGRMZS1KVF95c19BRm1DdXUyZXVVY2pMN19fa3dBQnlXWTREWGdDV0ZLN19zS0NFUWVVQ1JfZ0lhN2VndFdQeXJhd00zMHpVZzA?oc=5",
    "source": "WEEX",
    "published": "2026-12-14T19:54:00Z",
    "coins": [
@@ -6018,54 +6066,6 @@
     "ZEC"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "ff13e3b8c43b",
-   "title": "Zcash testnet adds post-quantum addresses, freezes Sapling deposits",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOczB3cFY2VFpyc0xGclZHMnd1dU16cmhGSFJTT3d1WGVKTTY2cTVjNFk1ejl5NEpNaTloZnpKekdHR3AyUzI4RnE1TnJheVl4ZnJTLVpqa3FqYTFGeXNLMURpU2xrOFFwRTREZFVBZm9XWEp6NmVlRkhCZ3F0YWk2bjJSdnkybWNTMmhZZGpDbUo2QVQxV3VYRTZpLTFHR1ZuY3NJcWxSek5yZWVuQU83dkk0c2pUUnd6bm0xVnRtMU5salhvWlM5WHJn?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-11T12:41:31Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "b70439b47273",
-   "title": "Zcash prueba direcciones poscuánticas y congela los depósitos de Sapling",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5jbUJFaVc0WkJ4X3BlZnlvd19LWmNCMWNlRHlNd3I5N1hkYmN2Nm93SlQ4QUNsX25CN3JJNG44MHFHTWU3TEExeWJhdmZQSXZrRE1IUkJrV1pGZGxSczBMSEl3enBla25rSDF3TC1KTQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-11T12:41:31Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "1828f7151748",
-   "title": "ZECUSD - Zcash testnet adds post-quantum addresses, freezes Sapling deposits",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPRENIVkRYSms2ZW41UFVuWlRaOTBudXhWQ0ZJRHNNbTR1dGdGYi03SEFiVEI3dkJtMEUwa0E0eXZjaUZmdHV5WXhqZ0RITWtjTGJGSjVIR2VhcjFVckJzSGtINEZpVk91blBnWTNlWEIxV1Z2dXZzTFVLRWpGQ3RHX0dGRkFqZW5zc2RtalJ6TGs0c2pGekljdS1wRVJRT2NmVE5qcnp5ZU1JSDI3NTVnRmxYRlBVbmVfZXFQVQ?oc=5",
-   "source": "mx.advfn.com",
-   "published": "2026-12-11T12:41:31Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "225527ec4845",
-   "title": "Zcash testnet’ine kuantum sonrası adresler eklendi, Sapling yatırmaları donduruldu",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9fM3dEMDJMNzZmdVFxYnZ3VVB3NzZudUNpYlBlcXVNNXdleGdVeHBwbllaQTVqeHE4YWpPYnBXeE1TZ0pXX2hjVDdRbUVmZFE3MWhySkZHSHo0dldpVWNKTzZSVlJGRk9yYmI5cm11SQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-11T12:41:31Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
