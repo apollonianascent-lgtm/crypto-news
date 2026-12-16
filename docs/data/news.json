@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T09:53:34Z",
+ "updated": "2026-12-16T10:51:18Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,78 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "1741f7f1f026",
+   "title": "Bitcoin Safe for 279 Trillion Years? New Report Dismisses AI and Quantum Threats",
+   "url": "https://cryptopotato.com/bitcoin-safe-for-279-trillion-years-new-report-dismisses-ai-and-quantum-threats/",
+   "source": "CryptoPotato",
+   "published": "2026-12-16T10:40:43Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "16dcdd9d3cca",
+   "title": "Por qué el bitcoin perdió la mitad de su valor en un año",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNU05VT05uWlQ4TjF1a3lvTTJGOVdsWlVBSWl6d2dpLUU1N2JmODBIU1NzdWtqSXhYZndfMFZWdGpiYi1yQ2hteXVIWHg2WmdUQlU1U0VmQmdwRFIyellZdGR1SWpWdHFSaGRpamY5OGNXV1FwSWZSZVU2UzBoRnJBZ3BhM2V5VTFHREsza093?oc=5",
+   "source": "CNN en Español",
+   "published": "2026-12-16T10:24:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "f9b45183924a",
+   "title": "Strategy admits STRC overissuance, eyes cash for Bitcoin downturns",
+   "url": "https://cointelegraph.com/news/strategy-strc-overissued-cash-bitcoin-downturns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-16T10:05:34Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6e27fe7f7737",
+   "title": "El reloj del cifrado se acelera: Bitcoin en jaque y la banca, ante el reto de invertir",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNcVRkXy1QcTNlOGQxUktaSlZaN3hGWS1nWlN4ZWo5Y01wX1ItbDhiTmlGQm15UURXOVl3SUZ6WU0yOW5xR09TQU5hQ1ZaZW9KalZtb3JuNjVBWTBSQktTM3UyTEpqWS1YcWxqOGg1ZTc1ZjVMM3AzdS10dV9JN20wVWx1MGU1Y3NWQnZGVVAxNExsLWFTbVVfSUZtQ1JJTkR4c1hteVFOQXZyQkt5OHluTXl0NWNuNWZoV010SWs1NnV3OTBPOWFheVRmRVhoUQ?oc=5",
+   "source": "Real Instituto Elcano",
+   "published": "2026-12-16T10:03:28Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "c47a54fc7ede",
+   "title": "Futuros de Wall Street avanzan ante recuperación de acciones de IA, mientras Bitcoin se mantiene cerca de mínimos de tres años: Dow Jones, S&P, Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxQelhibm9pWnh4LVVZellVX0RTdjlKZTE4NHh2VWhSZndTLVpHamsyeFlvZktyZEhFR3hvNkhzWTR2Q3BGVGpDMmVhUzVGdm4tY1FtdW40NV8wOEIya1ROQWRzLVZLQUNEVmRzZnRqSUotOWRxWS1VejB0emhLVlQ1Tl9fMHRwRGN4cTBqQXFQZ2JxVGVDNGhsdEowT1BjWHFpUTJzOXI5N09xeVhYUnhWTzRzTmx1cFc3b2NtUnZQZW1FV0xGNXR0U1dyd0RuSndEZ2t0SERaX2pKdjNWM2FPNnlEakZBanRoemlFa0w0TlVZM1ZTcHdBZDhMZGpodzRENTJvdGt1RGdDQkIwYWRCZ2dGbTFCNW5BOUdsV2RhZDRCOXp3LWow?oc=5",
+   "source": "Revista ADVFN",
+   "published": "2026-12-16T10:00:15Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "da07a642c1c2",
+   "title": "Bitcoin got lower inflation and falling Treasury yields but buyers are still missing",
+   "url": "https://cryptoslate.com/bitcoin-got-lower-inflation-and-falling-treasury-yields-but-buyers-are-still-missing/",
+   "source": "CryptoSlate",
+   "published": "2026-12-16T10:00:09Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
   {
    "id": "f14290dc832c",
    "title": "Strategy reduce su precio base de bitcoin hasta un 36%, a US$16.152",
@@ -3019,18 +3091,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "64e5014264b5",
-   "title": "Bitcoin’s Buried Treasure Emerges With 3 Rare 100 BTC Bar Peels and a 38,301% Gainer",
-   "url": "https://news.bitcoin.com/featured/bitcoins-buried-treasure-emerges-3-rare-100-btc-bar-peels-38301-gainer/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-14T21:45:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "ea02d06ccd14",
    "title": "Qué es Zcash (ZEC) y cómo funciona, explicado fácil",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcFo3Z3VtMExtV2Zuek1Zd3RTNVVHZXdMcHo5cW5CRm9ibU5GZGJZVWsyRk4zaGwwRDdxaE9sVFZaV24xTHdZNVItaXNXYWRRQmlBRzUxU0U5a29mS0hiUms0RHBVbXRBYk9vUHZRanBVMkdRZE05c0hHSGlmSkI5VVl5ZHc3dFhlVmhZYmNBUEJJaFo2R2c?oc=5",
@@ -3077,18 +3137,6 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
-  },
-  {
-   "id": "b049d91a8a4a",
-   "title": "Bitcoin Fails to Gain Traction as Weak US Demand Persists",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObEEwWVVUZ1dOeUcyZEZQeVJ0dTc5ZnhMS0hadHkzM2hsR05RZUtZbDRidFJLbVNrR3prWjU2cTQ2MzBzV2o4NlpwR0dpajA4dVRUWHY4MEt0c0d0a0JUQ0k2M2tjYWJGZmExcGRQdFBtVk5MN1FNVktqS1YxR2tueExTYjJ5VEVBZHVNRWNnVno3WURRUThJS3BqcVJUX3pqZHptSkw0TENBQmU4?oc=5",
-   "source": "Bloomberg.com",
-   "published": "2026-12-14T21:09:22Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "47139ce75bf1",
@@ -3139,18 +3187,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "e651a411247a",
-   "title": "Strategy buys 500 Bitcoin as BTC struggles to reclaim $48,000",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPdnh2MktndGlVbWxnYWpCd0pkVUlEQWhZb0JiN2FkU1cyd0dJbElaWmp3N01Vd2YxbkN2MUZhWkRKQ2t4T0s3N0JkS2dMNDVhSVphaHU5UUJlbXgzQ2VBT0xoWGVOd0VrdF9NN1RpVFBTOFEyV1lQeHpKdkd0QlhseXE0THk4TGtMcmhfMlFxczI1ZWhjQTB5UjM0RDZ6Qld6RUM1cWw0V0RkRGZWa3ViMTc1d3l0WUh2TkJJZDRPTHhJb3NC?oc=5",
-   "source": "tmgm.com",
-   "published": "2026-12-14T20:47:29Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "909647f42217",
    "title": "Ethena needs an hourly close above $0.1053 to confirm its recovery",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1jY3Z5QUE4QWVpeG9oYllKRzBISXRpLWphWVM1TWRpbjZQd0tCUEtxM1dnejZVbDhJaVgybkdWV0xnMmJhMU1uNEhpSmtNQURxZDg4ZFVyT1BzRDg?oc=5",
@@ -3184,42 +3220,6 @@
     "SOL"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "374b2f46fade",
-   "title": "Analyst Who Nailed Bitcoin's Drop Raises His XRP Price Target",
-   "url": "https://beincrypto.com/xrp-price-target-4-5-dollars-2029-analyst/",
-   "source": "BeInCrypto",
-   "published": "2026-12-14T20:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "ac2aeee872cc",
-   "title": "El analista que predijo la caída de Bitcoin aumenta su objetivo de precio para XRP",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcENZMC04eEY2Q1dwcVA3TjBoTXEzcllicjdPc3RLQWNxb0NWTVhVeUlOU19iajhta3YxODV6UkpQQk42OVRzaVhKUEh4VkRJMjJteG1FMnQwZXFROXJOZk1GZVhsVm83VnRDWUVVbWZnc1VISUozNS12Z2szejNkT0g2bF9TWS1zMlVocEdlZlk3T3NBUm85Y05BZVA?oc=5",
-   "source": "Yahoo",
-   "published": "2026-12-14T20:00:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "43f4455d0e4b",
-   "title": "Bitcoin shorts have tripled, but two catalysts could turn the tables on the bears",
-   "url": "https://cryptoslate.com/bitcoin-shorts-have-tripled-but-two-catalysts-could-turn-the-tables-on-the-bears/",
-   "source": "CryptoSlate",
-   "published": "2026-12-14T19:10:08Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -6057,15 +6057,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "99aff9e48e23",
-   "title": "Zcash Tests Quantum-Resistant Payments as 12 Million ZEC Face Wallet Migration",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5NVTVKblcyQkNEUXRvXzRWLXQ3b2xsTHJsMy0zclBkckpyRTN4M2ttWFQyU1dOU244c29PNTQyY1NLYlVqTnZPNmk4T0tVd2RxaE13YzUxWVEyUUFKM0JLbUJ3Zk5OMGdvY2ZJaWpaU2Q3dEpBNWc?oc=5",
-   "source": "BigGo Finance",
-   "published": "2026-12-11T12:05:00Z",
+   "id": "a158afab44c6",
+   "title": "Zcash activa en su testnet pagos con firmas resistentes a la computación cuántica",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOMEQ1SFlKc3hkUmdmSF9STXN2Z1lpOGpRVDAyMHktQXhsWWl1dUQ2bzFBdmp2LVQxUFNhODZ3X0Y4R3dfN0U5NDFCMWxweDc0RkdZVlNZUFMzOVhKQ3Q0d0hMWjdvWHlwM0dzRGhTdDBnTlQ0elowUVJ1Z2pZemR1N1Z4VzhaWlRhb1pMSWU2MXRfSFdsZXBOVjlyU2hncEQ0d18zT3dKZzlLbnZ1emVYNUsxbmRtTHE1VjlKNFN3?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-11T12:06:16Z",
    "coins": [
     "ZEC"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
