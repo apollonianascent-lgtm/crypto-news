@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T16:41:15Z",
+ "updated": "2026-12-16T17:36:36Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,66 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "1dfdbd8026f5",
+   "title": "Ethena USDe price: Risk Committee approves SAFO backing plan",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbEUwdUwyQkpWdkhkUVRJVXQ5T0ZqVXdjNUdZRUc3d2tHUDNKalBmZWhDc2pVQWpaOUxnek1fSUd2TDNmVWtwcGN1d0N6NTB4QWJ6eDVDdXFoYlpjNGs4YlR1VUk3cE5ockpnZHBZbFVLQUZDWklYY3ZkOEtQWk5VWklFaTZmYndrYmJaNl9Tajhjd2IycHdpZzZoLVljcHZOSERaODg0NG9jQXVJS1JHWm1JTXhJRS1xYlBld2xn?oc=5",
+   "source": "AD HOC NEWS",
+   "published": "2026-12-16T17:31:02Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "ab669e640b49",
+   "title": "Why a new shortcut still leaves Bitcoin private keys out of reach",
+   "url": "https://cryptoslate.com/why-a-faster-theoretical-attack-on-bitcoin-keys-still-falls-short/",
+   "source": "CryptoSlate",
+   "published": "2026-12-16T17:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "48f54b6d6f28",
+   "title": "Bitcoin Price Slides Toward $42K as $485 Million in Crypto Bets Wiped Out",
+   "url": "https://news.bitcoin.com/market-updates/bitcoin-price-slides-toward-42k-485-million-crypto-bets-wiped-out/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-16T16:58:01Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "8c6ee8793012",
+   "title": "Zcash y NU8: protección cuántica parcial que llega tarde al mercado",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOb0R2cEx1TWhiNkVLcEtYSUpfZERLaHQ0M3N4aG5VUWp0WlpDcUVVcUd4OXRySkI1em80dk5wbzYxWWlxMGxBN0FLUDJ5SWQ2dUs0bU9kUUZpTTFUQkUyUzBGSGhXYnlOR0g0aFpMZkQ5MHNJblZHZlYtbEFNSUpXRmd2QnF3ckstVnBKZVlhZloteUNDcDczblRlV09OdU0?oc=5",
+   "source": "CriptoNoticias",
+   "published": "2026-12-16T16:40:02Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "e5b39fac0878",
+   "title": "El «suelo» del bitcoin de Strategy cae a 16.152 dólares tras las recompras de STRC",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNDZGRUs1VF9wQVlldkJnMDdSN2V2WUhIc0dpR3lsUDJxTVpQNXZFdVB2ZUE4dlYzVzhCNUFVc3k1QjU0LU01d1ltbUNMWnpUTEVuWWNMdkNQdE5rWWFyNlBRdmtFeFB6eTBMeTlLWmlfMUpNczAtUkFvMmhTSXhFWjI4V3JyRnp4ZHNJLXpHdzJJV0JGekRoemNDRTVxLWlEa0VMR3ZlUVlXYmY5YWMtMEZCVDRIMkFCX3c?oc=5",
+   "source": "CoinDesk",
+   "published": "2026-12-16T16:32:21Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
   {
    "id": "1c58a9df9c60",
    "title": "Bitcoin sinks below $43K as investors pull $780M from ETFs",
@@ -2523,6 +2583,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "a485e6b11d59",
+   "title": "Is Zcash (ZEC) the Best Cryptocurrency to Buy Before 2027?",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQdHJPMlgtdXppTHFfYTF6Q1RURXM5Nl9DVTBmZzU3RWVzYml4T2dMaVlIQ2NOdHVYd3JLQUhaZW9LSG45OHpRajBpQkswTDJSN2xQRlJiTThLSDl6aHVwZjFMMndqQ092Zk9zckw5QmotS3hDMHRmVjVSbnE2OUJLWm9IbE5mYUVUTmdTYlBiUDk5WVFCX1NVRW8yQU8xVVRERVJyeWZSakkxQUZSdVM5T1pYanJBVksxcUhKTERRTWg4dlpqRU1QVl9rMlF2NFg3dWZnb2hiX2M?oc=5",
+   "source": "The Globe and Mail",
+   "published": "2026-12-15T11:37:58Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "f86ed4bc37fd",
    "title": "Acciones de EE.UU. repuntan tras resultados de Oracle; bitcoin cae",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeWFqQk45OE1tNk5Uemx4WGtlVk1RVjc0UkpMLU1NSDNKR1BZMWotOG1VRko4dWRJU0xzU1U4Rnh3QS05TVhmTF9lejNkUngzV0FfZmIwSmgxLV9fTVpZc3dZWmY1OHljXzZVZTdnMTNld0VMVWppb0hCcDFvYlZLN1pYMjVOOFB1eXlXUXltLU5jYnlvc2xsM3hTTGpZM3ZNTnk0c2RkSUVxcXZETFROYkViNkRIUQ?oc=5",
@@ -3091,30 +3163,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "13e572209b7a",
-   "title": "Bitcoin Price Sinks Below $44K as $145M in Bets Vanish Within Minutes",
-   "url": "https://news.bitcoin.com/market-updates/bitcoin-price-sinks-below-45k-as-145m-wipeout-puts-40-832-low-in-play/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-15T07:30:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "f79704918b2b",
-   "title": "Bitcoin Weakens as Macro Headwinds Compound Security Concerns",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQQU8yVFNJUVpkeWRlZmhsWDNMZ2toUm5ITi1takt4SDMtZjQ2X0U5c29FUzNiQ2RPU29lOVJibWhicklGaEp2WHJLT0pUbzY4S1dXR1pjY1NUU1lvR0VqZExQZHk3OTBUbFJMZTF0Z0xTcXlRUTB3UUd4bEpGTUpzcjE5ak1iVnVwSENMNnhTcGtiNFlpVHZCTDNmYW1LeERGeVdSOVBuc3lxSHZaTmo1V053?oc=5",
-   "source": "Bloomberg",
-   "published": "2026-12-15T06:48:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
    "id": "5600fed09042",
    "title": "Zcash cae ante la persistencia de las ventas y las escasas perspectivas de recuperación",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNR0xpY3NQVkQtMk9qWFhYSGlMSXZlbGRMSUxkdnFJNllWZWVHWk1RWVV1TEJxYjczNHJ5eE0wN0UtN2RyR1QtNXdqclhnQ3ZBRDJPWjlFclRRNzVHaF95TmJnbEpqM296Y2tCeUtDNU10akJVaEx6QVhtUVIzS3dld18xeTNpU2c2SUl1cTEwUVlQTHl6RzJVemR1R085cTVJUEVUUjYtUUI?oc=5",
@@ -3125,18 +3173,6 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
-  },
-  {
-   "id": "7c673fbfbdb0",
-   "title": "Bitcoin Price Tanks Toward $44K as Liquidations Top $660M",
-   "url": "https://cryptopotato.com/bitcoin-price-tanks-toward-44k-as-liquidations-top-660m/",
-   "source": "CryptoPotato",
-   "published": "2026-12-15T06:10:22Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "bf5e349797b3",
@@ -6020,18 +6056,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "9786fec5f05f",
-   "title": "Zcash prueba direcciones poscuánticas y congela los depósitos de Sapling",
-   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1tYVVJZ2l4R01WcncwVmJNNHVLNVI2d2s5TkxvN0h0MDdsOVJveHd2Y25sOE5meU9iZlZJajloUWtWUXlNQjlkd1JUbU1zUkVyYW5LT2hGc0wtRGVPTUE?oc=5",
-   "source": "Cryptonews.net",
-   "published": "2026-12-11T14:44:33Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "c1e8c97ea078",
    "title": "Splendor Labs Advances Next-Generation Quantum Blockchain Security as Ethereum and Solana Accelerate Migration Efforts",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNV2ZGTXNja1pwMGptMDY5RTBsdmNtUmpadVFBZzNTcEt0eG1JV0ZlQjZCbkZzM2Rmb014bkc2M01QQ0h2MGJ3SnZyMmxqdllsNUdlRWY0RGRNbElITG1Zai1rOC1oYUgwcDdCemRJcXA4Z3FsbzlyMmFfU2pvRHJsN3gya3VKdDIxdUwyVUtIQmgzMUlCSFNuZDc4NkVQMExZOTNN?oc=5",
@@ -6042,18 +6066,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "62be8d836d20",
-   "title": "Zcash cae casi un 11% mientras persiste la presión bajista por debajo de medias móviles clave",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQOFdfWFZrRUhrN0V2b24tUlk3dnJ6NmF4MmZBc0EwTnJtUFRiN1MweXVscTliWTlCMTVuc3cwOHpOY3FvTkRkOHFxeXpZcThMS2l6WmxZUzB3eEdvYlhKWUhUSjIySHAtcXdRX0FUNGE2N0s1Ql9zaU50V3p2LU5TVm1IZ3ZHV3hYejJPM25nMGpKR1AwYkFTeGJJWlAyck0?oc=5",
-   "source": "Traders Union",
-   "published": "2026-12-11T14:42:41Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
   },
   {
    "id": "fd211d449949",
@@ -8266,18 +8278,6 @@
     "ENA"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "92c257404545",
-   "title": "Tether invertirá en Ethena mientras los gigantes de las stablecoins estrechan sus lazos con las finanzas descentralizadas (DeFi)",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQNURLeG9YMFN1T3ZwSlFaZ3dVVy1kVWo5ZEJKR21sLTRVaWJHZHk1cGtLazRCOVJ6b2tHdUVjc3R6ejNhWnh4WW43YjBYYUx0NW50R3NsNGJTMjdydjRzaXpoTnRZZXNRek9idTM3LUpDTGVNMUIzNnhxbWthbnBxOVNjaFp3WUdkNlc4cGJQbnRRTGpLUTdyN1UtZ1BMM3c1bjFnOWJRWGNUM2pRTnJsUUlRU3hJZ21VWXdORlc2TjJHZDRGLTNMWllRNlhOY1R4Z00tYzNwTVFhMmpwYW5xY3ItZ0ZNbi1MWjRLaW5jRTBoUQ?oc=5",
-   "source": "Bitcoin News",
-   "published": "2026-12-08T22:45:00Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
