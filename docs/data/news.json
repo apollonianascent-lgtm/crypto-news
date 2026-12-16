@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T11:46:13Z",
+ "updated": "2026-12-16T12:53:29Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -20,6 +20,42 @@
  },
  "items": [
   {
+   "id": "fe195585dbdb",
+   "title": "Bitcoin ETFs Lose $782M in 4 Days as Bitcoin Price Slips Below $44K",
+   "url": "https://news.bitcoin.com/market-updates/bitcoin-etfs-lose-782m-in-4-days-as-bitcoin-price-slips-below-44k/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-16T12:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "c098fdec9f63",
+   "title": "Caída de Dogecoin: SHIB y ZEC siguen la presión vendedora",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQaHdlMGxIRXRwNy1ONDcwbUlzekxWLUtDMHdtbk53cHVxQ213NnVFVl9wNjRzQXgza2Q0NkhJZjdNMllDbzg4Tm45WTRHYkNSZm84UGFxd2lmMFBmd3YzenpDeEV0S1hFdV9vVGl1d0twcGx4THVaZ1NkeFhhQjBPdXZiUQ?oc=5",
+   "source": "Criptotendencias",
+   "published": "2026-12-16T12:01:27Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "ac645c49dffa",
+   "title": "Datos clave: Zcash exige Zebra 8; la red de pruebas ensaya direcciones resistentes a la computación cuántica y se resuelve una bifurcación",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBBRFlWNUFZNFZZUVlienhCTDdYWFRiWktRUEg2T3ZfSVVYbnAya1AtemNKOTRoUWdFWFFDSHdYYWJjYmdBWDV2eU1xQ1BjLXM5QkJaMHYyM3NKSjJQcC1hTXJyVlJNS0Y0QXh6Qw?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-16T12:00:00Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "0624c2159b66",
    "title": "Algorand (ALGO) cae 4,65% el 16 de diciembre de 2026 y enfrenta señales técnicas mixtas",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNUpGWWU5blVzQ1FfcmNEZTljSWxNV2JnY2l6eEdHUHhNSWJZbGlGeU13R0ctMFZ1ZzZ3TmMyUUZiay01Uk9RVFl0OFlEUDdDZ2pTY2dnQlJUT3FrTkJDdFhMYnlHQWV6MEtBYl95LWpiUDN0S1J6UjR6MW9nRFRpUTR2MDZMNGhoSHI4TkFjc1lXcXJwdnlHeE95TWhTWkF6NHA4ZWljREtYUnYyR1JMbm4wdkxKTUowX0t3Y29EaTY?oc=5",
@@ -30,6 +66,18 @@
    ],
    "lang": "es",
    "sentiment": "bearish"
+  },
+  {
+   "id": "43ad14214ac2",
+   "title": "Zcash Quantum-Resistant Upgrade Arrives With Mandatory Zebra 8.0.0 Release",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPVmt3TkxKV3h6bjUyMWx4ODRUTG5TSjBSVHRKRlhGdVF2VXBnRGVmMEpsSGlwcGZldExvNElYcmU0dTktQWpzSkQ2UWdXa2ZoLTVoNGJyYW1WcWlQamszSnBfRTVudUljQjYyNy1LRHZkNzBtMG1XTF9XRmJIZjhIaHpnRXRkNF9VWXRBanM3OEpLOF94UTdSbER0R19Rck5xdFhWMdIBqgFBVV95cUxNMVIwVkIyeHBIalg0ajlGZzhXc0pPeU83ZlY0ZVU2X1puaU1qcmNTR3I3WWk3UjBZTFFKTEY2V2NnWnRoTV8xMTdmR2JIbi1WdnQtZTdEM1d6dHljd2s1d3hJcVlVXzA3NWg3VmI4T1Y4WnB0WEpMTUhva2ZxZnZCZkVXQlFTb1FFX3ZTTDVsQkRZU2FqR1ZEZmNrZEJOd1FlR2xGQ3hvSjhsUQ?oc=5",
+   "source": "Coinpedia",
+   "published": "2026-12-16T11:28:00Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "7173e4de7efe",
@@ -126,6 +174,18 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
+  },
+  {
+   "id": "36aea1a2ee86",
+   "title": "Bitcoin pierde la mitad de su valor en 2026 y pone en duda su papel como activo de cobertura",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOQU9jN05HaWZqblBQaUxJbnBNR3R1cnJiUFMxdXNIdkhEbGgtQkNhRHZYRjc5Snp4QmlqbnV0NFNfS2JaUVJWdWZfeFhqZ0ZadHJjcGhYLUZ4SEd6YWx2aHhCWk81OXlKTndFbE14SDNyanZ1RlhtUjY4angtcjB1d0kyS0x2dFZhQmlQTTZXLVNfZExzR2NYanVSODVZaG1lV1Rna0hYd2xKYlJncVVTWVA4Sk1scUFJQTdXZDdJRXpkUUNpYWNqQWZiTdIB3wFBVV95cUxOSGtPejYxMllTNUx6aWNTeXpRTHF4aVNzWEdra1lOZmdobWI3dUNTNjYzdnUwQS1WNHFxc19zTjRhVTQ3VFFLaXJ5NEJvV0wwREpHUGNVcWh2SlI5bjZqMWFXYUN3X3NsMDEwNE1aZ0c5c1Rvc2M2T0F1S3FnM2RydUc1bXliclJTRm9TNktYWVdGdDhmdS02bTNtakVtMlZGSmItQlBuYVVPN1FmZGFxc3BITnVWa0tlTTVvU1NBYUtxTzFaUF9QRkx1U1M4UUFVUG5NUEp0QzRzMklyUUVN?oc=5",
+   "source": "Bloomberg Línea",
+   "published": "2026-12-16T09:42:47Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
   },
   {
    "id": "f14290dc832c",
@@ -402,6 +462,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "f9429fcdeb3b",
+   "title": "¿Por qué Bitcoin está otra vez por debajo de 45,000 dólares? Empieza por los datos de liquidación",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTlBrU045RnlfOHlJbHV3a2FzTmdfWGYwWURHZnhBRGtzRS0zTzBzVjNzSExPaTI1RjM4VmZOUFZ1dG4yWHUyeUZBT21KbGdYTXJkV29leGdpOUZkbE1KWTVSZXFxblgycmxubXhYUkM3TGJ3U2lRUkU3X25kRXI0bFI2M0hValNaSTEwaGFDLURNRUU?oc=5",
+   "source": "CryptoRank",
+   "published": "2026-12-16T07:16:02Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
   },
   {
    "id": "56545009a5ae",
@@ -1934,6 +2006,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "b37e723571ee",
+   "title": "Bitcoin Faces Major Reality Check After Brutal 65% Plunge",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbU83RE9XbDNrRWR6SWZIeU1WbzV6QnFWZlFiXzZyUHg3Z01KRHRGUTk4dEIxRnBjc1BHRTctRl90NDVIZlJySTRVaV95WE1oTlM0RW9qNmltYXI3Y1RuNkVhemtmSjJPamtuTnd1YmtYdzBRZU5UZkJYU3V4Q0VCdVNQbmZXa2RDMlNyM1J5MWgzTlFaMzhObnkzbEE0eEk?oc=5",
+   "source": "Yahoo Finance",
+   "published": "2026-12-15T11:50:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
    "id": "3ecab6d65763",
    "title": "Bitcoin cae más de 50%: ¿es momento de comprar oro para proteger tus ahorros?",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcnhRT05HR2NCYnVsMUJwVmtwbEpWeHRGOTlYTUZ1djMwWDkwSFVXbmlyOVJaeUNsM3JGVE8yY080eGFUV2hUT1JYMHlndVllZGx0a09kRVR0a0xaM1pnSzBFZ0tvTFJLU01zR3lvdEw5VzZyd3V1S0hyRnR5VGJIRnYycmFSTHNnbEV0dVdUNjhRdDA4TF96bHpUZFJmUkU1SUxfRUdheHlMZEc1?oc=5",
@@ -3055,30 +3139,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "c325be723374",
-   "title": "Clavicular promised to solve Bitcoin’s biggest mystery and now refuses to reveal his findings",
-   "url": "https://cryptoslate.com/clavicular-promised-to-solve-bitcoins-biggest-mystery-and-now-refuses-to-reveal-his-findings/",
-   "source": "CryptoSlate",
-   "published": "2026-12-14T22:50:14Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "443726e37b39",
-   "title": "Bitcoin Traders Keep Paying Up for Downside Protection Ahead of $9.8B Christmas Expiry",
-   "url": "https://cryptopotato.com/bitcoin-traders-keep-paying-up-for-downside-protection-ahead-of-9-8b-christmas-expiry/",
-   "source": "CryptoPotato",
-   "published": "2026-12-14T22:44:20Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
    "id": "9da96eccd89d",
    "title": "Zcash Falls 7.36% in Four Hours to $638 as Long Liquidations Reach $5.88M",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9HNlpvcTBEMUR4TV9hSnJzOF9QNUUtMDM3U2ozOTlETU1OZlNYLUMwaWRwakdydGloN0xLVXc2SXdTc2tBT0MwNktjMEhtSDBBYzNVMTl3WHZldw?oc=5",
@@ -3086,30 +3146,6 @@
    "published": "2026-12-14T22:37:53Z",
    "coins": [
     "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "23970b94128b",
-   "title": "Bitcoin por más de 30,000 millones de dólares salió de direcciones con claves públicas visibles",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE81cTdOWGwwT1JmRVdxQVo2SExET0xGeG1hWVA0cUxVdjR2ZEM4RUFVcXNxcERkRXlia2QxTTJMdGtUaGJzTVJVX3dlb25JNk1xVWpheHpBcmlLenZvS3QycEhLR21sSEdRQmNrTVRheG8yTW9yYWFZMU5mMA?oc=5",
-   "source": "https://fomoera.com/",
-   "published": "2026-12-14T22:33:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "b9e3ba4701ca",
-   "title": "Bloomberg Analyst Who Called Bitcoin’s 50% Crash: The Stock Market Is Next",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZWlCOXM3OTdpSUg0QUtJRkhIU2FoVkY3bzhLd1puMUZWVlBOR3QxbnMxMVVWb1pUWE83RGc4WFFjLWxrZDNGOEN3V3l6ZFlJcEIwdDdMREhiOXJ0NlVDM1FNTjJ5dXhpazVNTFVQdVlYb2I2UGFOeVg0bzU2M2pRaDYxNHZ6dkVfUjcxQURGeXFMQnB3LWNidmxEVzUxbDdySUotMlVpZXlRdw?oc=5",
-   "source": "Bitcoin Magazine",
-   "published": "2026-12-14T22:30:01Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "bearish"
@@ -6024,42 +6060,6 @@
    "id": "225527ec4845",
    "title": "Zcash testnet’ine kuantum sonrası adresler eklendi, Sapling yatırmaları donduruldu",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9fM3dEMDJMNzZmdVFxYnZ3VVB3NzZudUNpYlBlcXVNNXdleGdVeHBwbllaQTVqeHE4YWpPYnBXeE1TZ0pXX2hjVDdRbUVmZFE3MWhySkZHSHo0dldpVWNKTzZSVlJGRk9yYmI5cm11SQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-11T12:41:31Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "64aad2180288",
-   "title": "A rede de testes da Zcash adiciona endereços pós-quânticos e congela depósitos Sapling",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4xMl84TlZ6WV9TOEI4NV9xQ1lPNE1IbkgwaG9FeE9EenBGUkdzckpMUGJzX1ptdXVjbmtQaDN4UkU0QVFnYTNhR0dwbWduYlhEbGVuMEloTmRjREJwcW9DRk5fOW8tZ1FfZnFuRVpidw?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-11T12:41:31Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "172041a481c2",
-   "title": "Zcash-Testnet fügt Post-Quanten-Adressen hinzu und friert Sapling-Einzahlungen ein",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4wM1FJN3hLWWJGZ210NEZNVGxYamFHck5lVklUVDNFUTVFMGgwbnpma0dJOFVjR1dfb2lMX2YxcU9oMUJGM3dvM0xCVm1keVFzVy14QVdlQlZJZzRIRXBZV0h1SjRyVjJLQzVQZG1RWQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-11T12:41:31Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "82266485168c",
-   "title": "Zcash ajoute des adresses post-quantiques sur le testnet et gèle les dépôts Sapling",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5PTmliSVBNcnQ3clhzcE9mQ1lrLWxVMlp4a1RjN1NjTU8zSnRXWFpsSTNCb3BwVm85b0NfQ2pLeTJkWldxQm0zSUZDb0I2aGltX0duckRGMkJUeDdIT3Jnc2JPQkhDYnlORHF3ODM3MA?oc=5",
    "source": "TradingView",
    "published": "2026-12-11T12:41:31Z",
    "coins": [
