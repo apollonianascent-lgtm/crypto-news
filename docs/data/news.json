@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T02:44:41Z",
+ "updated": "2026-12-16T03:42:40Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,42 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "af7be21fa61b",
+   "title": "Bitcoin Retests Its Crash Low With $40K Key to a Double Bottom: Bitrue",
+   "url": "https://news.bitcoin.com/market-updates/bitcoin-retests-its-crash-low-with-40k-key-to-a-double-bottom-bitrue/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-16T03:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "fa61b49de8ff",
+   "title": "A Whale's $68 Million Bitcoin Long Is Back, Despite $34 Million in Losses",
+   "url": "https://beincrypto.com/bitcoin-whale-40x-long-liquidation-risk/",
+   "source": "BeInCrypto",
+   "published": "2026-12-16T02:45:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "17d1121bab43",
+   "title": "El retorno de la ballena con un long de Bitcoin de 68 millones de dólares, a pesar de pérdidas de 34 millones de dólares",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQei1jSDJTVUV5V0MwZ2RKbEpHRksyTUxUTE5EdVZabk1UZVdNQlVQMlJtTHM3NUpIWlpucnYzTXliSUVXbjRoUDNwUDE5T3BMSTBaQmFlN0NHb3dQM3B4TGlGM1puU2ZFa0xRMHBFOTUycUxpTzRMZzZ3ZjVOLXJSRTlVSVhPbWhoNlRYYQ?oc=5",
+   "source": "Yahoo",
+   "published": "2026-12-16T02:45:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
   {
    "id": "1b7244a46722",
    "title": "Zebra 8.0.0 prepares Zcash for quantum-resistant payments",
@@ -204,6 +240,18 @@
    "title": "BTCUSD - Bitcoin dormant for 15 years moves at record pace: Galaxy",
    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNd2tiNURrSnVQSHhIQzlENndpODJtc1pycDNfTC1qWms2UEl5MGJOVzZaeGFGMVdFX1ZzREx2QkkzeHFTRk5XLVF1RkZyNTNaV244aWNMWWNsZHpZZ3hBaTFQUFdCcVB3RFo2TkdpQ3o0dUxBRWMxbjJoejctclhoaWhxZ3VJeVdxOHRydXFwOWc2dzVYZlIyOWNqSmNQdWYxbWYwMXRiWG0wZkdDNENCdndNU0N5X0Y3clFQUw?oc=5",
    "source": "mx.advfn.com",
+   "published": "2026-12-15T22:02:20Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "0c83cfee314d",
+   "title": "Bitcoin inactivo durante 15 años se mueve a un ritmo récord: Galaxy",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE84azRmeHlhMUl1MlhLU2x6MlRHdDZodW1sSmJvMEVMeVNVaW9UYmFmSGlGRFphN19yc0R2bDM3Qy1CQ0pOV0U0eE56OHdaT1p1amM1UUY2LXVuWXNLb1J6amVuWGFQSks4anpuM0NJZw?oc=5",
+   "source": "TradingView",
    "published": "2026-12-15T22:02:20Z",
    "coins": [
     "BTC"
@@ -2935,30 +2983,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "67429c620c6a",
-   "title": "Bitcoin is fighting to hold $47,000, and Oracle could make that battle harder tonight",
-   "url": "https://cryptoslate.com/bitcoin-is-fighting-to-hold-47000-and-oracle-could-make-that-battle-harder-tonight/",
-   "source": "CryptoSlate",
-   "published": "2026-12-14T14:30:57Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "113dbc02393e",
-   "title": "Bitcoin (BTC-USD) Today: What’s Driving the Cryptocurrency’s Price and What Investors Should Watch Next",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUWpXVWdoZkg0X2ZGMXdrT2UyRDdCWExza3FOZVl0M1NYbmFTUHlLZ1VsbzRTcHY4UVUtZ1duX0VnZ2w4dTNDeFJVQWdNOVRPWjlCVGtyLVFoVnYwX3lxcWtMMWtPZGV5NUU4SjcwTk1wYWcxT2JaMFVQWEhPV04wYjJ6QVRCRExMRl9LUEdmZnRQWkttdVo4ZV9R?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-14T14:30:51Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "f422fdb36c92",
    "title": "Tether Announces Planned Strategic Investment in Ethena Labs to Expand Digital Asset Liquidity Across Decentralized Finance",
    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPSFJSVWg3M0l5MU4zbExrN0dlR3RhcEE4X1JHVDQ5LWlkV1FWOE01eEpaelgzdDBydjRfQ3FDX2pLYVlnQlN4azhzLWFlS2J1emZ2bkNUSWdIZDIxcTMxY0tXSGluR3pPdzNQLTlZaGNVdG14ZUFpSGVyM09jbVdNUF9aMm5ROHJTblFUaFRoN0RWcWpSNkZPRG5hS1RBNnROYlpuaWxCdGhWeTJTZlNhbXFwdUtBdy1rWk1ILVRUbzA2amJvZnljVHRBcUc0TEY1bG04X19pQ0YtN1d3NHhzbA?oc=5",
@@ -2978,30 +3002,6 @@
    "published": "2026-12-14T14:27:02Z",
    "coins": [
     "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "3f5bb3f54313",
-   "title": "Strategy Buys 500 More Bitcoin, Sells $365 Million in Stock",
-   "url": "https://u.today/strategy-buys-500-more-bitcoin-sells-365-million-in-stock",
-   "source": "U.Today",
-   "published": "2026-12-14T14:08:20Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "4ef373112e79",
-   "title": "Extreme Fear remains for 10 days straight – Bitcoin whales are buying anyway",
-   "url": "https://ambcrypto.com/extreme-fear-remains-for-10-days-straight-bitcoin-whales-are-buying-anyway/",
-   "source": "AMBCrypto",
-   "published": "2026-12-14T14:00:54Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -6990,6 +6990,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "f48b03665282",
+   "title": "Ethena led large-crypto gains, rising 16.24% to $0.105 as 76 of 89 tracked assets advanced.",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdE1zZGNzRUQxQlVYRVlTTkpuWFI5UjNvSGpNUmVha3FId01naEk1NTVIZEpOOGNFaXVOYTRWSWJpaE9tbFNaSU5QN2xzMmhEajlnbEJtYjJlaFNuTkFUZk5TTzRKYjB2YUkxUkFRSjM2V09sOTBSYm15NTlWNjFzWXdZQlAxckZaVW5iTG1iNA?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-10T02:26:26Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
    "id": "f4d6938ea152",
    "title": "Tether announces strategic investment in Ethena – Can ENA sustain its 24% rally?",
    "url": "https://ambcrypto.com/tether-announces-strategic-investment-in-ethena-can-ena-sustain-its-24-rally/",
@@ -8209,18 +8221,6 @@
     "ENA"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "eb6583018b75",
-   "title": "Technical Analysis of 21shares Ethena ETP 2025-open end Exchange Traded Product (SIX:EENA.USD)",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE11dEd4Uy1Qd3ZHSTkwLUREa0prU1NBQkxiam1QYTJ0cWNJN1piaGJRc2JTNjV0SkJHQV8tYXN0a3dyeGd1Y2xqbmY1RnhaSXJYMmhGTVQzeXkwaWRpTVJsQjRiSXlGdmVQNG42QQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-08T21:11:24Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
