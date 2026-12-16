@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T10:51:18Z",
+ "updated": "2026-12-16T11:46:13Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,42 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "0624c2159b66",
+   "title": "Algorand (ALGO) cae 4,65% el 16 de diciembre de 2026 y enfrenta señales técnicas mixtas",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNUpGWWU5blVzQ1FfcmNEZTljSWxNV2JnY2l6eEdHUHhNSWJZbGlGeU13R0ctMFZ1ZzZ3TmMyUUZiay01Uk9RVFl0OFlEUDdDZ2pTY2dnQlJUT3FrTkJDdFhMYnlHQWV6MEtBYl95LWpiUDN0S1J6UjR6MW9nRFRpUTR2MDZMNGhoSHI4TkFjc1lXcXJwdnlHeE95TWhTWkF6NHA4ZWljREtYUnYyR1JMbm4wdkxKTUowX0t3Y29EaTY?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-16T11:42:12Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "7173e4de7efe",
+   "title": "Core Lightning urges Bitcoin operators to upgrade but its newest release comes with a catch",
+   "url": "https://cryptoslate.com/core-lightning-urges-bitcoin-operators-to-upgrade-but-its-newest-release-comes-with-a-catch/",
+   "source": "CryptoSlate",
+   "published": "2026-12-16T11:10:20Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "09ef5128e76d",
+   "title": "$2 Billion in Bitcoin Leaves Exchanges in the Biggest Weekly Outflow in a Year",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-exchange-outflows-open-interest/",
+   "source": "NewsBTC",
+   "published": "2026-12-16T10:54:30Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
   {
    "id": "1741f7f1f026",
    "title": "Bitcoin Safe for 279 Trillion Years? New Report Dismisses AI and Quantum Threats",
@@ -128,6 +164,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "deb281e175cf",
+   "title": "Actualización NU8 de Zcash el 17 dic: Zebra 8.0.0 requerido",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdlAtM3d3Zlo1LWFmbkNTdUp1VXhhTTVDUkpFYUNWem5LS08xbUJlV1kyYkRSc0pvS08wb0xqeUJ1NE9oLVUySG9vZDladmZ0STNvZXI0LTR2MDY3ajQ0eUJicDhDcV9nZWRSTWtZdXNZbXRtSFVEaHV3MjJNVk0zbzhTeEgybnltOVhxcVJ5NW1wX3BxUEhQejFCV3ViSG8?oc=5",
+   "source": "FinanceFeeds",
+   "published": "2026-12-16T09:25:30Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "03c937e82677",
    "title": "Zcash Price Approaches a Critical Support Zone: Is a Sharp Rebound Coming?",
    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVy1aQS1VVmh3T0lhd2hOaWQ5LVlyeWpxa3dvbEhPeWhoXzF4MF9RRUpTamJoTmVKaWRjX05ydkM3c2FUWXI5THFxc1dWUFQ5WUhnWEpaUGp1TmxJQnBlNktuamZUTkZ0dll0Y19vVlFTZ2htY2tBNkpRZWxjclAtOFo5dzVJZ1Z0Qk9wbjBEMG9xTkZCUS11MXRINzgxUmpiWDQwenZob3dOTTM0Z2Z6dnJmTjbSAbQBQVVfeXFMTlctWkEtVVZod09JYXdoTmlkOS1ZcnlqcWt3b2xIT3loaF8xeDBfUUVKU2piaE5lSmlkY19OcnZDN3NhVFlyOUxxcXNXVlBUOVlIZ1hKWlBqdU5sSUJwZTZLbmpmVE5GdHZZdGNfb1ZRU2dobWNrQTZKUWVsY3JQLThaOXc1SWdWdEJPcG4wRDBvcU5GQlEtdTF0SDc4MVJqYlg0MHp2aG93Tk0zNGdmenZyZk42?oc=5",
@@ -198,6 +246,18 @@
    ],
    "lang": "es",
    "sentiment": "bearish"
+  },
+  {
+   "id": "b1237c3b4875",
+   "title": "Zcash Price Approaches a Critical Support Zone: Is a Sharp Rebound Coming?",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOTnlMUEcxcE4wZDhqaXZSYkNPdUNDRGtKeHQwcmVNNlM3R2ZsNVBROTRxbmNjUml6c0ptb2t2UkViSU42enJXejlDTm8zbC1MNFNLYjYzcGVOa25sV0lvZTNwMG5iSHd2R2xpTmlsMXZfdnBkczZUUUg4UUJqU1NfTXpXSzU2b0FuUXM2OEFncUZ3UVVLTENmdnJ6cFNqendwWXFyMnluWjBIZlFTU3U5UlhaRVJyS3d5ckFqQjZ6ZmMteF8zNk02UG5xajI?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-16T08:52:35Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
   },
   {
    "id": "f08d83e4788d",
@@ -1278,6 +1338,18 @@
     "BTC"
    ],
    "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "bc8521e845de",
+   "title": "Gemini says it may sell bitcoin to meet redemptions on proposed $50 million retail yield product",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdHB4bXMtQS0yUEt0M3packlOc0lZUVRzMHBEaHpvS3NLdTVTOTN2MU1ZdlotUVk5UnVQaHZrT25KQ3VSVlhfZFlyU2dleDlwdTd1YUdlVEdMTldtNXRZU29JRWJLa0phdG93Sm05aklHUWFzR0tXZkdqbXZxSWp1X0FqVXlOUk1JaVRrd05WRURnUUxTZkE5TjJITzIwR2VFZlhKNk9uWHZ5UUhYTjNJaWFKeDdpejRxZzVfa2ViOTBKXzZfcWk0M0tmWldnUjNqS1Y5cGZiTGxKYjA?oc=5",
+   "source": "CoinDesk",
+   "published": "2026-12-15T17:03:53Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -3043,30 +3115,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "cd2d58c8e04e",
-   "title": "Bitcoin Price Rises 2.5% to End 9-Week Losing Streak",
-   "url": "https://news.bitcoin.com/market-updates/bitcoin-price-rises-2-5-to-end-9-week-losing-streak/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-14T22:30:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "f8d6d2b84f40",
-   "title": "Bitcoin cae bajo 47.000 dólares; analista ve 40.000 como soporte",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRGY0RTVJUWNOVk5QZkQ5SkFYbHhPd3hWM1VmcUNhU3lSM1RXdUlNV0JyajhtdVB5Xy11OGREWWJEWHJzWFdtcERmRTdSVGstUndNNGg0MmF2Qi1ROU54Z0NkNFpscHZGZVZ6N1R3MjFRMFRWS3J2YzRCMlBkcDh2YkZhRWVUbHV4a2hTckFJb2twbWluQ0VYQnBfNjd2Yi1Kb2ZZRlY0UU4?oc=5",
-   "source": "Bitcoin News",
-   "published": "2026-12-14T22:26:17Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
    "id": "2aa14378d83b",
    "title": "Monad (MON) DEX Volume Jumps 25% to $1.16 Billion in a Month",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBSdFctTDR6XzFoSzJCY1dwUXU4Ym1LTGV5OTJJdW8yLVZra0RCM1hYa2V2QWxNcGd0VjZGT2FPdV9VMkNXYWF6d3hDc1F2TGJRQ250aA?oc=5",
@@ -3077,18 +3125,6 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
-  },
-  {
-   "id": "0913dc907315",
-   "title": "If I move my Bitcoin off an exchange what happens to the photos of my passport used for KYC?",
-   "url": "https://cryptoslate.com/i-can-move-my-bitcoin-off-an-exchange-who-still-has-a-copy-of-my-passport/",
-   "source": "CryptoSlate",
-   "published": "2026-12-14T22:20:12Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "ea02d06ccd14",
@@ -3218,6 +3254,18 @@
    "published": "2026-12-14T20:05:14Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "1a2baf1424f6",
+   "title": "Actualización Bonsai de Zcash apunta al 17 de diciembre para su activación en mainnet",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQZXVHSVV4OVF2ZnN6cUh5eG15elh2dzdKRS1mbFJJMG1LdEZhSmpGblhnOEFNcG5xVGR2aWgwR1dLbnJScG5kNzFzcFpJZDNPczl3VWt4WW81bUM2VkNlb09GS3pSeEpOcDA2cEQtUkpvMURuTElEM1BMUk1kU0huNEFjamp6eFBwcU1aRHFWclo0a1JZOW1CSUhGOW9lcldBbFhtQ2x5LUtYakxidWxSRnNaUFd0V2lWN0xMUQ?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-14T19:54:00Z",
+   "coins": [
+    "ZEC"
    ],
    "lang": "es",
    "sentiment": "neutral"
@@ -6021,30 +6069,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "fbeeaeeebcc8",
-   "title": "Zcash aggiunge indirizzi post-quantistici alla testnet e blocca i depositi Sapling",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1OT0JuWVV2aDNNNXg3RlpkX1FYek15R043U0dLb3lkbV8tQ0JsVk5VSF8zOUNLS1BXaWJZSFJaM0ppRW1XRGk5U1hiM1JQZWM0TFNiVmZmR1Fla1lxWGpjRDVrSWJXR2NuUGRMZDVDWQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-11T12:41:31Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "d664d4d2bc51",
-   "title": "Zcash Activates Quantum-Resistant Signatures on Testnet as Mainnet Upgrade Nears",
-   "url": "https://decrypt.co/385001/zcash-activates-quantum-resistant-signatures-on-testnet-as-mainnet-upgrade-nears",
-   "source": "Decrypt",
-   "published": "2026-12-11T12:37:49Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "b7ff6248c1ed",
    "title": "PhoenixTrade overtakes GMTrade as Solana’s largest perp DEX by open interest",
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE00MjhvUkVNSFdzMlR4TjN3QnBwTGJ6YnJpOUtsajVnUTZQZE9GZGNiYXhpMHVSb3czNVZxSHRKQjJCQ3JKNWxfTWpPR3pTQzNLa21Jd20wbUw3MS14RWZUcGx1NXQzeUtLYmpkcVI1NGpQZnpiU2lPaUhxZFNGeEU?oc=5",
@@ -6054,18 +6078,6 @@
     "SOL"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "a158afab44c6",
-   "title": "Zcash activa en su testnet pagos con firmas resistentes a la computación cuántica",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOMEQ1SFlKc3hkUmdmSF9STXN2Z1lpOGpRVDAyMHktQXhsWWl1dUQ2bzFBdmp2LVQxUFNhODZ3X0Y4R3dfN0U5NDFCMWxweDc0RkdZVlNZUFMzOVhKQ3Q0d0hMWjdvWHlwM0dzRGhTdDBnTlQ0elowUVJ1Z2pZemR1N1Z4VzhaWlRhb1pMSWU2MXRfSFdsZXBOVjlyU2hncEQ0d18zT3dKZzlLbnZ1emVYNUsxbmRtTHE1VjlKNFN3?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-11T12:06:16Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -9055,18 +9067,6 @@
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5nWUdaOVpLbmI4Ql91cjFpd2ptVVhEYnFEakRHanpxTURsQ1lQaFhPVXVKbkt1ZlNPci15U20wZGNvNVZEVDlKZFFpOWNUS3hlVFpoZmRxRG5iQnc?oc=5",
    "source": "TOKENPOST",
    "published": "2026-12-06T04:05:00Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "4b7b30e9e289",
-   "title": "Starknet’s STRK rose 99.48% and Algorand’s ALGO gained 33.56% over 24 hours on Dec. 6.",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQMmJBVmpxWTdzVVdSMnU0MXh3bW14S3BSZU9vdEtIMlFmUkZaWXdENnlvbTZtNnB4VE9ndnNJZ1lYcDl6RkxVS25yUmJZZUtVWC1lekU2dkQzcGdSNTJwNmdCb2l2eURteTIyaEFTR0U0T2stWkJMQzcwdk96YnVtV1AtWlpreWhIa1Vadg?oc=5",
-   "source": "Pluang",
-   "published": "2026-12-06T01:52:30Z",
    "coins": [
     "ALGO"
    ],
