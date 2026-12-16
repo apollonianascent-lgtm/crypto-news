@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T21:40:18Z",
+ "updated": "2026-12-16T22:37:08Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 193,
+  "BTC": 194,
   "MON": 46,
   "ALGO": 150,
   "SOL": 153,
@@ -19,6 +19,54 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "4bc91eed009c",
+   "title": "BlackRock and Fidelity wipe out nearly all of Bitcoin ETFs’ $809 million rebound",
+   "url": "https://cryptoslate.com/blackrock-and-fidelity-wipe-out-nearly-all-of-bitcoin-etfs-809-million-rebound/",
+   "source": "CryptoSlate",
+   "published": "2026-12-16T22:30:22Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "378221280946",
+   "title": "Elon Musk’s Grok AI Predicts a Monster $410 Solana (SOL) Rally: Could This Happen?",
+   "url": "https://cryptonews.com/news/grok-ai-predicts-410-solana-sol-rally/",
+   "source": "CryptoNews",
+   "published": "2026-12-16T22:03:16Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "d86f1d9e4988",
+   "title": "Bitcoin mining could make a comeback as AI economics shift: Schwab strategist",
+   "url": "https://cointelegraph.com/interview/bitcoin-mining-comeback-ai-economics-shift-schwab-strategist?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-16T21:44:46Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "5e853a10300a",
+   "title": "Kalshi traders give nearly 50% odds that bitcoin hits $25,000 before $100,000",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNS3VDdlZxcFF5MnJKVXVxb2JIOVJBUnZuRW11MGIxRERwbjJvdzdnSU5haUlqRHZ0VzB6OEQ5UVRiWk1QM1FYNXVwcmRXOU9UaEtlX1FadVpTOG1valBhTkJVM1FHSk12aktiYWNuQmJfNnY4SmdOT0VLN2pnZnJFa1VoUjlXdWRJZXpac3JGcmhkRE92aTlEZURJeVhLTXhTOVNVUDQ3QXc1U1NR0gGyAUFVX3lxTE1kcEd0MkpDWVRHUUhRbDJwdTU5WVh5UUUzSnEtZjJnR2pHdHhnc1JHS2pIV3FlNi1iUGFIUUlSWGg5TWpLSG9mX3dRWlJtNTZidVY5YW5SWEdJUmozd0VDeDdZZllwVnBESERwdjBGaUhBZWdvdVhtclZGclk2NEVLMVBLR1M3Nm0tV0p4ZGd5U0VLWW81NUU0azg3ZkJjc0FydTZ0NVhOMDBLcUJjOXMzSlE?oc=5",
+   "source": "CNBC",
+   "published": "2026-12-16T21:18:51Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "7aa6168a2a7b",
    "title": "Solana Price Forecast — SOL-USD ($55.18) $63 Upside Target on Lowest Close in 249 Sessions and ETF Bleed",
@@ -41,6 +89,18 @@
     "BTC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "2fa6c7dd1d2c",
+   "title": "Bitcoin y Nvidia registran cifras históricas, con solo un precedente que los inversores recuerdan",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQc0hpbkhJbW4tZHU1cmE2UXhnSWxQSTFhSWdnUXY3Nmp3WEFlVWF3SnFELW14WnJOR1N3TmtCNEthVnFDTFV2bVY4cHJsOGFXVnZscXlyN1pZVkQ5UWplLTNqRW1ZUmdWdTFlYzFKZlVZdHdkRUwwbElvSzU5LThhazdzOWtLMF9Nd3VOZnBNV2F6S25rRlg1aUNxNFFiVjlkeHc?oc=5",
+   "source": "Yahoo",
+   "published": "2026-12-16T21:10:06Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -548,6 +608,18 @@
    "sentiment": "bearish"
   },
   {
+   "id": "4a65d8fd29b1",
+   "title": "Zcash NU8: direcciones resistentes a cuánticos en bloque 3.685.000",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBHRUVyc2JPdkRvUEYzclpJMWx5UEVqVVlJcGhfVmpCUEFjWFVHTlNvMzVsV3FGZnY2WnVRUzdwNUJVUWQ3X0hGMkdRVkFpdGFvU1dDY3RIZ203aFdETjk5NE53TjJGcl9yc0FXNw?oc=5",
+   "source": "FinanceFeeds",
+   "published": "2026-12-16T15:20:37Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "48e7aef1fa2c",
    "title": "Ethena adds Spiko’s tokenized SAFO fund to the assets backing its synthetic dollar USDe.",
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQcEFxNlBXOGgwMElfZkJVeWhHRzZJaVAxbWg0UUVNVkJPNks4YldNa2JZRXFLTlVaMTA2a3lQR2FDTVZZaURyaTZCWHVCU2pOQ0hWWmxTWURMZFk0V2tfcEwxQ2ZIdzJHelZES2xReFBEaUtqbGxZdW5XUzB5djJpbDdXQjViRHNWcDhOWGh3?oc=5",
@@ -630,6 +702,18 @@
     "BTC"
    ],
    "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "0e1cf860407d",
+   "title": "Solana struggles near $55 as derivatives demand weakens",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5OSWQwLUNvbjlvVGtCQTFkRmh2dklDUFAxOGxISmhDUjdMS3p6VmVLeWRvbkdvN2M4U3M3M0FrMnJoQUt4VWFtM3N1WnpIVkRGVG1rYjh6TzcyN1U?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-16T14:14:03Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
    "sentiment": "bearish"
   },
   {
@@ -3015,30 +3099,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "b37e723571ee",
-   "title": "Bitcoin Faces Major Reality Check After Brutal 65% Plunge",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbU83RE9XbDNrRWR6SWZIeU1WbzV6QnFWZlFiXzZyUHg3Z01KRHRGUTk4dEIxRnBjc1BHRTctRl90NDVIZlJySTRVaV95WE1oTlM0RW9qNmltYXI3Y1RuNkVhemtmSjJPamtuTnd1YmtYdzBRZU5UZkJYU3V4Q0VCdVNQbmZXa2RDMlNyM1J5MWgzTlFaMzhObnkzbEE0eEk?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-15T11:50:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "3ecab6d65763",
-   "title": "Bitcoin cae más de 50%: ¿es momento de comprar oro para proteger tus ahorros?",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcnhRT05HR2NCYnVsMUJwVmtwbEpWeHRGOTlYTUZ1djMwWDkwSFVXbmlyOVJaeUNsM3JGVE8yY080eGFUV2hUT1JYMHlndVllZGx0a09kRVR0a0xaM1pnSzBFZ0tvTFJLU01zR3lvdEw5VzZyd3V1S0hyRnR5VGJIRnYycmFSTHNnbEV0dVdUNjhRdDA4TF96bHpUZFJmUkU1SUxfRUdheHlMZEc1?oc=5",
-   "source": "El Diario NY",
-   "published": "2026-12-15T11:45:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
    "id": "52868542b134",
    "title": "Zcash to Activate NU8 on Mainnet on December 17",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNd0RkcTg3V2RDZEJfUGRrY0I4eGpmRnlpNGxXam9iTFZRQ29hRVRKV3ZwR3NLSnFkSkg0Si14RV96dGxpNXVsOGxnNWdEeGJSdzdUazlMLXhTanAycWQtREJYNVk3ZjVDWHVUWE5sNnpxSjFzQmVVZFIzVzF5QjRMTXA5M1FheWxCelJITm1WR2Z0dE0zUWlXQ0lKUlIwUGJTb0FpTGJ4ejA?oc=5",
@@ -3060,18 +3120,6 @@
     "ZEC"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "f86ed4bc37fd",
-   "title": "Acciones de EE.UU. repuntan tras resultados de Oracle; bitcoin cae",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeWFqQk45OE1tNk5Uemx4WGtlVk1RVjc0UkpMLU1NSDNKR1BZMWotOG1VRko4dWRJU0xzU1U4Rnh3QS05TVhmTF9lejNkUngzV0FfZmIwSmgxLV9fTVpZc3dZWmY1OHljXzZVZTdnMTNld0VMVWppb0hCcDFvYlZLN1pYMjVOOFB1eXlXUXltLU5jYnlvc2xsM3hTTGpZM3ZNTnk0c2RkSUVxcXZETFROYkViNkRIUQ?oc=5",
-   "source": "Bloomberg.com",
-   "published": "2026-12-15T11:36:34Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -5873,18 +5921,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "287d94a0d337",
-   "title": "La actualización NU8 de Zcash llega a la testnet con las primeras direcciones poscuánticas",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZmlnOGJJaXZlalBVZ0RIRmRaZGswZXpxd3k3UG90S0FMYmphcDY2RWRtZ1JCVnRlWmtVZk1CbmU0QkpJZ05FWTB6NE9iV2Q4cmtVQXpmYXRaU1ZQc1VCOVFIakZCU041SEJrdVRucjVwMkk4d1g0ZS01ekIzLUw3WThNUTg5TzFwSUNSMjcwNGZHcWRManoxQg?oc=5",
-   "source": "CoinMarketCap",
-   "published": "2026-12-11T22:00:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "0f0d543fc717",
    "title": "Solana Price Forecast — SOL-USD ($57.40) $65 Upside Target on ETF Inflows and 63% Rent Cut",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOSlc5S3lUZjVHVVkxLXhOclRhdkZfYVRoTFdNTnNLNTZJckduUzZBT01pc0Q0ZnVoaktKWnNOZUJ4am5MWFZvNlJrcUxyaWU2SC1tR1ptX1JQaVdrWFV4bV9FUlBDc1ZFeDZqVWdDNmtaU09MTDdHZjV6MUNSRW1LTGRTMmRFODRBVWxaa0JiWXRGLUFLUGg3Qk5zQW5PNWd5d2l2VlVMWXhobHdCWmcyRjJfUVFrSnhDUEt5cEp6MkI?oc=5",
@@ -6867,18 +6903,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "1602f540651f",
-   "title": "Precio de Solana (SOL) hoy en euros y dólares",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBJS2x5NU5VVjlBRnBWel9CdFg2MmRDSkVKUWotUW5nUWdLRXA1eGotSGd6N2pUUEFGcDh4OHhrUS1hSWJNTTY2M0N3SVhmZUVBTHZn?oc=5",
-   "source": "CryptoTicker.io",
-   "published": "2026-12-11T01:06:44Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "abc62daa00dc",
    "title": "Ethena ENA cae con fuerza el 10 de diciembre de 2026 y pierde soportes de corto plazo",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPeHcxYThCX241LTRCemtxejBjQ05XZ1lqQV9KQ2FoeHNuOGZIbTZXcE9uZW1WRmNzQi1ubFM2V0FtbVNhWXdnY2d6UGp3X3dsQTcyaV85S0J2NjAxYnN5MTdrNm0tV2c0WHhFcXlGT3RfdU9rYUVGakJrRzN0aGxwaVJBSTdSUkRXZ1lfclEwTkhUN2kzZ0t0M3VEQUZQTjhtVUlPeHcwcTVEMDM2ZmVDMWx4NXFrVHNuZHhOdWpITVF4aGs?oc=5",
@@ -6888,18 +6912,6 @@
     "ENA"
    ],
    "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "304ea2e5801c",
-   "title": "Solana (SOL) falls 5.13% over 21-hour window to 11 December 2026",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRTROTFhXaWNnS1E1VUZocVNCQUdVbTdGZmdVS0VhaDREUFZFanNHd29uVzZYdjY5WTg5eW90U0V1Y0VOTG1vc1UyTXpmc2hsX29yZTZCWGJlWG1JY2o1V3V5Vk9BaDljOF9yeWdTeFpIOW91WUFkcTNMaTIzQVpIZGhFWGRQcUZh?oc=5",
-   "source": "Global Banking & Finance Review",
-   "published": "2026-12-11T00:11:21Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
    "sentiment": "bearish"
   },
   {
