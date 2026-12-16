@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T22:37:08Z",
+ "updated": "2026-12-16T23:34:59Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 194,
+  "BTC": 196,
   "MON": 46,
   "ALGO": 150,
   "SOL": 153,
@@ -19,6 +19,80 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "83f23a1d6037",
+   "title": "Solana Draft Outlines Quantum-Resistant Finality",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSGVtMFE3WU1CY2hLb2ZQVGdOZXVJWnRpZGlrdU82dW1jR0ZTZU5jMXhkMHo0WDZCWUh3cXF2OHEyUG9oVUtiVE11dURvc0FEMHBRTnVWZlFBRzFDc1dpV0p6YkQwNVJpVzM3bVVfM0lWQUpWdUcyS0FDbzFuY1lWTFZJbTNmU1pkTlpjenJkRGU?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-16T23:24:33Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "9bdc7ea2f2f3",
+   "title": "Zcash Is Getting Quantum Protection Before Bitcoin. How Far Behind Is BTC?",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOZkZnR3ZQM0x2NnpLaG9sYk03QlFPVE05Rkhfa1FLR0UzSF9PSWdhc1VXVG1NaVhuM0J5WnQzU004bjNnNDRaQ01TMEk4QlZ3WVVqS0cwT1Nwc3JBQUprODRLTlhSMExXZ0xQZlBjbEhlRGxRc0VVM1JBYUhUUGxCSWpyOXdnVmJrdkZpYjB0NDRmY0g1c3Z2N1RHQ1U0WXdUVG9DZ1gtY1JQbnNTempXSDhkeXRzZGREVjFjbGc0U3A1b05yU2VIVUYyalBTUkh6Yk9tblJxbFAwYTU0YUJ5N1pnT285VzJubVVHQWxn?oc=5",
+   "source": "The Globe and Mail",
+   "published": "2026-12-16T23:20:27Z",
+   "coins": [
+    "ZEC",
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "577f31491ee7",
+   "title": "Solana (SOL) cae el 16 de diciembre de 2026 y mantiene señales de presión técnica",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNelkyR2RDdVE3bnRrbHR3VERqTzlUREdiYmlsbXNQOGlZNC1oWTZMWmhUcG0xOWpZcW1Rc2diTk9FZWxLTmtCMWNJb0U0RG5fMWZJN0FpdkVWZDZETWlXd0FNNGNRckRENXpoamZzZU5tMHlCb2lwOGh4Zy1fbXBNM3hEbmVndVQyNDdzdUZiTjNBamxWWm44OHA2NG9OendMNGxrNjF5eUtLWlRsZU9YbmExTUlLWVVqRmlr?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-16T23:13:42Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "6f5b51b09287",
+   "title": "Zebra 8.0.0: What Zcash Users Need to Know Before NU8",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE43ckw1Z0VScVJ1UFc5TDZ4dXhCUmM4UXN2VFhDbWN5MmtmZGNQU2UxcG5wX2dudmpUTEZ5NGtJR25DRWpUVmR6MGxRamZIWEQ1ZEtwLXRPODcyZw?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-16T23:01:18Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "fe151a3b7f4e",
+   "title": "60.7% of Bitcoin’s supply is now underwater – The highest in 11 years",
+   "url": "https://ambcrypto.com/60-7-of-bitcoins-supply-is-now-underwater-the-highest-in-11-years/",
+   "source": "AMBCrypto",
+   "published": "2026-12-16T23:00:14Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "864987b1a5f9",
+   "title": "Zcash Is Getting Quantum Protection Before Bitcoin. How Far Behind Is BTC?",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSFk3RURXRUZmYTZ6ZVNndVBFR0syRkluMnZfdEJaaDRpVUZVdC1FS1JNR285ckl2RXlTZGlZckk3T1dac2VXaDliXzRSci15WENlXzV3aWJnYUpKcEpYNWU2bEV0MEVUMGZxVnoxWUk3RHFRZzMxamZaOWJhRF82bEs3c2lRdjA5T3Z6aVdfSVVzX3FtaEt3ZXJKejN2VVdBTjFDejFFSHpnMlMtdDdaeFNCa01vOS11NXpYUkhtUm9ZazRPdWpaYlhSQQ?oc=5",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-16T22:47:00Z",
+   "coins": [
+    "ZEC",
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "4bc91eed009c",
    "title": "BlackRock and Fidelity wipe out nearly all of Bitcoin ETFs’ $809 million rebound",
@@ -42,6 +116,18 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "345137459368",
+   "title": "Ethena plans to add up to $500 million of tokenized SAFO to USDe backing by end-2026.",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOakcwdmp5YVltcTNrSjJqQVRBTVp6dlNuNmJsZFJCWWFYcnh2dVJWT0o1Q004WmZjRUZ4ZDY0NXZsV2N6N0dFMEV5R0J4YVNrYW5aQ3lNRXRPU2JxRERPUzFFLXNKRWJlbWFHdThVZjJHVi0ySTAxbUhhcXRIelJSTkswZnpxaGxk?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-16T21:46:38Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "d86f1d9e4988",
@@ -377,6 +463,18 @@
     "BTC"
    ],
    "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "34dd7b769062",
+   "title": "Why Bitcoin Is Down Again",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1vRVlqWFNjUVc5dlZhWF9WMDZwR2JyX1Y3a3J2YWhKZTBCX0ZkNHVMODJtZ3EzcFBGVHFPZkVVVlk0NHFLQ3p3X2pzbGRiRTQyWllEOFp3MTZLak5ILUxZVDdqY2ZMLXk2UHdBLVhrUXhnelZwVUUw?oc=5",
+   "source": "The Motley Fool",
+   "published": "2026-12-16T17:51:02Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -1216,6 +1314,18 @@
    "published": "2026-12-16T09:00:00Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "237f16ded4bc",
+   "title": "Zcash publica una actualización obligatoria para pagos resistentes a la computación cuántica",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5WdWdXNnU2NkNVOTFhcDZzLXVvY1RIS25oSVBNa29Vd3FwVG5pUlUzYl94VG4ydEpyYjhZODQ2UkNYYWVKeEtpMmx3a1lpclpQMGtkaWxUbEVoc3FtZU55Nk9vSF9tNkJxR3EzczF3Rkc4THRndHZWS294dnhwRXM?oc=5",
+   "source": "cointelegraph.es",
+   "published": "2026-12-16T08:58:30Z",
+   "coins": [
+    "ZEC"
    ],
    "lang": "es",
    "sentiment": "neutral"
@@ -3059,18 +3169,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "f8c9fad39d88",
-   "title": "Tether’s $27 Billion Bet: How Much Damage Has the Bitcoin Crash Done?",
-   "url": "https://www.newsbtc.com/bitcoin-news/tether-bitcoin-gold-reserves/",
-   "source": "NewsBTC",
-   "published": "2026-12-15T12:07:01Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "7b3c6ea1c925",
@@ -5788,18 +5886,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "c040a6f42b03",
-   "title": "Zcash Activates NU8 on Testnet With Post-Quantum Signature Scheme",
-   "url": "https://news.bitcoin.com/technology/zcash-activates-nu8-on-testnet-with-post-quantum-signature-scheme/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-12T02:30:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "9ef38fe00712",
    "title": "Solana Price Prediction: SOL Falls Below $60 Despite Renewed ETF Inflows",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOYmx5d05BeGtNMWwyT0ZJU0Q4QTNNU3Z3LTFwSGVWR1RYRXBDSmZzbzBWcVEtV2ZNYXZCNjl0WEhJMTBmR3FqR2llTUc0YXJsWG96VTNuY3ZpT1IyOUs4ckU2OTVUcXJ1M01UcGw2Z2l1d3dJemtMbmdMaTAteFp5TzluOXhQUEJwa2prbTByUW0wNE9SeWlaa2xiU0lFakpVRDhZdk1hcS1oVUZj?oc=5",
@@ -5848,30 +5934,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "7c2dfcb20bce",
-   "title": "Zcash activa NU8 en la red de pruebas con un esquema de firma poscuántico",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMzNyZk5tT3RZRE80UTF6b3pYWXJHQk4wOU5VWi10QTI0cnJKVHNfNmlrQUJuYXktSXVkTmNSVDVINEp3SU15bTdrV2d6ZkN0NlVCS3JFaEZFYjl6dXhfZ3I3VWd6Q09XZzVqb2xIYlBBVGE5cTJreWEzcDU4NHBzQy1RNUNCZFppWjJMcWlRZ1dTMmNTclV6M1BtcHR1eWdXRkFGWHk5MWc2SEZZNEtUTDZYNA?oc=5",
-   "source": "Bitcoin News",
-   "published": "2026-12-11T23:45:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "a53e57cd4b8a",
-   "title": "Zcash Activates Quantum-Resistant Signatures on Testnet; New Sapling Deposits Frozen",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9wcVl4bDRUblRKSC04LVIzX3VkNkh4d09rNDB5WmloT1paZHVhYTBQZVRTR0FPZ1RVYjlScWM4NXB2U2ZhQWZ4azFYclVkaHRfYUlqb0pPdHBqcERTWFNGVUtFbTJEbDVUajRfckxlcmJ1b3Fjd1E?oc=5",
-   "source": "BigGo Finance",
-   "published": "2026-12-11T23:35:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "f0d5af310e2d",
    "title": "Solana Price Prediction: Can SOL Rebound Toward $295?",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYWd5OEtDWjlMZGdSRXBBX1REOTBNekQ3WlBxNXBLcW1VeHU0WkhXdHRmNlpJVm0zdG1JX0RRWTlqcl9QSkFCVzZJald0NEttcnYycVFIUTNmcmR3amw5MTVTTGhVa0F4MERfMWFTdGFyMjFaVWtoMERBZ1lQNkFXNi0yVWJPd2t5VUNwdWVVeTlkQQ?oc=5",
@@ -5903,19 +5965,6 @@
    "published": "2026-12-11T23:02:00Z",
    "coins": [
     "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "4a5c86400783",
-   "title": "Zcash Is Up 46% This Year While Bitcoin Is Down 46%. Can It Hold On?",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPdkllb00tdnh3RS1mTVMwcDdYeHBJSkFuZF9KbUVqQVN0YTJRYWd6YmtSNk9UT1VqSWFKa0d0RjBranRrT1JLQ3Zidzl4eXpUQnZmbmlrTVRrZkRzcTRwMjlVZlFaTjd4TXZsbzNRRmJfTEE2Wm5HNlJPdm5qQV9NakxHR1hBV2lZZUZxcEF4SldCSGxGLXEwaWllYW1TcHRrSEc4bC1zZ0JxeUEzU3FZeDZxOEdUVlFyMENsRVdSUTA?oc=5",
-   "source": "24/7 Wall St.",
-   "published": "2026-12-11T22:37:00Z",
-   "coins": [
-    "ZEC",
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -6877,30 +6926,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "f2070a44533d",
-   "title": "BOXABL's Tokenized BXBL Goes Live on Solana Through Sunrise, Issued by Backpack Securities",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSU1qaHZSbmdKV3FnMndZZXMzR2R3VDZBQkhNZnk4ZzBQR0UzSTc1T0swVG1fc2lWN3JNOVF4WjVzRHY5TVdzOTdSVHY5SVpPNUMxd01LbFVnUWRtckFnU0VVek5KMjBpeUtXdmtVdk1XakRQYzZrY053VV9sWXI2bXRmeUM3c2xVT0RZcnpSa1Y?oc=5",
-   "source": "Briefs Finance",
-   "published": "2026-12-11T02:00:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "007788cfe4b0",
-   "title": "Solana’s rebound faces a $58.96 resistance test as trend stays bearish",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVG9RRjM1bWctUHQzbzRxVHdVWlNtVnV6cmxiUHZYQkFsTnB2YmE0ZTRsVTV0WWxuWG9pUnppb0x3ZENuRXJ4blFRUDdpaVNucjh1R0V0Sjd1djVraGhCWElSWWc2NnhUMzZDb2JhR3ZxM004QUhrVEY5elVuNGwxZDhqWXcyLWFWLUFhQ1NpemdjOG1LeE1VMWlHZE5pRnByeUE?oc=5",
-   "source": "The Cryptonomist",
-   "published": "2026-12-11T01:11:20Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "abc62daa00dc",
@@ -8334,18 +8359,6 @@
    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9qNUNxRlBnWjU3NEtJZTFuUmpfV3FscEphSlYwenFHdU50amdCMGJsY1lHVXZzemt2ZmxjajJQTVNRNmlLLTJCenV4dER2R2toaS12N1ZscHA?oc=5",
    "source": "www.tokenpost.com",
    "published": "2026-12-09T01:31:00Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "9ebfe6b0b862",
-   "title": "Tether to Invest in Ethena as Stablecoin Giants Deepen DeFi Ties",
-   "url": "https://news.bitcoin.com/defi/tether-to-invest-in-ethena-as-stablecoin-giants-deepen-defi-ties/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-09T01:30:00Z",
    "coins": [
     "ENA"
    ],
