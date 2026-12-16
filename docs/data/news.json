@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T03:42:40Z",
+ "updated": "2026-12-16T04:45:18Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 192,
+  "BTC": 191,
   "MON": 46,
   "ALGO": 150,
   "SOL": 153,
@@ -20,11 +20,47 @@
  },
  "items": [
   {
+   "id": "373be0aaf57d",
+   "title": "Bitcoin Security Scare Calls for Two-Step Upgrade, Samson Mow Says",
+   "url": "https://news.bitcoin.com/security/bitcoin-security-scare-calls-for-two-step-upgrade-samson-mow-says/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-16T04:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "953ca20c84fa",
+   "title": "Zcash (ZEC) Enters a New Era of Quantum Security With Major December 17 Upgrade",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOMk5xcEt3ektYOUF3UmVwYVAxNzRoQWZMdFFBYldDUUhXb0ZhWmxwUDZKQVZWSzBPTGJMcHhIQXVtR3JsV2hMTDZkcU96Ymo2Sk91NHMtTUp3SUl3WjZiMmxPc0p4VjVWSTVVVDN6anRXUU41NTNhT295aVpXbnBxUg?oc=5",
+   "source": "Kriptofoni",
+   "published": "2026-12-16T04:03:15Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "af7be21fa61b",
    "title": "Bitcoin Retests Its Crash Low With $40K Key to a Double Bottom: Bitrue",
    "url": "https://news.bitcoin.com/market-updates/bitcoin-retests-its-crash-low-with-40k-key-to-a-double-bottom-bitrue/",
    "source": "Bitcoin.com News",
    "published": "2026-12-16T03:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "d3f234ea259e",
+   "title": "Retail Crypto Purchases Hit a Three-Month High as Bitcoin Fell 22.6%, New Paybis Data Shows",
+   "url": "https://beincrypto.com/retail-crypto-purchase-hit-high-bitcoin-fell-paybis/",
+   "source": "BeInCrypto",
+   "published": "2026-12-16T03:29:43Z",
    "coins": [
     "BTC"
    ],
@@ -2954,30 +2990,6 @@
    "published": "2026-12-14T14:53:41Z",
    "coins": [
     "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "56d58d945472",
-   "title": "Seguridad cuántica reaviva debate sobre tamaño de bloques de Bitcoin",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbE1IdWs0eTNmaTA5ZFd3empyNDYyd3cyYmdOUTZjbnRuSUVTaDk2Wi1DVHNUeTRwaFUxNWctUXZvZS1jX1BhRFN4NGdNQWhpd0xSLXNFdWxVdVV5MV9qdkVnR194SUUwM2xwd3hMV1NhQVlRd2QtY2I5ZU5fUGE1SHpsemNydV9xRjBTc3kzZ1NzZXdZYXVsS2pFWTMzSnJtS0l3VDYzWmxBdw?oc=5",
-   "source": "Bitcoin News",
-   "published": "2026-12-14T14:47:02Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "715134a47d12",
-   "title": "Zoomex Launches BTC Airdrop Campaign With 2 BTC in Prize Pools",
-   "url": "https://beincrypto.com/zoomex-launches-btc-airdrop/",
-   "source": "BeInCrypto",
-   "published": "2026-12-14T14:36:43Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -6049,6 +6061,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "830e2be822a0",
+   "title": "Zcash Poll Backs Pausing Ironwood Transactions by 99.9%",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMzgxT2xKYTk0UlRrRGd1RmFkemVWLWNtZE0zSFZlRDhab3E5R2NTWnJ4LTRXNTRxZ3JySE1nNXU4SWM4TUl5a3hHVE9WTnRLRjZtUHNUSE03c2lJaWRBTHBBUjMxa1VQLTRLc1JqZGVrdUU0YWdvRU9GS2JvZUdfdjFleldtSVo1aUtRYTY5NXdqZw?oc=5",
+   "source": "KuCoin",
+   "published": "2026-12-11T06:46:23Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "790357230a36",
    "title": "Zcash Tests Quantum-Resistant Signatures With NU8",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMXlnS0Y5cGk5UDV3UTNwU1dpUUJldmd5R2xoWlZrb0VxT1ZtLWlpekFfTDZQcml0eVduNjhUbEpWd1pQa055aEhpV3Z3SU1ReGVBX1dJS0FXanQ5QTlQU0RSUHJiVlp3WExxcy1rX0Q2eldYdmp5YnJCSWFMb1lfd0xMNVNzSXZZUGNHbnZkU2FKZw?oc=5",
@@ -6782,31 +6806,6 @@
     "ALGO"
    ],
    "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "c24404039fdd",
-   "title": "Zcash capta USD $221 millones mientras los ETF de Bitcoin y Ethereum pierden miles de millones",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE41WkZ4UE9YNVBaTVUxLWlmLUNmRmJWcENKbFpycV9jNThfLTBtMEdPdm9TUzl0cHNkRXlGSEREWmVhbi12TWtXUzRFWFhZd2ZHN1hkX0ZkRWtxSEFB?oc=5",
-   "source": "Cryptonews.net",
-   "published": "2026-12-10T15:23:53Z",
-   "coins": [
-    "ZEC",
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "2dd743391c3a",
-   "title": "El precio de Zcash se acerca a los 800 dólares mientras los alcistas apuntan a una ruptura al alza hacia los 1.000 dólares",
-   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxORHI0TktoTEtwU0FyQjRiSUZPMWdLRXE5UWdENURjTXN5bmFRdlh0blRXWEtLR19KWlZ6UC1DT2psMDRDVjFGYUJ4M0QzWFZvQkFxcUhXTDBNbTcxWTdub0xFcml5UDh2NF9keGRfUk5Wdi00MHI1V0tNMklKSF9SbHRFLTROTEcxZ0NBWTNOZmdUbVZmZFh3RzNVcnJudXNsOC1Uek9MTm5KVGs3VlIwcm5WZkkwdVNUTWtaWDZpRkNRWnZmX1RZNlM1TEdBMkw3ZHlVc1ZoLXFCdnVPZ3FURUhWMGxfMDI3OUdvN2YwOS1xNGs4cHZXUi01Z1JoQdIBgwJBVV95cUxOajBOcXRWcnJoSHBEbHJGbHMtbXp5ZUdQWUpfNDNSZ0dVR0k2dF83RzNGZVZTTWZFM1Bmdnc0ZU1KZDNfekRYQTJiV1RuemdjQWFfYk1YN0dlVTNlZ19DS0UzblFyYjY4anBuZ3VFVDM4ZTQ1aVN5RGRwMVVwR05GWW03VHpWT2FJeGVJNG1qWjFfMkJjeW05Ny1rd3ZGd3U5ekQ5V1BVcnVYU29paGlxR0o0QTNVOU94cjBsNndpb0NHMkxRc2J4LUF3X2dnSkZ4eXRQazZQRG81bEIxQU1kUWU4aURfMWxrMENuMkpYVkVmb1hiRWMtYmpKNTcxcHZ2QUpr?oc=5",
-   "source": "The Coin Republic",
-   "published": "2026-12-10T13:32:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
    "sentiment": "bullish"
   },
   {
