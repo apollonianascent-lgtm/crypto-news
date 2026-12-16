@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T07:58:01Z",
+ "updated": "2026-12-16T08:57:09Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,13 +12,157 @@
  "counts": {
   "ZEC": 153,
   "BTC": 189,
-  "MON": 46,
+  "MON": 45,
   "ALGO": 150,
   "SOL": 153,
   "GRASS": 2,
   "ENA": 150
  },
  "items": [
+  {
+   "id": "b4732c804728",
+   "title": "Zebra 8.0.0 apunta a la activación de NU8 de Zcash en mainnet",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdDBreDlsT2VtWlR0M0VlVE90dlB5RG9ZMGtqZTM2Qi00VmJIeGVPbmhkTXEyMjBTVWlUbnZGSFZoQWtwSGFiLVNhU245T0VRN25RUndYeTJ1QXllUXlkbGtheEU3U2ZpakRaX2tyaEVGY2w3Vk55bjhnbGZNZHQwN3hWSFdvcEg0NGpjTi1KVFZQRGZHbVZDempndFdER0VGNTByWC1wZzdla0RGc0wwUg?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-16T08:54:58Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "a7bf4e8ce8d7",
+   "title": "¿US$12,309 es el precio de liquidación de bitcoin de Strategy?",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRkxmSFpJazZVeWlKRy14eUhqV0Nyc2xBcEl3SlpjUTlnazcwUmo5VFVfdjVmdVZMUXRQSFBndWJ4N01LSEdsaWRhTm5UdGF1eDM1MzFLZUlJY1lQNEZVbGplWlRISU1MSEpHWm0yX1k4U3EtRnROdFhwNkM2T1hhYnlyUGpqNmoweGh2QnIxN1JxbzZUZ0hiMHJFSjR1VTlMUHR4a04yUWR3NE5SR3c?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-16T08:54:57Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "f08d83e4788d",
+   "title": "Bitcoin’s Oldest Coins Moved at 10 Times the Previous Record, Galaxy Research Says",
+   "url": "https://cryptopotato.com/bitcoins-oldest-coins-moved-at-10-times-the-previous-record-galaxy-research-says/",
+   "source": "CryptoPotato",
+   "published": "2026-12-16T08:49:47Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "c926302e1f8e",
+   "title": "Solana lucha cerca de los 55 $ ante la caída de la demanda de derivados",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZ1JvQk1QZGRmdy02cUNqTGFoTmVpZld1U1pFSmJOMktWSlJrWEc2MGExYzZXV2M2UWVySEJueUluMThxcmJZU1pJOWVCTjVnUy1ZSW1tMzdTMllfdENLUV9INXJaOVI0U09nMGM1Rk5rdG1SSWZDcnd1YUtwcUlzdk9zNzVLY3k0WC1rVmpmVnp4UUFQVElBd25acFlZaDlwMnh1M3Q0QW56UklJYThYM2NwTHhyUDkyNXFF?oc=5",
+   "source": "Invezz",
+   "published": "2026-12-16T08:43:14Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "98f63db51beb",
+   "title": "Bitcoin could bottom at $40K or sink to $30K, CryptoQuant CEO says",
+   "url": "https://cointelegraph.com/markets/bitcoin-could-bottom-40k-sink-30k-cryptoquant-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-16T08:43:09Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "2e615b4faf53",
+   "title": "Metaplanet Moves $379M in Bitcoin in 18 Hours, 52% Now at Coinbase",
+   "url": "https://news.bitcoin.com/crypto-news/metaplanet-sends-over-half-bitcoin-coinbase-prime-21900-btc/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-16T08:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4b63a161a94d",
+   "title": "Zcash updates Zebra, clears key hurdle for quantum-resistant payments",
+   "url": "https://cointelegraph.com/news/zcash-zebra-hurdle-quantum-resistant-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-16T08:07:29Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "92609b1c16fe",
+   "title": "Zcash actualiza Zebra y supera un obstáculo clave para los pagos resistentes a la computación cuántica",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB3dHVDMHhpbzZuX0J2TWxzd0lDVUdWcGFCVnhDYThGeDZ1OVQ5bmVWdDZNUWVFaGQxRFczUFdVX2ZpQUJOdTIwdTRpSnBoMGw2ellUa0RVeXhSWnh6WkhJaVRaeHhnZzBQclota0N0SQ?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-16T08:07:29Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "cbd2afd5dce7",
+   "title": "Zcash updates Zebra, clears key hurdle for quantum-resistant payments",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQcjZScGUwMHVWamtuNndyUF8xcmZqQWJoLVB3aGt2NUJ4LXdtVTk2aGFYUmQzNXZDemtTUzhibHd4ZnNWZkVJSDZTUWF2RWZlZWh0WFJuRVB2TmdGQnpUdElxRlZOYXpEcWM5TkNYc2ZHSDRQdmh3QlU1R1FJcXdDSDd1U1lHZl9fWGpTZm5OR3VMUlBDRVdZSVl6bXBSczU3Z1VBRERfSTMxTzlyMUdaWGhGWjFjcTYyU0lxUnhDWDIzNFNYNjUzMlAwY0s?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-16T08:07:29Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "5d434ad64505",
+   "title": "Precio Zcash hoy: ZEC se juega el soporte de 600 dólares tras un rally histórico del 7.827%",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1YZkVtWmNoQ0Y0Q29HSmpvSzJDak1Qc0dXUkhSSlNub3VPaU9renpDUWhOZ0FDZnUxYUYwSXNvaXlIR0ZoNzNBLUVPcDl0VV9fNVhTeTZGRHBtNnkzWEg2ZWJlblRqRHFmZ0c1RjIyRjVQa3dKTk5lbFYzSm00cVE?oc=5",
+   "source": "Merca2.es",
+   "published": "2026-12-16T08:02:52Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "cdfe90093c6c",
+   "title": "Zcash agregará protección poscuántica para transacciones como parte de la actualización NU8",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNc2tob0ZtejZFWW5wNmNwU0lZV0tMNlIwcmpIaExtTDJjS0c4SUVvUnZQSDhlcW1fVDJpdWVDamR2QWU3SGdEUnZ4dkx3QTVMYVFlTWJ1OTNmWk91WUUzcGJ0MmRyNVlVZkdPVS1aOWoxcXl1NkJaMmpKSjRXTWszTmVJdjVCdndCV3FNTFdmVm1nQ2QwX1FELUJmWUdqMFg2My1lWHl3eng1RmVvMmEwUjBhVVRuOEFF?oc=5",
+   "source": "Incrypted",
+   "published": "2026-12-16T07:58:55Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "b8c9ce86d068",
+   "title": "Zcash Will Add Post-Quantum Transaction Protection as Part of the NU8 Upgrade",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPczhwdmxUVTg4dWtCY2RkZnlqaHJNTHhHNDBpNnJRZnBPc0pOMjVCX012eVdsUjVxa2Jnb016WjNTb01oTHFkMEVrUHd0czZaMUg5TU1adFNlRnBWUENncE5zdkowNVhQamZUd0xrNHNTV2tTdklBS2R3NzZfd0REbUJ2aUZxeW1MZ2l1TS1CZ3JXWG1BdnhGTUtRdWpBd3FUa2VXTjdR?oc=5",
+   "source": "Incrypted",
+   "published": "2026-12-16T07:56:59Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "a84e9d884160",
    "title": "Zcash Foundation Releases Zebra 8.0.0 Ahead of Quantum-Resistant Network Upgrade",
@@ -3031,42 +3175,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "c419692c1c63",
-   "title": "BTCUSD - Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdzdrbjFmZ2tMOUlOVlhWQ29fcU1yQmNWNWwwVTVBZWo3WWhSY3RuRlZSbGpUMjQzZXQweWx3cEhZeEdVZXJVM092ZDRTNnMxWXhORnRrcVZGVDhESDFuUkNlOTZtRk5YRXc5OVAwTWdjbmtXdG1PVXYzbzlXVC1vZ1FjRTh6T0Vuc3dYRE9QQVhkSXluNFFWdWpDZm02dWVXbVE3TUlwQzZuWkM2NG5JUThzNDAyU2xhMDBCdg?oc=5",
-   "source": "mx.advfn.com",
-   "published": "2026-12-14T17:27:42Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "b776976a06b1",
-   "title": "Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPWElQNmFSd1laODI3S2F2bTBTWTRCWUZMVWdseWdYbVZiUklIWkVXdkFiZEhLcmxxd1BJcTA0cUFJYzNiODh1SHVsWXRkNTFlS2RSVHRuR2FuMFZCWjRzelhKWUdYY1FHdW9vNW9MSjBta2VNaERxQWF2V1RhQWlxN193SU5OUTVuUDNkUGRsakE0dHV1R2M2OV9QMTBVVWNoNWZIRW56d1VNc0Nlc3l2am5IaVBCd2d1QldDLXNOYTNHajJDb010RTdBUnI2WEZfVTZ5WVFyN1pJb2NqNngyVw?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-14T17:27:42Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "48eb7432aabc",
-   "title": "Mega Bullish Bitcoin Prediction Amid Market Chaos: Why This Analyst Still Sees $1M BTC?",
-   "url": "https://cryptopotato.com/mega-bullish-bitcoin-prediction-amid-market-chaos-why-this-analyst-still-sees-1m-btc/",
-   "source": "CryptoPotato",
-   "published": "2026-12-14T17:16:13Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
    "id": "eab5de7ba66d",
    "title": "Solana SOL: presión técnica y señales de estabilización al 14 de diciembre de 2026",
    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdEV2eERWWW0xLWVBTy1YMzhmdG1fTjdqQklObmxlV0ZkZzd6cExmR3dfcnNHVklJYmxLendBSXlsV3NGbUJfeTNEaXhhN3JoeTB1M2M3dmthcVU1ek5VVm9CLTRaUXdKdGtDWXRyVmVZWms4RUE0TmoxNTJZa3ZEVFYzVzdIaHBFNnJyOGgzX1M4bXRXYmdLWjIzX2ZzeE13M1ZsRUMzMGhGaXBIUXVmamVSVVRjQmJQRkNOUzFB?oc=5",
@@ -3077,18 +3185,6 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
-  },
-  {
-   "id": "872384869ccb",
-   "title": "Bitcoin Price Slides Below $47K as Analyst Identifies $40K as Potential Support",
-   "url": "https://news.bitcoin.com/market-updates/bitcoin-price-slides-below-47k-analyst-identifies-40k-potential-support/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-14T17:10:20Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "42c7832e0507",
@@ -4779,6 +4875,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "4d38a374ea2d",
+   "title": "Precio, gráficos, capitalización de mercado de Zcash (ZEC)",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE43OWhaZ2xzcXFrbmVEd3BLaXBVM1VXRkFkVHN2X2NLRlV2YVRMajNVSTRIVXJTLXRRY1pnT2ZmTWtTVXE3RFlZQWozWmMyTm9RMWd3aEsyM2RQZw?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-12T07:13:23Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "ae1bbfb9aaf2",
    "title": "Previsión semanal de Algorand: los compradores defienden un soporte clave mientras el mercado busca dirección",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZUFhc0FLWWZTN3FoTlJkSE9YQm9ld0xwLUl3MHJ4bnREbVFCTktPQzJZRDVvdXptbGtrX2VEeEs4VHljUko0Y295YnF5aFVZdmJaSEFDSFZWZ2RScUZyZWQ4MDV3Q1JGNkxXandodWc4MmI2ZGExVmVIWE9TZ0tkMG8yOVNTU1c1Q2hMRm1meXJ3emItQWJhLUV0N0F2WE1iVDNmSg?oc=5",
@@ -6217,78 +6325,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "ebe1618edbbe",
-   "title": "Gobernanza de Zcash: el voto de pausa que divide a la red",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1kOUxIU1dOTi1zX3Vkc2F3Y2xnZHdnZXA4ek8wWXlFYWtpR0NmcW5ueWRqcldFRFl6SVl6Y2VMTkZIMVk2RUpHZjFiY0RFMFhzb0pYejZLVmpmb0IzdzdRSHYzT2RCTnkzLTF5SWFneV94dw?oc=5",
-   "source": "Criptotendencias",
-   "published": "2026-12-11T07:01:44Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "a8af757336ac",
-   "title": "ZEC news: Zcash’s quantum-resistant payment upgrade goes live on official testnet",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQandLM1NyVEx5Ql8wQVNTRDJTWUFiT0djdEFjOEY4WjhnTGF0SEtScDk1SlZkZDY1RURuVm5aS2l3ZlZqbFVQSlN4THEwYWlXUk54aWtEd05KUUZ1UXJpMGtmVWVfR2NIZ0FXRWtYZmZSNTJoeWx6M3VyeEZUOF9kdzA1RlV4TEdwU3lzVkpvVU96ejlBaUJVY0t2Mko2OEE1RjBsVWNTUnNPcWtsMGdSc1hn?oc=5",
-   "source": "CoinDesk",
-   "published": "2026-12-11T06:52:49Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "4f30af4d1888",
-   "title": "Zcash activa en su red de pruebas oficial la actualización para pagos resistentes a ataques cuánticos",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQa2NYT0dPTHJ2Szlyc2c0ZGdtVGd0TThPTlpWYk1aLVpCQVR3NXZwOVpmQ2JLT1dWdkwxZjR2QWlyNVhJcnB4eV9NMGI5QUE4VldKSWtCZHY2a3NZclFaMEpfajZlZG1VMTd1eXQ3QnE4YU5fNktFc0Rua2VNcnBQUlBkSUJYNEIyX2I5WHZkUzNrTlVNSlBBanJ3d3dNUVotMWplY2ZmcVRhbFJQS1ZJV0VuWlB4Zw?oc=5",
-   "source": "CoinDesk",
-   "published": "2026-12-11T06:52:49Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "830e2be822a0",
-   "title": "Zcash Poll Backs Pausing Ironwood Transactions by 99.9%",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPMzgxT2xKYTk0UlRrRGd1RmFkemVWLWNtZE0zSFZlRDhab3E5R2NTWnJ4LTRXNTRxZ3JySE1nNXU4SWM4TUl5a3hHVE9WTnRLRjZtUHNUSE03c2lJaWRBTHBBUjMxa1VQLTRLc1JqZGVrdUU0YWdvRU9GS2JvZUdfdjFleldtSVo1aUtRYTY5NXdqZw?oc=5",
-   "source": "KuCoin",
-   "published": "2026-12-11T06:46:23Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "790357230a36",
-   "title": "Zcash Tests Quantum-Resistant Signatures With NU8",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMXlnS0Y5cGk5UDV3UTNwU1dpUUJldmd5R2xoWlZrb0VxT1ZtLWlpekFfTDZQcml0eVduNjhUbEpWd1pQa055aEhpV3Z3SU1ReGVBX1dJS0FXanQ5QTlQU0RSUHJiVlp3WExxcy1rX0Q2eldYdmp5YnJCSWFMb1lfd0xMNVNzSXZZUGNHbnZkU2FKZw?oc=5",
-   "source": "The Defiant",
-   "published": "2026-12-11T06:41:20Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "bb081821d71f",
-   "title": "¿Evitará Zcash una caída más profunda en medio de la persistente presión bajista?",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVHFpUkstbVBhb0pOWklfcUxlSWMwZVl5WC1RdVhRV3g5UXdNZUpQeDJYZUlhcVRuNnN5S0JRTGcxLU5YRnRFWmdQTy04QTNFWUVpWV9vcERhMmtEY0l6QUFDNHVPaXBDYmVrczJYSkhjSkdzR3drTFZtR1lXaWVkMDk5UGdPSzdFbl9EazQ4OUxhd1UzLXBKRHNuR250a19qdU5hUGtJVQ?oc=5",
-   "source": "Traders Union",
-   "published": "2026-12-11T06:40:43Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
    "id": "b9068e43aba7",
    "title": "Algorand se dispara al alza mientras los compradores dominan la sesión intradía",
    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSXJ3cHpvQldMd2psalpfNzVjMDE3QmdNbnVQZXZmaEJOOTVTbHQ3bUdDS1R1a1ZpRFJmZTNRN1VLQnJqU2tybC1GNTFGX1lreGRnaTVUU3RaRDF2S1VSOHZuS1NUVFZuU3duRDFGeHBLLUhUaC1WcGlDU2xWLTd1Sl94UTlBbHhfUC0zcTZ5bFFiWGpuelVzUzhmOXFZM2Z6YkdnTjlPcC12UQ?oc=5",
@@ -6374,18 +6410,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "aa47aa5543f3",
-   "title": "Zcash’s emergency vote exposes a divide over who controls its network during a crisis",
-   "url": "https://cryptoslate.com/zcashs-emergency-vote-exposes-a-divide-over-who-controls-its-network-during-a-crisis/",
-   "source": "CryptoSlate",
-   "published": "2026-12-11T05:30:48Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "e5b94a4a2fed",
    "title": "ALGO cede terreno el 11 de diciembre de 2026 pese al volumen elevado",
    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPTFZNY0YxMGVDdXo2WGdBc2E4ck55RURPZnZqVm1JRmNuTzF2NHpBeDNENGNLLWdIUkw3UlVDVWRVaVRTeEhxU3pBMGhFbG9zTlVVM0xORHA5bWRFTm9WVjZEMWdoaktqa0JEV2RQdGtMeEhXdjBnNFRjYjVnc2oyVGMwZXZ1NzNINU9mV2p1RjZ4WHo1QVljdkNla1VIZDJFcmxkeFctZHRZeVVN?oc=5",
@@ -6393,18 +6417,6 @@
    "published": "2026-12-11T05:29:45Z",
    "coins": [
     "ALGO"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "3602d0277687",
-   "title": "ZEC el 11 de diciembre de 2026: precio débil pese al interés por Zcash",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPQ1FuOEY2V0tyeTZiTkU2bDE1cDdidW5vOEZ5ZGdLdHZWT3BFX0ZMNkVCLUVSbXoxM3YwVm1rV0VGQV85UmNNNkVlS2NzNTBiakxFMHNmejdOelN3ck5VWU1sbGtianpOZ1lkaERRbTdRS0dyWVRMU0tvLXhNQm04V18yM0owUjAzTFFGUzA5R2RNVmo0WEFtUlJqUWhZbndmaDFwRVJVSi1xR3BmOHc?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-11T05:11:44Z",
-   "coins": [
-    "ZEC"
    ],
    "lang": "es",
    "sentiment": "bearish"
@@ -6812,18 +6824,6 @@
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9VcllxTV9MT1c4aFFGSnJkbnNaTUtxWGVWTTEwSGJ1YmNGRWo3LVg5QktESkwtZk5rZUFjSmpwX3ROMk9qR1hnRjlRYUdBdGFEVDgtcGlYTy1JNzU3YWVna0pnSWRud2VOMmViVkhBYk9wQXh1NldvTmJhZw?oc=5",
    "source": "CryptoTicker.io",
    "published": "2026-12-10T17:17:27Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "82fddcaa0e98",
-   "title": "Solana Price Prediction: SOL Could Drop by 12% as Rate Hike Triggers Another Sell-Off",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPVVhIS3d3dEFnRkVidHVGQXlDWkk3MHV1OEpuVk92LVJQallCVy1nRzV1Sk81Z3dSVEVNZTVPQjFCTTEyTmJtR2NKVTdIWWxVVUo2bUJwcHl1R0pGeFdkZ3JQSElTSjBQbFVjenk3c3BNRld1ZEdvN2JYd3Q1SmNNRUZGcUxLeVcyRVM1elExUDVnazJOeEptMml0bU5FUzhnbzZNRG9NTnk5SnYxSzlsWjRvVGYwVnRQRW8wSzlWSkxDbEE3THZ0OUdRaTNWQzA?oc=5",
-   "source": "FXEmpire",
-   "published": "2026-12-10T17:13:07Z",
    "coins": [
     "SOL"
    ],
@@ -9501,18 +9501,6 @@
    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1nNnJaU0xWVXUtVEZsNmhMZHV0RzFrQkRUbk40aUNmdDBsTnQ4SVBIVUF4ODUzTzFyMWdGSmJrUGw1NGxaNzQzdWwyaWRJQnhtZVRDc3FHT3J3NlZ3?oc=5",
    "source": "Cryptonews.net",
    "published": "2026-11-17T08:00:00Z",
-   "coins": [
-    "MON"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "10865e1e0aa9",
-   "title": "Dogecoin Wants DeFi, Visa Picks Monad, and Meta Tests Prediction Markets",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9rZndmWUotdHRtYkdEV2g0ZjBzZnRGd0pucHk0TExySGdhWDdEay0zRXBGTUpSQWdlZXJPcy00c1VTUWtyak5BT2o4OGZRYnJCQjBKT0pQWnpCV0F3VmJV?oc=5",
-   "source": "YouHodler",
-   "published": "2026-11-16T08:00:00Z",
    "coins": [
     "MON"
    ],
