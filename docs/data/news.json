@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T04:45:18Z",
+ "updated": "2026-12-16T05:42:54Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 191,
+  "BTC": 190,
   "MON": 46,
   "ALGO": 150,
   "SOL": 153,
@@ -19,6 +19,102 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "ef1f5f87b188",
+   "title": "Bitcoin losses point to worst bear market since 2015, senators scrutinize WLFI’s bank charter, and more",
+   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-16-bitcoin-worst-bear-market-since-2015-senators-scrutinize-wlfis-bank-charter-more-crypto-news-455704",
+   "source": "The Block",
+   "published": "2026-12-16T05:40:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "3341c5933b40",
+   "title": "Algorand (ALGO) el 16 de diciembre de 2026: avance moderado y señales técnicas mixtas",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPa0JFZGlPRm5hOUFITWFLbmJkQVc1M1NobHB5YUlkaFJoWWV3YjVNMHhYNGtzX0dhZE1neHBVclItYnYwM2loR0RLZVhNLU0yVlZmczdjTm56N3R2Zy1ISE1nQlVxc1liM2RzbHZHQzE5OTZuZFhQLW5iSU5fWWVZdmI4YU96dW9kV1hZQ3JGWkpxUG1XWkFQN3ZCZHFhaVlfd0RpX2pxaWkxTVNVLUdCcjlzd21mNUpVQTNjU3B5bw?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-16T05:32:06Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "c4e20d363300",
+   "title": "Bitcoin Lows From $170 to $15,500 Back Scaramucci’s Case for Holding",
+   "url": "https://news.bitcoin.com/featured/bitcoin-lows-from-170-to-15-500-back-scaramuccis-case-for-holding/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-16T05:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "08a142234bfb",
+   "title": "Bitcoin Price Drops Below $45K: Binance Sees 14,600 BTC in Loss Linked Inflows",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-price-binance-loss-inflows/",
+   "source": "NewsBTC",
+   "published": "2026-12-16T05:12:27Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "f6177f4cd1c0",
+   "title": "Solana (SOL) el 16 de diciembre de 2026: señales débiles y rebote sin confirmación",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMHBEdnR1TURZVGRnX0pMQ21LY2Y4QVo1SDhFTXNVbDN2X2otQTREQnZJTW5ab3J2Zkd5TllXUkFKaUs1aXNlWkhoa3FmNU83VXlxbDVRZDdfdDB0eXEybld3MkFjOTMxYURjTjYzaGxRTlhQdG5oZENSck1JRkpZNGJkRlJSQjk5bUx6OVRmd3RCbjVLelRHWGx5MXBGSlF0VFFqaVltOWtwUEdqRWg5UzVwRDVnUnJscDVj?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-16T05:08:30Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "daa60405922e",
+   "title": "Bloomberg Says Some Longtime Bitcoin Believers Have Had Enough",
+   "url": "https://beincrypto.com/bitcoin-believers-selling-quantum-ai-fears/",
+   "source": "BeInCrypto",
+   "published": "2026-12-16T05:03:23Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "a031f01fa2b8",
+   "title": "Bloomberg dice que algunos creyentes de Bitcoin de hace tiempo ya han tenido suficiente",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSjNXckRISHpIR2Zldzl2Q0thbkJla2Q4cnFTOXdnQ25kYWVBaExNNFNqb09jNzI1dlZBQUFRbGVRS1hIOU8wSTRvWEZybFFySlBVZVVJdFVCNVFmV3FuX2xfV19xNmN6Tk9VVjI5bnR1b0o5SUpEMVI1aGt5cERkUVFkeHdzdjlBakx4dWo5My0tTUxnbFNQQlBNa0ozNzQ?oc=5",
+   "source": "Yahoo",
+   "published": "2026-12-16T05:03:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6d94a92a238b",
+   "title": "Why Bitcoin’s 2027 outlook darkens as Trump Media moves 600 BTC",
+   "url": "https://ambcrypto.com/why-bitcoins-2027-outlook-darkens-as-trump-media-moves-600-btc/",
+   "source": "AMBCrypto",
+   "published": "2026-12-16T05:00:43Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "373be0aaf57d",
    "title": "Bitcoin Security Scare Calls for Two-Step Upgrade, Samson Mow Says",
@@ -1963,6 +2059,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "6f85f64f27ee",
+   "title": "Bitcoin Could Be Headed For Another Selloff: 3 Warning Signs From Glassnode And Mike McGlone",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNdFZreXF2N19kNFlvLWtUV2JJV0hWR3QyTjNQYnlLRjFfUTV6SmtvR1BwTEFjSmo5Um5wZms2dm9UQWRodHNuMG5ITzJqeWVnRnNFRVB5Y1JGOEV1ZDFWNHQ2TTNSNVY4c2dUZGtFaFFFQktNNHdHbVU4N1ZvNHh3dDljak9DS25uSENvNnE0YXlnSUNpdFRUQXhqRy1qaW9qVjB6TmNES1lUZ3JFOWRVRjlSR0RKdDJmZ0tqeXRBdW1rQXhKOUZoUHMwWDNiX1FlRTZHeFoxejNHdzVZZV9kWWtQLXZWQQ?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-15T04:58:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "6f756cf3d7c0",
    "title": "Top Altcoins Price Forecast: Ripple, Cardano, and Solana remain weak with downside bias",
    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOTGNhdDJGYzgxUVFCNENXcDRJTXU1d1hYRnpUV044cXdoR3NwVktQUjJUdFFFVjJRUUNvMXlFbkVwZVRyOG5PRkMwV2YxaVJ6Q0RkVXpQYmxOd1NoUlFHTG1TODNEM3U3R1o2UU80bHp4ZlpRd2JGLUVqWjlvX0NuTV9ucGxWcE14ekxtMjFsTTJhUG5PN2t0Qy1tMXJ2SU9Rb0ctNzJSUk1VTHZVUzBENUpZZHRPQmdDY3pydGhQWExfYXRDWHF0OXMxZlA3UXZhSzlQQmR0MWtXdHBRQTBHYTRnX2s?oc=5",
@@ -2863,42 +2971,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "4252b9be9453",
-   "title": "Bitcoin Nears a Weekly Death Cross: What Happened the Last Time It Flashed?",
-   "url": "https://beincrypto.com/bitcoin-weekly-death-cross-what-happened-last-time/",
-   "source": "BeInCrypto",
-   "published": "2026-12-14T15:37:46Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "17c0a82f8c3d",
-   "title": "Bitcoin se acerca a una cruz de la muerte semanal: ¿qué pasó la última vez que apareció?",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPbGdIN05pSEwzX0hVb2E1WXBoQTd1ODJhbHlWa2tqNk40R0JqemdkSkJLOFVvb0ttRFc2YWVabXpCdUxUc0M1cThRODlHcG1oM1FhQ0lWQU1YMU5qR09IMW8xWmUtR24tQ1NWT3ZqdUpIOTAySlFnMm44RkdEMVBWZ2V4OWxhRHpiZHkxSVNRYUk?oc=5",
-   "source": "Yahoo",
-   "published": "2026-12-14T15:37:46Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "3571e7a484a6",
-   "title": "$571 Million Flows Into Bitcoin ETFs After $7.8 Billion Exodus",
-   "url": "https://news.bitcoin.com/bitcoin-etf/571-million-flows-bitcoin-etfs-after-7-8-billion-exodus/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-14T15:30:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "d3529287cbe3",
    "title": "Zcash Mainnet to Activate NU8 Upgrade on Dec. 17, Introducing Post-Quantum Addresses Ahead of Schedule",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ycG95MHFKQVpvMTVfcE5DOHdQczBGU1ZHcThaTFFTT1RDZlNRM2ZjMEI4d1REYWdVUjNrRVhNcF9XRDFsdFBXcnc3MFJ4MlpyTjBCVzl2TnREQzROM3pIR0xYNnFvMTRWeENTaGVOdHB5Mnd4cHc?oc=5",
@@ -2921,54 +2993,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "7fc15f3c124f",
-   "title": "Un bloque de Bitcoin (BTC) agrupa 11.423 transacciones, la cifra más alta desde 2015",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOR2l5S01rU2J1WXBIVm1sWllsUW54NjZQZ01XM05wcDQ5SW9yNWR3RGpFUEM0anltQUdDWnVZSG92bUZ2MW1VQ2Z4ZlJ3MVBzTXg2RGY1RDFhaW9Tc2hMVFRZRWZDcnBaZkhFT19vUjlncVN2ZjNDa0E1ZnJUQ2hEeml1ZTU2YmdfRVMwdXg4TF8xYmtOMG01X0t6RTRSa3dKR2pGSUR5OWZDQkNJRW1xVEtWbldLUWMxek10dHd4RGN0aU5aaXpLUDVDM3NqZHhG?oc=5",
-   "source": "CoinDesk",
-   "published": "2026-12-14T15:16:54Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "9bbe4acbff9f",
-   "title": "Crypto exchange Kraken launches onchain USDC loans backed by bitcoin",
-   "url": "https://www.theblock.co/news/business/2026-12-14-crypto-exchange-kraken-onchain-borrow-usdc-loans-bitcoin-455241",
-   "source": "The Block",
-   "published": "2026-12-14T15:16:32Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "af00a9e0559b",
-   "title": "Cathie Wood's Bold Bitcoin Call Hits Major Roadblock",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZjV0NmdTRkFNUkRtOHpSVUNZTEZadTlrUzlBZDVhY2J2Q2NVcEE0bDJNX2VRZlQyODM5WEVIVDh4YlRUZEpKTV95NkZLTFhjeDhtNTB5Q084RVlrMEk2amZGT0lmLTJ2Y2w4MklwYk5MY0cxV3FHZmpHM2ppQTNxd05rVFQzUTFVZ3ppUVpVa01kMFVKVXgtTVJtclByYTlpR2Nud3YtcGI0c0xGaDAycw?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-14T15:12:03Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "432118a2f116",
-   "title": "Bitcoin falls below $47,000 as traders price in more Fed rate hikes",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVHUwSWl6UVZZNUt4MEw3el9JbFY4VGZoWkxFTEFHaC1lZncyd01meENKZjkyTGZVTERYVEtPMFdqMV9jZGVVYWg3VFlkOWhmRXYyLW0zOHMxV1g4dzc4b1M4Vi1DVTZxQmtNZTc0SU5hOXZtNHB2YUxKQlNnWm9Ob29kd3ZEc2F6SmgyaVBJMGwtNTJ4aGhNNTBsdl9MaUlDN3dsWktYZWc2MmF4QlI1SWFibEIwUWZBaU0zVnQ0QU5KeEtnUFNmcHNJLTZVdHNfcEFr?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-14T15:05:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "fd0d4d9567ae",
@@ -6784,19 +6808,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "d04c795cabdc",
-   "title": "The Fed Just Hiked Rates Again. Here's the Potential Impact of Higher Interest Rates on Bitcoin, Ethereum, and Solana",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOb3BJUndvX1ROUURienF0ODNhdEhWaExYX0pyYXRoQ2otY0RqM2N0SlR6d2dGLXA4bndrRlBYdm10bGhYbDZHV1BkNkNVdGVGRnpRcDU2Nkc4RjJyOVFaOHZka3k0anhrNXVVakc1ZWplZDhLMDBQQ3ZRaHVlQlpKMzRPTzhBbjh2MHNpTkQtVllFaWMzclhhb1NoaEpPZzhUTl9xZ3g0SlRRcVZLSXVXdkpSblVkMEFlT2pMd2RyQXdpQXRWUmlzNlM0YjdoUzVtNTQtWHZCSENMU1lRa2YtaFlhVTlwR2xmNjJNT1dn?oc=5",
-   "source": "The Motley Fool",
-   "published": "2026-12-10T16:20:01Z",
-   "coins": [
-    "BTC",
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "4b19c1c3f1a5",
    "title": "Algorand (ALGO) Validators Rise to 1,571, Highest in 30 Days",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9Ea1pXX2Jyd2l3WTR6eVl3UlFWME9QRU1QRlVPc09sWWRiR2NMQldDZFR5MXFvZll2aHpZRVZQODJUZTYxUi03ak5iM2FCTVVST29KcUMxVUZKQQ?oc=5",
@@ -9061,18 +9072,6 @@
     "ALGO"
    ],
    "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "3ed9759eaded",
-   "title": "Algorand (ALGO) sube 22,27% el 5 de diciembre de 2026: qué sostiene el repunte",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZ3JISkVLTXRlQmNIQl9RemZKLTFIc1lxc0k2dkxtX3ZpNk5hNmtVRWlLNi1sdkhYYTQzMWtJbVV6MDJId2pTMVRDdVNBUFhlajlLMWFqUFRBU05qQmhQV2F3MTVGZlpsbHB5LURXZnhsU05tYjBIWGtmNWFJWTlBUEpMbDl3eUhROHYtX1FQRjN1Q1NhckVOVnY3RnlpU3V3aTloTUxwXzlHNW4yVkJBWFJqZw?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-05T23:30:28Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "es",
    "sentiment": "bullish"
   },
   {
