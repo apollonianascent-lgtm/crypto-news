@@ -27,6 +27,7 @@ function setCoin(c){
   chips(); coinRow(); render();
   $('back').hidden=!coin;
   if(scene) scene.select(coin);
+  syncChart(true);
 }
 function chips(){
   const box=$('chips'); box.innerHTML='';
@@ -34,7 +35,7 @@ function chips(){
     const b=document.createElement('button'); b.className='chip'; b.type='button';
     b.setAttribute('aria-pressed',String(coin===code));
     b.innerHTML=label+'<small>'+n+'</small>';
-    b.onclick=()=>{if(code)ack(code);coin=code;shown=PAGE;chips();coinRow();render();$('back').hidden=!coin;if(scene)scene.select(coin)};
+    b.onclick=()=>{if(code)ack(code);coin=code;shown=PAGE;chips();coinRow();render();$('back').hidden=!coin;if(scene)scene.select(coin);syncChart(true)};
     const nn=code?countNew(code):totalNew();
     if(nn){const bd=document.createElement('span');bd.className='badge inline';bd.textContent=nn>99?'99+':nn;bd.setAttribute('aria-label',nn+' new news item'+(nn===1?'':'s'));b.appendChild(bd)}
     box.appendChild(b);
@@ -208,7 +209,34 @@ function syncMeters(){
     b.setAttribute('aria-label','Filter news for '+name+(countNew(b.dataset.code)?', '+countNew(b.dataset.code)+' new':'')+'. Sentiment: '+meterLabel(m));
   }
 }
-function refreshAll(){ chips(); coinRow(); render(); syncBadges3D(); syncMeters(); }
+
+/* ---- live TradingView chart for the selected coin ---- */
+const TV_SYMBOLS={BTC:'COINBASE:BTCUSD',SOL:'COINBASE:SOLUSD',ZEC:'COINBASE:ZECUSD',ALGO:'COINBASE:ALGOUSD',MON:'COINBASE:MONUSD',GRASS:'COINBASE:GRASSUSD',ENA:'COINBASE:ENAUSD'};
+let chartCoin='', chartHidden=false;
+function clearChart(){ $('chartbox').replaceChildren(); chartCoin=''; }
+function mountChart(code){
+  clearChart();
+  const wrap=document.createElement('div'); wrap.className='tradingview-widget-container';
+  const inner=document.createElement('div'); inner.className='tradingview-widget-container__widget';
+  const s=document.createElement('script'); s.type='text/javascript'; s.async=true;
+  s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';
+  s.textContent=JSON.stringify({autosize:true,symbol:TV_SYMBOLS[code],interval:'60',timezone:'Etc/UTC',theme:'dark',style:'1',locale:'en',
+    backgroundColor:'rgba(0, 0, 0, 1)',gridColor:'rgba(255, 255, 255, 0.06)',allow_symbol_change:false,hide_top_toolbar:false,save_image:false,
+    withdateranges:true,support_host:'https://www.tradingview.com'});
+  wrap.append(inner,s); $('chartbox').appendChild(wrap); chartCoin=code;
+}
+function syncChart(userAction){
+  const panel=$('chartpanel');
+  if(!coin||!TV_SYMBOLS[coin]){ panel.hidden=true; clearChart(); chartHidden=false; return; }
+  if(userAction) chartHidden=false;          // picking a coin shows its chart again
+  if(chartHidden){ panel.hidden=true; clearChart(); return; }
+  panel.hidden=false;
+  $('charttitle').textContent=coin+' · Live Chart';
+  if(chartCoin!==coin) mountChart(coin);
+}
+$('charthide').onclick=()=>{ chartHidden=true; syncChart(false); };
+
+function refreshAll(){ chips(); coinRow(); render(); syncBadges3D(); syncMeters(); syncChart(false); }
 
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('tab-hidden',document.hidden));
 
@@ -263,7 +291,7 @@ fetch('data/news.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(
   $('q').addEventListener('input',()=>{shown=PAGE;render()});
   $('lang').addEventListener('change',()=>{shown=PAGE;render()});
   $('more').onclick=()=>{shown+=PAGE;render()};
-  $('back').onclick=()=>{coin='';shown=PAGE;chips();coinRow();render();$('back').hidden=true;if(scene)scene.select('')};
+  $('back').onclick=()=>{coin='';shown=PAGE;chips();coinRow();render();$('back').hidden=true;if(scene)scene.select('');syncChart(true)};
   startPolling();
   start3D();
 }).catch(()=>{$('updated').textContent='error loading data'});

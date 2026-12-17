@@ -124,3 +124,18 @@ body::after{background-image:
 @keyframes twinkleA{from{opacity:.3;transform:translate3d(0,0,0)}to{opacity:.7;transform:translate3d(-14px,10px,0)}}
 @keyframes twinkleB{from{opacity:.6;transform:translate3d(0,0,0)}to{opacity:.25;transform:translate3d(10px,-16px,0)}}
 @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none;opacity:.5}}
+
+/* ---- live chart (TradingView) ---- */
+.chartpanel{margin:16px 0 4px;border:1px solid #2a2a2a;border-radius:14px;background:rgba(0,0,0,.85);overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.04),0 8px 30px rgba(0,0,0,.6)}
+.chartpanel[hidden]{display:none}
+.charthead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-bottom:1px solid #2a2a2a}
+.charttitle{margin:0;font-size:1rem;font-weight:700;letter-spacing:.01em}
+.charthide{border:1px solid var(--line);background:var(--card);color:var(--tx);padding:5px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem}
+.charthide:hover,.charthide:focus-visible{border-color:var(--ac);color:var(--ac)}
+.chartbox{height:440px;background:#000}
+.chartbox .tradingview-widget-container,.chartbox .tradingview-widget-container__widget{height:100%;width:100%}
+.chartbox iframe{display:block}
+.chartcredit{margin:0;padding:5px 14px;font-size:.72rem;color:var(--mut);border-top:1px solid #1c1c1c}
+.chartcredit a{color:var(--mut)}
+@media(max-width:640px){.chartbox{height:350px}.chartpanel{margin-top:12px}}
