@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T22:37:24Z",
+ "updated": "2026-12-17T23:34:13Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,42 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "abfde17be11a",
+   "title": "There’s a $278M Bitcoin buy wall between $38K and $41K – The largest in 4 months",
+   "url": "https://ambcrypto.com/theres-a-278m-bitcoin-buy-wall-between-38k-and-41k-the-largest-in-4-months/",
+   "source": "AMBCrypto",
+   "published": "2026-12-17T23:00:35Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "0eef05ff3757",
+   "title": "Ledger Customer Data Exposed Again, This Time Through Bitcoin Wallet Maker’s Reviews Vendor",
+   "url": "https://decrypt.co/385337/ledger-customer-data-exposed-bitcoin-wallet-yotpo-breach",
+   "source": "Decrypt",
+   "published": "2026-12-17T22:59:41Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "2bccd3f9a635",
+   "title": "Solana’s inflation overhaul could cut staking issuance rewards by 22% over three years",
+   "url": "https://cryptoslate.com/solanas-inflation-overhaul-could-cut-staking-issuance-rewards-by-22-over-three-years/",
+   "source": "CryptoSlate",
+   "published": "2026-12-17T22:40:30Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "c1c60d494ec5",
    "title": "Solana Price Forecast — SOL-USD ($56.76) $61.75 Upside Target on 4% Bounce and FWDI Results Tonight",
@@ -3940,30 +3976,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "af7be21fa61b",
-   "title": "Bitcoin Retests Its Crash Low With $40K Key to a Double Bottom: Bitrue",
-   "url": "https://news.bitcoin.com/market-updates/bitcoin-retests-its-crash-low-with-40k-key-to-a-double-bottom-bitrue/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-16T03:30:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "d3f234ea259e",
-   "title": "Retail Crypto Purchases Hit a Three-Month High as Bitcoin Fell 22.6%, New Paybis Data Shows",
-   "url": "https://beincrypto.com/retail-crypto-purchase-hit-high-bitcoin-fell-paybis/",
-   "source": "BeInCrypto",
-   "published": "2026-12-16T03:29:43Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
    "id": "408e7abf80e3",
    "title": "Hyperliquid November Revenue Nears Twice Ethereum and Solana Combined, USDC Reserve Yield Annualizes at $175 Million",
    "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPUW9fYkFOS2ZBdWpGZjlZcXE0ZUt4SDc0NGdPZlpVWFJvRGd3ZGd3cHVwbGlUU19hb2ZZQWtfbktENTJqTm11ZThtZ2FZVklBdEc0SzVla3pERHNIRFFYMmVRSFQ3QVFkZG01MG9Da256NlQweGpVVExSbWM4R3hyNGNMUEhkVF9lOHphZUpkcVFWRVRaMGFaaW9FNkVHUlo3MmpxVmhFQzU3c1RZTE9OVTRsYXVRTG1QZzF1YXo4bjdTMURYZ0xVTHV0RmZYSUxsYm5VU3FMTmp4VVA0eFF5aXlnYTA0RDZSY2FRZEpBRWV3NlpoZmtGazFIdzdZX20wRGs2WTVaT1c?oc=5",
@@ -6719,18 +6731,6 @@
     "SOL"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "941a599855bf",
-   "title": "Ethereum, Solana or Avalanche: Which Could Benefit Most From Asset Tokenization in 2027?",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPUURPazNrOUhWNGdOQzhoQ1E2Z1hzY2ltbmltaFhUbExhZWNjS1MzemF1QVJxNG1pZXJ1RVkzdjU4dl9kaGNMczlLelJtT3R6aGZGRmRZSmE5eFo4bThZSzFDRmJmS29tX1ZQX3llN3hHX3VaZUZKUzZVYzZEWjVfMFJWQlhCd3lWemd5RzhVRUxhelJNQTk2VEFnVjlOUEZiM01FNTc0M2NXcUg3SjQ3YkoxS0d5azBMdGJ3aFM0dVNYZ1JpZmsySnZzTjNMc3R5LVFaOWhyb2JlYTBU?oc=5",
-   "source": "24/7 Wall St.",
-   "published": "2026-12-12T03:02:23Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
