@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:44:30Z",
+ "updated": "2026-12-17T19:42:08Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 180,
+  "BTC": 179,
   "MON": 47,
   "ALGO": 150,
   "SOL": 153,
@@ -19,6 +19,43 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "03b094b5a1b7",
+   "title": "Quantum Fears Give Ethereum a Rare Edge Over Bitcoin: Here’s How Fast Both Are Moving",
+   "url": "https://cryptopotato.com/quantum-fears-give-ethereum-a-rare-edge-over-bitcoin-heres-how-fast-both-are-moving/",
+   "source": "CryptoPotato",
+   "published": "2026-12-17T19:38:30Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "46f6c22e55a2",
+   "title": "Grayscale destaca el trabajo de Algorand y Stellar en la carrera por resistir la computación cuántica",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQTXhGNnRsMGlWOE9aUWN4MnFFbHB1SlRoWVJ4bk5yOUhGN0hrZG1UNG5KQ2NnUVgzd1lUMFdOMkNQYzUwYzZjOEFaeWJUa2dGNlNHcjZHenR3b1kwdmJONW1oTGNqYVdSLXp2aldxVnphbGMybDA3SWg1LUx5OEVINFZCYnZjZEQ1ZEZsM0xqamZMSkg5dGJEVkJMZDNDQVh3SjZKU0s4bHExWVN0MFhmSlJDNkRTWG1SUHg2Z1R0aE1PU0pxb3NxamhYOA?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-17T19:29:12Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6b75d801ca28",
+   "title": "Grayscale: Algorand, Stellar Lead Quantum Readiness as Bitcoin Stays in Proposal Stage",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9KY25xN3MtZElONEJsbUJ3MnA5ajB2eDVhbEYzb01PTXRySE9FQ1hxNE5UVFFSa3ZVay1jRlFaSUZJXzlCSERYTGY0ZC1qVm5abWQ4d05ROTdacUlRWWdQZWFxMlVnTk8xMnQwU0JteG9CX0UtVlE?oc=5",
+   "source": "BigGo Finance",
+   "published": "2026-12-17T19:25:00Z",
+   "coins": [
+    "BTC",
+    "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "66cd5bd7ba22",
    "title": "Bitcoin ETF Outflows Hit $1.06B as Holdings Sink to 19-Month Low",
@@ -198,6 +235,18 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
+  },
+  {
+   "id": "921344357969",
+   "title": "Zcash NU8 Activo: ZEC Antiguo No Es Cuántico-Resistente Hasta Moverlo",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOemJGYTNBZmx3MFI0Zk5fYm5BcmhRZHAzRVVHSWo5NzczTzR0UURsQWhfSUxVTzlnUTlJVFFVdEFRQ1duNVhnWFRQYU05djRfcTJjc3B4Y0otdXQ1OEhIZjJNcE9GZHN6NzJXd09iSS03emhDb0ZuUVZrWkZ1TVNkTWdIM1Rudw?oc=5",
+   "source": "FinanceFeeds",
+   "published": "2026-12-17T16:50:12Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
   },
   {
    "id": "c625fb77eeb0",
@@ -3807,18 +3856,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "61bad4b10a94",
-   "title": "Opinion | Bitcoin’s plunge shows why the ‘digital Fort Knox’ was always absurd",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQRlB6Vy02VzFrcmUzcHpTcFhaU2l3MVFCSENCUkVRblZCX0RGeURMOFZZcDFBeHh1T042bEluYXFhV0VDSlQxdjV3TjR5S25XVjFPU3lKMG9nXzdDWGVWYXZzVTktQkJ1al9Xb1hERGJJSTVSX0lDMUY2Wkk2cGlHbzZPQ1hyX1NPcHFMQlNkTTJhZGVXZUN5ZFNTZjFCMG1qdUlhcU9QWU56Z25CRmFOQ0RESlR2TmM5V2c?oc=5",
-   "source": "The Washington Post",
-   "published": "2026-12-15T23:12:35Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
    "id": "52e6ef67b9e9",
    "title": "Zcash sets Dec. 17 activation for quantum-resistant Bonsai signatures",
    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOaVRMYk5OTkxiRzdmaTRaREROdkF4VGJRbHVxU1IzNGN0bnljaFlqajZpSm9TT1p0R2E3Sm8xWS0xdU9xc05fd2xtMXJTeXZpdlhRaEVadElXRHFUZFhKZEVEaHRYa1pGWm5HUUdRMnRPTGU0WEtRQ1o1QmFsY2drWXRMMjZsQUJrYWRGY2Y5VXBuX1BiUl81NmtfQQ?oc=5",
@@ -3829,18 +3866,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "0af5b3aa250f",
-   "title": "Bitcoin lucha por mantener los 45 000 dólares tras liquidaciones de 349 millones",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQbnZSNDVoRnlGcFJJSVVPOWMxLUV0YW5FalRNQmUwZklxUkl3UXk1UWhERV9lcG1LMDVOeDVQRHZpYm82dGpTU0JCNGRJYmJNVUdfQnBrZmk3Rk9nZEhuTS1qUjFicGdPWV9hNnhIT2JpTkE5ektqbENpT1VYb1c0enVyRmpIWTFNOFoxcGk0NGNnUXhfSG53TzAyS29vaXVEQ2ZDWWgtWjdnRWY2aTV2dFRCMUlmMExJbnFKUG9adjZjQQ?oc=5",
-   "source": "Bitcoin News",
-   "published": "2026-12-15T22:43:25Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
   },
   {
    "id": "d11293df4991",
@@ -4461,10 +4486,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "cfd23c8f31aa",
+   "id": "f2926d516011",
    "title": "Is Zcash (ZEC) the Best Cryptocurrency to Buy Before 2027?",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMG02QlppczQzRzdZb0ZnU1VrSDR5QWQzZzFqaWlOc192RzN1bTdOVzhYYV83amc5MHV1ZV9USm40OUhLSFVNc0M1VkdkMEU2cEpRLXlPZm1GbW9fMkpCY01HWDhuSmxBUS1oc2ZpZmFlNVh4aVF0TUd0c0VRdlpIQklYcC1OcWZRdG5QNE1WX1Qxb1I4Sl9HaGxDcmZtY28?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUzNyb0hzQkxkRktWY2dfanFHNE1ZaWFOSWMyLWJjRkFTQW9XNEcwVFNfVnppVnhrd0FtUHVCMlhSMDRRREwwX3d3N3dlMzlhVU51eHRtZ1kzUHpSYmFNaC1lWGRSZk5RR3dndGVZcmpiWEp3WGdXVFlxLWJreDVDMFR0WlFoNUt4UTluUlFCVnRLZ3hVa28xZ2o0TmlKQ0E?oc=5",
+   "source": "Yahoo Finance",
    "published": "2026-12-15T11:37:58Z",
    "coins": [
     "ZEC"
@@ -5672,18 +5697,6 @@
    "published": "2026-12-14T05:08:40Z",
    "coins": [
     "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "f757edeafc2e",
-   "title": "Zcash Price Forecast: ETF outflows put fragile support under pressure as downtrend continues",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOZzNYYWZDaU9OMlRpWERHV0lHNUhTN25GWjVCVFMtcjlHN2FURTl4R3NNU3NRSUtkcnJNUUxGeFNPSGo0eWFEOTBMS3FrWUQ1UVNPeWZNcWZ5dDhfS3Rxd242enRnamhjSndDQlF5YlBEcWFYQ2dTblpfS2thWXJEMnJvQmlwMW9sdjdpMThqM01sX1dnTHQ5RXIzVWJoWDZqNXVKQzdua1VJdW5KRXdQZ0YyLXFncV9ncHBIaWZ5T19HUVF0UklNU1lfYTg1NzE5OEc3X1EyWkJ2elhqQ1Q5NFVya1JBZ3g0?oc=5",
-   "source": "www.tmgm.com",
-   "published": "2026-12-14T04:15:55Z",
-   "coins": [
-    "ZEC"
    ],
    "lang": "en",
    "sentiment": "bearish"
@@ -9084,18 +9097,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "5bb54899d0c6",
-   "title": "Algorand Jumps 4.18% in One Hour to $0.127 as 24-Hour Gain Hits 12.09%",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1aT1dKcG9QajZKdmd0SXBDSVppMnZRR3c3clRSVk9iT0pwa1ROTjdWQ1N0V2dsdTJobnoyaEozQS00ay1CMUgzZHEtT1NtX25Ib1hESDBxT1ZJUQ?oc=5",
-   "source": "www.tokenpost.com",
-   "published": "2026-12-06T15:02:58Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
    "id": "7e600f68b421",
    "title": "(0,006888 €) Cotización Monad - Gráfico de precios de Monad",
    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9KTV9fLUZJZE1wSG9yU1UyNUJ6S08xZ2hwbXdfaE53d3VsU3FnUjVQRWdkSGlqbjVSNjBpTUpCd2tUbFdNTnhDNFdodjVxdGNI?oc=5",
@@ -9106,19 +9107,6 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
-  },
-  {
-   "id": "c8998173d3c8",
-   "title": "Bitcoin price rebounds above $46K as Starknet surges 64%, Algorand jumps 15%: Market watch",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBUOXlJTUIxd2g5YnF2S3ljUk5ZZmFzMEN2T1lQMU5xZDM0YVJGU1VqWVB5WlJFMnJ5UmFMU0JLZllBVHR0N29aak1ELVNfazZ5VXpGclJZZlhXX1dZVnZETWw2aHMyWjVSZ2hUcHoyRTYxWmFaYXozUk5zamVDUQ?oc=5",
-   "source": "Crypto News",
-   "published": "2026-12-06T13:09:20Z",
-   "coins": [
-    "BTC",
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
   },
   {
    "id": "a3392665e943",
