@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recolecta noticias públicas (RSS/Atom) de criptomonedas y escribe data/news.json.
 Solo biblioteca estándar. Nunca inventa datos: cada noticia viene de un feed real."""
-import json, re, sys, html, hashlib, time, unicodedata
+import json, re, sys, html, hashlib, time, unicodedata, difflib
 import urllib.request, urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
@@ -346,6 +346,106 @@ def collect():
             for r in res or []: items.append(r)
     return items, report
 
+# ===================== Deduplicación =====================
+
+from urllib.parse import urlsplit, parse_qsl, urlencode
+
+def _strip_acc(s):
+    s = unicodedata.normalize("NFD", s)
+    return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+AGGREGATORS = {"cryptonews.net", "news.google.com", "google news"}
+
+def dedup_title(title, source=""):
+    t = title or ""
+    if source and t.endswith(" - " + source): t = t[: -len(source) - 3]
+    t = re.sub(r"^\s*[A-Z]{2,6}USD\s*[-–—:]\s*", "", t)          # "BTCUSD - ..." (mx.advfn)
+    t = re.sub(r"(\.\.\.|…)\s*$", "", t)                              # truncated titles
+    t = _strip_acc(t).lower().replace("'", "").replace("’", "")
+    t = re.sub(r"(?<=\d)[.,](?=\d{3}\b)", "", t)                      # 50.000 / 50,000 -> 50000
+    t = re.sub(r"(?<=\d),(?=\d)", ".", t)                             # 5,52 -> 5.52
+    return re.sub(r"[^a-z0-9.]+", " ", t).strip()
+
+def _nums(t):
+    return frozenset(x.strip(".") for x in re.findall(r"\d[\d.]*", t))
+
+def _toks(t):
+    return frozenset(w for w in t.split() if len(w) > 1)
+
+def norm_url(u):
+    p = urlsplit((u or "").split("#")[0].strip())
+    host = p.netloc.lower()
+    if host.startswith("www."): host = host[4:]
+    q = [(k, v) for k, v in parse_qsl(p.query) if not re.match(r"^(utm_|fbclid|gclid|ref|oc$|cmpid)", k, re.I)]
+    return host + (p.path.rstrip("/") or "") + ("?" + urlencode(sorted(q)) if q else "")
+
+def _is_direct(it):
+    return "news.google.com" not in urlsplit(it["url"]).netloc
+
+def _src_key(s):
+    s = (s or "").lower().strip()
+    return s[4:] if s.startswith("www.") else s
+
+NEAR_DAYS = 3
+TRUNC_MIN = 30
+
+def _near(a, b):
+    """a, b: dicts with _nt, _nums, _toks, published. Returns True if same story."""
+    ta, tb = a["_nt"], b["_nt"]
+    if not ta or not tb: return False
+    if ta == tb: return abs(a["published"] - b["published"]) <= timedelta(days=14)
+    if abs(a["published"] - b["published"]) > timedelta(days=NEAR_DAYS): return False
+    if a["_nums"] != b["_nums"]: return False
+    if a["_pairs"] and b["_pairs"] and a["_pairs"] != b["_pairs"]: return False   # ZEC/ARS vs ZEC/VES
+    # truncated title that is the start of a longer one
+    short, long_ = (ta, tb) if len(ta) <= len(tb) else (tb, ta)
+    if (a["_trunc"] or b["_trunc"]) and len(short) >= TRUNC_MIN and long_.startswith(short[:len(short) - 2]):
+        return True
+    la, lb = len(ta), len(tb)
+    if min(la, lb) / max(la, lb) < 0.7: return False
+    ja, jb = a["_toks"], b["_toks"]
+    jac = len(ja & jb) / max(1, len(ja | jb))
+    if jac >= 0.8: return True
+    if jac < 0.6: return False
+    return difflib.SequenceMatcher(None, ta, tb).ratio() >= 0.88
+
+def prepare(it):
+    it["_nt"] = dedup_title(it["title"], it.get("source", ""))
+    it["_nums"] = _nums(it["_nt"])
+    it["_toks"] = _toks(it["_nt"])
+    it["_pairs"] = frozenset(x.lower() for x in re.findall(r"\b[A-Za-z]{2,6}/[A-Za-z]{2,6}\b", it["title"]))
+    it["_trunc"] = bool(re.search(r"(\.\.\.|…)\s*$", it["title"]))
+    it["_nu"] = norm_url(it["url"])
+    return it
+
+def dedupe(items, coin_order, log=None):
+    """Collapse duplicates. Preference: direct link > original outlet > earliest date."""
+    items = [prepare(dict(i)) for i in items]
+    def pref(i):
+        return (0 if _is_direct(i) else 1, 1 if _src_key(i["source"]) in AGGREGATORS else 0, i["published"])
+    order = sorted(items, key=pref)
+    kept = []
+    by_url = {}
+    for it in order:
+        target = by_url.get(it["_nu"])
+        if target is None:
+            for k in kept:
+                if _near(it, k) or any(_near(it, m) for m in k["_members"]):
+                    target = k; break
+        if target is None:
+            it["_members"] = []; kept.append(it); by_url[it["_nu"]] = it
+            continue
+        if log is not None: log.append((target, it))
+        target["coins"] = sorted(set(target["coins"]) | set(it["coins"]), key=coin_order.index)
+        # fecha: la más reciente del grupo, para que la noticia no se hunda en la lista
+        target["published"] = max(target["published"], it["published"])
+        target["_members"].append(it)
+        by_url[it["_nu"]] = target
+    for k in kept:
+        for f in ("_nt", "_nums", "_pairs", "_toks", "_trunc", "_nu", "_members"): k.pop(f, None)
+    return kept
+# =========================================================
+
 def main():
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=KEEP_DAYS)
@@ -379,7 +479,11 @@ def main():
         if o["published"] and o["published"] >= cutoff: add(o)
     for n in new:
         if n["published"] >= cutoff and n["published"] <= now + timedelta(hours=2): add(n)
-    items = sorted(merged["_u"].values(), key=lambda x: x["published"], reverse=True)
+    items = list(merged["_u"].values())
+    before = len(items)
+    items = dedupe(items, list(COINS))   # también limpia las noticias ya guardadas
+    print(f"Deduplicación: {before} -> {len(items)} noticias")
+    items.sort(key=lambda x: x["published"], reverse=True)
 
     # tope por moneda
     counts = {c: 0 for c in COINS}; kept = []
