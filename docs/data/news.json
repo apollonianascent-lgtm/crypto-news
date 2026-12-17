@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T04:09:33Z",
+ "updated": "2026-12-17T04:47:08Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 188,
+  "BTC": 187,
   "MON": 46,
   "ALGO": 150,
   "SOL": 153,
@@ -19,6 +19,30 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "864687aae3df",
+   "title": "Zcash Activates Opt-In Quantum Protection With NU8",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMEZWUkxyNlVWQllLRU9Sc01wMDF5OFZUeWhySjgtRDRfSWptSzR4Q2pkZmdBZEJsai11SndZLV9MMkxfOGlPRnl2LU42SGJld1pIU1oydFNBRTNHMUVTOG9VemdxTWNxZmxCYXVSaW1odC0temFaNUVzVWhoWHpTSVZTX3haQW9EcUZlTEJfRENZYUE?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-17T04:36:26Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "b9b961aadfef",
+   "title": "BTC holders are reducing their quantum exposure, AI research claims impractical way to break Bitcoin’s cryptography, and more",
+   "url": "https://www.theblock.co/newsletters/the-daily/2026-12-16-btc-holders-reducing-quantum-exposure-ai-research-impractical-break-bitcoin-cryptography-more-crypto-news-455864",
+   "source": "The Block",
+   "published": "2026-12-17T04:35:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "bd7db1c55d74",
    "title": "Zcash NU8 Quantum Upgrade Just Went Live. What Will It Do?",
@@ -573,10 +597,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "5b9f20ecf56c",
+   "id": "34dd7b769062",
    "title": "Why Bitcoin Is Down Again",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9JRGJvWUdQMkJWcEZ1aGRqOGY3S2pONU5RYWdkaGhlWWc2MEl4VmtWeDBoVldKN2YwVGdVcmZJWmIyVHpCbGptMFVnbHpaaGt0VTdPVGtPb0NPWUdiR1hpWmthaVo?oc=5",
-   "source": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1vRVlqWFNjUVc5dlZhWF9WMDZwR2JyX1Y3a3J2YWhKZTBCX0ZkNHVMODJtZ3EzcFBGVHFPZkVVVlk0NHFLQ3p3X2pzbGRiRTQyWllEOFp3MTZLak5ILUxZVDdqY2ZMLXk2UHdBLVhrUXhnelZwVUUw?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-16T18:11:02Z",
    "coins": [
     "BTC"
@@ -1642,10 +1666,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "5092d3558730",
+   "id": "4d0a27ee9994",
    "title": "¿Por qué Bitcoin está otra vez por debajo de 45,000 dólares? Empieza por los datos de liquidación",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVnE2SWRUNnpzSDdaYmc3dUdRY0d5R1kwd2k4NHY3RGNpWkU1c1I2M2FUSWJfcnBoMXlwbVppVVNhRkFVNloxOGQ3Rk9leHJ4UlV3RDFFVDczejJIVDZ2Ym9ldEt5akkzazdMbTN5amx3NU9zZFRObTNxRzVFeDEtZQ?oc=5",
-   "source": "BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaFY3b3NIUnRGVGtIbjJiYUQyQXBJeGZJbFRlek5hMHJjenBWdmJzMmhMd3JvcXpuV0hxbjFWRFNkR1NCZkFmeFkzVko4aGVIeENZYS03bkotOWhBaUlMVnRXMnJDWVoxb1d0b1hHcmN5QWU3dEw4VVEyYTZkc3J2RzJKUHl3eTVZS1Ixbzhidko?oc=5",
+   "source": "Yahoo",
    "published": "2026-12-16T07:16:02Z",
    "coins": [
     "BTC"
@@ -3232,27 +3256,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "f2926d516011",
+   "id": "cfd23c8f31aa",
    "title": "Is Zcash (ZEC) the Best Cryptocurrency to Buy Before 2027?",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUzNyb0hzQkxkRktWY2dfanFHNE1ZaWFOSWMyLWJjRkFTQW9XNEcwVFNfVnppVnhrd0FtUHVCMlhSMDRRREwwX3d3N3dlMzlhVU51eHRtZ1kzUHpSYmFNaC1lWGRSZk5RR3dndGVZcmpiWEp3WGdXVFlxLWJreDVDMFR0WlFoNUt4UTluUlFCVnRLZ3hVa28xZ2o0TmlKQ0E?oc=5",
-   "source": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMG02QlppczQzRzdZb0ZnU1VrSDR5QWQzZzFqaWlOc192RzN1bTdOVzhYYV83amc5MHV1ZV9USm40OUhLSFVNc0M1VkdkMEU2cEpRLXlPZm1GbW9fMkpCY01HWDhuSmxBUS1oc2ZpZmFlNVh4aVF0TUd0c0VRdlpIQklYcC1OcWZRdG5QNE1WX1Qxb1I4Sl9HaGxDcmZtY28?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-15T11:37:58Z",
    "coins": [
     "ZEC"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "f86ed4bc37fd",
-   "title": "Acciones de EE.UU. repuntan tras resultados de Oracle; bitcoin cae",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQeWFqQk45OE1tNk5Uemx4WGtlVk1RVjc0UkpMLU1NSDNKR1BZMWotOG1VRko4dWRJU0xzU1U4Rnh3QS05TVhmTF9lejNkUngzV0FfZmIwSmgxLV9fTVpZc3dZWmY1OHljXzZVZTdnMTNld0VMVWppb0hCcDFvYlZLN1pYMjVOOFB1eXlXUXltLU5jYnlvc2xsM3hTTGpZM3ZNTnk0c2RkSUVxcXZETFROYkViNkRIUQ?oc=5",
-   "source": "Bloomberg",
-   "published": "2026-12-15T11:36:34Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -3376,9 +3388,9 @@
    "sentiment": "neutral"
   },
   {
-   "id": "506167d8d070",
-   "title": "Ethena (ENA) ya está disponible en WE-Launch: compartí 50.000 ENA en airdrops y obtené recompensas dobles si participás por primera vez",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBUcGFWTXNIYzVvM19zeFdvcHl6b3E4NVRFRVE4a1F3ZFJaUmxPTkt5NTNLY0NVMU01N0RKQlpRVnNpSDBKdlZxLURjVGctMF9wNnh1ODFadExUcU5JbEQ2NTNrTVdyYzJSUnpUeW5IWGQ0cWc?oc=5",
+   "id": "79a07b79d0aa",
+   "title": "Ethena (ENA) ya está disponible en WE-Launch: comparte 50,000 ENA en airdrops y obtén recompensas dobles al participar por primera vez",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5IeUgtQW1McG5oWVI1ZjQzUlJ3TnVrWTZ4aTJ6ekVnNTlrRGtXWkZ6RWdrMDVNb1BDZ3VpWDdKbkVLc1ZBR0lOc0lLTXg3X3BLUW1aVmlwTkgwcDgxYlVDM2dwazhHR0lLVlUtbFF2OA?oc=5",
    "source": "WEEX",
    "published": "2026-12-15T09:32:49Z",
    "coins": [
@@ -6376,18 +6388,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "2638bf4a1006",
-   "title": "NU8 update",
-   "url": "https://zfnd.org/nu8-update/",
-   "source": "Zcash Foundation",
-   "published": "2026-12-11T13:33:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "46786ba673b6",
    "title": "Tether backs Ethena's digital dollar expansion",
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSjlyNWMwLXVJc2R3WnNBY2tKM0N1U3dQelc3TTJ6VENnTWlBYlhPQ3ZnS3ZQZ08wdWRIVWw2YWlJcm1ZcWxrXzBUNGcwYUdELTQySWtZOU1qMEljUlZTZWUzU2xNNEZsSWFjQkdhcG5JZVVjR2s3WjRZQVUtTk9PTFJGWTlZVTctUFdrN1RTSlBIUlVaSHdF?oc=5",
@@ -8000,10 +8000,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "6c5de56269bf",
-   "title": "Tether Plans Strategic Investment in Ethena Labs",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOR21nVmtXclhTZENfUXR0ZVdYU1IxaVRtLVByYUxWQW94eTBJaGJxN2UwOWctcWNlZDM1VDFHUUpHYmc0RnhXeFpUUU1RVXgyb3Q0Sm1HbktyMFNiUGE1TFlhR1hTWDRqYkVOT0RqaURGWF9oNjVPR3pOc1NYUjluejN4UzMzanFRZWNMaDdVYjl0cHRiaVNuSEIzZ0RvWTRkY1duTVhuV09zcGFwNXpNdg?oc=5",
-   "source": "TradingView",
+   "id": "66f0d9100545",
+   "title": "Tether plans a strategic investment in Ethena L...",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPczhwdnhHSHEyR0N0dVBGX1hFWXpwTlRORkZscm1IWmlzcy0yOVJWaDJTSzRwbDExUURZSVlrV05ncGFMNXZFbVB3YW1GT2V5RGlHdGxray1JM0VYNUhTRzN3N1BuV2pidlRHeklZRzV4TWpGUmpFdlhETXVqTS1IdXVraXNocnBrbVBOZVFzLVVwZExieGwxaWZZWWVYQmlfOEpEUnRScmtxaUMt?oc=5",
+   "source": "Pluang",
    "published": "2026-12-09T04:42:20Z",
    "coins": [
     "ENA"
@@ -9056,6 +9056,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "9dedc83175a6",
+   "title": "Algorand Drops 7.55% in Four Hours to $0.1249",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBHY3M1UllMSjRadENSU1lzRV9BVUhrR0JUTWVablJfOUdQSUpNY1pXUkM2ZG1EYlVwOXJLSmk4QmJPWDBEZEJBQXdFV2hDM2tLUkRsbVZWUm1WQQ?oc=5",
+   "source": "www.tokenpost.com",
+   "published": "2026-12-06T01:42:00Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
    "id": "29b85e5c2cc8",
    "title": "Algorand Extends Weekly Rally to 71% as Bitcoin Falls 10%",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1OSHVmaVN3WEpLWGVSWGJjSUpqel9nMFhnLXkzSnNHNk5vWWZuc2hiQmRRWVowZW5MZ2hKMDNSTVZkb3p4MGYtS3h4eVlrbnhrNWpUWU9vWlRaZw?oc=5",
@@ -9091,19 +9103,6 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
-  },
-  {
-   "id": "5aaec33e7346",
-   "title": "Algorand Extends Rally to 71% in a Week as Bitcoin Sinks",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNR1pJcnBtbEVjaFk4eko0dTU1ZTZaRUpKeU5sNExCcW1xd1lLZUVDUHcwOWRoMUk0R0NQUnNwNmZhWjF4d0xZOW02Qi16RzlPZnRLbWRrb2c2VldxR3IxUi1OQmU5WUZhS3NfUkhGN2t2cmxkMVpjMDc2b2pVZEZXbTc4eFF0RUROOUNDNjZzY3pTUy1v?oc=5",
-   "source": "The Defiant",
-   "published": "2026-12-05T08:00:00Z",
-   "coins": [
-    "BTC",
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "a3392665e943",
