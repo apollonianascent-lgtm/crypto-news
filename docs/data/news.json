@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T02:46:51Z",
+ "updated": "2026-12-17T03:41:18Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,14 +11,38 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 196,
-  "MON": 46,
+  "BTC": 197,
+  "MON": 47,
   "ALGO": 150,
   "SOL": 153,
   "GRASS": 2,
   "ENA": 150
  },
  "items": [
+  {
+   "id": "fb793c5396cd",
+   "title": "Benjamin Cowen's No-CEO Case for Bitcoin Faces a 1.1 Million BTC Test",
+   "url": "https://beincrypto.com/benjamin-cowen-bitcoin-quantum-test/",
+   "source": "BeInCrypto",
+   "published": "2026-12-17T03:03:08Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6081b4392dda",
+   "title": "La cotización de ZEC en 656,39 dólares combina una rentabilidad de +5,52% con una actividad medida",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1wZWUxNFNDS3NMRXRpa2wwSTNWREd2SkY3aGxRVFZPeTNrWlQxRTFQaHJ3MWxNRW5Nc3V4VTZjcXRySmx2c0kzV1pQX01COVdSc3FzcWNNc1l2anVrZElhZnRTSjlvUXZGWFVEdXN2S2NrTWVV?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-17T02:33:00Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
   {
    "id": "0c3dcbd528d2",
    "title": "Bitcoin Could Crash to $25K Within Weeks, Peter Schiff Warns of ‘Real Risk’",
@@ -358,6 +382,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "364258c7f989",
+   "title": "Nueva investigación de IA pone en duda el cifrado de Bitcoin, pero expertos no ven amenaza",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1OSFRNZUZqTFVMOExLdC1OTXVKX05FWGY3clBrUUtGNHI0TUwxR21WTlRIZjhKclpnaDBGRDUyUDdiLWk1Y01kcm54SEw2eWxKd0pVZUNXSlMtbktTei04a0EtTFFaMXpBWmRwOXg4VTBTMnNP?oc=5",
+   "source": "BeInCrypto",
+   "published": "2026-12-16T20:08:16Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "27dc4c95dd4f",
    "title": "Strategy’s MSTR Plummets to Near 3-Year Low as Bitcoin Paper Losses Mount",
    "url": "https://cryptopotato.com/strategys-mstr-plummets-to-near-3-year-low-as-bitcoin-paper-losses-mount/",
@@ -567,6 +603,18 @@
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNY2tTekRKOVJaUFlHZkFRX3NPYktxTUZTQ3BnMENEZ3VHVldrMzA2LWEzZE9VU1RsT1NQZzEwZVlfWWstWk10TkEyQV90VEg4V2l6aHFqVVJYWl9BdWFPV0VuMXlyZ2psNmthSk1ZdXduMTRyNkhzM2hlMWJLc1VJOFM3a2owcGllelVuSnFIZGM?oc=5",
    "source": "Yahoo Finance",
    "published": "2026-12-16T18:11:02Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "5b9f20ecf56c",
+   "title": "Why Bitcoin Is Down Again",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9JRGJvWUdQMkJWcEZ1aGRqOGY3S2pONU5RYWdkaGhlWWc2MEl4VmtWeDBoVldKN2YwVGdVcmZJWmIyVHpCbGptMFVnbHpaaGt0VTdPVGtPb0NPWUdiR1hpWmthaVo?oc=5",
+   "source": "Nasdaq",
+   "published": "2026-12-16T18:11:00Z",
    "coins": [
     "BTC"
    ],
@@ -3193,30 +3241,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "5afa0bdb798a",
-   "title": "US PPI Cools to 5.7% on Biggest Goods Drop Since June, Bitcoin and Gold React First",
-   "url": "https://beincrypto.com/us-ppi-november-bitcoin-gold/",
-   "source": "BeInCrypto",
-   "published": "2026-12-15T13:43:53Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "2dc2df410140",
-   "title": "¿Por qué Litecoin se mantiene mejor que Bitcoin en diciembre?",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE91cXBVT3hWU1JoSmI4WHl0YWx2bHNJRDE4MTNic2xZRXlkN21memFRckF2NFBWSVlJdHJKeXpucVhQN1BaYy1GY3ZsT0NnZFRKNUc4eFhLNU5LdWNNQzBYbHRtNlVyYTBfS2xQSUU0Sncxdw?oc=5",
-   "source": "BeInCrypto",
-   "published": "2026-12-15T13:43:53Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "1f1795629b97",
    "title": "Zebra 8.0.0 is out: NU8 activates on Mainnet at block 3,685,000",
    "url": "https://zfnd.org/zebra-8-0-0-is-out-nu8-activates-on-mainnet-at-block-3-685-000/",
@@ -5693,6 +5717,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "5977bd77efbf",
+   "title": "Solana Mainnet Activates SIMD-0433, Introducing Automatic Account Scaling and Rent Refund Mechanisms.",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUzVwS0FQZzZ4dGlkMk0wNXpOaHBxdmFkaGRrQ0Vsb3RmbmpDU1BiSl9HX1dyaWdsZzJEMWRnb0luWHlJeGk3cDJEUnZQaHZXV3lKMFFJZ3pFX0tIblg0NDRJRkRWXzZWUEo3eXJpU0dOV2g4TXZhcEpDTllEWVVSSEF1c2VxOHctcVVCSVFxaFBtYjFheUQ5LVdQOXlQcURwczd1Y3BmSXRHaXRtMk5heG1sV2ZhNmNDR1dFQ0pR?oc=5",
+   "source": "Moomoo",
+   "published": "2026-12-12T12:41:32Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "4461c9d78a07",
    "title": "Zcash starts public trials of quantum-resistant Bonsai addresses",
    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTWkzWTlPMnBrZlE0R3dsMWZYMVdlUEh5WllDNWcta0R0V1hnV212VXA5U2t2WTdXYkplRFRQdHQ3d2pIQjNab3VrSUxqTWRLd1c5a2p3bnc5U3RLUllFRG5PZ0E4UVNZanhRZmVVN2g2TWRBMkVLN2pkX210ZEpKMA?oc=5",
@@ -5824,18 +5860,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "6d342ad45898",
-   "title": "Zcash frente a la amenaza cuántica: NU8 revela sus nuevas defensas criptográficas",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOFpRWlYwYkY3djBKLWdpSTg3dlNEY1BIVnVObDdKb3lNQndFcGZSTm9IdUJYMG04WFBTb09lV0VSMU5FODc1d1B4ZTJlS3ZUSU51QjE0eVpUMWNSYnExcWdyQzdiTW42T1J4OGVTUjZMWDN2Mmw3bm1IdTlIOF9ESXdlSjdQNm1hVl9FN01OeVp3WHh1SEJ1MkVCSGlvNDVIUmwtVzRR?oc=5",
-   "source": "Cointribune",
-   "published": "2026-12-12T09:40:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
   },
   {
    "id": "ffc26be91b6d",
@@ -6899,18 +6923,6 @@
    "coins": [
     "BTC",
     "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "78247d783b50",
-   "title": "Introducing Solana ETFs: Benefits, Purposes, and Future Pros...",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOMzluR05xVXZOX0dCbWE0c1NpWUxJdExsRWFocllIQnBWeUVsRVhCa3pFNGNoelBTRlMtZVRaNS1yVEM3VlpVQlpNNVJjZm13UUpGWEw5d3Fya013UGNVeEp4MG9Bd3pva3B1SldWbDgxRmlGSGs1Mk5VcWpkdFBJeDFEU3pUX2t5b2kyWXExQnowWURNaV9Kd3k0b2VBck5pWEhHdGNNQ1BXeFpreTNaVFg2VnYwSXBCdEJCSTlMRQ?oc=5",
-   "source": "Albert Lea Tribune",
-   "published": "2026-12-11T05:48:57Z",
-   "coins": [
-    "SOL"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -9321,6 +9333,18 @@
    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1NRG9qcF9LTi1tcFBMcGw4LWZ1S0NoNXE3ZkFLWWZ1RnRZZmZxVHlucTBBWFZ6c3F0eVJFdUdBUzBjZjZ4enhwUjVySElaQ0o1cm8tc1NCQ0s?oc=5",
    "source": "www.tokenpost.com",
    "published": "2026-12-02T07:08:51Z",
+   "coins": [
+    "MON"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "056cf0268a3f",
+   "title": "Binance Announces Long-Awaited Monad Listing With 850 Million MON Allocated to Future Campaigns",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9KbjRnSGtDT3ZVSTE3OFVUQjREekFzZlZLUGhmc3lDbVZpNTBjX1lxOGFyUlhmbER5bkpwTWlSaWFNaUhOOEc4V2NVMHB6U2RuSGY0TVh2S1RYTzRsdTgxY3BRaGxFZ1JqajNXOU5n?oc=5",
+   "source": "Kriptofoni",
+   "published": "2026-12-02T07:01:54Z",
    "coins": [
     "MON"
    ],
