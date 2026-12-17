@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T15:40:37Z",
+ "updated": "2026-12-17T16:43:18Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 183,
+  "BTC": 182,
   "MON": 47,
   "ALGO": 150,
   "SOL": 153,
@@ -19,6 +19,102 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "e5b7c994bd19",
+   "title": "Ethereum earns top score in S&P Global blockchain risk report, Base ranks last",
+   "url": "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-earns-top-score-sp-global-blockchain-risk-report-base-ranks-last-455943",
+   "source": "The Block",
+   "published": "2026-12-17T16:28:17Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "d4b3cc583055",
+   "title": "Ethereum Foundation Found a 'Much More Devastating Attack' on Bitcoin's Cryptography",
+   "url": "https://decrypt.co/385298/ethereum-foundation-much-more-devastating-attack-cryptography-bitcoin",
+   "source": "Decrypt",
+   "published": "2026-12-17T16:26:58Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "aba63d0c47d0",
+   "title": "Solana Price Eyes $100 as Co-Founder Targets Quantum Protection by Q1 2027",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdVhkQTV4Vjc3UkhBUXBmcmpfVmtMQVhIMV9ZNU1fR0FGTEdFTVNjcktFMkpyMEpsZWtVQnNNVTZZNXlYSFc3enVQckpjaERQdGZOc05YUzdUc1A2emdUZkpHSkdpVjR5Sk0zSFdlVm5DZGh4dV82N1o4YXY5N3Y5dWhyb1ZHclh6aFlxR1lWRF9hdFNkeGEyek01OGg3S2FGVkJodlNR?oc=5",
+   "source": "CoinGape",
+   "published": "2026-12-17T16:25:22Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "3eb60bbfaec1",
+   "title": "Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million",
+   "url": "https://www.theblock.co/news/markets/2026-12-17-bitcoin-rebounds-above-45000-24-hour-liquidations-top-500-million-455966",
+   "source": "The Block",
+   "published": "2026-12-17T16:20:22Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "89baf26f8b65",
+   "title": "¿Por qué sube Bitcoin? Un short squeeze impulsa a BTC un 8 % desde su mínimo",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQNjZuZ0J0eTN2Q3NxVkU3QXQ5U3JWMVdibjE4MGxkUHZ3ZkZVeTE1UlZhN2dIX3hhZ0swU0lZakd0ckhYSERnLTNVS0IySHVUUVJTQ0N0Yno4RE8zNXhvM1A3cUFITU11aTlCQ1NjRkVTZ3ZyZlRQcXV2THhneV9lV05FYzdmalc2NkE?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-17T16:02:21Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "d16138edb583",
+   "title": "CleanSpark sells 7,442 BTC and secures 585 MW in Texas from ERCOT",
+   "url": "https://www.theblock.co/news/business/2026-12-17-cleanspark-ercot-585-mw-sells-7442-btc-455953",
+   "source": "The Block",
+   "published": "2026-12-17T16:01:35Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "f0b6b6fc17bc",
+   "title": "Changpeng Zhao (CZ) Sends a Big BNB Signal After Buying the Bitcoin Dip",
+   "url": "https://beincrypto.com/changpeng-zhao-bnb-holdings-bitcoin-aster/",
+   "source": "BeInCrypto",
+   "published": "2026-12-17T16:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "b3cfb213e551",
+   "title": "ZEC and AVAX Prices Climb Amid Quantum Readiness Efforts",
+   "url": "https://news.bitcoin.com/crypto-news/zec-avax-prices-climb-amid-quantum-readiness-efforts/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-17T15:52:23Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
   {
    "id": "cbed253d2419",
    "title": "Bitcoin Price Analysis: Is BTC Out of the Woods After Surging Past $45K?",
@@ -63,6 +159,18 @@
    "published": "2026-12-17T15:00:00Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "5c3c8fd57b67",
+   "title": "Fortitude Crypto CEO Jaime Leverton discusses Zcash demand and ZEC mining with Fortune",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBPS0lKTDZnR3F4MjJ2dFVISW5fR3RPSnQ3ajFIeGFKZUNWejlHa09ydVY0ejNDQWhpX1NoaWh4SzljZF90bHJlTWhmRXJaa3hjWlowMlJvQUhRUExqUWxQbkk3SVpqcmJuSDF2ZFV6VEM2WW51VHR4aFB1OA?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-12-17T14:59:35Z",
+   "coins": [
+    "ZEC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -2894,10 +3002,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "5092d3558730",
+   "id": "4d0a27ee9994",
    "title": "¿Por qué Bitcoin está otra vez por debajo de 45,000 dólares? Empieza por los datos de liquidación",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVnE2SWRUNnpzSDdaYmc3dUdRY0d5R1kwd2k4NHY3RGNpWkU1c1I2M2FUSWJfcnBoMXlwbVppVVNhRkFVNloxOGQ3Rk9leHJ4UlV3RDFFVDczejJIVDZ2Ym9ldEt5akkzazdMbTN5amx3NU9zZFRObTNxRzVFeDEtZQ?oc=5",
-   "source": "BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaFY3b3NIUnRGVGtIbjJiYUQyQXBJeGZJbFRlek5hMHJjenBWdmJzMmhMd3JvcXpuV0hxbjFWRFNkR1NCZkFmeFkzVko4aGVIeENZYS03bkotOWhBaUlMVnRXMnJDWVoxb1d0b1hHcmN5QWU3dEw4VVEyYTZkc3J2RzJKUHl3eTVZS1Ixbzhidko?oc=5",
+   "source": "Yahoo",
    "published": "2026-12-16T07:16:02Z",
    "coins": [
     "BTC"
@@ -3674,66 +3782,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "c9169dfb5184",
-   "title": "Saylor’s Strategy Is Now $25 Billion Underwater on Its Bitcoin",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZ2RXRndiTWV4Wk44SkNBTS1MZFJSS2VVUllsUVB5WWRxNXMxZHc5MHdUdnAtbnJnd3RYcVRZd3Z4ZHQxNWdwUnlldHE2QUJDY0VIczRSZXlnRUJfVml1cEY4UXNqMm1PWU4tQ1BuNG1iNFdnQ0VlelhVS0txOC1oeHhZTE9GTW00N2hOWm1UdmpQdmxFVHpkQy1RZw?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-15T18:33:28Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "0bdfd7b755ed",
-   "title": "A $38,000 Bitcoin price could leave Strive’s common shareholders without residual asset backing",
-   "url": "https://cryptoslate.com/a-38000-bitcoin-price-could-leave-strives-common-shareholders-without-residual-asset-backing/",
-   "source": "CryptoSlate",
-   "published": "2026-12-15T18:20:54Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "f53d04eff9d3",
-   "title": "Saylor's Strategy Admits It Overissued STRC to Fuel Its Bitcoin Buying",
-   "url": "https://decrypt.co/385190/saylos-strategy-admits-overissued-strc-fuel-bitcoin-buying",
-   "source": "Decrypt",
-   "published": "2026-12-15T18:16:03Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "4e66c30bbd1f",
-   "title": "Bitcoin ETF Trade Finally Unwinds and Now $250 Million Is Waiting at $40,000",
-   "url": "https://beincrypto.com/bitcoin-leverage-resets-pre-etf-levels/",
-   "source": "BeInCrypto",
-   "published": "2026-12-15T18:10:04Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "143fa2022631",
-   "title": "El trade del ETF de Bitcoin finalmente se deshace y ahora 250 millones de dólares esperan en 40.000 dólares",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZkczdVhjM2hLOTF5cEMwN0doNjVOZV9yQTRvSndkSFdJemgzZFlBM1Z0aTNDNDR2RVFtOGhzNmd1Zk5HWDE2UklBdTdSR1I3M25CMzk5UnNDa1JESEtsZ1VHZ0lzVk1sS0VpQWs3VUFralhVclpEODc4U3JTN2ZsbUdNYWtUZlhNUmhj?oc=5",
-   "source": "BeInCrypto",
-   "published": "2026-12-15T18:10:04Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "4cccee0b1cd9",
    "title": "Algorand ALGO sube 6,49% mientras BTC y ETH retroceden el 15 de diciembre de 2026",
    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNZENQTEpULUM5S2c2SXg2aDNISTUwWW5FSjVobUR5WUN2TmZZNXk3MGc0WkRRMjNmd2p6aElPbFBvZGlTaWY4UmJFUUM0THRmY0U3UU5mWm9rRjcxZWtyYTVhT3BMcVZ0X1Mta2pSdmIyU3l0cTIwRmItU1ZmRFI5SXRMQUdweVlCdEJieWRNd0JMTnk2ems5Rmg4b2c2a09kNXMzdE5FSjk0VDRCcmtiV2ZtWVNSQ1FPdzA4?oc=5",
@@ -4220,10 +4268,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "f2926d516011",
+   "id": "cfd23c8f31aa",
    "title": "Is Zcash (ZEC) the Best Cryptocurrency to Buy Before 2027?",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUzNyb0hzQkxkRktWY2dfanFHNE1ZaWFOSWMyLWJjRkFTQW9XNEcwVFNfVnppVnhrd0FtUHVCMlhSMDRRREwwX3d3N3dlMzlhVU51eHRtZ1kzUHpSYmFNaC1lWGRSZk5RR3dndGVZcmpiWEp3WGdXVFlxLWJreDVDMFR0WlFoNUt4UTluUlFCVnRLZ3hVa28xZ2o0TmlKQ0E?oc=5",
-   "source": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMG02QlppczQzRzdZb0ZnU1VrSDR5QWQzZzFqaWlOc192RzN1bTdOVzhYYV83amc5MHV1ZV9USm40OUhLSFVNc0M1VkdkMEU2cEpRLXlPZm1GbW9fMkpCY01HWDhuSmxBUS1oc2ZpZmFlNVh4aVF0TUd0c0VRdlpIQklYcC1OcWZRdG5QNE1WX1Qxb1I4Sl9HaGxDcmZtY28?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-15T11:37:58Z",
    "coins": [
     "ZEC"
@@ -4352,9 +4400,9 @@
    "sentiment": "neutral"
   },
   {
-   "id": "506167d8d070",
-   "title": "Ethena (ENA) ya está disponible en WE-Launch: compartí 50.000 ENA en airdrops y obtené recompensas dobles si participás por primera vez",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBUcGFWTXNIYzVvM19zeFdvcHl6b3E4NVRFRVE4a1F3ZFJaUmxPTkt5NTNLY0NVMU01N0RKQlpRVnNpSDBKdlZxLURjVGctMF9wNnh1ODFadExUcU5JbEQ2NTNrTVdyYzJSUnpUeW5IWGQ0cWc?oc=5",
+   "id": "79a07b79d0aa",
+   "title": "Ethena (ENA) ya está disponible en WE-Launch: comparte 50,000 ENA en airdrops y obtén recompensas dobles al participar por primera vez",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5IeUgtQW1McG5oWVI1ZjQzUlJ3TnVrWTZ4aTJ6ekVnNTlrRGtXWkZ6RWdrMDVNb1BDZ3VpWDdKbkVLc1ZBR0lOc0lLTXg3X3BLUW1aVmlwTkgwcDgxYlVDM2dwazhHR0lLVlUtbFF2OA?oc=5",
    "source": "WEEX",
    "published": "2026-12-15T09:32:49Z",
    "coins": [
@@ -5328,18 +5376,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "7a706ce64b8d",
-   "title": "Fortitude Crypto CEO Jaime Leverton discusses Zcash demand and ZEC mining with Fortune",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE84VWZ4eTBuSF9udWhWSDNoMFZvS1U4c2ZNR0swNk8tT2JDOWVEbHJUMHdianFDQUJ6WjBGdkdhbFlhRy0ydkVqSzhRcTBuTGRXS2k2dDZBZw?oc=5",
-   "source": "Cryptonews.net",
-   "published": "2026-12-14T08:00:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "913568a5f47a",
    "title": "Bitget Wallet adds support for Solana V1 transactions",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE40ak1aUDZLMkpnWHBSZFcwLW1LTXE3QkFVVlVXeG1zRmV0dXQzd0lDN25VT2VIMmVOaThTRU42LUlZZTFDcXpUNWRKc2toWk1qMkd1b3lIaFRNdEh0SWpmb04tQVI4VmxDVzFqQ1h5WTk3dw?oc=5",
@@ -5721,18 +5757,6 @@
    "published": "2026-12-13T11:19:25Z",
    "coins": [
     "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "1e77070eee92",
-   "title": "Ali Charts Flags Downside Risks for Binance Coin, TAO and Zcash",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aVTlULUlQSlpmbzEzaS1aQzJMSkVFM1d2d0JzVkw3blJTeEtfc1FnckpzUUQ3bGFTb3lZT2lEbkhLVkZHTEJDNmlucmdRdTlUNGIwR1BLaVlDQQ?oc=5",
-   "source": "TOKENPOST",
-   "published": "2026-12-13T11:08:46Z",
-   "coins": [
-    "ZEC"
    ],
    "lang": "en",
    "sentiment": "bearish"
@@ -6854,31 +6878,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "91a20abafc54",
-   "title": "FWDI’s Solana holdings are 73% underwater – It needs a 272% SOL rally to break even",
-   "url": "https://ambcrypto.com/fwdis-solana-holdings-are-73-underwater-it-needs-a-272-sol-rally-to-break-even/",
-   "source": "AMBCrypto",
-   "published": "2026-12-11T15:00:12Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "ff5050503bcd",
-   "title": "Large cryptocurrencies drop on Solana, Bitcoin declines",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSzlBMDZXTVlGZlNqcXFLb0F4cVlqVm1xV08yOUZKTmVGQUQwUGNIYlJPN3dPMHpkeWk3Tm1RWjRCLTNVazhYVWtxMXpwSWM0TU9wWHRxUTZqc2pnLVgybGJ3RTU2VE1kYkNqd3RkOHhaUnNQR1NfLVpyeUp0VFd4SkV6ZHgwVXZ4XzlxaE9RaWdoaXVUX01mVnRGWFduRWNfNUEzRFBCN1hpTWtwZjRBZTY5Vks?oc=5",
-   "source": "MarketWatch",
-   "published": "2026-12-11T15:00:00Z",
-   "coins": [
-    "BTC",
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "858a9b57b384",
@@ -8005,6 +8004,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "646a5e0df219",
+   "title": "Previsión del precio de Ethena: ENA repunta tras la alianza con Tether y apunta a nuevas subidas por encima de 0,10 dólares",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxONnJCTWRHZ2c4R0hrdHRXVDY2UTA3QTYtQUJIV0NERFNiZXF5VWJma3htNVhjSlJUWlE2d3NHTDRKZHRXbDF0RlFaWW8zQXdBTmE1dC1mdjZNclRSMG9nbnd2UHJvMGFsZno3S1FVTUExWFNyck0yWlc5ajlldVRqSFYteFN1VHgxT2lVcFEyalBUeW1QY21hSTd5cTU2R0kzSmtQMGdNU3RnYTVwdVdMVEs5VFpRWFAxZE1zZ0o4UWxxNWs5OGFGVzNLd1NlbnltQTE2T0xhbzEtUDBCZUMwRlJRc2hRWFE?oc=5",
+   "source": "www.tmgm.com",
+   "published": "2026-12-09T08:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
    "id": "19d5179b03bb",
    "title": "Tether planea invertir en Ethena Labs para ampliar el uso de USDT y USAT",
    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0wd01JWU4zeml2T3ZBbGdKOGtmMEZGdkFxWlFoN2RlWWJaenhGVDJpOE5WRkdvaTZVemtCcFNfby1OaUhFR1JxRnJ0WWVTckw1aW1QUUFsNkZKN3pzdGc?oc=5",
@@ -8321,10 +8332,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "90bc39d99bbc",
+   "id": "0f43bcf3f395",
    "title": "Tether planea invertir en Ethena y amplía su apuesta por DeFi",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOV1ZHcERkRjhRUXhBUGQ2cWUzLWpFVHpqZVFoVHB4WlA2Y0VjTGtXd29ITGVILTBSYjkxRlE3VnlXRkotLUNaX3NLMUp4aVkxa0Fwam8zdmg1bmltZnlMT3lpV2tHdUY4RFp0bDZidDZyTWVEUEQtR0h1MjJLUzhTeTRVYnRBemlkaElLeTdn0gGTAUFVX3lxTE5pcUZSZ1dZdDNpN09JX2lHNGdVM3pXQlVsSzBVa1lSUkhmTnNiMUVWRmoza012SmI1UHFqc25iMzFKZ1BSaUR2R2pEMnhZUHJ2WnZqT1VsVnRoaTQwUEVCZ1dMeFpMQXJDTFdpUTl4NHV1WmYwbzhIN09JNGdweG9WaURMZHlTWXhMa2xHQUNCVzJVNA?oc=5",
-   "source": "Mercados.press",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWDR0SEhEbmFaZFM2SmRrcEpyN25lTGMxYjVBamFFNG5BQmVYWkM5c2trM05xZnBxbjNRU3Ezak1OVUNxYTRVX3ZXLW84RElMd3FRR241Yy1vNTV0N1A5V0FPU2FGaVNTcHNNRVFkR1VJQ2xsX3pKMXpUSG1CSTZCME01U1d4Qmk5WVBpMXRXWHZxdDBwdjlZbg?oc=5",
+   "source": "CriptoNoticias",
    "published": "2026-12-09T02:40:57Z",
    "coins": [
     "ENA"
@@ -8462,18 +8473,6 @@
     "ENA"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "04eb36744236",
-   "title": "Tether plans stake in Ethena Labs to widen its DeFi reach",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOR2RSOGZJbXNsYTFjV0h0Tlh1MW5hOEQyT0xON3dGcEpvbW56RnZsTmhETUZZTDgteU9leTU4M256aE4tRm1kZThyYjBWN0d5UmZyM0pqWVZkYklSclF3SG5yVHJtbDN4djdtMkRneld0alRDc19yT3RMZXhST25pQXo0ekYwZlRwUkE5Vjl4WHlxUXoyMnpxdkppdHg3VlpfRmg1djJOMVU3ODhfbU80Zkw2eG4yT1ZZS0ZDY3pB?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-08T19:36:24Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
