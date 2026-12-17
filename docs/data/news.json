@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T08:52:31Z",
+ "updated": "2026-12-17T09:48:44Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 186,
+  "BTC": 185,
   "MON": 44,
   "ALGO": 150,
   "SOL": 153,
@@ -19,6 +19,42 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "4573b3407258",
+   "title": "Zcash activates quantum-resistant payments in latest network upgrade",
+   "url": "https://cointelegraph.com/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-17T09:26:02Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4996a9bef1fb",
+   "title": "Ethena rose 4.01% in one hour to $0.1116 and ga...",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1abDF5eWZaa1JCeXFMT0xHanBTT0RiS0FxSF9FNjN3LWZiSklRbzQyMWdVbHBfcjR0Z2dpOWxHOXNhLXNob2pST2F5SE0xOU9WY2NIcFBIVTZuQkRUTEFfSEo5NlRDeFNidkZnY3VvTElJYzV0NEE?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-17T09:19:21Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "e535787e0f76",
+   "title": "Zcash presentó direcciones transparentes resistentes a la computación cuántica como parte de la actualización NU8",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPckJqb0dXeXJMUldEaVhvNDl1cHZQMFBvMlE2R1A1UFBpSTZPVjBKRHBuU05IUHZaVThUMUx1Q085OWxlTU9zUUVZWkEtUFNUUUhWMUZZdGx0c003cURsTEtqN3g1Q0piMnZNNTdmT2phQ0xmTFhuWHBMUXR1WmFkVWNFNFViaUdRQzdNRWhTbWxvTEFxN1R0bzYzSWZOYldOc05kTWNpbWxSaHZKRUdPLWZycWNsX21HQmhxMnpLeHVEQ0ctQThEZVVvbXpPMk5yMHRzT3Rn?oc=5",
+   "source": "Incrypted",
+   "published": "2026-12-17T09:16:11Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
   {
    "id": "92609b1c16fe",
    "title": "Zcash actualiza Zebra y supera un obstáculo clave para los pagos resistentes a la computación cuántica",
@@ -1043,10 +1079,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "34dd7b769062",
+   "id": "5b9f20ecf56c",
    "title": "Why Bitcoin Is Down Again",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1vRVlqWFNjUVc5dlZhWF9WMDZwR2JyX1Y3a3J2YWhKZTBCX0ZkNHVMODJtZ3EzcFBGVHFPZkVVVlk0NHFLQ3p3X2pzbGRiRTQyWllEOFp3MTZLak5ILUxZVDdqY2ZMLXk2UHdBLVhrUXhnelZwVUUw?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9JRGJvWUdQMkJWcEZ1aGRqOGY3S2pONU5RYWdkaGhlWWc2MEl4VmtWeDBoVldKN2YwVGdVcmZJWmIyVHpCbGptMFVnbHpaaGt0VTdPVGtPb0NPWUdiR1hpWmthaVo?oc=5",
+   "source": "Nasdaq",
    "published": "2026-12-16T18:11:02Z",
    "coins": [
     "BTC"
@@ -2136,10 +2172,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "4d0a27ee9994",
+   "id": "5092d3558730",
    "title": "¿Por qué Bitcoin está otra vez por debajo de 45,000 dólares? Empieza por los datos de liquidación",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaFY3b3NIUnRGVGtIbjJiYUQyQXBJeGZJbFRlek5hMHJjenBWdmJzMmhMd3JvcXpuV0hxbjFWRFNkR1NCZkFmeFkzVko4aGVIeENZYS03bkotOWhBaUlMVnRXMnJDWVoxb1d0b1hHcmN5QWU3dEw4VVEyYTZkc3J2RzJKUHl3eTVZS1Ixbzhidko?oc=5",
-   "source": "Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVnE2SWRUNnpzSDdaYmc3dUdRY0d5R1kwd2k4NHY3RGNpWkU1c1I2M2FUSWJfcnBoMXlwbVppVVNhRkFVNloxOGQ3Rk9leHJ4UlV3RDFFVDczejJIVDZ2Ym9ldEt5akkzazdMbTN5amx3NU9zZFRObTNxRzVFeDEtZQ?oc=5",
+   "source": "BeInCrypto",
    "published": "2026-12-16T07:16:02Z",
    "coins": [
     "BTC"
@@ -3618,10 +3654,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "cfd23c8f31aa",
+   "id": "f2926d516011",
    "title": "Is Zcash (ZEC) the Best Cryptocurrency to Buy Before 2027?",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMG02QlppczQzRzdZb0ZnU1VrSDR5QWQzZzFqaWlOc192RzN1bTdOVzhYYV83amc5MHV1ZV9USm40OUhLSFVNc0M1VkdkMEU2cEpRLXlPZm1GbW9fMkpCY01HWDhuSmxBUS1oc2ZpZmFlNVh4aVF0TUd0c0VRdlpIQklYcC1OcWZRdG5QNE1WX1Qxb1I4Sl9HaGxDcmZtY28?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUzNyb0hzQkxkRktWY2dfanFHNE1ZaWFOSWMyLWJjRkFTQW9XNEcwVFNfVnppVnhrd0FtUHVCMlhSMDRRREwwX3d3N3dlMzlhVU51eHRtZ1kzUHpSYmFNaC1lWGRSZk5RR3dndGVZcmpiWEp3WGdXVFlxLWJreDVDMFR0WlFoNUt4UTluUlFCVnRLZ3hVa28xZ2o0TmlKQ0E?oc=5",
+   "source": "Yahoo Finance",
    "published": "2026-12-15T11:37:58Z",
    "coins": [
     "ZEC"
@@ -3750,9 +3786,9 @@
    "sentiment": "neutral"
   },
   {
-   "id": "79a07b79d0aa",
-   "title": "Ethena (ENA) ya está disponible en WE-Launch: comparte 50,000 ENA en airdrops y obtén recompensas dobles al participar por primera vez",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5IeUgtQW1McG5oWVI1ZjQzUlJ3TnVrWTZ4aTJ6ekVnNTlrRGtXWkZ6RWdrMDVNb1BDZ3VpWDdKbkVLc1ZBR0lOc0lLTXg3X3BLUW1aVmlwTkgwcDgxYlVDM2dwazhHR0lLVlUtbFF2OA?oc=5",
+   "id": "506167d8d070",
+   "title": "Ethena (ENA) ya está disponible en WE-Launch: compartí 50.000 ENA en airdrops y obtené recompensas dobles si participás por primera vez",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBUcGFWTXNIYzVvM19zeFdvcHl6b3E4NVRFRVE4a1F3ZFJaUmxPTkt5NTNLY0NVMU01N0RKQlpRVnNpSDBKdlZxLURjVGctMF9wNnh1ODFadExUcU5JbEQ2NTNrTVdyYzJSUnpUeW5IWGQ0cWc?oc=5",
    "source": "WEEX",
    "published": "2026-12-15T09:32:49Z",
    "coins": [
@@ -5917,19 +5953,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "8c4a6a660a4f",
-   "title": "Delphi Digital pronosticó el crecimiento de Zcash y señaló los principales riesgos para Bitcoin en 2027",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOMzlBejVtWUtDUldvSHp5REpqU09FYjdwTHZQTTB4cUJSSlpPdDF0V3hOR2lPT2xaQ3ZCOWVsX0N1aG45OUY5clpSNGJZSUh5Vk5YWXplLWtFTWxzM3E5NmpNM250OHFxRk93RnVFc2VBU0N1aEljOWlLcDY4MEpYM3J6YnFkM0dGbllzbHltVjhQZUlvUEg5TnBmRDU4YXo5NWVwTU9hU3JZR09RVGd6T1BXN2tKQ04wZEE2ZXgxYkZpZjNOUTR2NQ?oc=5",
-   "source": "Incrypted",
-   "published": "2026-12-12T10:46:40Z",
-   "coins": [
-    "ZEC",
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "20aa2d577c8b",
    "title": "Solana Targets March 31, 2027 for Post-Quantum Asset Security and the End of 2027 for Consensus",
    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPSXZZcEhaYlhPRDZTdGR5RUhWMWVkbmVLc1F5b2F2SWFYU3ZWWkEwdnRPZlR5N05YdlVBRnd3MDZWZDEwbnUwb1BSR2RVbGh3LUc2UVEwbm1XV20wWmZOVEtaTnRFYXEyVzF1cUpOamtGNXpYR1p3TWJNQmxRelNOb2pZbFVpM2FyNlE?oc=5",
@@ -5964,18 +5987,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "6d342ad45898",
-   "title": "Zcash frente a la amenaza cuántica: NU8 revela sus nuevas defensas criptográficas",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOFpRWlYwYkY3djBKLWdpSTg3dlNEY1BIVnVObDdKb3lNQndFcGZSTm9IdUJYMG04WFBTb09lV0VSMU5FODc1d1B4ZTJlS3ZUSU51QjE0eVpUMWNSYnExcWdyQzdiTW42T1J4OGVTUjZMWDN2Mmw3bm1IdTlIOF9ESXdlSjdQNm1hVl9FN01OeVp3WHh1SEJ1MkVCSGlvNDVIUmwtVzRR?oc=5",
-   "source": "Cointribune",
-   "published": "2026-12-12T09:40:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
   },
   {
    "id": "ffc26be91b6d",
@@ -8107,10 +8118,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "66f0d9100545",
-   "title": "Tether plans a strategic investment in Ethena L...",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPczhwdnhHSHEyR0N0dVBGX1hFWXpwTlRORkZscm1IWmlzcy0yOVJWaDJTSzRwbDExUURZSVlrV05ncGFMNXZFbVB3YW1GT2V5RGlHdGxray1JM0VYNUhTRzN3N1BuV2pidlRHeklZRzV4TWpGUmpFdlhETXVqTS1IdXVraXNocnBrbVBOZVFzLVVwZExieGwxaWZZWWVYQmlfOEpEUnRScmtxaUMt?oc=5",
-   "source": "Pluang",
+   "id": "6c5de56269bf",
+   "title": "Tether Plans Strategic Investment in Ethena Labs",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOR21nVmtXclhTZENfUXR0ZVdYU1IxaVRtLVByYUxWQW94eTBJaGJxN2UwOWctcWNlZDM1VDFHUUpHYmc0RnhXeFpUUU1RVXgyb3Q0Sm1HbktyMFNiUGE1TFlhR1hTWDRqYkVOT0RqaURGWF9oNjVPR3pOc1NYUjluejN4UzMzanFRZWNMaDdVYjl0cHRiaVNuSEIzZ0RvWTRkY1duTVhuV09zcGFwNXpNdg?oc=5",
+   "source": "TradingView",
    "published": "2026-12-09T04:42:20Z",
    "coins": [
     "ENA"
@@ -8490,18 +8501,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "e3a94d7e20b4",
-   "title": "Ethena Price Slumps Even as U.S. Expansion and Tether Deal Land",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWlVIaXUyaDBVNW1xQ1h4NVQxSVFBUjNodlF2RUh2SlExRUJYVHRnNlowLVdvZWo2OUJyeGl5MUo5dWRpa2VHSHE1d1FxTjZoOWVuWE94aWJUTEdyYVJlYTZNMk81OEZGSWI3V0lwaVVXZlQ3ZEpRc0xQLUxqa0drbTJ0blZBTHRNWkh3emxEdGhmNUxfeDNKeDh3T2FmOVg5N01JUExGWWZMSDBXUi0zLUNZVjBidlB2d3gxSXNvUQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-08T14:41:15Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "5fb0c66d22ca",
