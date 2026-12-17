@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T00:57:00Z",
+ "updated": "2026-12-17T01:53:44Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -42,6 +42,18 @@
    ],
    "lang": "es",
    "sentiment": "bearish"
+  },
+  {
+   "id": "8fc09ed9d6f2",
+   "title": "Zebra 8.0.0: What Zcash Users Need to Know Before NU8",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcXFXRzZDYndrbjNRVUVMdVVfNXpUMWk2aEUxSnA5QURxZnVKMVBkYnpDd2trdUlkQWtDNUYzQWZYam45clVIajhXTVR6UmM4Nm9vbGUxQnByb2U3VWlCcklWcmFjdzlBU0tROUc3UHM3WW1VUzBxZVVBQ0Rad09QUFhYbnUxN2dIX0VEdWdJamNhWmxq?oc=5",
+   "source": "CryptoRank",
+   "published": "2026-12-16T23:57:01Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "970e344a07b8",
@@ -651,6 +663,18 @@
    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOb0R2cEx1TWhiNkVLcEtYSUpfZERLaHQ0M3N4aG5VUWp0WlpDcUVVcUd4OXRySkI1em80dk5wbzYxWWlxMGxBN0FLUDJ5SWQ2dUs0bU9kUUZpTTFUQkUyUzBGSGhXYnlOR0g0aFpMZkQ5MHNJblZHZlYtbEFNSUpXRmd2QnF3ckstVnBKZVlhZloteUNDcDczblRlV09OdU0?oc=5",
    "source": "CriptoNoticias",
    "published": "2026-12-16T16:40:02Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "167894d8b9bb",
+   "title": "La red Zcash activa la actualización NU8",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQeS1vLTFINl9xWm5sWVhjZjRIZDRkWUFha01uangwRzdLQkdTc0ZPd0t6WEpEQXBzZkVydjh3RkkwNHI4dXNLcnhzQjBUMTZ2a0ZxMEdUal9TY1haOGFES0RKUXJTQlRFU0lpZk5CRUU4Wk5EM2g2X3VlOWc2V25rX3ZtbnVDQQ?oc=5",
+   "source": "CriptoNoticias",
+   "published": "2026-12-16T16:35:41Z",
    "coins": [
     "ZEC"
    ],
@@ -5826,18 +5850,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "4d38a374ea2d",
-   "title": "Precio, gráficos, capitalización de mercado de Zcash (ZEC)",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE43OWhaZ2xzcXFrbmVEd3BLaXBVM1VXRkFkVHN2X2NLRlV2YVRMajNVSTRIVXJTLXRRY1pnT2ZmTWtTVXE3RFlZQWozWmMyTm9RMWd3aEsyM2RQZw?oc=5",
-   "source": "CoinMarketCap",
-   "published": "2026-12-12T07:13:23Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "ae1bbfb9aaf2",
    "title": "Previsión semanal de Algorand: los compradores defienden un soporte clave mientras el mercado busca dirección",
    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZUFhc0FLWWZTN3FoTlJkSE9YQm9ld0xwLUl3MHJ4bnREbVFCTktPQzJZRDVvdXptbGtrX2VEeEs4VHljUko0Y295YnF5aFVZdmJaSEFDSFZWZ2RScUZyZWQ4MDV3Q1JGNkxXandodWc4MmI2ZGExVmVIWE9TZ0tkMG8yOVNTU1c1Q2hMRm1meXJ3emItQWJhLUV0N0F2WE1iVDNmSg?oc=5",
@@ -5860,18 +5872,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "ed426038b4ef",
-   "title": "Analyst Flags BNB, TAO and ZEC After Key Support Breaks, Maps 40%-Plus Downside",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBadzN2NnNIcTBQNDFzNXZ1dmZwODlzNklreXJhOFJXd0VhZEI4eFZvTk0wcHVSNkxsWDRrSWNBbVpnUVNva3ZwaHBuMDJMWHBYX2p2WHFmbnZiZGp5MnRwU2JpOC0zWnFhTi1vSHJPMzJGbmhXWVE?oc=5",
-   "source": "BigGo Finance",
-   "published": "2026-12-12T06:55:00Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "ba893b5d2adb",
