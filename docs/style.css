@@ -139,3 +139,17 @@ body::after{background-image:
 .chartcredit{margin:0;padding:5px 14px;font-size:.72rem;color:var(--mut);border-top:1px solid #1c1c1c}
 .chartcredit a{color:var(--mut)}
 @media(max-width:640px){.chartbox{height:350px}.chartpanel{margin-top:12px}}
+
+/* ---- desktop: sticky chart on the right, news on the left ---- */
+@media (min-width:1024px){
+  main.wrap:has(> #chartpanel:not([hidden])){max-width:1400px;display:grid;
+    grid-template-columns:minmax(0,1fr) 46%;grid-template-rows:auto auto auto 1fr;column-gap:22px;align-items:start}
+  main.wrap:has(> #chartpanel:not([hidden])) > .controls{grid-column:1 / -1;grid-row:1}
+  main.wrap:has(> #chartpanel:not([hidden])) > #chartpanel{grid-column:2;grid-row:2 / span 3;
+    position:sticky;top:calc(var(--ctrl-h, 140px) + 16px);margin:16px 0 4px;
+    height:clamp(460px, calc(100vh - var(--ctrl-h, 140px) - 32px), 620px);display:flex;flex-direction:column}
+  main.wrap:has(> #chartpanel:not([hidden])) > #chartpanel .chartbox{flex:1 1 auto;height:auto;min-height:0}
+  main.wrap:has(> #chartpanel:not([hidden])) > .list{grid-column:1;grid-row:2;min-width:0}
+  main.wrap:has(> #chartpanel:not([hidden])) > .more{grid-column:1;grid-row:3;justify-self:center}
+  main.wrap:has(> #chartpanel:not([hidden])) > .empty{grid-column:1;grid-row:4}
+}

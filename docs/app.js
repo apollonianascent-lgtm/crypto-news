@@ -240,6 +240,14 @@ function refreshAll(){ chips(); coinRow(); render(); syncBadges3D(); syncMeters(
 
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('tab-hidden',document.hidden));
 
+/* ---- desktop layout: keep the sticky chart below the sticky filter bar ---- */
+(function(){
+  const ctl=document.querySelector('.controls'); if(!ctl) return;
+  const set=()=>document.documentElement.style.setProperty('--ctrl-h', Math.ceil(ctl.getBoundingClientRect().height)+'px');
+  set();
+  if(window.ResizeObserver) new ResizeObserver(set).observe(ctl); else window.addEventListener('resize',set);
+})();
+
 function startPolling(){
   const poll=()=>{
     if(document.hidden) return;
