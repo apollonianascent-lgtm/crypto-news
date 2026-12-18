@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T21:37:52Z",
+ "updated": "2026-12-18T22:36:29Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,30 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "23ee1de6a7d5",
+   "title": "Block estimated suspected unemployment fraud accounted for 15.4% of its Bitcoin profits in one quarter",
+   "url": "https://cryptoslate.com/block-estimated-suspected-unemployment-fraud-accounted-for-15-4-of-its-bitcoin-profits-in-one-quarter/",
+   "source": "CryptoSlate",
+   "published": "2026-12-18T22:30:12Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4e8e15db96eb",
+   "title": "Block Admits AML Violations in $964M DOJ Deal as Filings Flag Weak Bitcoin Monitoring",
+   "url": "https://cryptopotato.com/block-admits-aml-violations-in-964m-doj-deal-as-filings-flag-weak-bitcoin-monitoring/",
+   "source": "CryptoPotato",
+   "published": "2026-12-18T22:26:01Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
   {
    "id": "1e475403ede5",
    "title": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
@@ -223,6 +247,30 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
+  },
+  {
+   "id": "0d88fc022d5c",
+   "title": "Scaramucci Names Two Bitcoin Price Levels to Watch",
+   "url": "https://u.today/scaramucci-names-two-bitcoin-price-levels-to-watch",
+   "source": "U.Today",
+   "published": "2026-12-18T15:57:13Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "a1aecdb5359c",
+   "title": "Solana Leads Tokenized Stock Market With 2.35 Million Holders",
+   "url": "https://u.today/solana-leads-tokenized-stock-market-with-235-million-holders",
+   "source": "U.Today",
+   "published": "2026-12-18T15:46:27Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "6f337775b632",
@@ -1449,6 +1497,18 @@
     "BTC"
    ],
    "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "0799eb0b4efa",
+   "title": "XRP Crushes Ethereum in South Korea, Official Data Shows",
+   "url": "https://u.today/xrp-crushes-ethereum-in-south-korea-official-data-shows",
+   "source": "U.Today",
+   "published": "2026-12-17T21:30:37Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -4194,18 +4254,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "7ee0db3854d4",
-   "title": "El oro y Bitcoin enfrentan su primera triple subida de tasas registrada, y un banco aún podría arruinarlo",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPOWxhZ1dTMmdaYmJsYW1OcXk3VFZTX2pBVENRaUJ4ZnQxck5PSjRwWnlra3dGdGRaN1ZTTkRnRHFJRy01bUdXbTJyT19tZ1h3ZVFLRWNQcW9pbkc1NHc0ZzVMTl9pa095MDQ4Vjc4VklpYUZuMEFFRjJTbEVYdVZhYU4tVkR3ZzdnbmdkVGNXRy1ydw?oc=5",
-   "source": "Yahoo",
-   "published": "2026-12-16T19:09:29Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bullish"
-  },
-  {
    "id": "ad9058cc9cb3",
    "title": "El precio de ZEC se mantiene en 600 dólares mientras Zcash se",
    "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOSm56bEpBWHo0SnhILW1hMkRNTWtFM21ZcVdqUnoyT295QlZyYkVVTnE0dmZFLVFnMkdBaUJPUTlWOFlVeUpJaWRnRDdmLWdfd0R0YlFpdFZXNTNFeHB2d2dlTy1ZaERRa0YtYWljZ1JJaHY3aHRRd1VYYmJFZ09kNUktZ3FGenlEeVptTmlYbkhhel9jVjJVZmRIbGY4T3hQM1J1SUdNZFBoZ0hEQzkzT1d5RkVvaXZ5dGc2UWstanVweHJuay0zcnF2czllVlk3YVBUYjBLUV9CaW1YeWg1YXNhblpNUzVxb01VWVR4aUQzTkR3bi0zczBNNUxoNlI0WHVmX0h3?oc=5",
@@ -4227,18 +4275,6 @@
     "SOL"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "2a3d316b0f9f",
-   "title": "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
-   "url": "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "published": "2026-12-16T18:54:11Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -4264,18 +4300,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "0da52adaff41",
-   "title": "Bitcoin cae más que el resto de las criptomonedas por primera vez en tres años",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQktlaVNDRWptRHJaYjh1bWwyNndwVXRzVmRObVJna29sUWFwblFmdWpab295ZUk0OHlkUHhZZXNvcVBSXzRXUWFpWlRBa1NOT0xNemRQSnpQWFV0SW8xV21hRDVOQnJSM01veGJZOGdjS2pvaDNsNzMtTjl5Q0ZGcWFpRUxNeUNLdU00Mlh4M25FVjBWZGRUdV9vLWJBRVQtcGIyUzRMNWw5QzZNZUphTHhERjZTZHRrVzU0dU45eDc?oc=5",
-   "source": "CoinDesk",
-   "published": "2026-12-16T18:22:25Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
   },
   {
    "id": "0fad626a3c2a",
@@ -6746,30 +6770,6 @@
     "SOL"
    ],
    "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "c5da2bfe7a97",
-   "title": "Do Banks Need to Own Solana to Trade Tokenized Assets on Its Network?",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOV0VHa2s1YU1JYXNRNnpuQU1KeDIzSzAyazVjaFNBOUktX3NYVXlQSHpWRUFjLVNfN2pUb25pVkZMTzZDeVhJblJ2LS1XcWZYV2lBdS1sSDlFb2xzeDlZQWt1WFQ4aHAyNFVXV0FTTlpJNURtX090RU5CTkt3NHJSRHluWlBFMDl5VXVpU2NaUFg0cy1WMDl1b2xINGlWWmJKd2hqbUhEZV83NXhFc2hMSkNoNC0zb0xXUHh0a3k1MVRQTHpyTWc?oc=5",
-   "source": "24/7 Wall St.",
-   "published": "2026-12-13T19:33:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "b23d13279927",
-   "title": "Hylo Ofrece Recompensa del 10% Tras Exploit de $9.86 Million en Solana DeFi",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBUWTVOUHdKV0VPcGs1bGJudGh3N1BISkhKdEg2d0hCZEZRR0FPT2piNEVuOVBodHlwQ2UxUmNKNmt5dGpJT18ta0lnLUsyVnp3eV9ycnVCbVF4RWJPSWcwbUY1Q3FwUld0WDBOUXhJOWJ1bHY1SzFSRE1RNA?oc=5",
-   "source": "FinanceFeeds",
-   "published": "2026-12-13T18:15:02Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
    "sentiment": "bearish"
   },
   {
