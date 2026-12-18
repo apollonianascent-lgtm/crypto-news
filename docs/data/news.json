@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T05:43:42Z",
+ "updated": "2026-12-18T06:57:08Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,13 +12,49 @@
  "counts": {
   "ZEC": 153,
   "BTC": 178,
-  "MON": 50,
+  "MON": 51,
   "ALGO": 150,
   "SOL": 153,
   "GRASS": 2,
   "ENA": 150
  },
  "items": [
+  {
+   "id": "43002c90a202",
+   "title": "Bitcoin Investors Face Worst Month of Losses Since FTX Collapse",
+   "url": "https://cryptopotato.com/bitcoin-investors-face-worst-month-of-losses-since-ftx-collapse/",
+   "source": "CryptoPotato",
+   "published": "2026-12-18T06:51:25Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "0c8aeb065aee",
+   "title": "Balchunas Likens Bitcoin ETF Slump to QQQ in 2002 as Fed Rattles Stocks",
+   "url": "https://beincrypto.com/bitcoin-etf-slump-mirrors-qqq-2002/",
+   "source": "BeInCrypto",
+   "published": "2026-12-18T06:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "ff57a76321c0",
+   "title": "Balchunas compara la caída del ETF spot de Bitcoin con QQQ en 2002 mientras la Fed sacude las acciones",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOREpsVnRGdXdyMGZFWkdFSjJKUkRaNmxfMVE0N3I0UkNZT3huVENPQmxqWUV3MXY3VXpYTUFuZUVBZmxpd2lrblRXMi1NeTFLVDRRak9jU2FtNXAyR0k2ZWFEMHpEQ0JPdGJ3bDJCeWxrdXJMaXBwajRhTmR5WVdPMHFCVzdmbjdMMFZXQmlmZ2o0bTk3?oc=5",
+   "source": "Yahoo",
+   "published": "2026-12-18T06:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
   {
    "id": "c6ea23553a02",
    "title": "JPMorgan says quantum fears turn bitcoin traders ‘extremely bearish’, Justin Drake warns of a more serious cryptographic attack, and more",
@@ -284,10 +320,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "9bdc7ea2f2f3",
+   "id": "864987b1a5f9",
    "title": "Zcash Is Getting Quantum Protection Before Bitcoin. How Far Behind Is BTC?",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOZkZnR3ZQM0x2NnpLaG9sYk03QlFPVE05Rkhfa1FLR0UzSF9PSWdhc1VXVG1NaVhuM0J5WnQzU004bjNnNDRaQ01TMEk4QlZ3WVVqS0cwT1Nwc3JBQUprODRLTlhSMExXZ0xQZlBjbEhlRGxRc0VVM1JBYUhUUGxCSWpyOXdnVmJrdkZpYjB0NDRmY0g1c3Z2N1RHQ1U0WXdUVG9DZ1gtY1JQbnNTempXSDhkeXRzZGREVjFjbGc0U3A1b05yU2VIVUYyalBTUkh6Yk9tblJxbFAwYTU0YUJ5N1pnT285VzJubVVHQWxn?oc=5",
-   "source": "The Globe and Mail",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSFk3RURXRUZmYTZ6ZVNndVBFR0syRkluMnZfdEJaaDRpVUZVdC1FS1JNR285ckl2RXlTZGlZckk3T1dac2VXaDliXzRSci15WENlXzV3aWJnYUpKcEpYNWU2bEV0MEVUMGZxVnoxWUk3RHFRZzMxamZaOWJhRF82bEs3c2lRdjA5T3Z6aVdfSVVzX3FtaEt3ZXJKejN2VVdBTjFDejFFSHpnMlMtdDdaeFNCa01vOS11NXpYUkhtUm9ZazRPdWpaYlhSQQ?oc=5",
+   "source": "24/7 Wall St.",
    "published": "2026-12-17T23:53:00Z",
    "coins": [
     "ZEC",
@@ -1777,6 +1813,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "b8cbb59d378c",
+   "title": "Zcash aktiviert quantenresistente Zahlungen mit dem neuesten Netzwerk-Upgrade",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1iX1hlUURFNmxKd2hPS2t3QU1vT2NjckdDNXhqQzlweXZVeW81TVVqbTJBdnFrR1BYX0xfTHJvSFFQUEdKbV9qTXdPV21GRVpuZmFJLUozaFdzQzQ3SVdLZ3g2Y1RNR0VFM2V6NUJGWQ?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-17T09:26:02Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "203d38743f37",
    "title": "Solana Moves Post-Quantum Finality Target to February",
    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMkdPVi1NcmQzdEMyUTVZNDVPYXJFdUl1RHBobDdRSlUtUUh1d29VaDV6WjhlNEc2anduZ1NjbEdmQkhUd1M0aVlleHNaSDFZaHZhR25KUTVVYjJmbGhCMmVPSEc2V3dVbUhqN1ZQZ2FhUWdTVTJqb09IMlV0akp0c2IyY3ZsSjE3cEp0UEFDa2xBTTR1Ujhz?oc=5",
@@ -3219,10 +3267,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "cfd23c8f31aa",
+   "id": "f2926d516011",
    "title": "Is Zcash (ZEC) the Best Cryptocurrency to Buy Before 2027?",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMG02QlppczQzRzdZb0ZnU1VrSDR5QWQzZzFqaWlOc192RzN1bTdOVzhYYV83amc5MHV1ZV9USm40OUhLSFVNc0M1VkdkMEU2cEpRLXlPZm1GbW9fMkpCY01HWDhuSmxBUS1oc2ZpZmFlNVh4aVF0TUd0c0VRdlpIQklYcC1OcWZRdG5QNE1WX1Qxb1I4Sl9HaGxDcmZtY28?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUzNyb0hzQkxkRktWY2dfanFHNE1ZaWFOSWMyLWJjRkFTQW9XNEcwVFNfVnppVnhrd0FtUHVCMlhSMDRRREwwX3d3N3dlMzlhVU51eHRtZ1kzUHpSYmFNaC1lWGRSZk5RR3dndGVZcmpiWEp3WGdXVFlxLWJreDVDMFR0WlFoNUt4UTluUlFCVnRLZ3hVa28xZ2o0TmlKQ0E?oc=5",
+   "source": "Yahoo Finance",
    "published": "2026-12-16T16:25:48Z",
    "coins": [
     "ZEC"
@@ -3425,10 +3473,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "c498d78c852d",
+   "id": "5a81816ce3d4",
    "title": "MicroStrategy mueve 1.18 mil millones de dólares en Bitcoin mientras su pérdida supera el valor de la empresa. ¿Está vendiendo?",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSzk3OFgtRkxTUXpqZld1OWNZY1Z0RnRybHJ1NmYyQlk3TmYwYURJckp3UWkxVGtZcWdEczZUVG9JNTNLLUkyRjYtNGxxYWtSS3hNMGloX3NuVVh1OURsOVVzTkNaZ0dVbHZjTGFIdU1vcUlFMG44S2ZCMGtUdUk1WXcya29raW9l?oc=5",
-   "source": "Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOZG5zSWhDemx6UnBabnVHN2wyRFc1dFNfN0dCbTZQUS1PNm5fYUZ0Q2lwWmIwX25wTU5GbW5rVS12Vm5hNVVtUjJfZU9fbmdveUkycnY0MVZwVFhJOFozaWZ5SS02U0xRalc2SXd6bGpTMGc0WHJybnZnT0ZMeXpZR2FEVVBjcVRv?oc=5",
+   "source": "BeInCrypto",
    "published": "2026-12-16T14:37:37Z",
    "coins": [
     "BTC"
@@ -3953,18 +4001,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "500816ad05a6",
-   "title": "Bitcoin (BTC) to Zero? Not Really, Says Expert in Wild Prediction",
-   "url": "https://u.today/bitcoin-btc-to-zero-not-really-says-expert-in-wild-prediction",
-   "source": "U.Today",
-   "published": "2026-12-16T08:55:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "b4732c804728",
    "title": "Zebra 8.0.0 apunta a la activación de NU8 de Zcash en mainnet",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdDBreDlsT2VtWlR0M0VlVE90dlB5RG9ZMGtqZTM2Qi00VmJIeGVPbmhkTXEyMjBTVWlUbnZGSFZoQWtwSGFiLVNhU245T0VRN25RUndYeTJ1QXllUXlkbGtheEU3U2ZpakRaX2tyaEVGY2w3Vk55bjhnbGZNZHQwN3hWSFdvcEg0NGpjTi1KVFZQRGZHbVZDempndFdER0VGNTByWC1wZzdla0RGc0wwUg?oc=5",
@@ -3974,30 +4010,6 @@
     "ZEC"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "a7bf4e8ce8d7",
-   "title": "¿US$12,309 es el precio de liquidación de bitcoin de Strategy?",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRkxmSFpJazZVeWlKRy14eUhqV0Nyc2xBcEl3SlpjUTlnazcwUmo5VFVfdjVmdVZMUXRQSFBndWJ4N01LSEdsaWRhTm5UdGF1eDM1MzFLZUlJY1lQNEZVbGplWlRISU1MSEpHWm0yX1k4U3EtRnROdFhwNkM2T1hhYnlyUGpqNmoweGh2QnIxN1JxbzZUZ0hiMHJFSjR1VTlMUHR4a04yUWR3NE5SR3c?oc=5",
-   "source": "WEEX",
-   "published": "2026-12-16T08:54:57Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "f08d83e4788d",
-   "title": "Bitcoin’s Oldest Coins Moved at 10 Times the Previous Record, Galaxy Research Says",
-   "url": "https://cryptopotato.com/bitcoins-oldest-coins-moved-at-10-times-the-previous-record-galaxy-research-says/",
-   "source": "CryptoPotato",
-   "published": "2026-12-16T08:49:47Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -5099,9 +5111,9 @@
    "sentiment": "neutral"
   },
   {
-   "id": "79a07b79d0aa",
-   "title": "Ethena (ENA) ya está disponible en WE-Launch: comparte 50,000 ENA en airdrops y obtén recompensas dobles al participar por primera vez",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5IeUgtQW1McG5oWVI1ZjQzUlJ3TnVrWTZ4aTJ6ekVnNTlrRGtXWkZ6RWdrMDVNb1BDZ3VpWDdKbkVLc1ZBR0lOc0lLTXg3X3BLUW1aVmlwTkgwcDgxYlVDM2dwazhHR0lLVlUtbFF2OA?oc=5",
+   "id": "506167d8d070",
+   "title": "Ethena (ENA) ya está disponible en WE-Launch: compartí 50.000 ENA en airdrops y obtené recompensas dobles si participás por primera vez",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBUcGFWTXNIYzVvM19zeFdvcHl6b3E4NVRFRVE4a1F3ZFJaUmxPTkt5NTNLY0NVMU01N0RKQlpRVnNpSDBKdlZxLURjVGctMF9wNnh1ODFadExUcU5JbEQ2NTNrTVdyYzJSUnpUeW5IWGQ0cWc?oc=5",
    "source": "WEEX",
    "published": "2026-12-15T09:32:49Z",
    "coins": [
@@ -5820,18 +5832,6 @@
    ],
    "lang": "es",
    "sentiment": "bullish"
-  },
-  {
-   "id": "c864478e6afb",
-   "title": "Zcash to Activate NU8 Upgrade on Mainnet in About 3 Days, Enabling Bonsai Post-Quantum Addresses",
-   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPMkRGTUlBYUs0OTVNanJzdm5Dc0hMX3puZWVfR2VoM0VOQ1o2T29GSXplUURDOG0zbXltb2gybVdJMlZvbjNscVhydG5Ia0ZOcVc5d3l5alliM1o1cktvVkV4OEt5SjV4elc2QmFFaEFHd2E4alNVZExueEtKajRlcnlUelFycnBfdkxIWlFydll1eU15YVN6TjBtempQZlBNcTd4NTZWaG1ENFNQY2xwUEFtMTJ5d052Y0p2WW9LMWlpOXJTMnN6aDdNNjhGbldkbVg0S1J3UmRnbk4tR0x2QkhiMXRKc1Y3WkpJa3F5QQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-14T14:37:52Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "f422fdb36c92",
@@ -7481,6 +7481,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "d2f93868d4ed",
+   "title": "Monad Ecosystem Perpetuals Exchange Perpl to Halt Trading on December 17",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWVdGbGEwclhQQTdtWVk5N3NnX1l5YTVPa3lqRXVfWWpCTzNwdzIySGJvOE1GbFJGakw2UEp0VDRuMnFnR1JLZ3o5VzZ3RHk1NURDX25TZTd2MEpnaEFGY2YxbU01UnpPWjFsSkt4MGRyOWdlQko5ZlE5YXNmQTc1YkVsdHBVVm5STUhmSVExeFlJZWEyUndXZmRZdlltb0ZtMkhaZUY0R3BVbUxJYjlwNlhiQWxYUVF2amN5Wjkxc0s5MWk2cE45Q0J4aTBzZzEt?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-10T17:06:58Z",
+   "coins": [
+    "MON"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
   },
   {
    "id": "d2a612fc6d25",
