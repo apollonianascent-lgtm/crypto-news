@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T02:47:16Z",
+ "updated": "2026-12-18T03:47:02Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -20,6 +20,18 @@
  },
  "items": [
   {
+   "id": "dbda7c4f72dd",
+   "title": "Precio de The Zcash ETF (Grayscale) (ZCSH) hoy",
+   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1JQjJpUHB3bFFFQ0VKcmxiOU9CR2pnNEJZY2RyZjRFRGxvQk1uUW9xS09sY0pINlBadHFzVXZnSlE4bUVULU50cHVzNC0tMmdlSHhUeGJwQmgtN0hfb19PMTR0QzFJM2tHUWNNWEFONmFJdw?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-18T02:57:42Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "051b86218104",
    "title": "Hedge Fund Manager Mark Yusko Calls Bitcoin “Screaming Buy Zone”",
    "url": "https://beincrypto.com/mark-yusko-bitcoin-screaming-buy-zone/",
@@ -29,6 +41,18 @@
     "BTC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "08de047aee4a",
+   "title": "El gestor de fondos de cobertura Mark Yusko llama al precio de Bitcoin “zona de compra imperdible”",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNRW9OOEx3dVBUVnpmTHNPTEJhbTVoQ2dGcFA4WHNEZEota2ZUS2I5YkU1d1JIVXJQenJnQlozZzk5Z01mNHVLSVlxTFFLMVRvSlc0dVhBZzlwLTRqczVTcGduallad3h0VkUzam9FWGlfUjY1WVV4YTlQSUhVZDA5MkQtUVlHUVlLaS1iSjJYdUk?oc=5",
+   "source": "Yahoo",
+   "published": "2026-12-18T02:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -92,9 +116,21 @@
    "sentiment": "neutral"
   },
   {
-   "id": "864987b1a5f9",
-   "title": "Zcash Is Getting Quantum Protection Before Bitcoin. How Far Behind Is BTC?",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSFk3RURXRUZmYTZ6ZVNndVBFR0syRkluMnZfdEJaaDRpVUZVdC1FS1JNR285ckl2RXlTZGlZckk3T1dac2VXaDliXzRSci15WENlXzV3aWJnYUpKcEpYNWU2bEV0MEVUMGZxVnoxWUk3RHFRZzMxamZaOWJhRF82bEs3c2lRdjA5T3Z6aVdfSVVzX3FtaEt3ZXJKejN2VVdBTjFDejFFSHpnMlMtdDdaeFNCa01vOS11NXpYUkhtUm9ZazRPdWpaYlhSQQ?oc=5",
+   "id": "7b64eb473286",
+   "title": "Bitcoin Faces a Familiar Foe as Playing It Safe Pays Nearly 5%",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbHNEWTVaUVY5Mk5qZERPdDhPVXVXalN4NWNTem5odGVkVFJ5MXBtVVMxdS1PQmdUb2JjZ0l0cHQwR3pCV281TkdoejhnMGlPVnNsYlNFc2hXay12QnNnQmR4Qy1BVWNaTE5SVTZFSUJ6ZFN2aEIwT2xOakZUbmlJN09YU1NtZXZUNlR4Ml80V3Y0azZ4SnQ0NHlDLXNibHFhSWk4dnJKU1pDR3A5U2VkT3BB?oc=5",
+   "source": "Bloomberg",
+   "published": "2026-12-18T00:07:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "64b1536f9f09",
+   "title": "Zcash Just Added Opt-In Quantum Protection Before Bitcoin. How Far Behind Is BTC?",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPQVZFNGQ5eXZDd3BrMUhGM1FEU0stMVRoVzJLR2tWX0tRdXB1XzhJWmpzcjNOb3RoOFNaSmJpWko2YkdyWjBYcUxkbzRBRGtRN3hqWjcyR0F1S2hTN2FOMTZ6LUdOcXZSSEg2RkNobWMtbnFkaWNYb2lKak5WU1oweExma2pDV24yVDY3dFRIME1lNWlxQ3FTbDZWLVpKT0lrbjh3R2RIRmZQa1FSeWNKdXdhbldaNFVRSnpQQVhmYkZ5QnRHeFZZVC1senZKRTFJSDRVUA?oc=5",
    "source": "24/7 Wall St.",
    "published": "2026-12-17T23:53:00Z",
    "coins": [
@@ -136,6 +172,18 @@
    "published": "2026-12-17T23:00:35Z",
    "coins": [
     "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "90e091192ec5",
+   "title": "Solana Labs co-founder says post-quantum finality could arrive on Solana by Q1 2027",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQM0tTbm05cExhZDhKbFljc2xqNVByV2RMX2p1T0FsamNiTjlOM1FlczRaRzc4RklZcHRPbFAxSkp1MGFhWlZLdTNQTTBBRG1xTW5YTXgwbW8tcGFqTnFaT0UwYWRVSWN2TlJhaU9Tb2VGb1h0dVdBdmZIbDdhT19qZUYxMUFDX2JBYS0ycVBWNFI3QWR5MjlnbVBINnZSc0V2YlU4RVFGakttV1hRQmg2VW1FM2FSUTc0dUxTVHpqTGRlcUduamc?oc=5",
+   "source": "TheStreet",
+   "published": "2026-12-17T22:59:51Z",
+   "coins": [
+    "SOL"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -230,6 +278,18 @@
    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdW1TTFBqcnFpLWtWZTgwd0ltT3NUNDA5bXlTb05wSmQ1a0JUZzNNQ2Nqc2ZXaFFmMWtITUdvRlR5MU1vNXNidXlfLVhRZm5UUW1zVHFzOFFIX1VrdVJTMjJKWi02WGF6NElpdVRZUzAtM1JCRnFsS0dqeWxaTGlveFlKa3VmV1hBcW9JRGpHeHFENGh0eUJNVTZEcWt3TWcwN2xqV3VDY1VTSFlaYjVsMHZsNkQ1LUZYYUdPaXhwRVVmbkVKcVZEVXNSakdYbVI4QkE?oc=5",
    "source": "The Motley Fool",
    "published": "2026-12-17T20:30:01Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "e1e44728e8ed",
+   "title": "Ethereum Tops S&P Global Chain Risk Scores, Ahead of Solana",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQdFRZaVZWQ2xTY3lMOHkzb1FuODRMTXAyLTBaWWZMSlI0NWlyN0g5Q1NXbHdKMzl6ckxIeExDN3QzbFd5RU1sVk9JRm9mUXgySTdfNnNaR3Y3ZE5RWVFLRDBvUmJ4R1dSVTIxdWFWeE1BSnN2YlNDQUNMcFA2alFPZlQwYmUybUl6T0piSGVyeGN2cXNMWC1aMw?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-17T20:30:00Z",
    "coins": [
     "SOL"
    ],
@@ -524,18 +584,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "1e5c80d16a2c",
-   "title": "Ethereum Tops S&P Blockchain Risk Test as 2 Key Networks Fall Behind",
-   "url": "https://beincrypto.com/ethereum-blockchain-risk-score-sp-global-test/",
-   "source": "BeInCrypto",
-   "published": "2026-12-17T17:11:35Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "bacb4ea6e2f8",
@@ -2979,10 +3027,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "f2926d516011",
+   "id": "cfd23c8f31aa",
    "title": "Is Zcash (ZEC) the Best Cryptocurrency to Buy Before 2027?",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUzNyb0hzQkxkRktWY2dfanFHNE1ZaWFOSWMyLWJjRkFTQW9XNEcwVFNfVnppVnhrd0FtUHVCMlhSMDRRREwwX3d3N3dlMzlhVU51eHRtZ1kzUHpSYmFNaC1lWGRSZk5RR3dndGVZcmpiWEp3WGdXVFlxLWJreDVDMFR0WlFoNUt4UTluUlFCVnRLZ3hVa28xZ2o0TmlKQ0E?oc=5",
-   "source": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMG02QlppczQzRzdZb0ZnU1VrSDR5QWQzZzFqaWlOc192RzN1bTdOVzhYYV83amc5MHV1ZV9USm40OUhLSFVNc0M1VkdkMEU2cEpRLXlPZm1GbW9fMkpCY01HWDhuSmxBUS1oc2ZpZmFlNVh4aVF0TUd0c0VRdlpIQklYcC1OcWZRdG5QNE1WX1Qxb1I4Sl9HaGxDcmZtY28?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-16T16:25:48Z",
    "coins": [
     "ZEC"
@@ -3061,6 +3109,19 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
+  },
+  {
+   "id": "b059759a089a",
+   "title": "Coinbase Global (COIN) Raises Bitcoin, Ether And Solana Borrowing Caps",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4tV3pwRm5kV0N1MVNzTFJnX2RqYi10M0VQbjdHNXVBSlBUalJtZzhpcHlpZ0dTZEVLZjNmNFMwb3R3bExnaGNoUFdkc3JLWjRfSVRvUGVRMXI?oc=5",
+   "source": "Webull",
+   "published": "2026-12-16T15:50:08Z",
+   "coins": [
+    "BTC",
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "99ce746e5e3a",
@@ -3880,10 +3941,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "5092d3558730",
+   "id": "4d0a27ee9994",
    "title": "¿Por qué Bitcoin está otra vez por debajo de 45,000 dólares? Empieza por los datos de liquidación",
-   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVnE2SWRUNnpzSDdaYmc3dUdRY0d5R1kwd2k4NHY3RGNpWkU1c1I2M2FUSWJfcnBoMXlwbVppVVNhRkFVNloxOGQ3Rk9leHJ4UlV3RDFFVDczejJIVDZ2Ym9ldEt5akkzazdMbTN5amx3NU9zZFRObTNxRzVFeDEtZQ?oc=5",
-   "source": "BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaFY3b3NIUnRGVGtIbjJiYUQyQXBJeGZJbFRlek5hMHJjenBWdmJzMmhMd3JvcXpuV0hxbjFWRFNkR1NCZkFmeFkzVko4aGVIeENZYS03bkotOWhBaUlMVnRXMnJDWVoxb1d0b1hHcmN5QWU3dEw4VVEyYTZkc3J2RzJKUHl3eTVZS1Ixbzhidko?oc=5",
+   "source": "Yahoo",
    "published": "2026-12-16T07:16:02Z",
    "coins": [
     "BTC"
@@ -4070,42 +4131,6 @@
    ],
    "lang": "es",
    "sentiment": "bullish"
-  },
-  {
-   "id": "25c7c97c822d",
-   "title": "Strategy’s Bitcoin floor price risks and what could trigger forced selling",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNmdaWGlyaHlXSUUwVGlvYkZ4QmJGTG9Va2tQVkdqOXlHS0N3OTZBUm9FR0NYYWJmOXVzX0w4cnM1eGVvWVRUdGZlWENyaGFZMjZ0Sko3Ui1YQzRRRnRmSHIwSGFrOHhMUDJ1NEtmdnRleDB6ZGVYMnVfRlFFRjNNMzRQNl9pN1ZmVmdOYkRXTExScGxWLUdHVGRGZ1lQZGoz?oc=5",
-   "source": "Yahoo Finance",
-   "published": "2026-12-16T05:05:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "daa60405922e",
-   "title": "Bloomberg Says Some Longtime Bitcoin Believers Have Had Enough",
-   "url": "https://beincrypto.com/bitcoin-believers-selling-quantum-ai-fears/",
-   "source": "BeInCrypto",
-   "published": "2026-12-16T05:03:23Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "a031f01fa2b8",
-   "title": "Bloomberg dice que algunos creyentes de Bitcoin de hace tiempo ya han tenido suficiente",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSjNXckRISHpIR2Zldzl2Q0thbkJla2Q4cnFTOXdnQ25kYWVBaExNNFNqb09jNzI1dlZBQUFRbGVRS1hIOU8wSTRvWEZybFFySlBVZVVJdFVCNVFmV3FuX2xfV19xNmN6Tk9VVjI5bnR1b0o5SUpEMVI1aGt5cERkUVFkeHdzdjlBakx4dWo5My0tTUxnbFNQQlBNa0ozNzQ?oc=5",
-   "source": "Yahoo",
-   "published": "2026-12-16T05:03:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
   },
   {
    "id": "953ca20c84fa",
@@ -4966,9 +4991,9 @@
    "sentiment": "neutral"
   },
   {
-   "id": "506167d8d070",
-   "title": "Ethena (ENA) ya está disponible en WE-Launch: compartí 50.000 ENA en airdrops y obtené recompensas dobles si participás por primera vez",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBUcGFWTXNIYzVvM19zeFdvcHl6b3E4NVRFRVE4a1F3ZFJaUmxPTkt5NTNLY0NVMU01N0RKQlpRVnNpSDBKdlZxLURjVGctMF9wNnh1ODFadExUcU5JbEQ2NTNrTVdyYzJSUnpUeW5IWGQ0cWc?oc=5",
+   "id": "79a07b79d0aa",
+   "title": "Ethena (ENA) ya está disponible en WE-Launch: comparte 50,000 ENA en airdrops y obtén recompensas dobles al participar por primera vez",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5IeUgtQW1McG5oWVI1ZjQzUlJ3TnVrWTZ4aTJ6ekVnNTlrRGtXWkZ6RWdrMDVNb1BDZ3VpWDdKbkVLc1ZBR0lOc0lLTXg3X3BLUW1aVmlwTkgwcDgxYlVDM2dwazhHR0lLVlUtbFF2OA?oc=5",
    "source": "WEEX",
    "published": "2026-12-15T09:32:49Z",
    "coins": [
@@ -5798,18 +5823,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "2585961cb17b",
-   "title": "Zcash necesita más que progreso de resistencia cuántica para revertir la tendencia a la baja mientras la Fed de línea dura y la guerra en Irán pesan",
-   "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPUXUzd3pkN0lWYnltSXUxSUpQMDV2dVJFVUtFN050XzF3TkFiU1B3R3NuYTRSbU5PSXI2RmJWMnJveFBqbUYwdWJzejVEZDFHVy16WXRpVlVLNnhMV3FuU2dCd190M2lUV3NUTmxwUTRRY2tQTTJPdXRxLURXdTR1ZFpVX1pROE5GMnhrNy0xVjYzRHNOaUdZZ1g2eS1rSVdpcmVaNTEzOFlOcmQ1YkxVeWhUVjg4SlFTR3JxX3ZuYTNRRzBJSmMtVmNRdlM0ZnBXTnFtQjB2QWRmWWRrMHVvNnV2NGhULWFEZE1QOUtOYUpueXIxenMyWk9pd1lMZFBQdHB4N0dHSGpVa21fVWN0ZGR4NHpMOVQxT2dfSg?oc=5",
-   "source": "investingLive",
-   "published": "2026-12-14T11:39:54Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
    "id": "85baa90325ad",
    "title": "Arthur Hayes Rebuys ENA at $0.105, Half His October Sale Price",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1FTkgyRFJhTko4c2tzazBLektDS2ZNM2tZRU1LVmw1ZGF1eWFzRmoyTmN3WHNmNHE2Ny1UempVWUh1SW9tdmhocTU5eXFVcGFIaUZQeUIwVXluYm8?oc=5",
@@ -6607,30 +6620,6 @@
    "url": "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033",
    "source": "The Block",
    "published": "2026-12-12T16:12:33Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "adbcce03883d",
-   "title": "Phoenix Surpasses Jupiter in Solana Perpetuals Open Interest",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOc2xYckphbTFDTzBMU2JaTnY2eEpOQzdXd3c4OGk3Z0w4djhFQmctbWx5OUQzS3B2ZUR3Sk5fT21GcDduRHQwZ1cxN0FCelVqM2M4UU5VZE5Gc21EZENtVFV0Qm5nNlJCUmVEWHlLUGpWb21hcUp3WDNsQ2tNV2M5MWN5TUVfUkxySzdQeVctS1p2LVU3eXZDNnFRZkxIUjRxSHBOSDJMLXJNYngzNjgxcXUyVm1CU21BSGtfdEliRQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-12T15:51:16Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "0b77c9d039a5",
-   "title": "Phoenix Overtakes Jupiter in Solana Perps Open Interest",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPYVRKLTZIUThYS24wdWxRM0Y5ZXk5V0FZLVpsaWxIcVhuQUdFM2pzZXlxdERkODdlSjg3T0tSbnplQ0dfelJaWElLV2hodmVUbnlJVUtuWDBidlZyekhzWXppMk5ubVpPYVlQRkh6VUIzcGlsSWd0SnNQMk9ZSjBoeEg4RDdUdWJ4bTZTQTQyM0U?oc=5",
-   "source": "The Defiant",
-   "published": "2026-12-12T15:39:17Z",
    "coins": [
     "SOL"
    ],
