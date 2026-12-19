@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T07:47:27Z",
+ "updated": "2026-12-19T08:40:18Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -10,7 +10,7 @@
   "ENA": "Ethena"
  },
  "counts": {
-  "ZEC": 152,
+  "ZEC": 151,
   "BTC": 177,
   "MON": 59,
   "ALGO": 150,
@@ -19,6 +19,18 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "31c071687f5e",
+   "title": "Bitcoin Price Retakes $47K as Record 14-Day Fear Streak Finally Ends",
+   "url": "https://news.bitcoin.com/crypto-news/bitcoin-price-47k-record-fear-streak-ends-shorts-liquidated/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-19T08:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "3803e91783e2",
    "title": "Algorand weekly forecast: Constructive bias as support at $0.0977 holds",
@@ -597,10 +609,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "11f25df47e80",
+   "id": "b3572f2c09f0",
    "title": "Solana's Post-Quantum Upgrade Could Arrive in Q1 2027. Here's What That Mean for SOL Investors.",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPT25NcDkteVlESkpZNlVhOG8tN1VtOVlsb1RSdk1KZUhPR2ZnU1VJbE1LUTNabVhjWnNGYjJ1bTlpR1MtQ0ZVRVBUNDI3WXBjV2E4YWdEbEY0NVV0bzhnMW52YmN5MU5ESDRmbzVVbVBQT2lXSFo3eVYtRzJ3WTJaWDRBRDdpeUhUVlZVS1NkcmNnY3I5TEh0Q0xsdC1mSEpR?oc=5",
-   "source": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdW1TTFBqcnFpLWtWZTgwd0ltT3NUNDA5bXlTb05wSmQ1a0JUZzNNQ2Nqc2ZXaFFmMWtITUdvRlR5MU1vNXNidXlfLVhRZm5UUW1zVHFzOFFIX1VrdVJTMjJKWi02WGF6NElpdVRZUzAtM1JCRnFsS0dqeWxaTGlveFlKa3VmV1hBcW9JRGpHeHFENGh0eUJNVTZEcWt3TWcwN2xqV3VDY1VTSFlaYjVsMHZsNkQ1LUZYYUdPaXhwRVVmbkVKcVZEVXNSakdYbVI4QkE?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-18T15:19:56Z",
    "coins": [
     "SOL"
@@ -1224,6 +1236,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "2fa9e2f5886f",
+   "title": "Zcash price faces dreaded Death Cross despite quantum breakthrough",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE10YkxISHZtbFp6MDBZQU5EY05QLW5WaXpzSWtWT3lTTUhfR2FaVEw2eC1XLVNlZnY2NGpRVS1RYXhfQnRWUTAtTTFibXZVRUUyVjhDS3J0RWJlSThDYTZqNW9JSzZIZw?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-18T08:36:43Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "5349f5df8e3b",
    "title": "Monad’s MON Jumps 34% in a Week Ahead of Token Unlock",
    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPczlmeUJQaFlJS1lCeGNEci1idWdYMFJ2TUhvS0hXMW9qalFTaGt1cXBpbExycnFLWWNVMUFVODlsY3JEcnZ6cElpc2ZTVDRjNmpWTS1kZ2dYZ3NpUVd6eDZXamtFdDJ6b254bHZucXYtUU1FRk5CNjN0VVU2Y09FN25WcHBZeVZwQUNtYlpsVQ?oc=5",
@@ -1764,10 +1788,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "864987b1a5f9",
+   "id": "9bdc7ea2f2f3",
    "title": "Zcash Is Getting Quantum Protection Before Bitcoin. How Far Behind Is BTC?",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSFk3RURXRUZmYTZ6ZVNndVBFR0syRkluMnZfdEJaaDRpVUZVdC1FS1JNR285ckl2RXlTZGlZckk3T1dac2VXaDliXzRSci15WENlXzV3aWJnYUpKcEpYNWU2bEV0MEVUMGZxVnoxWUk3RHFRZzMxamZaOWJhRF82bEs3c2lRdjA5T3Z6aVdfSVVzX3FtaEt3ZXJKejN2VVdBTjFDejFFSHpnMlMtdDdaeFNCa01vOS11NXpYUkhtUm9ZazRPdWpaYlhSQQ?oc=5",
-   "source": "24/7 Wall St.",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOZkZnR3ZQM0x2NnpLaG9sYk03QlFPVE05Rkhfa1FLR0UzSF9PSWdhc1VXVG1NaVhuM0J5WnQzU004bjNnNDRaQ01TMEk4QlZ3WVVqS0cwT1Nwc3JBQUprODRLTlhSMExXZ0xQZlBjbEhlRGxRc0VVM1JBYUhUUGxCSWpyOXdnVmJrdkZpYjB0NDRmY0g1c3Z2N1RHQ1U0WXdUVG9DZ1gtY1JQbnNTempXSDhkeXRzZGREVjFjbGc0U3A1b05yU2VIVUYyalBTUkh6Yk9tblJxbFAwYTU0YUJ5N1pnT285VzJubVVHQWxn?oc=5",
+   "source": "The Globe and Mail",
    "published": "2026-12-17T23:53:00Z",
    "coins": [
     "ZEC",
@@ -4447,18 +4471,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "5e853a10300a",
-   "title": "Kalshi traders give nearly 50% odds that bitcoin hits $25,000 before $100,000",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNS3VDdlZxcFF5MnJKVXVxb2JIOVJBUnZuRW11MGIxRERwbjJvdzdnSU5haUlqRHZ0VzB6OEQ5UVRiWk1QM1FYNXVwcmRXOU9UaEtlX1FadVpTOG1valBhTkJVM1FHSk12aktiYWNuQmJfNnY4SmdOT0VLN2pnZnJFa1VoUjlXdWRJZXpac3JGcmhkRE92aTlEZURJeVhLTXhTOVNVUDQ3QXc1U1NR0gGyAUFVX3lxTE1kcEd0MkpDWVRHUUhRbDJwdTU5WVh5UUUzSnEtZjJnR2pHdHhnc1JHS2pIV3FlNi1iUGFIUUlSWGg5TWpLSG9mX3dRWlJtNTZidVY5YW5SWEdJUmozd0VDeDdZZllwVnBESERwdjBGaUhBZWdvdVhtclZGclk2NEVLMVBLR1M3Nm0tV0p4ZGd5U0VLWW81NUU0azg3ZkJjc0FydTZ0NVhOMDBLcUJjOXMzSlE?oc=5",
-   "source": "CNBC",
-   "published": "2026-12-16T21:18:51Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "7aa6168a2a7b",
    "title": "Solana Price Forecast — SOL-USD ($55.18) $63 Upside Target on Lowest Close in 249 Sessions and ETF Bleed",
    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRDVBTXBDWHFyek5vQ3l2aXFYRUR4aHUxRTByX1ZLVXU1QVFDOGNiYmRucjUxelEzY0hDZjA3NjgtSDdjUnl0T2xmdlNrckpOLWxaVGpsMUpRQWEwcl83UUdfalM3RGlfQ1pMSVZyYnVsVm8wMmpud1lQcFZEVzRRYnB6ZENmNUdDaG1zSVFtUm1meURQMnpnQ2o2MndoTEdsbjBnei10a1h6eFF4TmJHcQ?oc=5",
@@ -4699,10 +4711,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "f2926d516011",
+   "id": "cfd23c8f31aa",
    "title": "Is Zcash (ZEC) the Best Cryptocurrency to Buy Before 2027?",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUzNyb0hzQkxkRktWY2dfanFHNE1ZaWFOSWMyLWJjRkFTQW9XNEcwVFNfVnppVnhrd0FtUHVCMlhSMDRRREwwX3d3N3dlMzlhVU51eHRtZ1kzUHpSYmFNaC1lWGRSZk5RR3dndGVZcmpiWEp3WGdXVFlxLWJreDVDMFR0WlFoNUt4UTluUlFCVnRLZ3hVa28xZ2o0TmlKQ0E?oc=5",
-   "source": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMG02QlppczQzRzdZb0ZnU1VrSDR5QWQzZzFqaWlOc192RzN1bTdOVzhYYV83amc5MHV1ZV9USm40OUhLSFVNc0M1VkdkMEU2cEpRLXlPZm1GbW9fMkpCY01HWDhuSmxBUS1oc2ZpZmFlNVh4aVF0TUd0c0VRdlpIQklYcC1OcWZRdG5QNE1WX1Qxb1I4Sl9HaGxDcmZtY28?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-16T16:25:48Z",
    "coins": [
     "ZEC"
@@ -4941,10 +4953,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "781b9b87e5c2",
+   "id": "b1237c3b4875",
    "title": "Zcash Price Approaches a Critical Support Zone: Is a Sharp Rebound Coming?",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcUJyZjR2WnZmQjZIQlYzUXg4NC1vNnlNd1EtT2lpUGZyb25XaTMyWkdiTF9mOEs5QThJWEd5TTIwcVpiTU9VOXJhQmx3YUdQMzM5cV93d0k4VGU5cFpCN284N1FlRXpqWDZmcmZUOERJSnhUdlpOUDN2VzEyaTZmVVh1T1hqWUxiUDZOX1ZFWHJHeWZlb2lCVFgzTzVrSi13dm1RS2lmbjNkbVZLazdV0gG0AUFVX3lxTE5XLVpBLVVWaHdPSWF3aE5pZDktWXJ5anFrd29sSE95aGhfMXgwX1FFSlNqYmhOZUppZGNfTnJ2QzdzYVRZcjlMcXFzV1ZQVDlZSGdYSlpQanVObElCcGU2S25qZlRORnR2WXRjX29WUVNnaG1ja0E2SlFlbGNyUC04Wjl3NUlnVnRCT3BuMEQwb3FORkJRLXUxdEg3ODFSamJYNDB6dmhvd05NMzRnZnp2cmZONg?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOTnlMUEcxcE4wZDhqaXZSYkNPdUNDRGtKeHQwcmVNNlM3R2ZsNVBROTRxbmNjUml6c0ptb2t2UkViSU42enJXejlDTm8zbC1MNFNLYjYzcGVOa25sV0lvZTNwMG5iSHd2R2xpTmlsMXZfdnBkczZUUUg4UUJqU1NfTXpXSzU2b0FuUXM2OEFncUZ3UVVLTENmdnJ6cFNqendwWXFyMnluWjBIZlFTU3U5UlhaRVJyS3d5ckFqQjZ6ZmMteF8zNk02UG5xajI?oc=5",
+   "source": "TradingView",
    "published": "2026-12-16T11:46:44Z",
    "coins": [
     "ZEC"
@@ -6318,18 +6330,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "c74d7a3decee",
-   "title": "Zebra 8.0.0 apunta a la activación de NU8 de Zcash en la red principal",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNkFOMDVxaEJDTEljY0NtbjUzWnFuR0RFa3MyM2oxN0JnRmtKaGk3WHdIcVdXZHRhZ1FZTUJlTDU2aFZVUkFfN3BWczdyS0ZlNmVteldnVnpEaWRacUVJeFdwbllyVEVkaTEwLXE1cWh1UGR3UGxTTzI5MGdiZFpuUkxHRGdKUXVDbWs5VFJZWGI3WlpWN1dUUUEzSExFdjY2c2h2VDBhSl9PTXA4QmxGemRUbmc?oc=5",
-   "source": "WEEX",
-   "published": "2026-12-15T05:54:14Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "af6a883af940",
    "title": "Solana (SOL) bajo presión: señales mixtas y soportes clave para el 15 de diciembre de 2026",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZWtZS0tPV2ZVWGJyYXpvaG1YZkotU19SaURQZ3dKQmV1MWNJQXdwbHF3c0kyWFluQzRMbVZnZi1iYU5TX0ZWTlNRZkE1WXY2SXZRLVllVV8wTkxhemhnWWJWVG5TNUs2YlduVW9XOGdIUnNULVZnY0xYd3hWcnF0emVXOEg2U2xDTUU4WnY3dkkwSmE4Rm9NMW5hTk1FQ1NEeVJCX0dNYjg4U2JMenpoZVA0aVhVRmlzc2o0b3hKQ0htT3J6OFE?oc=5",
@@ -6853,6 +6853,18 @@
    "published": "2026-12-14T09:54:20Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "e9e5a07892f2",
+   "title": "Algorand (ALGO) Price Prediction & Forecast for 2026, 2027, 2028–2030, 2040 and Beyond",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQUzJPWkhUaUF5RGhaMGU3MWpZMzQxWTMyYWRKT2dTUXRCd1hIQW1WUkhpb0FsTVN5dTBDMF83c1UxMDJ0ZjQ3Q0drSHgwMndzLURkbk5PWFVNSG9URnJ4MklqV3p6NzhYQ1ZYSjdDQmhFZmJaOTBUVUM1QzV6bHB0Z1owMA?oc=5",
+   "source": "LiteFinance",
+   "published": "2026-12-14T08:00:00Z",
+   "coins": [
+    "ALGO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -8219,15 +8231,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "ba09f584aec6",
+   "id": "66ee9f06496e",
    "title": "Ethena Recovery Faces a Roadblock Despite Rising Futures – Can ENA Price Reach $0.2 or Drop Below $0.1?",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOT3hxNV9ndjFhWHZvZkl4bVRPbzRrR082Z0h4Q2ZwMFRtby1qMFJZa2JiWmFvVEViVEptcjJHSUpOX2FUUWc4ZVRId2Y1YzQ3RlBDWFJTdk1fMWhoc3B6ZW9nYl9LT05yUDhJUjB2dW9OWm85OHRFZ2xVM1lvNzVwZWVrcDJyakVGajVHdF9YMVV3ZTdXelFKTXU1OGFUX0FyeXZ4UlctLXdMYXN2dXFEa0FuaDVsQ2hwMnQxTHhyV19RVWZrVmNsLXNQYWFRdzBTNFHSAdcBQVVfeXFMTWswaXk5a1lDN0ZySEFsV2xHRnRZVVhUZENiSG0wcVpKUVgyZHROOGhxdWx0WlRvQm1ISTc4Vl83Smo0c3pjT3JXeENsRXlYUVJqdWN3UzlLZVo2cDlwT3BIVnJkWTkzOXBYZWJlUXNEV2doLWI2bGhOeXR1VWpyQWNtRUlta29tNDI4RkhQZFdkckxkazBhZ2Q3Y3MxdGxoZmdDX3dXTFNQY2xYa2pOdDBuSV83RXFoNEg3cWJzaFBKeFc2UjVPUmFySm4wZGdTTjVJaTdMVEE?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPR2dWX0RzZnVBc08tTGFjZ0dYX1c2RUs1UkFYS2xHZmdxN1BQdnB5eU5takx3WWY2ZWJQT0x0aHEwWUxnZVNXRFBJeW1nc3FJUll3UHFmeW1qRnRVZ3dEa1htMTVoOHFlZE9pNGVpMkxYTUtmWjVlenZTMnF1bGp5dlU0NmdmYThETEttYllCZ2JlVnFkUVhZMndqQVdjYkhYcmdoY0lHMm9SMVFQX3RHWEhRMUFpUzY3dW11YWdWOXVBeE51TkxwSlNtSzhNNm55a2hZREt0b1EyZGFQMlRhT3JDQldQMnVpRndxRDdB?oc=5",
+   "source": "TradingView",
    "published": "2026-12-09T19:55:27Z",
    "coins": [
     "ENA"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -9188,19 +9200,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "44a9e86105d5",
-   "title": "Starknet, Zcash, Algorand Advance Quantum-Resistant Tech",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSVZaZ0ExRlhnM1Rvb3hic2k4bmVWMU5IUzM2RVhMMWRfRW1vRmZwekoxOXV6dGYtdS16MkhhN1YxaDFaS0xDRjNVNVdxeUxHdEZvTWlEdkZxekNSTTBNaENsYjVnM2h4MHhGenFRQzZlSmc0VlJCOTltYTA3SlBJMGxaT3Q3ZndpNjVELTFR?oc=5",
-   "source": "Wisevoter",
-   "published": "2026-12-07T09:38:00Z",
-   "coins": [
-    "ZEC",
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "7e600f68b421",
