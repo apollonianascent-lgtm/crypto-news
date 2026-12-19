@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T06:50:20Z",
+ "updated": "2026-12-19T07:47:27Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -10,8 +10,8 @@
   "ENA": "Ethena"
  },
  "counts": {
-  "ZEC": 153,
-  "BTC": 178,
+  "ZEC": 152,
+  "BTC": 177,
   "MON": 59,
   "ALGO": 150,
   "SOL": 151,
@@ -19,6 +19,18 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "3803e91783e2",
+   "title": "Algorand weekly forecast: Constructive bias as support at $0.0977 holds",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUVFRRERkdTczVm5acm9QRHVMM2RzczVYRzluQ1dGYWZ1Nkkxa3VVUXZyLVY1T1NSMzMxLVpyempqMUpYSVNlX25TdkROVFVrQWgtcjRFaVhmcXc3SVJqdEl0WnJvQ1VoZmF3aG00cDc2Xy1JdEhlcGJuY2d5RUF6ZWY2RHhkQlhJUWFmZTNUdXVXdUZfNzlrclFuZXBHRWp0?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-19T07:07:28Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "de289ad7650d",
    "title": "Bitcoin’s ‘Waystone’ quantum plan drops Tripwire, old BTC wallets move $92 million, and more",
@@ -585,10 +597,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "b3572f2c09f0",
+   "id": "11f25df47e80",
    "title": "Solana's Post-Quantum Upgrade Could Arrive in Q1 2027. Here's What That Mean for SOL Investors.",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdW1TTFBqcnFpLWtWZTgwd0ltT3NUNDA5bXlTb05wSmQ1a0JUZzNNQ2Nqc2ZXaFFmMWtITUdvRlR5MU1vNXNidXlfLVhRZm5UUW1zVHFzOFFIX1VrdVJTMjJKWi02WGF6NElpdVRZUzAtM1JCRnFsS0dqeWxaTGlveFlKa3VmV1hBcW9JRGpHeHFENGh0eUJNVTZEcWt3TWcwN2xqV3VDY1VTSFlaYjVsMHZsNkQ1LUZYYUdPaXhwRVVmbkVKcVZEVXNSakdYbVI4QkE?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPT25NcDkteVlESkpZNlVhOG8tN1VtOVlsb1RSdk1KZUhPR2ZnU1VJbE1LUTNabVhjWnNGYjJ1bTlpR1MtQ0ZVRVBUNDI3WXBjV2E4YWdEbEY0NVV0bzhnMW52YmN5MU5ESDRmbzVVbVBQT2lXSFo3eVYtRzJ3WTJaWDRBRDdpeUhUVlZVS1NkcmNnY3I5TEh0Q0xsdC1mSEpR?oc=5",
+   "source": "Yahoo Finance",
    "published": "2026-12-18T15:19:56Z",
    "coins": [
     "SOL"
@@ -1752,10 +1764,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "9bdc7ea2f2f3",
+   "id": "864987b1a5f9",
    "title": "Zcash Is Getting Quantum Protection Before Bitcoin. How Far Behind Is BTC?",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOZkZnR3ZQM0x2NnpLaG9sYk03QlFPVE05Rkhfa1FLR0UzSF9PSWdhc1VXVG1NaVhuM0J5WnQzU004bjNnNDRaQ01TMEk4QlZ3WVVqS0cwT1Nwc3JBQUprODRLTlhSMExXZ0xQZlBjbEhlRGxRc0VVM1JBYUhUUGxCSWpyOXdnVmJrdkZpYjB0NDRmY0g1c3Z2N1RHQ1U0WXdUVG9DZ1gtY1JQbnNTempXSDhkeXRzZGREVjFjbGc0U3A1b05yU2VIVUYyalBTUkh6Yk9tblJxbFAwYTU0YUJ5N1pnT285VzJubVVHQWxn?oc=5",
-   "source": "The Globe and Mail",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOSFk3RURXRUZmYTZ6ZVNndVBFR0syRkluMnZfdEJaaDRpVUZVdC1FS1JNR285ckl2RXlTZGlZckk3T1dac2VXaDliXzRSci15WENlXzV3aWJnYUpKcEpYNWU2bEV0MEVUMGZxVnoxWUk3RHFRZzMxamZaOWJhRF82bEs3c2lRdjA5T3Z6aVdfSVVzX3FtaEt3ZXJKejN2VVdBTjFDejFFSHpnMlMtdDdaeFNCa01vOS11NXpYUkhtUm9ZazRPdWpaYlhSQQ?oc=5",
+   "source": "24/7 Wall St.",
    "published": "2026-12-17T23:53:00Z",
    "coins": [
     "ZEC",
@@ -2891,6 +2903,18 @@
     "ALGO"
    ],
    "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "b6ef678df0e6",
+   "title": "Algorand extends upward price move as buyers dominate despite overbought warning",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOaTcyWGRHdnp4dG5xbG51aFR2NHZGeTB3UzgxTS1yQnZxem5TYW1tczVtZ09HTkNIQUJxRE9RTWZTWlBqeWZoNFFQeWhhd1diZzc2M2FCNjlCUWdWa1doeERESXRhT1FZMXRjcm9hYk53V1JTVVl1TjNFbVlnNHcxM3FmR2dPRkNmeG04bm82SEVoMUR2cnhTelpBLTNBaUVh?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-17T12:42:33Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -4675,10 +4699,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "cfd23c8f31aa",
+   "id": "f2926d516011",
    "title": "Is Zcash (ZEC) the Best Cryptocurrency to Buy Before 2027?",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMG02QlppczQzRzdZb0ZnU1VrSDR5QWQzZzFqaWlOc192RzN1bTdOVzhYYV83amc5MHV1ZV9USm40OUhLSFVNc0M1VkdkMEU2cEpRLXlPZm1GbW9fMkpCY01HWDhuSmxBUS1oc2ZpZmFlNVh4aVF0TUd0c0VRdlpIQklYcC1OcWZRdG5QNE1WX1Qxb1I4Sl9HaGxDcmZtY28?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUzNyb0hzQkxkRktWY2dfanFHNE1ZaWFOSWMyLWJjRkFTQW9XNEcwVFNfVnppVnhrd0FtUHVCMlhSMDRRREwwX3d3N3dlMzlhVU51eHRtZ1kzUHpSYmFNaC1lWGRSZk5RR3dndGVZcmpiWEp3WGdXVFlxLWJreDVDMFR0WlFoNUt4UTluUlFCVnRLZ3hVa28xZ2o0TmlKQ0E?oc=5",
+   "source": "Yahoo Finance",
    "published": "2026-12-16T16:25:48Z",
    "coins": [
     "ZEC"
@@ -4917,10 +4941,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "b1237c3b4875",
+   "id": "781b9b87e5c2",
    "title": "Zcash Price Approaches a Critical Support Zone: Is a Sharp Rebound Coming?",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOTnlMUEcxcE4wZDhqaXZSYkNPdUNDRGtKeHQwcmVNNlM3R2ZsNVBROTRxbmNjUml6c0ptb2t2UkViSU42enJXejlDTm8zbC1MNFNLYjYzcGVOa25sV0lvZTNwMG5iSHd2R2xpTmlsMXZfdnBkczZUUUg4UUJqU1NfTXpXSzU2b0FuUXM2OEFncUZ3UVVLTENmdnJ6cFNqendwWXFyMnluWjBIZlFTU3U5UlhaRVJyS3d5ckFqQjZ6ZmMteF8zNk02UG5xajI?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPcUJyZjR2WnZmQjZIQlYzUXg4NC1vNnlNd1EtT2lpUGZyb25XaTMyWkdiTF9mOEs5QThJWEd5TTIwcVpiTU9VOXJhQmx3YUdQMzM5cV93d0k4VGU5cFpCN284N1FlRXpqWDZmcmZUOERJSnhUdlpOUDN2VzEyaTZmVVh1T1hqWUxiUDZOX1ZFWHJHeWZlb2lCVFgzTzVrSi13dm1RS2lmbjNkbVZLazdV0gG0AUFVX3lxTE5XLVpBLVVWaHdPSWF3aE5pZDktWXJ5anFrd29sSE95aGhfMXgwX1FFSlNqYmhOZUppZGNfTnJ2QzdzYVRZcjlMcXFzV1ZQVDlZSGdYSlpQanVObElCcGU2S25qZlRORnR2WXRjX29WUVNnaG1ja0E2SlFlbGNyUC04Wjl3NUlnVnRCT3BuMEQwb3FORkJRLXUxdEg3ODFSamJYNDB6dmhvd05NMzRnZnp2cmZONg?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-16T11:46:44Z",
    "coins": [
     "ZEC"
@@ -8195,15 +8219,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "66ee9f06496e",
+   "id": "ba09f584aec6",
    "title": "Ethena Recovery Faces a Roadblock Despite Rising Futures – Can ENA Price Reach $0.2 or Drop Below $0.1?",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPR2dWX0RzZnVBc08tTGFjZ0dYX1c2RUs1UkFYS2xHZmdxN1BQdnB5eU5takx3WWY2ZWJQT0x0aHEwWUxnZVNXRFBJeW1nc3FJUll3UHFmeW1qRnRVZ3dEa1htMTVoOHFlZE9pNGVpMkxYTUtmWjVlenZTMnF1bGp5dlU0NmdmYThETEttYllCZ2JlVnFkUVhZMndqQVdjYkhYcmdoY0lHMm9SMVFQX3RHWEhRMUFpUzY3dW11YWdWOXVBeE51TkxwSlNtSzhNNm55a2hZREt0b1EyZGFQMlRhT3JDQldQMnVpRndxRDdB?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOT3hxNV9ndjFhWHZvZkl4bVRPbzRrR082Z0h4Q2ZwMFRtby1qMFJZa2JiWmFvVEViVEptcjJHSUpOX2FUUWc4ZVRId2Y1YzQ3RlBDWFJTdk1fMWhoc3B6ZW9nYl9LT05yUDhJUjB2dW9OWm85OHRFZ2xVM1lvNzVwZWVrcDJyakVGajVHdF9YMVV3ZTdXelFKTXU1OGFUX0FyeXZ4UlctLXdMYXN2dXFEa0FuaDVsQ2hwMnQxTHhyV19RVWZrVmNsLXNQYWFRdzBTNFHSAdcBQVVfeXFMTWswaXk5a1lDN0ZySEFsV2xHRnRZVVhUZENiSG0wcVpKUVgyZHROOGhxdWx0WlRvQm1ISTc4Vl83Smo0c3pjT3JXeENsRXlYUVJqdWN3UzlLZVo2cDlwT3BIVnJkWTkzOXBYZWJlUXNEV2doLWI2bGhOeXR1VWpyQWNtRUlta29tNDI4RkhQZFdkckxkazBhZ2Q3Y3MxdGxoZmdDX3dXTFNQY2xYa2pOdDBuSV83RXFoNEg3cWJzaFBKeFc2UjVPUmFySm4wZGdTTjVJaTdMVEE?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-09T19:55:27Z",
    "coins": [
     "ENA"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -9173,32 +9197,6 @@
    "published": "2026-12-07T09:38:00Z",
    "coins": [
     "ZEC",
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "e9e5a07892f2",
-   "title": "Algorand (ALGO) Price Prediction & Forecast for 2026, 2027, 2028–2030, 2040 and Beyond",
-   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQUzJPWkhUaUF5RGhaMGU3MWpZMzQxWTMyYWRKT2dTUXRCd1hIQW1WUkhpb0FsTVN5dTBDMF83c1UxMDJ0ZjQ3Q0drSHgwMndzLURkbk5PWFVNSG9URnJ4MklqV3p6NzhYQ1ZYSjdDQmhFZmJaOTBUVUM1QzV6bHB0Z1owMA?oc=5",
-   "source": "LiteFinance",
-   "published": "2026-12-07T08:57:50Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "903500c116e7",
-   "title": "Bitcoin Falls 27% As Zcash And Algorand Buck The Selloff",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVVpPVERrYTdIWnBTSnk1dExvbzRRcDQ1ZTRhWWhMc0kyYTh4TVExVzYwSmEyclhLckR0RW9tVDJpUjNEY2RZZER6X1pzZElTZlRpZFgzSWZZNGo5bVRtUkI2YXpvRDFwaUtoblhEaC1XdG1BVjItV0ZFRTVoVGlsamNkT1kzNXNjOVZ1OVZn?oc=5",
-   "source": "Mena FN",
-   "published": "2026-12-07T08:51:03Z",
-   "coins": [
-    "ZEC",
-    "BTC",
     "ALGO"
    ],
    "lang": "en",
