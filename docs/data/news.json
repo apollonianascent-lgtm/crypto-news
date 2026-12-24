@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T19:44:47Z",
+ "updated": "2026-12-24T20:41:31Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 150,
-  "BTC": 174,
+  "BTC": 176,
   "MON": 66,
   "ALGO": 150,
   "SOL": 150,
@@ -19,6 +19,42 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "0459cd8c0cd6",
+   "title": "The Bitcoin you bought first could determine your taxable gains even if you transferred it last",
+   "url": "https://cryptoslate.com/the-bitcoin-you-bought-first-could-determine-your-taxable-gains-even-if-you-transferred-it-last/",
+   "source": "CryptoSlate",
+   "published": "2026-12-24T20:20:02Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "4ae30bfc4797",
+   "title": "Algorand previews nine ways to sign transactions ahead of January upgrade",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBRMDl6blFaSlk5MUxNSDdhWVU1V09HN2hpUHRIclRvY1VfTkRGc2Ftclo5WU1JN0FKOHZXVDhvNXJ0NDFLUUM1WnZKR2VnSEZNOG93UlE1M0RyVnAycFU2TVhvRU1Ba283NXc?oc=5",
+   "source": "Crypto News",
+   "published": "2026-12-24T20:08:52Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "37b4bedafc27",
+   "title": "Inside Russia’s $480 Million Dark Web Bitcoin Economy",
+   "url": "https://beincrypto.com/russia-dark-web-bitcoin-480-million-investigation/",
+   "source": "BeInCrypto",
+   "published": "2026-12-24T19:39:09Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "f819e28b1565",
    "title": "Why is crypto up today? Whales add 80K BTC, 7.9x equity growth, and more",
@@ -93,10 +129,22 @@
    "sentiment": "neutral"
   },
   {
-   "id": "990357ebb9fc",
+   "id": "164907ed1a83",
+   "title": "Bitcoin Climbs Above $48,000 as Oil Drops, Quantum Concerns Ease",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZW1IZzRhUjBQYThMOEtyOGhKTEd2Zkk2QWw2R3ViNG9xZE9ISHJXNU9ZeXlEckFwMzc4aHNjNE1lSGtZaVhIY0hWWFN1MW8yTlJaNkRMYlBJOGFIOVlnY29qaEk1NlRLaGNXdjliQWw0SGZGMXFQR0owRDhZZURtV1JJNDNjRlAzZFlfb2ZpSlN5aFhLX1ZjQ2ZkOWRKcU1XYjBkNGVrTi1MX1QyWTJObVdYMA?oc=5",
+   "source": "Bloomberg.com",
+   "published": "2026-12-24T17:10:03Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "cc2a31ad4da9",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcndYZFBGWEVQQmZNTTdMVmhIYlEzT09JMk5EeVY1V3Q2bEFXZ085d3M0OWltNVUzM0hrdjRhMnpoNHVpREhhd1hEZWFRS3hSUzJPNThkY1FsVkNMV2pwWVVJeXh2M3FNalA4VkVYckI2LW9yR0ZtRWJ4SHBxZmROUzVWSWFzc3VzTzF1a1VZc3NZUdIBlwFBVV95cUxQSmR0QkJkQVYtZVhGZWJyZmV1U3pEU3hEeXAxUnc2dXRuYXc2X0V4WGcydU5hdlhWZFItOVJwdFR0YjBDcHlDOHhGWXNSb3JUdG9nU1daZF8yeTc5U1VSYkJEbl9NNU0xR050V0Etb3BIMWtid200Q0R5cHFhcFZudDBzVzZQVXlnTEkxZFBNZ2o1bllaUkpB?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMWYzR0hvMmk5cHBxREkxM1c1ZEN2STVSSWVWOUpQUXNNdnRqLUZlSFFjckstRGJ0ZmtITjRiZU5Qc0hCZGtnNE1JMERfXzhsUVdvQkU1NW04XzE4cWFkdDc4c2dfck8yR1Rrd1hJY0dXamtUUDQtM0VaamNjZGx0RlBuOFd6TE1PXzZDT2xPT2NGR0JCSXAxMldnZDgxdXc?oc=5",
+   "source": "CryptoRank",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
@@ -410,6 +458,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "4485dbb905f7",
+   "title": "Predicción del precio de Solana Classic (SOLC) para 2026-2030",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5YOHJBU29SVkxqOGZfZmFkSXBnME1JY0lkdEtLN1VoRkdQUUExb1A1REVtTjZFMnlvNGhlZUd1UnVxUzVpRURQdUVHRFd2ZnpyWGFXenR5eHcwd0tseEdKZk1SeTIwN1JyMDV6T2tJdzM?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-24T12:17:22Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "27b96a81a9ac",
    "title": "MON Token Unlock: Will the December Release Put Pressure on Monad Price?",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQVF83UzBvdDYyaFEzQkhtRU5ldURBX2F4bHh5OUxWbHZ3OVVkbWZCWlpoYXNaN2xmYkFlNV96XzdhZnRKY3NvbjQ1U2ZVUVdPSUdaNi1uS3Z6UDRwal94aWRNVUdEOWU2eml2SmFuOTNmTzVQb3cxZWJ2RGJscDFyU0dNdnhNMkFhNHZJQ2NqQkJYdTZpeHliMGJST0hBZEcyV2c?oc=5",
@@ -637,18 +697,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "4485dbb905f7",
-   "title": "Predicción del precio de Solana Classic (SOLC) para 2026-2030",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5YOHJBU29SVkxqOGZfZmFkSXBnME1JY0lkdEtLN1VoRkdQUUExb1A1REVtTjZFMnlvNGhlZUd1UnVxUzVpRURQdUVHRFd2ZnpyWGFXenR5eHcwd0tseEdKZk1SeTIwN1JyMDV6T2tJdzM?oc=5",
-   "source": "WEEX",
-   "published": "2026-12-24T10:49:59Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
   },
   {
    "id": "4246a16597de",
@@ -1175,10 +1223,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "c5037066341e",
+   "id": "37d463170a1e",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGNqVFR5WHF6VnhJSE1JVFhfLXlwTWYyNlh0T2l4RUsyOHZnX3VSNEFuYjFQbFpwbVhpVFFwUHdBSTNNaDZoS0RxUWI0R3R2OFU4b3ZwLU55QzVhV2RjY09BNzBzZkN2c19rTDh6LTdsa0FSdTJ2WFFreTNqVHpRXzdkXzMzQ2d2Mk1nUDFLN1JfSXN0RU5z?oc=5",
+   "source": "Yahoo Finance",
    "published": "2026-12-23T22:32:07Z",
    "coins": [
     "ZEC"
@@ -3627,18 +3675,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "306b78e9d34d",
-   "title": "Bitcoin's quantum worries ease? Anthropic's research sparks 6% surge",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNENPdmtyS1JpZUswTG0yeVBZMWNkdWhzQ29qdzVib3hhcTY1eW11Y1BpLVljcUhlTFI1SUotN3hmVGtYSVYzOVl2RGs4RnRoSjRCZHQ4UzNUMXlEUzNrbkFHZWRLMjJvdTNpMEFaTDFpT2VYaV9pN3NoQ1E5ZGxTWHBXUlJwU09fUERxRHpxR1czakVBV1ZFLWVJYjJNd2JRVjRyYw?oc=5",
-   "source": "Seeking Alpha",
-   "published": "2026-12-22T21:52:25Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
    "id": "3310f703cd25",
    "title": "Precio de Zcash hoy: (ZEC) sube +22,2% en las últimas 24 horas",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYzR6dk8tckRqZGpsMUV3Q09YZ3c0dW90S3AwVnRuY0Niak1kZy1iYVpDRnNNX0NpRVdQYlEyT21SdnZzdzhNUjhnRmlMdWJTUXpVaWFiRjBHcVlUMlViZlR3VGxiRzJjTXBjMVRxYXViN0dXejR3MHVhd3VCa0lWVml1Tzd2bWtZQ2Z0RnpyckcxZw?oc=5",
@@ -4426,15 +4462,15 @@
    "sentiment": "bullish"
   },
   {
-   "id": "6f756989546e",
+   "id": "ad8153e455ca",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQUFUQlpxZUI3NVN4RWpmbVdOWHpwQzE2V3FYMERRZjJiSExDd2Z0dG1LZmtVU1U2cXMyNEwxTkpIdGxJWm0tWjRqQjZIa2EwcEN5QnZPSHhDVzZuNUcwYlRudVJ5Q3RkQV9xbDNYQWFoTUdCaUJpS1ozRVIzUE1BUVZjRTlzZXJvNkhGRDQwcUZtbHRKWW1ndGV6TTZQaDhTRWV2QUJrVzZVS0IxbTEzWHpFeGNkZkZE0gG4AUFVX3lxTE1BQVRCWnFlQjc1U3hFamZtV05YenBDMTZXcVgwRFFmMmJITEN3ZnR0bUtma1VTVTZxczI0TDFOSkh0bElabS1aNGpCNkhrYTBwQ3lCdk9IeENXNm41RzBiVG51UnlDdGRBX3FsM1hBYWhNR0JpQmlLWjNFUjNQTUFRVmNFOXNlcm82SEZENDBxRm1sdEpZbWd0ZXpNNlBoOFNFZXZBQmtXNlVLQjFtMTNYekV4Y2RmRkQ?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -5942,10 +5978,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "2dec5d80149c",
+   "id": "2960ce83a359",
    "title": "La mayor tesorería de Solana reporta una pérdida anual de 548 millones de dólares mientras los rivales venden o reestructuran",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbV9xVE02eElXRWtQLXFuaXdsV3BQOXdCX1VPek9pSUlDaHlJdEF0MUJ2NWNMX0daYzNoZWt0bFprQWxZWElFem9PU2FYN0FxdkJab3dLQU1BdEFBYVJ2UTl4Wkd6SkdsUVEwSl9jcGgwSEpOSXpnOWJ3ZjV0UDJZYTBubWhMeDhBWm5iWlJEUnhvUEE?oc=5",
-   "source": "BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTTgxdTRVWXBpV3hsYnJ6MjMxdVdsdXNoZ2RhQm44TWp6ZFFvSUh1TnVOZG1nYWRJQWNJejJDazN6NTVIYzNBZEN2LUJGbmFYM3lRdHFwTHgtMTJRZ0NYU1Q5c1RFMFdTMV9NRU9hM1BBWGlMRVpXdWI3NzAyam41TU1JWUxxZGw5djRKc2ZwMWFaRWFUby1aREtKTlM4RllqZXNF?oc=5",
+   "source": "Yahoo",
    "published": "2026-12-19T01:44:37Z",
    "coins": [
     "SOL"
@@ -6063,10 +6099,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "05390efaf304",
+   "id": "c17bda0914d0",
    "title": "Is Solana Ahead in the Quantum Race? Its Co-Founder Just Shared a Timeline.",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNa0VWbm9pVTlLOG5aTWtCRnlJdFF3dlZHSWg5V3k5S1hCU0xFeE5qbGo3X0V1ZWRvam1kcTl2eUY5aVZIS1RrUEZIOE9TUmtrNVpTWXhnNno1Z29nT0lWYjM3eHREcmxNMXlWeXM1QXdVZGZGREo3VDZJaTh0TU5SbEQyYVc2ZUNsTzQ0cG8wRC1ZWWhZUUp5TU9OS0RKV0xyNEZsWklRaVJsdXhUVTdQNEttaXBDWWs?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZjB3cHQ0djYtQ1B2dXhzSFhGa1hfZXNXOHFPa0VmYzRGRDEzckNCMXNhWTdfOW1RdlB5OFNpTUI1R0xqNktHeEdDcWtnX1BOX3UxcllVbERlTHNaLWtJRnVWY2FEZTJqNXJzQTg1YXFSdTVEQWVpYkxmbEVFNmhBYjlmbHliSGtWMTFESURPdE1taXN4X1Vubw?oc=5",
+   "source": "Nasdaq",
    "published": "2026-12-18T22:55:02Z",
    "coins": [
     "SOL"
@@ -8762,18 +8798,6 @@
     "ALGO"
    ],
    "lang": "es",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "b5b023b64c5e",
-   "title": "Algorand price forecast: Consolidation likely with bullish bias toward $0.1103 resistance",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNN2ozcHBKZTVSamNJd3NpRHJabno2bm1QQ3ZzeXphSG5XeDItSkFVZlc0V3JlSndEYW5qUHA4TnJkM3lHN1R0WlUwY3VMQWhGOWM1U0FkU1l2NVhDZ3NjZ2dkczI1SFByUGg4ZjdzNThMNVh4T3BEWFNJX283SGRvVW9FVkJfUmcyQmhqMWh5TGg4SE9uMkxZaUtrOHdLdUNaeG5hOXRR?oc=5",
-   "source": "Traders Union",
-   "published": "2026-12-10T19:39:40Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
    "sentiment": "bullish"
   },
   {
