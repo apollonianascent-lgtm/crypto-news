@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T15:49:41Z",
+ "updated": "2026-12-24T16:48:34Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,42 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "b31095bfb5df",
+   "title": "Bitcoin Whales on Gate.io? A $641 Million Surge Raises Questions",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-open-interest-gate-rally/",
+   "source": "NewsBTC",
+   "published": "2026-12-24T16:38:28Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "3f52218fae9f",
+   "title": "Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks",
+   "url": "https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-24T16:26:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "d6397c3f442f",
+   "title": "UK Bitcoin holders could face trading and withdrawal delays after Dec. 31",
+   "url": "https://cryptoslate.com/uk-bitcoin-holders-could-face-trading-and-withdrawal-delays-after-dec-31/",
+   "source": "CryptoSlate",
+   "published": "2026-12-24T16:00:43Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
   {
    "id": "248de0c4028e",
    "title": "Christmas Eve Rally Sends Bitcoin Toward $50K as Liquidations Hit $100M in an Hour",
@@ -3584,42 +3620,6 @@
    "url": "https://cryptoslate.com/south-korea-could-lose-40-of-its-publicly-listed-corporate-bitcoin-holdings-in-one-sale/",
    "source": "CryptoSlate",
    "published": "2026-12-22T20:10:22Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "8065075e40ee",
-   "title": "Bitmax Plans to Sell Every Bitcoin It Owns. Why Is Its Stock Up 30%?",
-   "url": "https://www.newsbtc.com/bitcoin-news/bitmax-stock-bitcoin-sale/",
-   "source": "NewsBTC",
-   "published": "2026-12-22T19:46:04Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "0bf0de66923b",
-   "title": "Actualización del Bitcoin: ¿El BTC se estanca cerca de los 45,000 dólares?",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQM2d0TEh5b015SFY1TlFZdkMzRlliR1BrWk9rS2RLRVRSMmFVdGM3elRRd3VsWktiU0c2TWtyX0pDT2hZNXRXNm9wdlcyZmhmdDh6UDNFXzJmcmMxcjVEUnByVzRhLUotT21scXlGNmhxNGdxRDhoQk9xQjhLYnVKaVNQQ0VkTEJPQW4tRlhyc0wycUJFQnlUTUU2QU5tdDFWOUgySnREMjVrVGpYdEVmMTRhbDDSAcABQVVfeXFMUHdzX0VNRDB5UE95TzJ0THFjNjdPMVJpWGlPM2pOM1YxQVdnc3lGaGR3SmFULU1FR0hxMXpCTTNGWHdEQ3cwSWNXRkhkX3lVTnFIZUdnOGhxeTJhSFBKb0VRWVpIaFRqdTBXcHFFTl9XTGF2WUlfMmZZaWswYUszVmdCTzcxTkxlbzJsaXNXOWdNRXVQUG5LLUQ3ZFRlUjdGaHgxTlBvRWMtT2NFRXNZWWFranZTMEFDRFhQQVNUNElL?oc=5",
-   "source": "Forex.com",
-   "published": "2026-12-22T19:36:42Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "cb1e269cb828",
-   "title": "'Noise and Speculation': Mark Dow Turns Coinbase CEO's Words Against Bitcoin",
-   "url": "https://u.today/noise-and-speculation-mark-dow-turns-coinbase-ceos-words-against-bitcoin",
-   "source": "U.Today",
-   "published": "2026-12-22T19:11:00Z",
    "coins": [
     "BTC"
    ],
