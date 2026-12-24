@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T03:51:41Z",
+ "updated": "2026-12-24T04:54:24Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,13 +12,38 @@
  "counts": {
   "ZEC": 150,
   "BTC": 173,
-  "MON": 66,
+  "MON": 67,
   "ALGO": 150,
   "SOL": 151,
   "GRASS": 3,
   "ENA": 150
  },
  "items": [
+  {
+   "id": "49c599b45d43",
+   "title": "Wall Street Underestimates Bitcoin’s Quantum Options, Strategist Says",
+   "url": "https://news.bitcoin.com/featured/wall-street-underestimates-bitcoins-quantum-options-strategist-says/",
+   "source": "Bitcoin.com News",
+   "published": "2026-12-24T04:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "db41030d71e6",
+   "title": "Infiniti Markets Releases 2026 End-of-Year “InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
+   "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxPaHZqRWdQTDQxeGRtenljNE1sQkkxcDNRekdwX2FpMmMya2ZxYmVzeGtUN3NSS093ZWtlcUFFeVJQNnZ5enltRXA4aGZDVEF2c09yYndsT1I5NnNYNGJ6aG44NGI1bVRRSXMxOV9fQzdHOGdrSzNBLXdnSkxPdlVCaGRUTnQxYnB2aHpPZUpaelRDWkZUMFYybXE3V0Nha0ZNUG9EanJ5NzUyYmpIQ1FEMWZ3WW5ZMzFIRzdSZ3NEMG9KUlI0VGFON3B2eDJPMFVhQUJZN0lfMjcwOU9WZGdpNHJqQ3ZMTjFadE1qd0JlZXRveEdBeGtsWFgtODdibkdGNl92QnljZ1JYNG1UQnR6SHNVT0ZyZ2RHS1hRMW1MVWpGSk0?oc=5",
+   "source": "FinancialContent",
+   "published": "2026-12-24T04:30:00Z",
+   "coins": [
+    "MON",
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "50cdff3141a1",
    "title": "Solana or Avalanche: Which Has the More Realistic Road Back to $100?",
@@ -131,15 +156,27 @@
    "sentiment": "bearish"
   },
   {
-   "id": "c5037066341e",
+   "id": "00235977385c",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQSE5tR3RCQ3hwbGtjX3lJRVM0cnlOblZwUzR4Z3V5THNwMWRFYTRQSFFpcUlTTzlDSVo0LTcxMzhHS2pTMFhtS0M1TFYtT2E3V1ZleU5xcU9iVnVJRHRpOVdydUZ5Qlk5NkkwNE9nUnhMaTItYk5kTFczeW9zYWNOT3dwTDJlQ3QxalBKTTJqSS16bVF1U1NmVXVwbEhvNTFDdU56a2RReGtOQnh3MzdSZGpERVcxYW1PVEJ0VkppNW11TmhLQVdYNmh3WWZLTzZuX2NXMjJ4Z1duUjQxaGpkRF9QVWp3NzJtVTJRaUx5aHlZX0tOT29Hbm5Id0c0SmhFZzh3Nw?oc=5",
+   "source": "The Globe and Mail",
    "published": "2026-12-23T22:32:07Z",
    "coins": [
     "ZEC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "1184818d8931",
+   "title": "Bitcoin borra su alivio por amenaza cuántica con inflación USA al 3,4%",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSE9yTE1YY3Bhc3poMlRXWWlZZXVUalM5a3NnZjl5TFRJYVRXVWFGaTFucE1IblZHcGFvT2d2bjU2TXNySFhfSFdaRmo3ZEQ3Wm8xZ2tXbnVldGNoRFQwZFljcElTbnRUYTdrcW1rVkUyc3dVb0JTcDlNaENycXJNZlRINTFGQXNFTzB0c0tmeDdQRjJ0Y2pOYVpibUVmZlQxNzhBaDRLZjRRd05ab2Q4azBB?oc=5",
+   "source": "Bitcoin News",
+   "published": "2026-12-23T22:14:47Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -172,6 +209,18 @@
    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNZXpkLVRLaWlJWWI5RHI5V19ocmVYNEVKRy1lcVB6eWpHT3BhMHkyTXVORUR5Vm5iUDU1TWR2Sm9wNzFDWV9iN0JwMG95VktyYlAxUzNXVXJKS0hZOGVKY1d5bk8zUjU2Q0Y5UWZnTURoYTh6ZHJ2TVlVRDkxNTlUR0lYMVp3Y3NsQUtLN2tRRlRqdlRNQXZ4OUJiOVRDWUxFOVFVLVF0VC1kOFdOdzBzU25Fa3VxREdkaUREdzBfdmxjUQ?oc=5",
    "source": "24/7 Wall St.",
    "published": "2026-12-23T21:37:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "3fb19305fe09",
+   "title": "Solana Price Forecast: SOL at $59.34, $64.76 Target in Play",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxORnN4dUNIcTJXV3JaeFVzZ1hKUUc2MFNycGRmcmFiNHplMkpCOGpXSDZMVlhOY3NsYWVaeERHalUwZE5FMDl0b25QNTBXcElnQVdiMFhpMnZUYTVHQXhidG1YMjNLaWU2Q0Vfdzd5QkRGN3Nld29lcWhES181SmVXNll2T0NuRXdyV2xVWmtXYWxUNFNINXl0SmVjYm5OOXpWOXBfSUZra1E2S0k?oc=5",
+   "source": "TradingNEWS",
+   "published": "2026-12-23T21:36:34Z",
    "coins": [
     "SOL"
    ],
@@ -3536,30 +3585,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "dab1a34bb20a",
-   "title": "Canton (CC) Skyrockets by Double Digits, Bitcoin (BTC) Defends $45K: Market Watch",
-   "url": "https://cryptopotato.com/canton-cc-skyrockets-by-double-digits-bitcoin-btc-defends-45k-market-watch/",
-   "source": "CryptoPotato",
-   "published": "2026-12-22T10:59:17Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "2ea75f909682",
-   "title": "Bitcoin se acerca a su peor trimestre desde la crisis cripto de 2022",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOMlpncm41YjFWLVNOT0Y5bVliX09wV2N2OEVObmVNdnQ1RWJlVlJaVkFuaE1WV0xXMDRURkI0dEU0ODI5NTZYS0ZhZndnNFZWOFVRbjZkUDE1TV9taFR4dFQwWWZKdFJQMUJUY2lsVXZfNWo2MjFzM2pta01yUG5sOGt3clhEVl9mb1NEMFl4X0xzVzdCMHFOc05XdU1QSXZncXc4WEN4OEoyYXV4ZUxhX0s1TlRjSEt1RVVR?oc=5",
-   "source": "Bloomberg.com",
-   "published": "2026-12-22T10:29:09Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "38c95687a0a4",
    "title": "Ethena adds direct USDe minting and rewards to ...",
    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOTG4yZk9PWUpKaHoyQWNhSVR5NENCcXJlWFNkNXJCeThtLUkzSjhrdE80Y0wxLWU5WkdtX19iakpodVUxdVliRFZtM3dIOHAxSERaZ1dsb20tS21VeDd4OUZ6S0F3NWtPejJFMi0taDRhUWlraDhKZGNwWUlHV1BMZlpoYjdHdkpad0pjcGZDdw?oc=5",
@@ -3788,15 +3813,15 @@
    "sentiment": "bullish"
   },
   {
-   "id": "6f756989546e",
+   "id": "ad8153e455ca",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQUFUQlpxZUI3NVN4RWpmbVdOWHpwQzE2V3FYMERRZjJiSExDd2Z0dG1LZmtVU1U2cXMyNEwxTkpIdGxJWm0tWjRqQjZIa2EwcEN5QnZPSHhDVzZuNUcwYlRudVJ5Q3RkQV9xbDNYQWFoTUdCaUJpS1ozRVIzUE1BUVZjRTlzZXJvNkhGRDQwcUZtbHRKWW1ndGV6TTZQaDhTRWV2QUJrVzZVS0IxbTEzWHpFeGNkZkZE0gG4AUFVX3lxTE1BQVRCWnFlQjc1U3hFamZtV05YenBDMTZXcVgwRFFmMmJITEN3ZnR0bUtma1VTVTZxczI0TDFOSkh0bElabS1aNGpCNkhrYTBwQ3lCdk9IeENXNm41RzBiVG51UnlDdGRBX3FsM1hBYWhNR0JpQmlLWjNFUjNQTUFRVmNFOXNlcm82SEZENDBxRm1sdEpZbWd0ZXpNNlBoOFNFZXZBQmtXNlVLQjFtMTNYekV4Y2RmRkQ?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -5487,10 +5512,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "2dec5d80149c",
+   "id": "2960ce83a359",
    "title": "La mayor tesorería de Solana reporta una pérdida anual de 548 millones de dólares mientras los rivales venden o reestructuran",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbV9xVE02eElXRWtQLXFuaXdsV3BQOXdCX1VPek9pSUlDaHlJdEF0MUJ2NWNMX0daYzNoZWt0bFprQWxZWElFem9PU2FYN0FxdkJab3dLQU1BdEFBYVJ2UTl4Wkd6SkdsUVEwSl9jcGgwSEpOSXpnOWJ3ZjV0UDJZYTBubWhMeDhBWm5iWlJEUnhvUEE?oc=5",
-   "source": "BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTTgxdTRVWXBpV3hsYnJ6MjMxdVdsdXNoZ2RhQm44TWp6ZFFvSUh1TnVOZG1nYWRJQWNJejJDazN6NTVIYzNBZEN2LUJGbmFYM3lRdHFwTHgtMTJRZ0NYU1Q5c1RFMFdTMV9NRU9hM1BBWGlMRVpXdWI3NzAyam41TU1JWUxxZGw5djRKc2ZwMWFaRWFUby1aREtKTlM4RllqZXNF?oc=5",
+   "source": "Yahoo",
    "published": "2026-12-19T01:44:37Z",
    "coins": [
     "SOL"
@@ -5608,10 +5633,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "05390efaf304",
+   "id": "c17bda0914d0",
    "title": "Is Solana Ahead in the Quantum Race? Its Co-Founder Just Shared a Timeline.",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNa0VWbm9pVTlLOG5aTWtCRnlJdFF3dlZHSWg5V3k5S1hCU0xFeE5qbGo3X0V1ZWRvam1kcTl2eUY5aVZIS1RrUEZIOE9TUmtrNVpTWXhnNno1Z29nT0lWYjM3eHREcmxNMXlWeXM1QXdVZGZGREo3VDZJaTh0TU5SbEQyYVc2ZUNsTzQ0cG8wRC1ZWWhZUUp5TU9OS0RKV0xyNEZsWklRaVJsdXhUVTdQNEttaXBDWWs?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZjB3cHQ0djYtQ1B2dXhzSFhGa1hfZXNXOHFPa0VmYzRGRDEzckNCMXNhWTdfOW1RdlB5OFNpTUI1R0xqNktHeEdDcWtnX1BOX3UxcllVbERlTHNaLWtJRnVWY2FEZTJqNXJzQTg1YXFSdTVEQWVpYkxmbEVFNmhBYjlmbHliSGtWMTFESURPdE1taXN4X1Vubw?oc=5",
+   "source": "Nasdaq",
    "published": "2026-12-18T22:55:02Z",
    "coins": [
     "SOL"
@@ -5849,10 +5874,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "b3572f2c09f0",
+   "id": "1255adaf1160",
    "title": "Solana's Post-Quantum Upgrade Could Arrive in Q1 2027. Here's What That Mean for SOL Investors.",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdW1TTFBqcnFpLWtWZTgwd0ltT3NUNDA5bXlTb05wSmQ1a0JUZzNNQ2Nqc2ZXaFFmMWtITUdvRlR5MU1vNXNidXlfLVhRZm5UUW1zVHFzOFFIX1VrdVJTMjJKWi02WGF6NElpdVRZUzAtM1JCRnFsS0dqeWxaTGlveFlKa3VmV1hBcW9JRGpHeHFENGh0eUJNVTZEcWt3TWcwN2xqV3VDY1VTSFlaYjVsMHZsNkQ1LUZYYUdPaXhwRVVmbkVKcVZEVXNSakdYbVI4QkE?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNS1pzdlRRTXpJMFVJcFFlX2MzOXYyMl9NamxSX0lFOG1kb2pRNmdyV0JsYlZqZzdoSDd0ay1UUVg1aXlDUWpUOXYzWHlaUE9EOTlOYzVnMXBwdjc5d0JmN25tcVF4cUFwZVpoeFp6dG80emw5UVNrTXE4R0ZfNzlzY3ZWSUNjU29GVkRETXJfUHRQQXBaMW51TTBwMmZKMnA0UGNOaTZ4SDRKT05DUUM3Zg?oc=5",
+   "source": "Nasdaq",
    "published": "2026-12-18T15:19:56Z",
    "coins": [
     "SOL"
@@ -6438,30 +6463,6 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
-  },
-  {
-   "id": "2825b5ac9c9f",
-   "title": "Solana Price Prediction as SOL Fast-Tracks Its Post-Quantum Upgrade",
-   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOaXUzUHB5QWpqanFtWGxmdXNTYWItUExUbmJ0NzRWdDRIZnB0YnA2S1ZKR0Q4VWZ2cWJubkE0cGI1U0h1S3I3UTNJMHg5dExqbHB2cGtrbmIzOXFOa2JaRE94cFZqNDVveDQ4WlM3dUdhNTFVRWROdW05UjNQTXFJUWZ2ZmJhdzFkYXBGQXprcjhyak9HdkRDdEJPTUlSQXBTcUwtRVAtV24?oc=5",
-   "source": "CryptoRank",
-   "published": "2026-12-18T01:14:55Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "66e49df3efd6",
-   "title": "USDC Treasury mints 250 million USDC on Solana",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBxSEpJZkNQRl9hSXpmWWFOOFlKUEpfQjRTTG83OE5YWWFZOGhwVUpKSTVJWWVMTEp6VlZQWjBNYjlaX3lXdnBwR21lZ0oxeURQTldEc1ZwTURXZw?oc=5",
-   "source": "Cryptonews.net",
-   "published": "2026-12-18T01:07:48Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "fc7fbf75d830",
