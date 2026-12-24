@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:42:32Z",
+ "updated": "2026-12-24T18:47:46Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -11,7 +11,7 @@
  },
  "counts": {
   "ZEC": 150,
-  "BTC": 172,
+  "BTC": 173,
   "MON": 66,
   "ALGO": 150,
   "SOL": 150,
@@ -19,6 +19,54 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "62e2ef383b16",
+   "title": "Algorand Tests More Quantum-Resistant Transaction Signatures",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOdXo2TFBWYmRmNFh5Y3NUMWNzVnNZb2Q3cGlUc0VyajVCai1IUnVaaWM3UlVSMVZjeFJpa05mREhRWlpqWDMxSU9OX2JCRWZlUmRVWHFFeE1lS2p6V2E0RUEwa0xjLV9LS3NLTVZETy1FU0JvQ2RFZGdHRXN3bUxVUGtSZ3cza2phcTdaZ09MOG1IRGZ2N0hseTdqdUlXeXBJ?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-24T18:28:15Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "e766c40d3370",
+   "title": "China Escalates Bitcoin Mining Crackdown",
+   "url": "https://u.today/china-escalates-bitcoin-mining-crackdown",
+   "source": "U.Today",
+   "published": "2026-12-24T18:24:24Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "59d035053859",
+   "title": "Algorand Deploys Preview of Next Consensus Software to FNet, Showcasing 9 Signature Schemes",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQUG5MRExKNUgyeXl6Z2sxRzAxVXAxLUZDTTZkOGpZRlNHTkVWU01LV1pBNHNYRnYtZm4waVVaWWVrcHM0d0dHcHVVOWd0d2JndjZTY05IZlBGaFdtRXlxeUVZT2N2SlQ1QXg3TjZHYW5rVUh2MkdkZm93V3lURHVveTJoM3dlMnM3ODV1X01pUk52bVR5aGl1TE03TEJ0SW1ObXFZTVpPVUloZDNYUDJ5VWhrOW5BNGljY0R6SlFIVXZaUEk5VWJzLWRuSldJS21OWGtPeGZIS2lNUnRnSjJpS0VR?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-24T18:22:43Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "9bc4c8f3752b",
+   "title": "Why is Ethena Price Up 22% This Week? Can ENA Rally Further?",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTWZURG1SV0N2QkR4dXFmQ2VKNUIwalcySTB0V3VKa3ZKczFHQ1FJQWQ2VHdvOTBsUEd4V0UxTEFjZnE5bGdrWGZRSGQzT3l6YUhxWTBacGZhc3Nfal80QnNVVFc4ZWIwR0otSW9aMDV3TGduWmFUQm5ENzRxaXk1aXpVaVJFLTcwT0V0ZFhPclpFUHZ6Wi02MTFKODVXRFZfWHJF?oc=5",
+   "source": "The Market Periodical",
+   "published": "2026-12-24T18:00:03Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
   {
    "id": "b993b7b1b4c9",
    "title": "XRP y SOL lideraron los ETF de altcoins en 2026, pero Zcash captó más flujos por fondo",
@@ -33,10 +81,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "990357ebb9fc",
+   "id": "cc2a31ad4da9",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcndYZFBGWEVQQmZNTTdMVmhIYlEzT09JMk5EeVY1V3Q2bEFXZ085d3M0OWltNVUzM0hrdjRhMnpoNHVpREhhd1hEZWFRS3hSUzJPNThkY1FsVkNMV2pwWVVJeXh2M3FNalA4VkVYckI2LW9yR0ZtRWJ4SHBxZmROUzVWSWFzc3VzTzF1a1VZc3NZUdIBlwFBVV95cUxQSmR0QkJkQVYtZVhGZWJyZmV1U3pEU3hEeXAxUnc2dXRuYXc2X0V4WGcydU5hdlhWZFItOVJwdFR0YjBDcHlDOHhGWXNSb3JUdG9nU1daZF8yeTc5U1VSYkJEbl9NNU0xR050V0Etb3BIMWtid200Q0R5cHFhcFZudDBzVzZQVXlnTEkxZFBNZ2o1bllaUkpB?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMWYzR0hvMmk5cHBxREkxM1c1ZEN2STVSSWVWOUpQUXNNdnRqLUZlSFFjckstRGJ0ZmtITjRiZU5Qc0hCZGtnNE1JMERfXzhsUVdvQkU1NW04XzE4cWFkdDc4c2dfck8yR1Rrd1hJY0dXamtUUDQtM0VaamNjZGx0RlBuOFd6TE1PXzZDT2xPT2NGR0JCSXAxMldnZDgxdXc?oc=5",
+   "source": "CryptoRank",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
@@ -362,6 +410,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "114b8fc0e7de",
+   "title": "Solana Quantum Emergency Proposal",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9sWjVSazdIb2tJb2o4b2l5UVpIakZLZF9kYVdTNmkwWTFCYWYyOFhfV2JTVEJLU1dWYm1qR2IzeVphakRDQWlqd1FQdHBYeVVrc3FxOG9tQnpiLWwwZXdJeVd4eVBacm8zUk5oVGU4NGxneXY2QlE?oc=5",
+   "source": "App Developer Magazine",
+   "published": "2026-12-24T12:00:48Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "7167ba1d8e37",
    "title": "Algorand Price Gains 12.6% in a Week. Why Is 11 Cents So Hard to Break?",
    "url": "https://www.newsbtc.com/altcoin-news/algorand-price-algo-11-cents/",
@@ -405,6 +465,30 @@
    "published": "2026-12-24T12:00:00Z",
    "coins": [
     "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "faca2371d160",
+   "title": "Datos clave: Un proyecto de China amplía la prohibición del bitcoin; Strategy compra 1,500 y los ETF registran entradas y salidas",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1rY25XQzB0ZEp1VXpIUDBKVVFKMC10QnNUVEYtOE10c0dMRnBPTkQxY3ROUUlrUTRMdGxpUGwtMWFSTVhqSEdBYWo5QVpVeHdySTVsc1FsdHYtZnBKSmtBSkZaaG9PQ1NEbjZnaw?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-24T12:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "949a893616c6",
+   "title": "Datos clave: Utexo, respaldada por Tether, lanza USDT en Bitcoin; Rusia pide reforzar los controles sobre las ventas de USDT en efectivo",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1RNnExWTRxRnhTcERmYjR1SmpDcU82VjVaX1RUT1hOeHpDV3RSLXE4QmxIN19Wb0RRY0hiTnBKUlYzUTJRQTNxb3phaDNsTmtXajRRWVc3MWVWZlEyUjV1cHBJOThMam1qbXF5RA?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-24T12:00:00Z",
+   "coins": [
+    "BTC"
    ],
    "lang": "es",
    "sentiment": "neutral"
@@ -561,6 +645,18 @@
    "published": "2026-12-24T10:33:10Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "fd0e98b635b1",
+   "title": "Prediction: Bitcoin Will Hit a Price of $100,000 in 2027",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQYWp6NjZPWWpZQVJITkFuTUFBbC0tWUZIMlJLd2ViVWUycUk2UE53OHNzMUNlWHM1ZUk1Rjl2cUZjMTVtdzVoN1JyNUdObl93aE1ySHMwbFhCeVdwdmkwLVNNUWRIVVE3Q2dmN3ZKa0NMTUFEbWxMeW5GV0JjdU1WZ0VpNA?oc=5",
+   "source": "Nasdaq",
+   "published": "2026-12-24T10:26:00Z",
+   "coins": [
+    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -1054,10 +1150,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "c5037066341e",
+   "id": "37d463170a1e",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGNqVFR5WHF6VnhJSE1JVFhfLXlwTWYyNlh0T2l4RUsyOHZnX3VSNEFuYjFQbFpwbVhpVFFwUHdBSTNNaDZoS0RxUWI0R3R2OFU4b3ZwLU55QzVhV2RjY09BNzBzZkN2c19rTDh6LTdsa0FSdTJ2WFFreTNqVHpRXzdkXzMzQ2d2Mk1nUDFLN1JfSXN0RU5z?oc=5",
+   "source": "Yahoo Finance",
    "published": "2026-12-23T22:32:07Z",
    "coins": [
     "ZEC"
@@ -3604,30 +3700,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "198aa90fad27",
-   "title": "South Korean Bitcoin Holder Bitmax Prepares Full BTC Exit",
-   "url": "https://cryptopotato.com/south-korean-bitcoin-holder-bitmax-prepares-full-btc-exit/",
-   "source": "CryptoPotato",
-   "published": "2026-12-22T21:09:05Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "2e7a91c2b984",
-   "title": "Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1FejJwc0swU3FNTml5U3hiaXlKcmJIT05mMXpDR2h2RlhyQlVKU1h4QVBtQ3plWHgtVFpSV2c0NHhIMGdqTlNqemVEUEhxQ2tNMUNBNkRDSWtLMlhFMWF6a0hIVlNDWENsY1NXM0FXM1h4dEJP?oc=5",
-   "source": "Bitcoin Magazine",
-   "published": "2026-12-22T21:07:24Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "88a51bbc2b91",
    "title": "Zcash Price Rallies 17% After Anthropic Praises Its Cryptographic Design",
    "url": "https://beincrypto.com/zcash-anthropic-cryptography-zec-rally/",
@@ -4341,15 +4413,15 @@
    "sentiment": "bullish"
   },
   {
-   "id": "6f756989546e",
+   "id": "ad8153e455ca",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQUFUQlpxZUI3NVN4RWpmbVdOWHpwQzE2V3FYMERRZjJiSExDd2Z0dG1LZmtVU1U2cXMyNEwxTkpIdGxJWm0tWjRqQjZIa2EwcEN5QnZPSHhDVzZuNUcwYlRudVJ5Q3RkQV9xbDNYQWFoTUdCaUJpS1ozRVIzUE1BUVZjRTlzZXJvNkhGRDQwcUZtbHRKWW1ndGV6TTZQaDhTRWV2QUJrVzZVS0IxbTEzWHpFeGNkZkZE0gG4AUFVX3lxTE1BQVRCWnFlQjc1U3hFamZtV05YenBDMTZXcVgwRFFmMmJITEN3ZnR0bUtma1VTVTZxczI0TDFOSkh0bElabS1aNGpCNkhrYTBwQ3lCdk9IeENXNm41RzBiVG51UnlDdGRBX3FsM1hBYWhNR0JpQmlLWjNFUjNQTUFRVmNFOXNlcm82SEZENDBxRm1sdEpZbWd0ZXpNNlBoOFNFZXZBQmtXNlVLQjFtMTNYekV4Y2RmRkQ?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -4638,6 +4710,18 @@
     "SOL"
    ],
    "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "847a3328f7a0",
+   "title": "Zcash’s Sapling Pool Shrinks 41%, Mostly Before NU8",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQcjRtb3AwSzFXejFIVzlQSWIyWExNTHNvUWxDMTYyeWFuRTYtTnBKWkZ2Q0ZPdTd4bUNrN09UTDBIQmd5eVV5Y0p1Vl8yN3ZkQzZqYzFUekNhcG9ZWVdMamhKcDc5Z0tsYlV1akhLbE5pdjNEamZ3bzNXX3B0S29INWtBaEFyRG5wOEpEU1lnVHVTZw?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-21T15:25:08Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -5011,19 +5095,6 @@
     "BTC"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "fc5d941eff3a",
-   "title": "Cryptocurrencies Price Prediction: Zcash, Bitcoin & Cryptos – Asian Wrap 21 December",
-   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNWEtfLVd3Ql9FWXNBbS1YVnFyT0c4NWVGTVVLRWVjcFI4VUR4UGk5b1RKNndnRzBCOUJxOEZQVlMtQy1DWWU0ZzZ0cTQxTERkZ2c1ZDZqdVpFdHJXWUV4MlpaVENMQ3ZicTVxS3c3VlFieEYzT0RYUGVTbG1tcWRRVEFlN2tIRThveUx1RWVVNmhLbVVjSVNmTEk4QVM4ZjBXR2NRbzZlZVB4VGlFd0U5Y2p2SW1ocWVFa2Z0RzVMSFdSMWZaODBRVzY1WjViQkppSnBfbg?oc=5",
-   "source": "FXStreet",
-   "published": "2026-12-21T06:46:24Z",
-   "coins": [
-    "ZEC",
-    "BTC"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -5412,6 +5483,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "13b6b8b345e3",
+   "title": "Ethena (ENA) Price Jumps 37% in a Week, Market Cap Hits $1.8 Billion",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBmc0c0MktJWmhCS2IxeXhwSHpCMUdJYmtCYjFJU3ZZZVBIaE1fS0ZxZldJWmw2R2E4NnRnR0dWTTJlZDZxQzhOV0k1M0UwTkNtVDFCT1htNkFFQQ?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-20T05:38:27Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
    "id": "da203d5b1292",
    "title": "Ethena (ENA) Price Rises 37% in a Week as Market Capitalization Reaches $1.8 Billion",
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA1VnZxNDZnLW83Y2RiUmluNGo4NEk0cTJyYWUyTlB5NUNFVzQ1OXI5QXRyZ1hyS3Zma0VZT3ZzVWx2T3lydEV2YmNRa25NbGMwOHlKUW94d3phWmNyYXdJZXkyZ29ESzZ1bnFnRTczZDV2STlwSnV3QXhZX2xPZEk?oc=5",
@@ -5566,6 +5649,18 @@
     "SOL"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "027838797d91",
+   "title": "Análisis del precio de Ethena",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9wSWVKNy1IT2VNWXU4SjdSd0VOQklONlVaM19OM2JCVHoxVzVGWHN2V2xPdnpFbDdraG5HU0FFOGZpNVRhb2JxU0pxdEVDTWdPanhlNHR1YVFaQzVhc1hYR1pKa2FXS1pncl9jcDN3MzlpbnRVT1RreUtB?oc=5",
+   "source": "KuCoin",
+   "published": "2026-12-19T19:56:32Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -5834,10 +5929,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "2dec5d80149c",
+   "id": "2960ce83a359",
    "title": "La mayor tesorería de Solana reporta una pérdida anual de 548 millones de dólares mientras los rivales venden o reestructuran",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbV9xVE02eElXRWtQLXFuaXdsV3BQOXdCX1VPek9pSUlDaHlJdEF0MUJ2NWNMX0daYzNoZWt0bFprQWxZWElFem9PU2FYN0FxdkJab3dLQU1BdEFBYVJ2UTl4Wkd6SkdsUVEwSl9jcGgwSEpOSXpnOWJ3ZjV0UDJZYTBubWhMeDhBWm5iWlJEUnhvUEE?oc=5",
-   "source": "BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTTgxdTRVWXBpV3hsYnJ6MjMxdVdsdXNoZ2RhQm44TWp6ZFFvSUh1TnVOZG1nYWRJQWNJejJDazN6NTVIYzNBZEN2LUJGbmFYM3lRdHFwTHgtMTJRZ0NYU1Q5c1RFMFdTMV9NRU9hM1BBWGlMRVpXdWI3NzAyam41TU1JWUxxZGw5djRKc2ZwMWFaRWFUby1aREtKTlM4RllqZXNF?oc=5",
+   "source": "Yahoo",
    "published": "2026-12-19T01:44:37Z",
    "coins": [
     "SOL"
@@ -5955,10 +6050,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "05390efaf304",
+   "id": "c17bda0914d0",
    "title": "Is Solana Ahead in the Quantum Race? Its Co-Founder Just Shared a Timeline.",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNa0VWbm9pVTlLOG5aTWtCRnlJdFF3dlZHSWg5V3k5S1hCU0xFeE5qbGo3X0V1ZWRvam1kcTl2eUY5aVZIS1RrUEZIOE9TUmtrNVpTWXhnNno1Z29nT0lWYjM3eHREcmxNMXlWeXM1QXdVZGZGREo3VDZJaTh0TU5SbEQyYVc2ZUNsTzQ0cG8wRC1ZWWhZUUp5TU9OS0RKV0xyNEZsWklRaVJsdXhUVTdQNEttaXBDWWs?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZjB3cHQ0djYtQ1B2dXhzSFhGa1hfZXNXOHFPa0VmYzRGRDEzckNCMXNhWTdfOW1RdlB5OFNpTUI1R0xqNktHeEdDcWtnX1BOX3UxcllVbERlTHNaLWtJRnVWY2FEZTJqNXJzQTg1YXFSdTVEQWVpYkxmbEVFNmhBYjlmbHliSGtWMTFESURPdE1taXN4X1Vubw?oc=5",
+   "source": "Nasdaq",
    "published": "2026-12-18T22:55:02Z",
    "coins": [
     "SOL"
@@ -6153,18 +6248,6 @@
    "url": "https://u.today/solana-leads-tokenized-stock-market-with-235-million-holders",
    "source": "U.Today",
    "published": "2026-12-18T15:46:27Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "431832c49e74",
-   "title": "Largest Solana Treasury Reports $548 Million Annual Loss as Rivals Sell or Restructure",
-   "url": "https://beincrypto.com/solana-largest-treasury-reports-548-million-loss-sol/",
-   "source": "BeInCrypto",
-   "published": "2026-12-18T15:43:14Z",
    "coins": [
     "SOL"
    ],
@@ -8645,18 +8728,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "ebdaf474fe9b",
-   "title": "Tether Plans to Invest in Ethena to Broaden Stablecoin Distribution and Tokenized Gold Usage",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNTlBJcFhfbC1MME5FUzN6d1UyUFlZQlE4Nm42Tno2NHVYSE51YXVlLXF6R2ZRVURlN0tQSXZVVGVxTTAwSl83M244eUJmR0FDRHc1eUdZS2tlWjMyVFVVSjlQdHJ5VEhSRXc0VEdQc09VcVNBY3FWdmNUbjNSS2hOb0FxWDFYaEU2cFgyRm1GaC1oZWZYLThOdU5mVTdWaUVPZFhvaHhsYVk3NXotdkozc3Z0S2dPNmcxUG9IX2VSZ3Q2aUoydGg1VGlJMV95WWk1ZXc5WVQ2bjY?oc=5",
-   "source": "Crowdfund Insider",
-   "published": "2026-12-10T22:47:28Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "960f02f3c23e",
    "title": "Algorand (ALGO) DEX Volume Hits $17.2M in a Week, Tinyman Takes 81%",
    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1iMVlWU2tXVm1id3ZGR1JpbDQ4cmpGclZmbWZCUkFEWWVnajQ2Rk9EX1B4elpPXzEwa19rdTladEE5N0xpdVZkQ1MwOFM1eHNKS01BOE5rbw?oc=5",
@@ -8664,18 +8735,6 @@
    "published": "2026-12-10T22:14:44Z",
    "coins": [
     "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "9b8e3c4abf5a",
-   "title": "Pendle and Ethena Launch Fixed-Term USDe Credit Market on Base",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1jSDQwOGhZVjE0NVRYaElQSWhPNllsOTJxRnNjd3M4VjNHUzRFMXdwbE1yWk5rMzFWN04tX2JoZ2Zqa1ZyU2hYVy1lMDlhcS1oTjJUdEo0ZEs?oc=5",
-   "source": "www.tokenpost.com",
-   "published": "2026-12-10T21:38:58Z",
-   "coins": [
-    "ENA"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -8717,30 +8776,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "d40dd0c8ed32",
-   "title": "Algorand Rebound Meets Resistance at $0.10 and $0.11",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBHT3hVTER0X00tMWIyMmw5TllKWDN3Z0o4eWkxZTN3Nmx5RUtKV3lGOUd4TF9PMVduQXpBaVgxMHpfNkYySzlINTR0Ti1Ld0JBRDYzc29NMG1yQQ?oc=5",
-   "source": "www.tokenpost.com",
-   "published": "2026-12-10T19:22:09Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "6dc238267e9b",
-   "title": "Ethena Pay se expande a EE. UU.: ¿Puede una app de stablecoins competir con los bancos?",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSXFLUHdhYlNPWmtNT0VRVkJBdS1iOUhzcGFVOUJFMlJVdTJhRWZVY3B1ZXU5RTlscWY3VUx1V2ZMaGtlN0V2Q0RoQXR0SEQ1Rk90OWZ1R2NBcWVmOEhLRWlFVXp0aThNZXlpR0ZUNTJDRHNLR2VQMHFPdnQwdWJHNTZPeXBCa0tZV3ZscUJiUFVzeWNE?oc=5",
-   "source": "WEEX",
-   "published": "2026-12-10T19:00:45Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "d2f93868d4ed",
    "title": "Monad Ecosystem Perpetuals Exchange Perpl to Halt Trading on December 17",
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWVdGbGEwclhQQTdtWVk5N3NnX1l5YTVPa3lqRXVfWWpCTzNwdzIySGJvOE1GbFJGakw2UEp0VDRuMnFnR1JLZ3o5VzZ3RHk1NURDX25TZTd2MEpnaEFGY2YxbU01UnpPWjFsSkt4MGRyOWdlQko5ZlE5YXNmQTc1YkVsdHBVVm5STUhmSVExeFlJZWEyUndXZmRZdlltb0ZtMkhaZUY0R3BVbUxJYjlwNlhiQWxYUVF2amN5Wjkxc0s5MWk2cE45Q0J4aTBzZzEt?oc=5",
@@ -8751,18 +8786,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "4b19c1c3f1a5",
-   "title": "Algorand (ALGO) Validators Rise to 1,571, Highest in 30 Days",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9Ea1pXX2Jyd2l3WTR6eVl3UlFWME9QRU1QRlVPc09sWWRiR2NMQldDZFR5MXFvZll2aHpZRVZQODJUZTYxUi03ak5iM2FCTVVST29KcUMxVUZKQQ?oc=5",
-   "source": "Cryptonews.net",
-   "published": "2026-12-10T15:31:08Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
   },
   {
    "id": "21ae3616fab9",
