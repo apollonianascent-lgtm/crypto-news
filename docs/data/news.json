@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T00:58:12Z",
+ "updated": "2026-12-24T02:00:25Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,32 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "40c465fb6032",
+   "title": "Algorand rose 7.33% in 24 hours as Bitcoin’s re...",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNd2FzWWtPRndoTmM1eHM2NGR1Zjl2WVlleU1BMXJ3SzhlSjF5N0VzVmxQNW1MQURpb0ZUcERTSUFzMXZwLUpxRlBBVTVMZmdub2NmbDkyYlVxSXo2SGllbXhtZ0kzOXN6c0tCZVl6dEhDdnUyYnNMQmZtaXFuT1g1YjJETDRpSFJkMHQxRDRGQmZCa3EtdWk3SkEzcTJmZmFLVGZR?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-24T01:33:35Z",
+   "coins": [
+    "BTC",
+    "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "6889d3a9d29d",
+   "title": "ALGO flips long-term trend to outpace Bitcoin, but should traders be cautious now?",
+   "url": "https://ambcrypto.com/algo-flips-long-term-trend-to-outpace-bitcoin-but-should-traders-be-cautious-now/",
+   "source": "AMBCrypto",
+   "published": "2026-12-24T01:00:12Z",
+   "coins": [
+    "BTC",
+    "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
   {
    "id": "2c03a4bee2d1",
    "title": "Zcash Opens Polls on Proposed Sapling Freeze for Jan. 12",
@@ -81,10 +107,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "c5037066341e",
+   "id": "00235977385c",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQSE5tR3RCQ3hwbGtjX3lJRVM0cnlOblZwUzR4Z3V5THNwMWRFYTRQSFFpcUlTTzlDSVo0LTcxMzhHS2pTMFhtS0M1TFYtT2E3V1ZleU5xcU9iVnVJRHRpOVdydUZ5Qlk5NkkwNE9nUnhMaTItYk5kTFczeW9zYWNOT3dwTDJlQ3QxalBKTTJqSS16bVF1U1NmVXVwbEhvNTFDdU56a2RReGtOQnh3MzdSZGpERVcxYW1PVEJ0VkppNW11TmhLQVdYNmh3WWZLTzZuX2NXMjJ4Z1duUjQxaGpkRF9QVWp3NzJtVTJRaUx5aHlZX0tOT29Hbm5Id0c0SmhFZzh3Nw?oc=5",
+   "source": "The Globe and Mail",
    "published": "2026-12-23T22:20:55Z",
    "coins": [
     "ZEC"
@@ -152,6 +178,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "bec2be3f0946",
+   "title": "Ethena rose 4.15% in an hour to $0.128, extendi...",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPc2dvVkt1cnZTWEcwVWkxdENtTURkTi1fQW1GaFZ2TU9BVHU3djhybkxZOGlocWw2Uk5nUDdZRWNGYU85ZmIwQVlXNnRZWTVHVjJ0Q1k3cFcyMTAtcFBqVjFQbGRiNTZTTkN6WS1OUVUxY0wyaGhPbU9GWUJNeTU1cTdwa19pcmZpSTBB?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-23T20:40:34Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
   },
   {
    "id": "757fc88c2849",
@@ -443,6 +481,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "8ce4949c6c5c",
+   "title": "Zcash falls below $700, erasing more than half of Tuesday’s 28% rally",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQY2JwRWxkWV9QNTN1MTRmdHlodzBnamszUUtKelRHMk0xNVhpS1hwS3g0dnpGd09lYVNRdTdMcVdBNVhGV1BiSm9hd2FVUU50WW9PS2xKTjJSV0lNRUtuZzJKdTBmbkdHbGVvQkZ3ZlpPOVVEWVN0MFR3b2puTy10TWRrdlRHTnBhWXlPOW9uR1lPWHJDbXVF?oc=5",
+   "source": "PrimeXBT",
+   "published": "2026-12-23T17:02:45Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "2b18fb584987",
    "title": "France offers Bitcoin holders lower tax penalties but wants their wallet histories",
    "url": "https://cryptoslate.com/france-offers-bitcoin-holders-lower-tax-penalties-but-wants-their-wallet-histories/",
@@ -551,6 +601,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "a55a3580aa88",
+   "title": "Bitcoin Has Plunged 47% in 2026. Here Are 3 Reasons It Can Rebound in 2027.",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcGdJZFR6MG9MZ3Qtd0V5UXNqMG1RZXdka1lSRzNsYUVmZDRieWhtMUhnNjRnWEhUQzAtX1ZOSHB5aDM5M2xYWmVheUt6d2plMFVlTU5CNGRjRHpTT3NZY25RNmxUdUFuR2NFcGM5MmpTUnM3Zl85a3RnU3BuYmtDUi0wbjlDUG10ai1JNlpmb2RORmt4?oc=5",
+   "source": "Yahoo Finance",
+   "published": "2026-12-23T15:57:02Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "b0e6958db9c5",
    "title": "Ten wallets held 97.2% of Solana’s tokenized Treasuries as the market nearly tripled",
    "url": "https://cryptoslate.com/ten-wallets-held-97-2-of-solanas-tokenized-treasuries-as-the-market-nearly-tripled/",
@@ -616,6 +678,18 @@
    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNkxObTFHbDZ1RlBid2otSjJ6bVFUYkx3VlcwZGhRWV9IMW8wYTk0emZTQ0ZKTGNYMmJELXd5aXU1VVo4U3NudmctbmdMbU1ZY19sVDZPdkdoemd2d04xR2JZV1RNSV9EYVZvc2pOcFVlUGt3T3E1NkV4dTBmWHFJdmZoNlNDZWowaVhVYjU0aTk0Z3lodDB3TlZEYnI?oc=5",
    "source": "Yahoo Finance",
    "published": "2026-12-23T15:24:51Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "8be87b2cc624",
+   "title": "Zcash Price Eyes $900 as Anthropic’s Claude Explores Quantum Survival",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9kS3dOcmZZYV9TVTR5T0J3cF9Kd0ZaV2lXYUh0VGxwYWxNRmpmekctZU1PUGJ4ZDM1VDFKM0RoOTNxZW15Rm9KdDQ2dDk0TUFleng1M1BGU3dRM0E?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-23T14:53:53Z",
    "coins": [
     "ZEC"
    ],
@@ -3486,42 +3560,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "9c7d95abb08f",
-   "title": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
-   "url": "https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "published": "2026-12-22T09:27:56Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "5c13f5909aa3",
-   "title": "BTC, ETH, and XRP Whales Are Buying Big: Is a Rally on the Horizon?",
-   "url": "https://cryptopotato.com/btc-eth-and-xrp-whales-are-buying-big-is-a-rally-on-the-horizon/",
-   "source": "CryptoPotato",
-   "published": "2026-12-22T09:02:13Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "747f9736bc67",
-   "title": "Bitcoin is about to hit rare losing streak for ‘first time in 17 years’ — Details!",
-   "url": "https://ambcrypto.com/bitcoin-is-about-to-hit-rare-losing-streak-for-first-time-in-17-years-details/",
-   "source": "AMBCrypto",
-   "published": "2026-12-22T09:00:30Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "a4e4e46347f5",
    "title": "Geodnet: GEOD Migration From Polygon to Solana Closes - 28 Feb 2027",
    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOb3dMT2doYnNWcGRsbjhKVmRGbk82dXpESkJmckZyZHBXYmdWdHJfd0VNc2VibEFTRUI0N3pVLTdPY0dlVXlidzNNckdwVUlBcE5QTDJGVE93LTJqVV9ILWpRajZWRjBtQ2ZwbUZqSERWdVBMUE5FYm9HUC1weWtyU3dFdE55N09nZngySXh2RFJoa09jazY3a0dibXFmZXBFWkFYUWFNd3hhS2Jua2gzUHJTRy05YUljMmxpQzEtd0Q4bmRsTXc?oc=5",
@@ -3702,15 +3740,15 @@
    "sentiment": "bullish"
   },
   {
-   "id": "ad8153e455ca",
+   "id": "6f756989546e",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQUFUQlpxZUI3NVN4RWpmbVdOWHpwQzE2V3FYMERRZjJiSExDd2Z0dG1LZmtVU1U2cXMyNEwxTkpIdGxJWm0tWjRqQjZIa2EwcEN5QnZPSHhDVzZuNUcwYlRudVJ5Q3RkQV9xbDNYQWFoTUdCaUJpS1ozRVIzUE1BUVZjRTlzZXJvNkhGRDQwcUZtbHRKWW1ndGV6TTZQaDhTRWV2QUJrVzZVS0IxbTEzWHpFeGNkZkZE0gG4AUFVX3lxTE1BQVRCWnFlQjc1U3hFamZtV05YenBDMTZXcVgwRFFmMmJITEN3ZnR0bUtma1VTVTZxczI0TDFOSkh0bElabS1aNGpCNkhrYTBwQ3lCdk9IeENXNm41RzBiVG51UnlDdGRBX3FsM1hBYWhNR0JpQmlLWjNFUjNQTUFRVmNFOXNlcm82SEZENDBxRm1sdEpZbWd0ZXpNNlBoOFNFZXZBQmtXNlVLQjFtMTNYekV4Y2RmRkQ?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
+   "source": "TradingView",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -5377,10 +5415,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "2960ce83a359",
+   "id": "2dec5d80149c",
    "title": "La mayor tesorería de Solana reporta una pérdida anual de 548 millones de dólares mientras los rivales venden o reestructuran",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTTgxdTRVWXBpV3hsYnJ6MjMxdVdsdXNoZ2RhQm44TWp6ZFFvSUh1TnVOZG1nYWRJQWNJejJDazN6NTVIYzNBZEN2LUJGbmFYM3lRdHFwTHgtMTJRZ0NYU1Q5c1RFMFdTMV9NRU9hM1BBWGlMRVpXdWI3NzAyam41TU1JWUxxZGw5djRKc2ZwMWFaRWFUby1aREtKTlM4RllqZXNF?oc=5",
-   "source": "Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbV9xVE02eElXRWtQLXFuaXdsV3BQOXdCX1VPek9pSUlDaHlJdEF0MUJ2NWNMX0daYzNoZWt0bFprQWxZWElFem9PU2FYN0FxdkJab3dLQU1BdEFBYVJ2UTl4Wkd6SkdsUVEwSl9jcGgwSEpOSXpnOWJ3ZjV0UDJZYTBubWhMeDhBWm5iWlJEUnhvUEE?oc=5",
+   "source": "BeInCrypto",
    "published": "2026-12-19T01:44:37Z",
    "coins": [
     "SOL"
@@ -5498,10 +5536,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "c17bda0914d0",
+   "id": "05390efaf304",
    "title": "Is Solana Ahead in the Quantum Race? Its Co-Founder Just Shared a Timeline.",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZjB3cHQ0djYtQ1B2dXhzSFhGa1hfZXNXOHFPa0VmYzRGRDEzckNCMXNhWTdfOW1RdlB5OFNpTUI1R0xqNktHeEdDcWtnX1BOX3UxcllVbERlTHNaLWtJRnVWY2FEZTJqNXJzQTg1YXFSdTVEQWVpYkxmbEVFNmhBYjlmbHliSGtWMTFESURPdE1taXN4X1Vubw?oc=5",
-   "source": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNa0VWbm9pVTlLOG5aTWtCRnlJdFF3dlZHSWg5V3k5S1hCU0xFeE5qbGo3X0V1ZWRvam1kcTl2eUY5aVZIS1RrUEZIOE9TUmtrNVpTWXhnNno1Z29nT0lWYjM3eHREcmxNMXlWeXM1QXdVZGZGREo3VDZJaTh0TU5SbEQyYVc2ZUNsTzQ0cG8wRC1ZWWhZUUp5TU9OS0RKV0xyNEZsWklRaVJsdXhUVTdQNEttaXBDWWs?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-18T22:55:02Z",
    "coins": [
     "SOL"
@@ -5739,10 +5777,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "1255adaf1160",
+   "id": "b3572f2c09f0",
    "title": "Solana's Post-Quantum Upgrade Could Arrive in Q1 2027. Here's What That Mean for SOL Investors.",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNS1pzdlRRTXpJMFVJcFFlX2MzOXYyMl9NamxSX0lFOG1kb2pRNmdyV0JsYlZqZzdoSDd0ay1UUVg1aXlDUWpUOXYzWHlaUE9EOTlOYzVnMXBwdjc5d0JmN25tcVF4cUFwZVpoeFp6dG80emw5UVNrTXE4R0ZfNzlzY3ZWSUNjU29GVkRETXJfUHRQQXBaMW51TTBwMmZKMnA0UGNOaTZ4SDRKT05DUUM3Zg?oc=5",
-   "source": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPdW1TTFBqcnFpLWtWZTgwd0ltT3NUNDA5bXlTb05wSmQ1a0JUZzNNQ2Nqc2ZXaFFmMWtITUdvRlR5MU1vNXNidXlfLVhRZm5UUW1zVHFzOFFIX1VrdVJTMjJKWi02WGF6NElpdVRZUzAtM1JCRnFsS0dqeWxaTGlveFlKa3VmV1hBcW9JRGpHeHFENGh0eUJNVTZEcWt3TWcwN2xqV3VDY1VTSFlaYjVsMHZsNkQ1LUZYYUdPaXhwRVVmbkVKcVZEVXNSakdYbVI4QkE?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-18T15:19:56Z",
    "coins": [
     "SOL"
@@ -6270,18 +6308,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "055510b27370",
-   "title": "Precio del Zcash a VES (ZEC / VES) hoy | 1 ZEC a VES tasa",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBXcE5xOVVZYWZUOFRsenQ0cnNCZlRhMm9IWk42X3ZlZ3hXNlNrU0tDZmJPTnQwNVVZVEMzTG95aW5RV25EekZPQm1fajBHODdxenlIbGhZWlY?oc=5",
-   "source": "Binance",
-   "published": "2026-12-18T05:55:31Z",
-   "coins": [
-    "ZEC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "8560d2894b48",
    "title": "ALGO retrocede 0,38% el 18 de diciembre de 2026 mientras el volumen queda bajo su promedio",
    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOSU5IcklTZ1RDWk0yUEY1dUhLQlN1RlB3N3ctZ2YxeGdzN1ljLTBoYmlKWW51ZWlpUW05THJGZzNuUkZ1dFdHU3VaUEI3VzU5OHJzeFFMSFpjMnM3VFYwaWRzMmttWnI2SVNCVEwyR0JiSGZVMlIwVVh5SFYtWGE0bkhMaFd3RldtX3FkMXc5cG05Z2tjQmRMMVdCbXJINW9ZYk5HNmtjM3B4TnEwSy03QUNGXzdnSlNxTThqUUtybFRDQmZhWWkw?oc=5",
@@ -6301,18 +6327,6 @@
    "published": "2026-12-18T05:37:48Z",
    "coins": [
     "MON"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "aa4f4650b6d0",
-   "title": "Zcash activates an opt-in quantum defense for its $8 billion public pool",
-   "url": "https://cryptoslate.com/zcash-activates-an-opt-in-quantum-defense-for-its-8-billion-public-pool/",
-   "source": "CryptoSlate",
-   "published": "2026-12-18T05:17:48Z",
-   "coins": [
-    "ZEC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -8802,18 +8816,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "f4d6938ea152",
-   "title": "Tether announces strategic investment in Ethena – Can ENA sustain its 24% rally?",
-   "url": "https://ambcrypto.com/tether-announces-strategic-investment-in-ethena-can-ena-sustain-its-24-rally/",
-   "source": "AMBCrypto",
-   "published": "2026-12-10T08:00:00Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
    "id": "4522aad30683",
    "title": "ALGO el 10 de diciembre de 2026: rebote moderado con señales técnicas mixtas",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQOHZ6a0UtcS1fRFU3Nzc0TXR6XzNHWExDT0dvOEMxbXhMdFEwWEdON09uWnoyR3k2S2FtTVhsQkJHR1U4QlJ4RERKRVhublA5S1FoZ2lfR0pfa1VHM2VBMTMxN1JPQ0VmVjdSVDdMY0JoczNFRHo0UzY2TFZfV2VHcmlqeXBaSVRoSk5PZnFkUURod3M2eEUyR3VscGVCUHNwejhvSWZfZmNfY1RGS3lLS3pRUlY1UQ?oc=5",
@@ -8859,30 +8861,6 @@
     "ALGO"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "5d8e954a93de",
-   "title": "ALGO cede 0,42% frente al cierre previo el 9 de diciembre de 2026",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSG10Q3dJWjh4N0NibHhnQmd0VXJXRU4yVndiemI1ZVNmUVBOejhlckYzTGxEVFp0RzliTE10RHo3UWR4cGV4dTJUazFfUl9WQzI3ZGJDZjNHaGxBQW16V0JvWHJoRmRGY0JKUXB2alFfWFNzZnlFdXdna3UwVXg2WXlmUXRWSmZRNWxjcnkxa3JJaXkzLW5GandSYllVa3lqTE5jR0JB?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-12-09T17:56:50Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "e462ca13fb06",
-   "title": "Datos clave: Algorand incorpora Falcon y amplía la seguridad con Pera Wallet y su hoja de ruta",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9ZakotdWNZY1dxOEF0ZklnMjF0OXB1V21MLWoxX1V5eUhNZGtidlNKdThFMnNKVWhMUHVaQTdnSDBnT0FTQXBwd2dGVURyRklLaDJpbXgwZ0cwWEtVeEh1V0xTQlhoQWRtbG1CUg?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-09T12:00:00Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
