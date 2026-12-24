@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T20:41:31Z",
+ "updated": "2026-12-24T21:38:32Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -19,6 +19,18 @@
   "ENA": 150
  },
  "items": [
+  {
+   "id": "7aa3187c2e9d",
+   "title": "Bitcoin miner Bitdeer’s $66 million profit turns into a $179 million loss under US accounting rules",
+   "url": "https://cryptoslate.com/bitcoin-miner-bitdeers-66-million-profit-turns-into-a-179-million-loss-under-us-accounting-rules/",
+   "source": "CryptoSlate",
+   "published": "2026-12-24T21:30:14Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "0459cd8c0cd6",
    "title": "The Bitcoin you bought first could determine your taxable gains even if you transferred it last",
@@ -53,6 +65,18 @@
     "BTC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "52f70ef0d431",
+   "title": "Dentro de la economía de Bitcoin en la dark web de Rusia, valorada en 480 millones de dólares",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPbi1RQ2NCRFdhMmNZMDQxYXBJcFRCWjFya3lQMlZZWDllUEJIYmdqZE9DMmJlaDNUZC1EVU9teXJzandtQ2ROU0wzanY1Tmc5THYtdHJUdDRRMzNBQmZDakpOaVkxbGlPbHFSTTI3aEw0b0FuTktYSWlPM1NaZHdXVTk4TXg4MHVER1Nqa1RxODlPMDA?oc=5",
+   "source": "Yahoo",
+   "published": "2026-12-24T19:39:09Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -141,15 +165,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "cc2a31ad4da9",
+   "id": "8931aa18354a",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMWYzR0hvMmk5cHBxREkxM1c1ZEN2STVSSWVWOUpQUXNNdnRqLUZlSFFjckstRGJ0ZmtITjRiZU5Qc0hCZGtnNE1JMERfXzhsUVdvQkU1NW04XzE4cWFkdDc4c2dfck8yR1Rrd1hJY0dXamtUUDQtM0VaamNjZGx0RlBuOFd6TE1PXzZDT2xPT2NGR0JCSXAxMldnZDgxdXc?oc=5",
-   "source": "CryptoRank",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWXZ6bDBoeV9kODRVellSUnlEb0hoWS1qOXp5aUdiQklBMzFHenQyRHczT2UxWVY1bzB5ODdlSUJsc2kxRWtFaXlHYUtJNXpqYkZWdWZGSU5FQmNNRnZscWFEaTRxWUlSNUtMN0ZNMXZJc3RyV3RtTzVHR1lMLWhZMnh5cEpZaFRFY3kxSjRHX1FWWTJlN1hsOGlZbzJpcXNsN3BVczdOT1FHbm1Ga2k5bzBybGZKODJaQjJz?oc=5",
+   "source": "TradingView",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bearish"
   },
   {
@@ -299,6 +323,18 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
+  },
+  {
+   "id": "2ce25892fe1a",
+   "title": "Anthropic's Crypto Notes Sent Zcash Up 23% Without Ever Endorsing It",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBKSTFoMEpIQnAzb3NaQ292OWhTbUFpUEUtVlVnVHM5MjdIelF1cTJXUHF5SVlyMUQ4XzltNXByVHAwWUFtTEE3eUhRaEdEbnhUY1k3TVZLbw?oc=5",
+   "source": "Memeburn",
+   "published": "2026-12-24T14:53:59Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
   },
   {
    "id": "ef4a4ad4a2f1",
@@ -1223,10 +1259,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "37d463170a1e",
+   "id": "c5037066341e",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGNqVFR5WHF6VnhJSE1JVFhfLXlwTWYyNlh0T2l4RUsyOHZnX3VSNEFuYjFQbFpwbVhpVFFwUHdBSTNNaDZoS0RxUWI0R3R2OFU4b3ZwLU55QzVhV2RjY09BNzBzZkN2c19rTDh6LTdsa0FSdTJ2WFFreTNqVHpRXzdkXzMzQ2d2Mk1nUDFLN1JfSXN0RU5z?oc=5",
-   "source": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-23T22:32:07Z",
    "coins": [
     "ZEC"
@@ -3624,18 +3660,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "b94b3655e404",
-   "title": "El bitcoin se dispara hasta los 48.000 dólares mientras Claude, de Anthropic, elogia las mejoras criptográficas",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQM0dhaWJaUWRyYXZvcFFJLXM4RHdnMU1sUXFjMHNVOHNqWVRhTEx0VmlRSzYya0gySk9Id1VlVXVkUHdZcHRWMDRTMkZoMFF6ZFYyUERnVHpROVZqYXM4SWxyMkhVaVRsU2tBUHl6cWtPT1dEc0JDLVlDMTNuOEN5VHhpVFVGbnlJTUJ5Z1FMcHU5MHUxRUsyMzRpekpZZjBNeGJNdDNwc08wVWR5ckdERjFqUVBTSjFNWTRVRHNJRDQ5Z2FvWEhGU3F3WW9UZzJ2UzF6azNFZFFQWk0?oc=5",
-   "source": "CoinDesk",
-   "published": "2026-12-22T22:04:29Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bullish"
-  },
-  {
    "id": "c38f920c94bc",
    "title": "Zcash jumps 25% and Bitcoin reclaims $47,500 after Anthropic publishes Claude's post-quantum research notes",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOT2tzWXpBYk1kdnNuVjIzUGcyWGNTQzJnMDlpWnN6MGZVY19xcjdUWGp0eDN6cU53Z1N0bXRCWF9wdThNWXFUZl83QW8xQno1YWtrZXBWXzRjdGxDZXhqOUdtMkJzMmM4NGpCLUtrMjlnU0hOUkZ5aU9Zak5Zclc0ZUFCR1h4SVdBU2RrOFl1by1jb0daSjRlWFBkaGgtQ1RmZVM1UDA4aEFTVGc?oc=5",
@@ -4462,15 +4486,15 @@
    "sentiment": "bullish"
   },
   {
-   "id": "ad8153e455ca",
+   "id": "6f756989546e",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQUFUQlpxZUI3NVN4RWpmbVdOWHpwQzE2V3FYMERRZjJiSExDd2Z0dG1LZmtVU1U2cXMyNEwxTkpIdGxJWm0tWjRqQjZIa2EwcEN5QnZPSHhDVzZuNUcwYlRudVJ5Q3RkQV9xbDNYQWFoTUdCaUJpS1ozRVIzUE1BUVZjRTlzZXJvNkhGRDQwcUZtbHRKWW1ndGV6TTZQaDhTRWV2QUJrVzZVS0IxbTEzWHpFeGNkZkZE0gG4AUFVX3lxTE1BQVRCWnFlQjc1U3hFamZtV05YenBDMTZXcVgwRFFmMmJITEN3ZnR0bUtma1VTVTZxczI0TDFOSkh0bElabS1aNGpCNkhrYTBwQ3lCdk9IeENXNm41RzBiVG51UnlDdGRBX3FsM1hBYWhNR0JpQmlLWjNFUjNQTUFRVmNFOXNlcm82SEZENDBxRm1sdEpZbWd0ZXpNNlBoOFNFZXZBQmtXNlVLQjFtMTNYekV4Y2RmRkQ?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
+   "source": "TradingView",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -5129,19 +5153,6 @@
    "published": "2026-12-21T07:00:00Z",
    "coins": [
     "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "e46bb5612482",
-   "title": "Criptomonedas Predicción del Precio: Zcash, Bitcoin y Criptomonedas – Resumen Asiático 21 de diciembre",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPVTVBSnk4WlhKaGk4NlF5OHZSeDhCSFVjXzRnaDhzaWp0TTJMSlVraElpeU1oOFFHdGtCRl96cV9XUG9Nd1ZkaVJrRDhRNHVYOFBOWFZSOVNaSTdkM056VTNoUG9rWmcySFozUG96c25ydjlQZGpDOFdFNEFmSFo5ckJvU2pONU9iMmhJU2RBTUZ4dGpPZTJrZV9Venhja3ZyUnNJci1pSl8xNmItUUVrMkVsNzVBaHpkQWpvclZUaFFUaFRBNHFnZGtsSzZzVHlaYlBqNklpREF4Y2hqSWU3cncyWXJFc2VkeE11TmZn?oc=5",
-   "source": "FXStreet",
-   "published": "2026-12-21T06:46:37Z",
-   "coins": [
-    "ZEC",
-    "BTC"
    ],
    "lang": "es",
    "sentiment": "neutral"
@@ -5978,10 +5989,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "2960ce83a359",
+   "id": "2dec5d80149c",
    "title": "La mayor tesorería de Solana reporta una pérdida anual de 548 millones de dólares mientras los rivales venden o reestructuran",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTTgxdTRVWXBpV3hsYnJ6MjMxdVdsdXNoZ2RhQm44TWp6ZFFvSUh1TnVOZG1nYWRJQWNJejJDazN6NTVIYzNBZEN2LUJGbmFYM3lRdHFwTHgtMTJRZ0NYU1Q5c1RFMFdTMV9NRU9hM1BBWGlMRVpXdWI3NzAyam41TU1JWUxxZGw5djRKc2ZwMWFaRWFUby1aREtKTlM4RllqZXNF?oc=5",
-   "source": "Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbV9xVE02eElXRWtQLXFuaXdsV3BQOXdCX1VPek9pSUlDaHlJdEF0MUJ2NWNMX0daYzNoZWt0bFprQWxZWElFem9PU2FYN0FxdkJab3dLQU1BdEFBYVJ2UTl4Wkd6SkdsUVEwSl9jcGgwSEpOSXpnOWJ3ZjV0UDJZYTBubWhMeDhBWm5iWlJEUnhvUEE?oc=5",
+   "source": "BeInCrypto",
    "published": "2026-12-19T01:44:37Z",
    "coins": [
     "SOL"
@@ -6099,10 +6110,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "c17bda0914d0",
+   "id": "05390efaf304",
    "title": "Is Solana Ahead in the Quantum Race? Its Co-Founder Just Shared a Timeline.",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZjB3cHQ0djYtQ1B2dXhzSFhGa1hfZXNXOHFPa0VmYzRGRDEzckNCMXNhWTdfOW1RdlB5OFNpTUI1R0xqNktHeEdDcWtnX1BOX3UxcllVbERlTHNaLWtJRnVWY2FEZTJqNXJzQTg1YXFSdTVEQWVpYkxmbEVFNmhBYjlmbHliSGtWMTFESURPdE1taXN4X1Vubw?oc=5",
-   "source": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNa0VWbm9pVTlLOG5aTWtCRnlJdFF3dlZHSWg5V3k5S1hCU0xFeE5qbGo3X0V1ZWRvam1kcTl2eUY5aVZIS1RrUEZIOE9TUmtrNVpTWXhnNno1Z29nT0lWYjM3eHREcmxNMXlWeXM1QXdVZGZGREo3VDZJaTh0TU5SbEQyYVc2ZUNsTzQ0cG8wRC1ZWWhZUUp5TU9OS0RKV0xyNEZsWklRaVJsdXhUVTdQNEttaXBDWWs?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-18T22:55:02Z",
    "coins": [
     "SOL"
