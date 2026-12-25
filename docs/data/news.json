@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:00:17Z",
+ "updated": "2026-12-25T02:52:02Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,13 +12,13 @@
  },
  "counts": {
   "ZEC": 150,
-  "BTC": 181,
+  "BTC": 182,
   "MON": 68,
   "ALGO": 150,
   "SOL": 153,
   "GRASS": 3,
   "ENA": 150,
-  "ZRO": 122
+  "ZRO": 123
  },
  "items": [
   {
@@ -384,10 +384,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "cc2a31ad4da9",
+   "id": "990357ebb9fc",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMWYzR0hvMmk5cHBxREkxM1c1ZEN2STVSSWVWOUpQUXNNdnRqLUZlSFFjckstRGJ0ZmtITjRiZU5Qc0hCZGtnNE1JMERfXzhsUVdvQkU1NW04XzE4cWFkdDc4c2dfck8yR1Rrd1hJY0dXamtUUDQtM0VaamNjZGx0RlBuOFd6TE1PXzZDT2xPT2NGR0JCSXAxMldnZDgxdXc?oc=5",
-   "source": "CryptoRank",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcndYZFBGWEVQQmZNTTdMVmhIYlEzT09JMk5EeVY1V3Q2bEFXZ085d3M0OWltNVUzM0hrdjRhMnpoNHVpREhhd1hEZWFRS3hSUzJPNThkY1FsVkNMV2pwWVVJeXh2M3FNalA4VkVYckI2LW9yR0ZtRWJ4SHBxZmROUzVWSWFzc3VzTzF1a1VZc3NZUdIBlwFBVV95cUxQSmR0QkJkQVYtZVhGZWJyZmV1U3pEU3hEeXAxUnc2dXRuYXc2X0V4WGcydU5hdlhWZFItOVJwdFR0YjBDcHlDOHhGWXNSb3JUdG9nU1daZF8yeTc5U1VSYkJEbl9NNU0xR050V0Etb3BIMWtid200Q0R5cHFhcFZudDBzVzZQVXlnTEkxZFBNZ2o1bllaUkpB?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
@@ -1245,6 +1245,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "81a58dc6e7a3",
+   "title": "BTC news: Bitcoin’s quantum security plans face a $1 fee for small balances",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQmpVdFVodWpNeXUxa1lHeFpURktBLVpoV1djMEFadXo4QWtUT3o3Z2VWMUc4UFdTRExkOFd1UGVrRU1NblRsbVppTFNGdEduMXdaMEFJSzc1S1ZWaTJpc0pxajNoZkx6UmVLOFpPS2Y1M2tpaVVHWmVzRW5DVFM3YXhqVmxKVHRMV2RjZjRaMGRoMndmZ0duTTdDczJkci0xUU5ha3BfQTFlTE5ZNHppa2NaeTdiNU1LdGZIMw?oc=5",
+   "source": "CoinDesk",
+   "published": "2026-12-24T06:03:32Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "f6eb6c0eb34c",
    "title": "Grayscale’s Zcash ETF draws $20.5 million after two days of zero flows",
    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQMXRuRDVQYTM2TElDcjVmSklsU0xtVFAzdk9HQTJURlE3TE9PX0JEcF9weDMxVWlaTVZaeGtHdHFHcnZFa2o2Xy05NFg4NDB3Qzkyazc2QmM0eUtCWEJIeS1MV1ByRi12VG9qWnQ1c1d3cEJUbTNfMmh1MkpTYUhMVVJUYl9GaGpYczFPUC1DUHgtWVE?oc=5",
@@ -1514,10 +1526,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "37d463170a1e",
+   "id": "c5037066341e",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGNqVFR5WHF6VnhJSE1JVFhfLXlwTWYyNlh0T2l4RUsyOHZnX3VSNEFuYjFQbFpwbVhpVFFwUHdBSTNNaDZoS0RxUWI0R3R2OFU4b3ZwLU55QzVhV2RjY09BNzBzZkN2c19rTDh6LTdsa0FSdTJ2WFFreTNqVHpRXzdkXzMzQ2d2Mk1nUDFLN1JfSXN0RU5z?oc=5",
-   "source": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-23T22:32:07Z",
    "coins": [
     "ZEC"
@@ -4873,15 +4885,15 @@
    "sentiment": "bullish"
   },
   {
-   "id": "ad8153e455ca",
+   "id": "6f756989546e",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQUFUQlpxZUI3NVN4RWpmbVdOWHpwQzE2V3FYMERRZjJiSExDd2Z0dG1LZmtVU1U2cXMyNEwxTkpIdGxJWm0tWjRqQjZIa2EwcEN5QnZPSHhDVzZuNUcwYlRudVJ5Q3RkQV9xbDNYQWFoTUdCaUJpS1ozRVIzUE1BUVZjRTlzZXJvNkhGRDQwcUZtbHRKWW1ndGV6TTZQaDhTRWV2QUJrVzZVS0IxbTEzWHpFeGNkZkZE0gG4AUFVX3lxTE1BQVRCWnFlQjc1U3hFamZtV05YenBDMTZXcVgwRFFmMmJITEN3ZnR0bUtma1VTVTZxczI0TDFOSkh0bElabS1aNGpCNkhrYTBwQ3lCdk9IeENXNm41RzBiVG51UnlDdGRBX3FsM1hBYWhNR0JpQmlLWjNFUjNQTUFRVmNFOXNlcm82SEZENDBxRm1sdEpZbWd0ZXpNNlBoOFNFZXZBQmtXNlVLQjFtMTNYekV4Y2RmRkQ?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
+   "source": "TradingView",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -6580,10 +6592,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "2960ce83a359",
+   "id": "2dec5d80149c",
    "title": "La mayor tesorería de Solana reporta una pérdida anual de 548 millones de dólares mientras los rivales venden o reestructuran",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTTgxdTRVWXBpV3hsYnJ6MjMxdVdsdXNoZ2RhQm44TWp6ZFFvSUh1TnVOZG1nYWRJQWNJejJDazN6NTVIYzNBZEN2LUJGbmFYM3lRdHFwTHgtMTJRZ0NYU1Q5c1RFMFdTMV9NRU9hM1BBWGlMRVpXdWI3NzAyam41TU1JWUxxZGw5djRKc2ZwMWFaRWFUby1aREtKTlM4RllqZXNF?oc=5",
-   "source": "Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbV9xVE02eElXRWtQLXFuaXdsV3BQOXdCX1VPek9pSUlDaHlJdEF0MUJ2NWNMX0daYzNoZWt0bFprQWxZWElFem9PU2FYN0FxdkJab3dLQU1BdEFBYVJ2UTl4Wkd6SkdsUVEwSl9jcGgwSEpOSXpnOWJ3ZjV0UDJZYTBubWhMeDhBWm5iWlJEUnhvUEE?oc=5",
+   "source": "BeInCrypto",
    "published": "2026-12-19T01:44:37Z",
    "coins": [
     "SOL"
@@ -9881,6 +9893,18 @@
     "ZRO"
    ],
    "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "9f98e1273837",
+   "title": "LayerZero Expands Canton Coin Across Networks",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mWDJEb0R6U09MdkJKa2ZuUHJMQTlPRVhTRnBtSHJxVExYY044SzJsOHRja2NOZHo5Wnd6d2dlRzN5NXFKZ1hWQVV1dkVfa0hhYUZ1VzJhZGMzZw?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-04T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
