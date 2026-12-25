@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T02:52:02Z",
+ "updated": "2026-12-25T03:52:31Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,7 +12,7 @@
  },
  "counts": {
   "ZEC": 150,
-  "BTC": 182,
+  "BTC": 183,
   "MON": 68,
   "ALGO": 150,
   "SOL": 153,
@@ -21,6 +21,18 @@
   "ZRO": 123
  },
  "items": [
+  {
+   "id": "d31592f67bac",
+   "title": "Bittensor beats Bitcoin on AI hype, but bears still guard the $180-$190.5 ceiling",
+   "url": "https://ambcrypto.com/bittensor-beats-bitcoin-on-ai-hype-but-bears-still-guard-the-180-190-5-ceiling/",
+   "source": "AMBCrypto",
+   "published": "2026-12-25T03:00:19Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "56a5bb73a64a",
    "title": "70,725 Dormant Bitcoin Worth $3.3B Move in 12 Months as December Steals the Show",
@@ -227,6 +239,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "3404ec3cd7e6",
+   "title": "Is 0.1 Bitcoin Enough? Here’s What a Tenth of BTC Could Be Worth in 2030",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOQW1SVEtqZXQxc0J5UWpSTW9jT1hfb0o2XzJsSFI5cjFUbDVrV2t0SlhGRlIzdkh4UndXWWRxdTlXUERycVY0TXVveVA1dnlyRlZuMl84bDI1N1dhX0xiMFJ5ZHNMQXZhQmZLcWRXRDdaSFI2N2dtSkExVEhydDBURVo0dVpuVjFBeUVOREEwd2NHSTA?oc=5",
+   "source": "Yahoo Finance",
+   "published": "2026-12-24T20:37:17Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "0459cd8c0cd6",
    "title": "The Bitcoin you bought first could determine your taxable gains even if you transferred it last",
    "url": "https://cryptoslate.com/the-bitcoin-you-bought-first-could-determine-your-taxable-gains-even-if-you-transferred-it-last/",
@@ -384,15 +408,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "990357ebb9fc",
+   "id": "8931aa18354a",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcndYZFBGWEVQQmZNTTdMVmhIYlEzT09JMk5EeVY1V3Q2bEFXZ085d3M0OWltNVUzM0hrdjRhMnpoNHVpREhhd1hEZWFRS3hSUzJPNThkY1FsVkNMV2pwWVVJeXh2M3FNalA4VkVYckI2LW9yR0ZtRWJ4SHBxZmROUzVWSWFzc3VzTzF1a1VZc3NZUdIBlwFBVV95cUxQSmR0QkJkQVYtZVhGZWJyZmV1U3pEU3hEeXAxUnc2dXRuYXc2X0V4WGcydU5hdlhWZFItOVJwdFR0YjBDcHlDOHhGWXNSb3JUdG9nU1daZF8yeTc5U1VSYkJEbl9NNU0xR050V0Etb3BIMWtid200Q0R5cHFhcFZudDBzVzZQVXlnTEkxZFBNZ2o1bllaUkpB?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWXZ6bDBoeV9kODRVellSUnlEb0hoWS1qOXp5aUdiQklBMzFHenQyRHczT2UxWVY1bzB5ODdlSUJsc2kxRWtFaXlHYUtJNXpqYkZWdWZGSU5FQmNNRnZscWFEaTRxWUlSNUtMN0ZNMXZJc3RyV3RtTzVHR1lMLWhZMnh5cEpZaFRFY3kxSjRHX1FWWTJlN1hsOGlZbzJpcXNsN3BVczdOT1FHbm1Ga2k5bzBybGZKODJaQjJz?oc=5",
+   "source": "TradingView",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bearish"
   },
   {
@@ -869,6 +893,18 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "87c5aa823480",
+   "title": "Why Was Algorand (ALGO) Trending on December 23? Its 2027 Quantum Security Roadmap Explained",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYm1fQXdmMzJvMlV1U0wwYV9RN2xiMjk5cVpSOWFqczRHRG9LU2FobEljWTBuQTR5VHpXeUtQcGJJN1hQQWFZZVR5NXJ1a3JQcnJmbXQ0X3NzQ3pRVEtxZnQyc18xMDZHdzBDT1h3Qkdyb2NUVVRvRklTQjZKeUY0dDJvY2dQR1A4OF9mSDc5ZkFMUlRGT3hSWll0aVREY1RBUEE?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-24T11:47:45Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "25144459ac24",
@@ -1526,10 +1562,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "c5037066341e",
+   "id": "37d463170a1e",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGNqVFR5WHF6VnhJSE1JVFhfLXlwTWYyNlh0T2l4RUsyOHZnX3VSNEFuYjFQbFpwbVhpVFFwUHdBSTNNaDZoS0RxUWI0R3R2OFU4b3ZwLU55QzVhV2RjY09BNzBzZkN2c19rTDh6LTdsa0FSdTJ2WFFreTNqVHpRXzdkXzMzQ2d2Mk1nUDFLN1JfSXN0RU5z?oc=5",
+   "source": "Yahoo Finance",
    "published": "2026-12-23T22:32:07Z",
    "coins": [
     "ZEC"
@@ -2176,6 +2212,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "7edcc40ef1be",
+   "title": "Strategy sigue comprando Bitcoin a pesar de la amenaza cuántica",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYWRTMmkxM2JGMG5JS1RXZDE1SkZxNWIwelRfNWpYTy1aa2NDZUpkQjJmTWJnWmZBT1lRNDJYS1lOWm96RjRWZmFwVFVXbk1iNVZwSmxyZjU0ZFN1WTlpSW54aUhwY2xremJveDQyaHJQLVQ5WWV1M0R1Rkxod21ZeVp2RDk2ZE1DMHhoRmFwLWRNYVAwQnc0RWtvWWVkZTdMRUZ6b1REYmg?oc=5",
+   "source": "Yahoo Finanzas",
+   "published": "2026-12-23T15:10:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "8be87b2cc624",
    "title": "Zcash Price Eyes $900 as Anthropic’s Claude Explores Quantum Survival",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9kS3dOcmZZYV9TVTR5T0J3cF9Kd0ZaV2lXYUh0VGxwYWxNRmpmekctZU1PUGJ4ZDM1VDFKM0RoOTNxZW15Rm9KdDQ2dDk0TUFleng1M1BGU3dRM0E?oc=5",
@@ -2782,7 +2830,7 @@
    "title": "El bitcoin resucita tras una investigación de Anthropic sobre la amenaza cuántica",
    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5sYjNmc3JaWl9qcEZPclB6WnEyVUtjQXA0OERZQmpMTDRlUm16bElDUG9ydlNBdG5wZ1NRY1h4UlQxVXdzY2VIaXNIM1NWMTd2d1VMcTZKTUx2bU1IamxHQWJQMDFuanFo?oc=5",
    "source": "TradingView",
-   "published": "2026-12-23T11:13:16Z",
+   "published": "2026-12-23T11:13:28Z",
    "coins": [
     "BTC"
    ],
@@ -3764,18 +3812,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "edb2e76eb184",
-   "title": "El precio de Bitcoin sube 10% tras una ola de liquidaciones cripto de 600 millones de dólares",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNWWtZRnhuQ0RHOVdxU0VJUkdYREJneUZmdDZUTmFFbnpUbFBHQTQ2TTJFVklIVGRaZVMyMllfSFJfcG5WeHRVcy1fWVZOaGpqeVE5MllZdnJsNDJVUzQtQTdCcVQ5TUhSdS1nZldSQUJKelF5N0dMemZYamNka3MtMVlDdF83QQ?oc=5",
-   "source": "Yahoo",
-   "published": "2026-12-22T23:55:03Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "64f3501007da",
    "title": "Bitcoin and Zcash Climb After Anthropic Posts Quantum Cryptography Notes on GitHub",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQQXpHa0ZuTkplWDdpdXVoUEhGSDh5b25HZE9QVGljcDhwdzd4SHlxOFp6REoyQV9jcHRvRDhJOHNOVi1fc3BUUmduN1V1YUhoQjlqdV9aeENIcV8xb1hJQjNERGZ0NzhJTTJYcHRWMnVMellJLWVLT0x3ZEZqRFg1VjVYY0oxV19DeGJMa2Vhbk1LQQ?oc=5",
@@ -3798,18 +3834,6 @@
     "SOL"
    ],
    "lang": "es",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "a2f2d51eebf3",
-   "title": "Bitcoin rallies after Anthropic research appears to temper quantum jitters",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSkkzRG9nZ2MyUm83ejA5OWM2VnVWejk5d0FiRzFySFhWeWcwYUMtUXN2MnpXemVzcGF2cGdHbjZ3bnZjcXNjU3FJTmhhM2pzUFh2Y2lXWmZzekpqZlJKeGtVZEFNWThXb1VRN2xRU1h2UzUzOElYcHo1bEpPSm5lZlBLeTYwNEZraDdpR1oxV0pkajRGLUpHUHptWjVsdE1KV0xQR2hVRdIBrAFBVV95cUxQY1NOZlUwRmxGbG56aUFsOTEycmp2UE5XMHVJZllmUmJVRnpSR0tYdWJXeDc3X0JvTE01WjBTblZueDZZRmNncm1ROUNFNGVzbC1wM0lMNHkwY0J2d3VqNHoxQldjNVlmM0QwRXVTZjJodS1HSElzSGIzTHE2SWRJT3FkZGpMNUE2YW1RaGVCa2tvbFR5RkNxNlVWMkpvMk1CZHUyeEpUUnhXX0pJ?oc=5",
-   "source": "CNBC",
-   "published": "2026-12-22T23:17:58Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -4885,15 +4909,15 @@
    "sentiment": "bullish"
   },
   {
-   "id": "6f756989546e",
+   "id": "ad8153e455ca",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQUFUQlpxZUI3NVN4RWpmbVdOWHpwQzE2V3FYMERRZjJiSExDd2Z0dG1LZmtVU1U2cXMyNEwxTkpIdGxJWm0tWjRqQjZIa2EwcEN5QnZPSHhDVzZuNUcwYlRudVJ5Q3RkQV9xbDNYQWFoTUdCaUJpS1ozRVIzUE1BUVZjRTlzZXJvNkhGRDQwcUZtbHRKWW1ndGV6TTZQaDhTRWV2QUJrVzZVS0IxbTEzWHpFeGNkZkZE0gG4AUFVX3lxTE1BQVRCWnFlQjc1U3hFamZtV05YenBDMTZXcVgwRFFmMmJITEN3ZnR0bUtma1VTVTZxczI0TDFOSkh0bElabS1aNGpCNkhrYTBwQ3lCdk9IeENXNm41RzBiVG51UnlDdGRBX3FsM1hBYWhNR0JpQmlLWjNFUjNQTUFRVmNFOXNlcm82SEZENDBxRm1sdEpZbWd0ZXpNNlBoOFNFZXZBQmtXNlVLQjFtMTNYekV4Y2RmRkQ?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -6592,10 +6616,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "2dec5d80149c",
+   "id": "2960ce83a359",
    "title": "La mayor tesorería de Solana reporta una pérdida anual de 548 millones de dólares mientras los rivales venden o reestructuran",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbV9xVE02eElXRWtQLXFuaXdsV3BQOXdCX1VPek9pSUlDaHlJdEF0MUJ2NWNMX0daYzNoZWt0bFprQWxZWElFem9PU2FYN0FxdkJab3dLQU1BdEFBYVJ2UTl4Wkd6SkdsUVEwSl9jcGgwSEpOSXpnOWJ3ZjV0UDJZYTBubWhMeDhBWm5iWlJEUnhvUEE?oc=5",
-   "source": "BeInCrypto",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTTgxdTRVWXBpV3hsYnJ6MjMxdVdsdXNoZ2RhQm44TWp6ZFFvSUh1TnVOZG1nYWRJQWNJejJDazN6NTVIYzNBZEN2LUJGbmFYM3lRdHFwTHgtMTJRZ0NYU1Q5c1RFMFdTMV9NRU9hM1BBWGlMRVpXdWI3NzAyam41TU1JWUxxZGw5djRKc2ZwMWFaRWFUby1aREtKTlM4RllqZXNF?oc=5",
+   "source": "Yahoo",
    "published": "2026-12-19T01:44:37Z",
    "coins": [
     "SOL"
@@ -9602,18 +9626,6 @@
    "published": "2026-12-11T03:11:00Z",
    "coins": [
     "MON"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "4dfa4be0d8ea",
-   "title": "Algorand: Plans to introduce native ML-DSA accounts - Q1 2027",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNNWl2Wld4cC1SV3dFZjhNV2ZOaDlnZHFGbkEwajhCWGZSQnYzdTRzM1BMdEJsb2UwWFVValpZZEVWdVFpOUt0RU40aHNfeHM4OFBuUE9Vd1pWZ2Z4VDk4dnBGbDNiSkd1cHpJanZwLTRIV3JOdlZrVVBPZDd5SERHblJvT0NvMlFkQ0VpeEl3aXVNcmRnaUhIa25NdFFOSURISGRyWFNGWVU1Mjl2VnRFSWVidFZJSnE5NlNpUHJtQQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-11T03:00:00Z",
-   "coins": [
-    "ALGO"
    ],
    "lang": "en",
    "sentiment": "neutral"
