@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T00:59:03Z",
+ "updated": "2026-12-25T01:24:20Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -7,16 +7,18 @@
   "ALGO": "Algorand",
   "SOL": "Solana",
   "GRASS": "Grass",
-  "ENA": "Ethena"
+  "ENA": "Ethena",
+  "ZRO": "LayerZero"
  },
  "counts": {
   "ZEC": 150,
-  "BTC": 177,
+  "BTC": 179,
   "MON": 67,
   "ALGO": 150,
-  "SOL": 150,
+  "SOL": 152,
   "GRASS": 3,
-  "ENA": 150
+  "ENA": 150,
+  "ZRO": 117
  },
  "items": [
   {
@@ -65,6 +67,18 @@
     "BTC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "bb407b33927b",
+   "title": "La peor pesadilla de Bitcoin: el regreso de Satoshi y una paradoja de 52 mil millones de dólares",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYS1IRHZjMkFjdTlhUUlRQU5aQ0Z4cERSM25TM19PNDlKbzNEb2ZJNjQ4MFFnNDcwTEwxOUM3WW1vZGJ4bHlJUjAwNXdDaGxXOXZyRjV1M1lNY2VBVEtURmFkbjk4bDhCQ0lEM2xfbENGYy03aVhjNFJKLU1jWDJPTWFRajBHMEJZMHo0M3Q2aFFpb3AyZVE?oc=5",
+   "source": "Yahoo",
+   "published": "2026-12-25T00:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -309,6 +323,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "0f4c13e7bda5",
+   "title": "ZRO avanza 6% y cae 8,8% el interés abierto medido en ZRO en 7 días",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPRVM1QWhxN29vMWJrTUwyTFQzTVE0ZDVtWXR3dS10T0l4UFJVRGZHU0p2Q0lvNGxRc0pJbkx0cFh6NmFCUXR3cmNSalhTLU1VSmphM3dBWXpkSWRmNmFEcFJpbmVJbi1rcFdZT3dZcklJcDNNb2VlUlhmbUtaZTNEU0hBbHFJRzBLNzl4azRpMi05LVVtTmF3VWZVMFBCY3E2NnRtd2RXYw?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-24T17:27:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "b993b7b1b4c9",
    "title": "XRP y SOL lideraron los ETF de altcoins en 2026, pero Zcash captó más flujos por fondo",
    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNLU1EODRtNWNMeExWelBBOVF4QUxGM0tYOHZ4OWJfcTRLSGNLQWM4WDFNak0tYjlTa2NHY2gwbjJOaEozSFlraVRhaUlBWHBKamExUWpjcUhKZTIwSkpfVnpoVElkWHlRN2c3dkFva3M3WnpJS25WWGt4V1pGSXR3dmw2RjZLN3NtU0J4dUxDSDBTN0Q2N25hUUQwV3ZhY3RoSE1yNnpmRDJzTVZlTGN0aVpYRGFKcURRR1c3ZmVFVGVPc2c?oc=5",
@@ -334,15 +360,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "cc2a31ad4da9",
+   "id": "8931aa18354a",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMWYzR0hvMmk5cHBxREkxM1c1ZEN2STVSSWVWOUpQUXNNdnRqLUZlSFFjckstRGJ0ZmtITjRiZU5Qc0hCZGtnNE1JMERfXzhsUVdvQkU1NW04XzE4cWFkdDc4c2dfck8yR1Rrd1hJY0dXamtUUDQtM0VaamNjZGx0RlBuOFd6TE1PXzZDT2xPT2NGR0JCSXAxMldnZDgxdXc?oc=5",
-   "source": "CryptoRank",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWXZ6bDBoeV9kODRVellSUnlEb0hoWS1qOXp5aUdiQklBMzFHenQyRHczT2UxWVY1bzB5ODdlSUJsc2kxRWtFaXlHYUtJNXpqYkZWdWZGSU5FQmNNRnZscWFEaTRxWUlSNUtMN0ZNMXZJc3RyV3RtTzVHR1lMLWhZMnh5cEpZaFRFY3kxSjRHX1FWWTJlN1hsOGlZbzJpcXNsN3BVczdOT1FHbm1Ga2k5bzBybGZKODJaQjJz?oc=5",
+   "source": "TradingView",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bearish"
   },
   {
@@ -1128,7 +1154,8 @@
    "source": "CryptoPotato",
    "published": "2026-12-24T07:14:21Z",
    "coins": [
-    "BTC"
+    "BTC",
+    "SOL"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -1352,6 +1379,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "1fe9af9d8ab5",
+   "title": "LayerZero Launches ZRO Token Burn: Daily Trading Volume Must Increase 50x to Offset Token Inflation",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1hN3VpTXQ4SGp6NGpJNk40MXRxS093Wmx3UHFwdTVVdl9KSV9WVFplZE9JWV9nb3Z6RG9NaGpKR214c1hyMk9iNEpnaS1iQWZkdjljX210WHVCaTRvRG9QOVFjSl9JOUFxN3FicllIQUNfSG1CZ0hF?oc=5",
+   "source": "深潮TechFlow",
+   "published": "2026-12-24T01:58:09Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "40c465fb6032",
    "title": "Algorand rose 7.33% in 24 hours as Bitcoin’s re...",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNd2FzWWtPRndoTmM1eHM2NGR1Zjl2WVlleU1BMXJ3SzhlSjF5N0VzVmxQNW1MQURpb0ZUcERTSUFzMXZwLUpxRlBBVTVMZmdub2NmbDkyYlVxSXo2SGllbXhtZ0kzOXN6c0tCZVl6dEhDdnUyYnNMQmZtaXFuT1g1YjJETDRpSFJkMHQxRDRGQmZCa3EtdWk3SkEzcTJmZmFLVGZR?oc=5",
@@ -1402,6 +1441,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "30797a3910b5",
+   "title": "LayerZero cae más que el mercado mientras se contrae el interés abierto en ZRO",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPR055X1dLTnNLVVpsbUpVNF90amhfa1M5dDcyNFlOR3FMYkNKdFNTeU1UNEdDa3N6T2lqTGV0YWhJb21fRmcwZk5QM3FNZXJtVGNmeTRNRW9TaTNNaElXZVdQdWRDbkxIX3BLRmt3RDFtdFZpMEZMUnJjOVJiY2h1V05yT1lzSHpvaVE5cUU0c3lyWUNES0ZPeE1yNkx5M3JaUUpTdXR3YkREak50NVp4Yk5MalI2TGlLOFE?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-23T23:28:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "ec501374d39a",
    "title": "Zcash cae 11,8% en 24 horas pese a aventajar a BTC en el último mes",
    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYWJhdGp2QTU5dmEyVDBLbWNfN29QUE8zcDZ1dUdrQm54dzN6enRCd2Zid2ZlOUlhaTZTbTNFWUtrMndKdFc0TDZQMVU3QTFjdHZSMF9HVmJJSHA0Qmg4OElsM0F6TG1uMXFZYVpTRDE5bEdScmFBbS1XX0YtX3h3VXRpR3BzT05FWGNpRjdjbkw4Uk9SREhucnhTWDZXOHlYV1lnVk9ncFI?oc=5",
@@ -1439,10 +1490,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "37d463170a1e",
+   "id": "c5037066341e",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGNqVFR5WHF6VnhJSE1JVFhfLXlwTWYyNlh0T2l4RUsyOHZnX3VSNEFuYjFQbFpwbVhpVFFwUHdBSTNNaDZoS0RxUWI0R3R2OFU4b3ZwLU55QzVhV2RjY09BNzBzZkN2c19rTDh6LTdsa0FSdTJ2WFFreTNqVHpRXzdkXzMzQ2d2Mk1nUDFLN1JfSXN0RU5z?oc=5",
-   "source": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-23T22:32:07Z",
    "coins": [
     "ZEC"
@@ -1894,6 +1945,18 @@
     "ZEC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "e10723aa4d9e",
+   "title": "Precio de LayerZero (ZRO) hoy: cotización y gráfico",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBQMDZTRHY0b3M3QzlSVDRZYzVrSGR5bkNOSk5nNVg4OGdEMEhNTnN0V2tYdFREdURxYkpjQnBGS3M4NUV3UmtFTGFlR2VDOFE4VDdMUkE2SGZEazl2YzlF?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-23T17:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -2483,6 +2546,18 @@
     "ZEC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4ce3ad9e8f22",
+   "title": "ZRO bajo presión el 23 de diciembre de 2026: la disputa por las comisiones enfría la tesis",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQa3FITXNIY3lEbGwtdklwSUFQdGJYdElPbkhuOHRqRjVld2dFQ3o1T2Vxa3RVbFJRb1hka0dDYnhyZUd4dnpQOF9HOWVRbEQ2RXd4NzJ3aXl4SDZpZ3JYNXdfNWp2YTBzT2JoYWgwR3ZGOFhxOHdiVFB6SEdVX2txTWhkYU0wcHdKVlRNbHJhLTA3ZkVPZjdQQUtxZkw3SXIzWDRrM0VvUFpMY0U2NXRJM1NUakpPZUttOVFGNHZrQjZSWUZuekhubw?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-23T12:31:47Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -3280,6 +3355,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "cb3a8e2c610b",
+   "title": "ZRO cae bajo sus medias y enfrenta presión vendedora el 23 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNejJELVNnS3lyT1l4VmEyT0Z4ZVRqcGd4TEhsNDl1bEpJYURIVjF2N245X1h3cXB4LXlpTkdDX2RlcUZnQS1lZVhpNGt4MGFzQWwtUVB1dkJydVBQQ2NvWDBNcEk4bk9wY19TNTNxMi1adEhidHRoZWZzS2lYOE44U2tQY3EzOTh6b3ByMlFZN2xWdE9JaDRjWGlTa1l0dmUyZlA3eU9DdHozdWJVeUpRRUp1NC1GN2s2c3Zz?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-23T05:53:55Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "0ebcb0e1472a",
    "title": "Anthropic Just Shifted Bitcoin’s Quantum Debate: Here’s How BTC’s Price Reacted",
    "url": "https://cryptopotato.com/anthropic-just-shifted-bitcoins-quantum-debate-heres-how-btcs-price-reacted/",
@@ -3377,6 +3464,18 @@
     "BTC"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "228055242b31",
+   "title": "ApeChain Ditches LayerZero for Chainlink. Which Tokens Need to Move?",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxObU54NEREalRScGgzX0E3VVdsMHU2MWp6TW1Td0tGc0QwRUJLQVNteHFpVFNBTjhGQ004TjJ4aWEwc0tYWlVBa1ZYV2RMTk9Cc3lFRERWUGFjRGMzR1BNOTJoYjdkMHNENFh6bjVsUElzNmJsZUpReVJWbkpxZUw4TUg5NjhOR0FmdTJRV1Z2Q3J2TnBybWtLWlV3aXZlTW9TbjI1eTF3Vk1PeTNPOGMxMER0MEV1aW9CVHA5ZTJJSmE?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-23T04:24:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -3504,6 +3603,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "8269bd60a61e",
+   "title": "Chiliz paused LayerZero after an attack on Pari...",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5QVjV4Sk9reC1vWUlzcFJ5NTdlM21BcnZNUHFTMDZwbm9rWDZ4cmZYTE1vZU44TmkwWUtKQmZ3akJTeWtabWo3Y3N6ekFmcTBCS0s1ZjdiZFR4MTFiOUw1bU50LV9GUDZGRGNiNUNrMTBmeHZacGlQdDIzTmVjOEE?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-23T01:08:58Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "27e9bbe2d8ef",
    "title": "Anthropic publica las notas poscuánticas de Claude sobre Bitcoin y Zcash",
    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQeUN1NXViNW5lWFgzRlY0STFWOGo3S3g3bkowdzBiOWxRZm1wZmttc3JSODBGZy1TWVllR0h4S2JlVmh0Q1F2dExwLVNEXzNnRFBPSTlROWM3QWx2XzNhX2YyTXpZNk1WcjdXTW9VamI3aTFzdHg0TDNaZ2JHM3hwVVpiTDlvUWRkTDZHaENzXzNfYzJoNkE?oc=5",
@@ -3553,6 +3664,30 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "3a2c2a6da680",
+   "title": "Chiliz Pauses LayerZero After Paribu Attack, Founder Says",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE50YnlwenY0TERVck1oSGZnVnYtQV9QY3p2Vk4wbHIydUF4a0xwbmdOOWJsSDZJRHVqZjJYU1lRZ0I4OVlJV3RHMG9raWF2OVpvanhqMG16OU92ZUk?oc=5",
+   "source": "TOKENPOST",
+   "published": "2026-12-23T00:28:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "2f63400cc36e",
+   "title": "Report: Chiliz Paused LayerZero Services Following Suspected Exchange Hack",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPYVdfcXBpYms2QnRLQ1VBVXI4M1BtQXR0REozWUlta29ldkVCOFB2aTlvLTV2WXA3VC0xdTZxcU9veG1uT1RJNlNwRktmWk9DLW1adDY1ZmZ1U1AzWXowc0FrM3JJWDQwaW1henJ4V2txNUNuYVg4NzFqY3NzaWNfcTBKTVU5dEFRa3NLcDhDMjJlbERkZnBYdFhWWGRCekdQVnlCcDdibUt3OHY3SzVXN3JPaFNqcklFbzlWcEtKekZaZk93T2o5Wlg4TU1hdzE5?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-23T00:27:01Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
   },
   {
    "id": "4d12b2fe98fc",
@@ -4051,6 +4186,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "bec42c4f6be1",
+   "title": "ZRO cae 5,67% el 22 de diciembre de 2026 y enfrenta posible presión de oferta",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNmZ4MDhYaEVBc2N2bTZRTjlGWUtLZkdaZTkxOF81TFRqVURja2xGUnRtby1MbVB1cktKc2NnT0pwVjNQbmM1REtzVmtxU28yYTdwM0hlMmN6NzlaeUxJSTA0U1VMMUpNYzNnTS0ySWtfd1RKLVlrR1g3Y01PWmY0S0NqTGZZRm1CcDlFOTltOGJ0UG9GU0x1UUZpQldiQzJES1lxVTNFSTh2eTcwSEpOeWtfNzhjdw?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-22T17:58:53Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "9b607f23c0d4",
    "title": "Ethena USDe price: LlamaRisk proposes higher Aave V4 USDe cap",
    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQeUIwczZleGZ6S2VIWm9vUDFqaWE1dkIxU1Z0VlBtandYUXQ2MlRDOW53Um1DXzF6aGlfZjZPM2p5WkFsb3Ywd1ZacUdUYXJiRUZHUUpZSUYycU5GS09od3huZEE4SzFlRG1Xc1UzNm5weHk4QnlhNVhkYnEweEVyT0Ryemc4b3EtS1plRU1hSTg5NVlNb0JYQ09jN3NTbm1SRG9zUEV3WUxwM0xxcnZSZWJSTGFLY1Z6UmczOFRObw?oc=5",
@@ -4058,6 +4205,18 @@
    "published": "2026-12-22T17:41:23Z",
    "coins": [
     "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6b705355309e",
+   "title": "ApeChain Launches Migration App to Move Assets From LayerZero to Chainlink CCIP",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcFhSdU5rT1M3YVFzT29lOUpvZ2VNV0haVG5GMzEweENwM1kxekxNMFZ3ZXVmRFBuS0Y3VlZsZkRVdWZhdzdFWWNhbUJia04zRTBlS2ZTRTdMMHNDZ2Z2ajZhSlF1MXRwVDl1d1lZb3ZjRDliY1JXMkFEMGJBTzljN2VrM1BEOXNrNE5yWE42UTFLTmR3SUVMWHNCSXlIcndfdDhfYVZ6aFlWN0RNcFdKY3IxUWgySFlUMXdlU1pONFlmYWVRMDBWemxqeGktOTBtYW9ZMl95QWNPUQ?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-22T17:35:45Z",
+   "coins": [
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -4268,6 +4427,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "3e98b0fc5667",
+   "title": "Informe: Chiliz suspendió servicios de LayerZero tras presunto hackeo a un exchange",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNRGQxWWU0aWZRaWhLNWwtc1VlYzRGQzU3S2VTbjJlXzc5WnVjbG04dG1faFpOVmUyV0czNkFSSUxMYlZrcnJ2Nnh4N3hqOU1GeXdULUUzRkY3aThyRmxEb3FyLVFOcTEyNVpNU2lWTmc1T1ZxazhqVGUyVFZsMVlOMW93R2JjRTBmektHeVhudzgwWlZaS05SY0FRUk9GQnN2Z2lCQWM3M2tTWGtpT2Q5aGNOM2NNdUJVSVduWXR2eGV6ZmRXRHAzS0JjbjQ4VzNFZFpHbA?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-22T13:52:49Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "87a23c0e05cf",
    "title": "xPO de Kraken anuncia los primeros emisores para sus ofertas de acciones tokenizadas en Solana, con una meta de 1.000 millones de dólares",
    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPcnZrTVpha0tXdXl5WExGY2E3U0FxMHhGajItR2ptdHZmUnZiWU9BVG5TVXJmVFNSMHI2Q2Y2WFZTRURNS0FlOS14eHhlc0dPRmk2VUQzbmV1Nnd2a2dpc3VrVk5BcUpFWWlNYjRGVFVieC1ZWUx4TzJmYW9oR2lrenpUM0N6WU5pU2E2X0ZmazROeU82WmVMME1sa2VQeW1JWlF1Y3VDZ1NjOU82a3lORFZZSjBEelZPNWJ4dUR5cmQtbW1CMHo1WmNIXzNCd1VWZU9JV2sxNFFTeVcw?oc=5",
@@ -4474,6 +4645,18 @@
    "sentiment": "bearish"
   },
   {
+   "id": "52f2f5271996",
+   "title": "ZRO retrocede 1,67% mientras LayerZero debate activar comisiones el 22 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbWVtaGVIRUp5bmZpcFgwaGZ0ck1OTnJYcUs2c05LVWZERnQzVVdzVzlOclQzc0pvV1RpTm0wNFR0c0dRQTdWUEhNNHQyTHQwUWhudHFCd29xYXpZSDViSnZoRHdic19oN1hxT3BydDI1T3F3VlFpbk41VW96c1laSUU5TGl4alVISFlobEJyOEdaaGdKYlNRZUQ1aVpuUXJzSFZxZ1JxNXEwTUtJQjlocDZySlpLUDN5aEl6T3d3bWViS21qdUxLaw?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-22T06:35:59Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "e3d3207dc270",
    "title": "Algorand falls amid strong downside momentum and limited bullish signals",
    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMDhZZDcyNEJVSC1FYnA5Ni1tZEp0ZTRQV2JPOG9FcF90Ukg3UVFqOVBKQWhKaFZtaFhvZ1Q0cVJlWjhNZkl3YnZ6NFR2MTVDb1dWeFVfNWhHeW1YVjluXy00TU9uZUJFZ0JwbHlVQUQyTDBCSXpDOVR2Q3JhNzRxalFrRE96bzI3WGpJanlVRUZXMHkySG1TR19zYlNrSmtJeUxkMHR3?oc=5",
@@ -4582,6 +4765,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "bb1530f00676",
+   "title": "ZRO cae 6,82% el 21 de diciembre y cotiza cerca del mínimo diario",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNeFVfRTdjeklfa0ZfYkZBSW5Id1dQVlFCSzNYZkFpS08yeDFHMzdlOWVRMlQ0OV9NSzU0UE5kWGhwSm50QnNaVmRibGV0c01ySkV2eC1acTFLaTB0SEE4SVlEeGhmZUhLQ0dLNV9EamdNUG1YU2UzYU1CZmdvQWFFVjRvMThjRXZ6dENUVkVjdmFPd1gwS0Rpb2YybFpsQ0FhTlV6em9n?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-22T00:27:01Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "5ee927a4240e",
    "title": "Project Harmonia rates 12 Solana tokenised funds",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRVpPNmNSUEt1NzBXaHNvNlRLUThMbVNFanZTRm9PRGp3RmZhcER6akRxQ0JuWDBlQVZwb0JqU25wRFhpRWVYTTZ0UWFmenpvc3Z6TFRBTUJOZlk5V3U4STRiaTlrUXFPdE1MUTM1eUR4X3d2SVRzVERmdFZ5bGFfbWtDdXNIUXFm?oc=5",
@@ -4642,15 +4837,15 @@
    "sentiment": "bullish"
   },
   {
-   "id": "ad8153e455ca",
+   "id": "6f756989546e",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQUFUQlpxZUI3NVN4RWpmbVdOWHpwQzE2V3FYMERRZjJiSExDd2Z0dG1LZmtVU1U2cXMyNEwxTkpIdGxJWm0tWjRqQjZIa2EwcEN5QnZPSHhDVzZuNUcwYlRudVJ5Q3RkQV9xbDNYQWFoTUdCaUJpS1ozRVIzUE1BUVZjRTlzZXJvNkhGRDQwcUZtbHRKWW1ndGV6TTZQaDhTRWV2QUJrVzZVS0IxbTEzWHpFeGNkZkZE0gG4AUFVX3lxTE1BQVRCWnFlQjc1U3hFamZtV05YenBDMTZXcVgwRFFmMmJITEN3ZnR0bUtma1VTVTZxczI0TDFOSkh0bElabS1aNGpCNkhrYTBwQ3lCdk9IeENXNm41RzBiVG51UnlDdGRBX3FsM1hBYWhNR0JpQmlLWjNFUjNQTUFRVmNFOXNlcm82SEZENDBxRm1sdEpZbWd0ZXpNNlBoOFNFZXZBQmtXNlVLQjFtMTNYekV4Y2RmRkQ?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
+   "source": "TradingView",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -4858,6 +5053,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "7f7f9923f8e9",
+   "title": "ZRO cae 6,31% el 21 de diciembre de 2026 y pone a prueba su soporte",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQW5pN1laRmhBWnRJeHNVdl83aXpnNE9PbjNoSVAxVnBGMUxHVlJHQWQ2b0lqTi1MWU4xdDZmTURGV2E5R2tzZ3NPVlpsdE9NUF9FbVZBaUdnb0xlZjlZRGlyYUZxRVRiMEtqZjN0WGNqLU5qQ3J0c0pOdE1nenRLcEFNd3oxSUFWUm41d0RzQU15QVdWb2d2V05xTnBaZE82c0JCZVJ5SUU?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-21T17:56:28Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "b7cf3c072199",
    "title": "¿Por qué ha bajado hoy un 12,7 % el precio de Algorand?",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQaWNLYXhtYXFJc1RDSXVaM3dFTkVVc1RHYXUtb2ZGMThjeGVqbjB2Q3V4QzB0T3lVb0VBN3pheUwyemh0cE01WXVGNjZsUXVvaU1qS3hGRkZYNEhjRlBTRFowR254SXZDdE9XSk1GRFJxbmVsc2pQVTAtdi1ESUljRHd6QVE5VjNEOERBQ3ZrSVBEc0F4aWliZHNzRGNrWnFtcmVMQmlfWQ?oc=5",
@@ -5014,6 +5221,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "a2471ef68724",
+   "title": "ZRO cae 0,45% y deja la gobernanza de comisiones bajo la lupa — 21 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPNmFPWGxsR3V5RjU0dkg5M3lseDJYOWt2d1hLZTdheVZ6SEpsZFJoNVd4cWs4WHZoZkJ0c0dXMTFoTGtmalZRZVlPWDBDanZYT2dKTXpRQnY5dHdOWmxIVWs1TWMwc1Y2WWYxMnpwMUxGZkJNdS1pUldWSmY0cHRfR1hvVjltYXhObHctV0lTOHc3cmphdWliY1RIbWxXaDZTSE01anRCNFlPRWtwNUJUMlprdno1RnJKWXgxTVFoTDA?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-21T12:07:48Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "c5167ad99dd0",
    "title": "Key facts: GALA tokens minted by attacker on Solana; chain and Ethereum transfers halted",
    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxObnBUTTZDa2E2N0doRnBNWWNER0gxTTdRTU9oUDF2a0ttdFVmS0lQZU4weVR0T2tFRmVENy1TcXlvSDhFd0FoeTBld0s4N3d4YlVZNkVIMmgwSUFMNUdUV2hBMGJIMVFHYlFJMERMMEF6UHlEWlA1dEtmODc4My1hZ3lsOVVaSnhfdjVhT1VLLTV5REdfdzV4N3NiZlpUSVZ4WVVGMGlTMktoREx3Q09GRnZ4b3pzaHczNEtjRXU4QXdmVkk3d2RRZGJPaWtac3FKSHZjRUNHSS1DSG1MYXJrUA?oc=5",
@@ -5060,6 +5279,18 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
+  },
+  {
+   "id": "5e93399934af",
+   "title": "ZRO cae 3,87% el 21 de diciembre de 2026 mientras la gobernanza de comisiones sigue en debate",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZE90dVpUaTgyM1FGTkNwZ0lzdjNiOVVIbEpobDczUXpkTWk1b2Z5RGpmZHppZi1xd0Z3VlNrZzQ0QTRYMXNqTmZCNldpVVo3dFVOUlU5SjcxREpjV0t3WFI3Y0lRQmNmMVQyM3FZYmtoWm9PMjU5Y19KOVpyZUpzOFhLZ1M4QlZRWTBoRHJ4YU01UEM3RVZ0eUNSTFZwTFdCTFdMUXJMbzhlZ0FjTW9GSy1IYVhWTEEyeEtISmFDNzd4dllHbDJfaTJ2NA?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-21T11:41:07Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
   },
   {
    "id": "4bd7b8d689c1",
@@ -5242,6 +5473,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "e39b0577b63e",
+   "title": "ApeChain Sets Jan 30 LayerZero Cutoff as ApeCoin (APE) Goes CCIP",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBxeHV5eEs1VGVhTnN4alFXRjhSYWxqZ0ROVzdiQW0zQk5ncGFBVHNzRkIzRFBFZGo3VGdTdkc5OEdieXU4QWlYcm1SenlWV0JPS0pzaFhLMDVYQQ?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-21T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "45649b4b8546",
    "title": "Solana Developer Publishes SIMD-0782 Draft on Q-Day Switching and Two-Phase Recovery Verification",
    "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQRTM3WFl0NGk1d3lpMHRnVzJjekQ0SV9UbjIyZFFZX2pheDJjeTlZaUQtY1hURTZqcHBNZUs0UEZSQnk1cGRUTUJaeTBnbzhzZFRXcDVyQjBSS2x2cUhHbHZ5RGlNdXNKV242dVJyb1I3ZEs4V2NnZEdFRzJHeUsyVWxtaFZ4OVB4VlM5emFYMVFOV25BN21uVnhyaElmaEVEZXRpN1VGMW00Y3QwZE9EQnAxUUE0SUktcTJVRi0zeTFDdVhvc0VMZGZEb3hGZXBKN1QwR2U5alFybm5CUXlkNERTMy1KWXBTN1RsVEdMcjY?oc=5",
@@ -5362,6 +5605,30 @@
    "sentiment": "neutral"
   },
   {
+   "id": "f0713f201807",
+   "title": "ZRO el 20 de diciembre de 2026: la debilidad de largo plazo limita el rebote",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcDR0NHRQVDVoRkh4TDM0eGpIelgxU0tzcnBnNDJYWUs0SWZPUDN5dWxIb3dnaDlTRjAtOVU0TUg5WF9hbkZjblRYX215RXN6Nmo2SnNNTE5qbzNkUVM3cUtORWh1SWJjZ1ZFUVZTZWN4TWNkT0M0alZ0VWViUmVGeFV4X1hqOUdydzM0eUtfSmhqZ3o2WU5kdnRYdmMzWGhyQnRYMjh6VmpqUDRGYXRwbW5veHVVdw?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-20T23:51:02Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "880763343e71",
+   "title": "USD.AI Shifts Over $1 Billion in Assets to Chainlink CCIP, Ends LayerZero Tie",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5BcGpUUldrNXpXdFpJT2xTMWFpcHhpVXlFUEFwUkxKR0dmRUhSaTlzeGs5dDVINmkzeWoyRnh6ck9OWk5uTm93OWIya3FneGFBQUFzZ0p0X2ZHeDl3enpYTi1LWHF4TjZhWU4yQWR6YjNKN3c3Smc?oc=5",
+   "source": "BigGo Finance",
+   "published": "2026-12-20T23:25:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "0edbadabfe44",
    "title": "Solana (SOL) el 20 de diciembre de 2026: precio bajo presión y señales técnicas mixtas",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaUh5WXhyblhzNmlBSmE5Qm9XbnJvakU3SFJxMFh3UzBIR1V0LWFwQ0NXaExKMk9kUnpQOU9PT2VhS1VrbVZpRUQxWE02NnBneWxvZjdpVlFmZDFjampNLTFtc291LTFfTlZ4RFZRRWFNSHVGSVgxTnduZ0VjSUlIdWJ4Ri1ndU1SSWpyZTdSQmQwcHFfeTRicVVfek1ESUZnVHdZS2NqNmYxVTM0b0tLdlJ5OUs4R0luSkxSTkVMOWs?oc=5",
@@ -5374,6 +5641,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "09c82719d449",
+   "title": "Chainlink Wins $1 Billion AI Crypto Migration as USD.AI Leaves LayerZero",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1mdG1fWEwwYWRSZzd0UTJIYlBaQlhkYTdtc05naWZXT3pHUGs3YlVWVC0wNWVXaXFIVU5FVGZqQ2FWTkV4YlZqLU5tNTNfS3l1ZGxfbEFFcXU?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-20T22:59:35Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "df69a3886658",
    "title": "Zelle’s Solana Demo Previewed Cross-Border Payments",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVkpETDk2RlZoTFVLSmxBeDRZcEJoZENWbXhma1BLaVA0Q3lYS1NlNWp5RmtuVUVvUHF3X0Q5T2N5QkNST21lMEFaTHgzaVFaSjRaaUNBVndjTlAwVWh2Y0tIUHZDYm1FX29BZGdjM201S3QzaHF2Z0R2SmEzWTJ3ejc2NmlmRW5WOTZiQ2FEbVFsVEkzTlJxLVdNVTJYY21LWUxF?oc=5",
@@ -5381,6 +5660,18 @@
    "published": "2026-12-20T22:58:50Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "607caeb8dcaa",
+   "title": "Chainlink CCIP upgrade replaces LayerZero for USD.AI’s $1B+ cross-chain transfers",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9fUVAtek1QaHN2RTJreDVMS1R2U1Y0OEUxSmw4MXV1MFlsREhhSzJ5aXRnSFV1Nk4wOE5HeEhPREVUY1Fqc05GY0J4WXJzc1ZHVFAtbWhhN3dqZw?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-20T22:54:00Z",
+   "coins": [
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -5468,6 +5759,18 @@
     "ALGO"
    ],
    "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "95d3104cd65b",
+   "title": "ZRO: el rebote semanal choca con medias clave el 20 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUWNNU2ZkN09HYXNKaTFwT2pRTHBuQVFLRTBlRmRTRHdTTnBWYTd5ZkFhS0F4WGdpRFpST1FnWjEwRHA3Q1dVMzI1NFhJd0hMOXdxYjYtTlZqdVpWZ0Z2aDVJeGlsRlBnRDhQNnhjNGdEVk9pRjNoV2M4ZnhucjVhWGVuc3UxQWdZc0VZSTlYOXhiNnNzVGdSbk1LV0pGVUxtQlU3S1ZGRWJTaGxsTkg4Ng?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-20T17:55:56Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -5760,6 +6063,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "2e8c10a027a3",
+   "title": "ZRO avanza 2,36% frente al cierre previo y enfrenta una resistencia decisiva el 19 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPN3A5eTRlRGs1RElSNmV3SFZ6cmg1RGJJTEFfWW1sUWlzMGxkb1FCZGp2X3VZZVRiV2V2ZGJJSmQtWlBRNUFxYno4MVpENFZ2WjBNc3VSclhuM3JLLVJhdTAtMWpoZHFfVHFUY0JVVmpHUUhkSk1zOURJSnJ3V0xsdUtkSnQwbEtvVzZDd3A5elRJYTNtWDJwRzZOM0VRT1VSb1BpcVpHU2RBdndTLWZyZXhvcWNtUDdKZ1Qya3lqSkdGeGhWdjZadVhtTnU4eTVMVWZoWGlaUGc?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-20T00:27:10Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
    "id": "6b50aafcdae0",
    "title": "Solana Beach Soccer Club BU14 team captures SDSC Rec All Star Challenge title",
    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPR1pfZTNIWkRlQ0RUZzhacVJtcXQ5YnYxdjg0a0NueTJ3Nk5rYTJmMXgwRldxVXZVeU1wcXRxUDFQZk5GUUY1YVlzWUo1NmN2bGpSV0tQeFZQSkptMDdTY3B5cm5yOW4tSVc0MHpuVUprUzNZLXFJbkc1Zk1USlpZazI0ekRKS3V6TGNJSDBFb0g5R2ZveHpvM2taOUUzcTZPZzFsQjFJdXdocmpqb3AySHJnejNwSXRmRHZEZl81VV9IdnpN?oc=5",
@@ -5808,6 +6123,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "7482142420bd",
+   "title": "LayerZero plans to move governance to the Zero blockchain after March 2027 hard fork",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5WQTE5U1BKTjdpWkpkU0x6cVE3ME9HdkVIRzloV0syRktKaHJ3ZFRKN0pxb0E5WmhuWEd1OHVHYk15SEJfckNiRmotUU5LcnczUHBGY1VBVHlmNUhSZ3RkQXVOUml1c09uOHJ5YnhCQ05iYUt1aFlxNENEV0x4Q1E?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-12-19T22:04:04Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "5129c0974a04",
    "title": "Ethena Approves SAFO as USDe Reserve Backing, With $1 Billion 2027 Cap",
    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNV3FYZHZQNTk0R2E1NzVmQk8wbkhhTnJNYmxNZ3VuMnR6RVZzRmJXRjYtSWcySDhrMHRoa1FrYlVlLW5fYW41MGl2dDB1OUhXYUZKTnpxZDQyU0lPVmxmVU1sMDY3cVNVdHBFWkJSQ0pBTTZaS1M1U1pGVmsxdHBpb2lwX0VGZE5DUW43TW1OVFdmMXVDQ1A2eW5vZnNlOUVtaWpubkJLZmd1b0hvQVlFMWdnSmI2NWxSa0g5Tmp4dk1iLTQ0UGhHR1VR?oc=5",
@@ -5818,6 +6145,18 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "5b85de65bfef",
+   "title": "LayerZero Plans On-Chain Fee Switch Vote Without Quorum Requirement",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZU1sMWlUXzM3cGFqYmo3ZWhFNDBtNHdiYUFtc0lYckxkOEpZOVJKQ3paamNlY3puRVdmZWk3QzJ0MGVfbVNVNkZwdXgwNGxpaENvYXhIQnRMSnBSNmdFWU5TWXVLMUkxVFBsdWRRUEZNTTQta0Z2ZVlfbGFHWTFsY2R6b1pvM3BNWjBxbU9RODV6djBMT3dVSEluWnliQ0F0TDhBRlozellURjVoS2hBMEx0cWdJclp3MG81eG1tcjBDZVpscWFxVA?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-19T21:18:24Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
   },
   {
    "id": "ab8892027325",
@@ -5914,6 +6253,18 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
+  },
+  {
+   "id": "33d7ade95139",
+   "title": "ZRO rebota 1,84% el 19 de diciembre de 2026, pero sigue bajo sus medias largas",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTXRxQ3owSXl3YldMcE83M29EbnczYk1vbzdBbm5JLXFTMERnVEtEaHNNNjZOSE56cHlpR0VIbThRNUdidEhxWXNIYWI4NExyTkVBbVl5VHNXUWUtMmkwMzMtSzBsclRWVDlPejF0TjVHWkNyV3JFMEV3UFdaWlBlVEtvaVMzSW1VRGowU3A0UWp6aTFQYmt2allTTmRSWGp2MEUtWkY5RUt5eVMyNHZSU21XNG9Odw?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-19T18:10:39Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
   },
   {
    "id": "8ac68d9ffea4",
@@ -6024,6 +6375,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "3282e28a3955",
+   "title": "LayerZero planea votar la activación de comisiones sin quórum mínimo",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPLWtybDUzXzlmeGhXdzJVT2JYR0J1bUVLR0Y3ejZsUnlfTXRxVm54Sjk1b2ZiQ2V0ZVVjN1plZ0g2NmlyNWtVY2oxS050V3RWYlN2cTdXRTg3Rkp3a2pRMnpJTzFkSnkwMmdmLWZ1NDVEYXpSYkl4RzhtTmwxWjBOR2NSLWZIU0x5ejFMWUpYRTgzTFFQc0UyRTdhWlhQMWExN2diamZHTzIyQlNoNnpMWGVJUHREb2Fqd0VoaUVwSQ?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-19T12:53:07Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
    "id": "ecdaa01b165a",
    "title": "Datos clave: SOL Strategies vendió 69,000 SOL de Solana; los ETF al contado no registraron flujos netos desde el lunes",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA0dWEwR05tT21QNlZrUDl0WG4zRm1xTVNzeWNGbnpvck1obTNHcGtkdFRmcmZqNzAzdWRibTFMdG5FaThFRm9fZ24xdllRTGdPVHpWdDBDUXZaLS04NVhKTms0RTlEdlUwWlBNeg?oc=5",
@@ -6046,6 +6409,30 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
+  },
+  {
+   "id": "27fb0b17534c",
+   "title": "USD.AI cambia de LayerZero a Chainlink CCIP",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1aeVFXTkxrdHU3UEZ3Yk5NNTVmcTRWSlVpNWU1QkNhOUJ5ZHpLTTQzUElkcWtfOFNLb3JQLTlDZ2dZU1RWYzBCNWxQdnZ5NjBldGY2YUpLNkZ1dm1udkVNTU5xeG5nbldiUlVwVmlvZ1RGd1BpY3REdEV2bUUyR00?oc=5",
+   "source": "Crypto Economy",
+   "published": "2026-12-19T12:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6dc57f0a6b76",
+   "title": "ZRO rebota 4,39% el 19 de diciembre de 2026, pero sigue bajo presión de tendencia",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYkNUdHlKX3VtUDl0NjB0d1R5aXBiTTJ6WnFubUMtR0dPLThSVWlPMV9LWmZCU3FBU2p5NUJIbDNEUVpwZ0VVdDVPTFZRWFRvTG9YNHJqUndaWDdIaXNOSE8wbWV5NFQ2Wk5zbUhOMThwV2xKZUN1VVg3bUNla19lUEZ3TUREMEc2YWphc1VpSjZaV0hoNG1EbXdMYzFyaUllUkpLc3U4X25wTjFoejZRNHRaREpPVDZfWUE?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-19T11:40:38Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
   },
   {
    "id": "4962e93cdc64",
@@ -6071,6 +6458,18 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "28f04a02da68",
+   "title": "USD.AI Moves $1 Billion in Assets to Chainlink CCIP, Drops LayerZero",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNdTk5d1E4bnRUSEpwNVpMTDZ0QjR0cWNtc3YzaVh4MllHYTRoeS0wVUJlOERXb3JVMTVpdXRvSVdnNE5XOGJGb25Lb2tTV0doWFJ1czMzUHVmLWJUdXJoZFk3OER2dzRMeUdSQ20wVXBDNFJxeWZiLW9iUUJLUzlRTG1kQW84SXRkbHA0dVRhdmpzRF9S?oc=5",
+   "source": "Blockonomi",
+   "published": "2026-12-19T10:18:13Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
   },
   {
    "id": "143a0c8aa6e4",
@@ -6133,10 +6532,22 @@
    "sentiment": "neutral"
   },
   {
-   "id": "2960ce83a359",
+   "id": "26559384f034",
+   "title": "USD.AI Plans to Replace LayerZero With Chainlink CCIP",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1jYVpvQWROQlB3UFIxd1hjSU1ybTk3ZmwtdU8tdElNSnlqaXI2SjdNUHlRQk5wazFVWkluV0tuWlNsRUw0bFJLSWV2czk5cXdqZU1NMkhfdjBOT1k?oc=5",
+   "source": "www.tokenpost.com",
+   "published": "2026-12-19T02:30:39Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "2dec5d80149c",
    "title": "La mayor tesorería de Solana reporta una pérdida anual de 548 millones de dólares mientras los rivales venden o reestructuran",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTTgxdTRVWXBpV3hsYnJ6MjMxdVdsdXNoZ2RhQm44TWp6ZFFvSUh1TnVOZG1nYWRJQWNJejJDazN6NTVIYzNBZEN2LUJGbmFYM3lRdHFwTHgtMTJRZ0NYU1Q5c1RFMFdTMV9NRU9hM1BBWGlMRVpXdWI3NzAyam41TU1JWUxxZGw5djRKc2ZwMWFaRWFUby1aREtKTlM4RllqZXNF?oc=5",
-   "source": "Yahoo",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbV9xVE02eElXRWtQLXFuaXdsV3BQOXdCX1VPek9pSUlDaHlJdEF0MUJ2NWNMX0daYzNoZWt0bFprQWxZWElFem9PU2FYN0FxdkJab3dLQU1BdEFBYVJ2UTl4Wkd6SkdsUVEwSl9jcGgwSEpOSXpnOWJ3ZjV0UDJZYTBubWhMeDhBWm5iWlJEUnhvUEE?oc=5",
+   "source": "BeInCrypto",
    "published": "2026-12-19T01:44:37Z",
    "coins": [
     "SOL"
@@ -6152,6 +6563,30 @@
    "published": "2026-12-19T00:55:00Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "8f95c7e6b204",
+   "title": "LayerZero (ZRO) ATLAS Opens 10x OpenAI Perps Before Any IPO",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE11eVJ4NFNWNU9uZVl1QXlYZVZjWlJlNHMtay1LUFdMQk4tUmV5Z3VFdEc3TUZYQUhhNGZvNm9ma3AzWi1iSENhQXEzUENJaURCaFk4TVYtQQ?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-19T00:47:25Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4192f2dd3b5f",
+   "title": "LayerZero plans to move governance onchain afte...",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQNjdzWWhqSjdqQ2hDSWh0VllsTGhiYVB3RkdXV3RZMjh6cXdJT05JTFRVQnA1S3daVGt2aTJOWEJYUnV5R0ZkX0FhUlV5cGZGUXc5OXdpRzdBdTBZZ0dXN3VYb3hpbk9JTGhPTjNTeHQ0ckV0WjYwQkNwRmhiY2oySlZFMGZpdzdlTWlzNXVPSjZMSWZLZHc?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-19T00:16:44Z",
+   "coins": [
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -6189,6 +6624,18 @@
    "published": "2026-12-19T00:00:49Z",
    "coins": [
     "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "fdbcdea5d1cc",
+   "title": "LayerZero Moves Governance to Zero After March 31, 2027, Hard Fork",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90akVFRVU1NmU5WnBvMjhXZ1VXcUNWeTIydDNzMUZqYXo0SkNtSXVfZ2dLbTNpVzZwMnZrWlhUcDhfS1gtd0QtQk9FVFZqakxjOGN2S0R6YWY5ZlE?oc=5",
+   "source": "TOKENPOST",
+   "published": "2026-12-18T23:58:31Z",
+   "coins": [
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -6254,18 +6701,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "c17bda0914d0",
-   "title": "Is Solana Ahead in the Quantum Race? Its Co-Founder Just Shared a Timeline.",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZjB3cHQ0djYtQ1B2dXhzSFhGa1hfZXNXOHFPa0VmYzRGRDEzckNCMXNhWTdfOW1RdlB5OFNpTUI1R0xqNktHeEdDcWtnX1BOX3UxcllVbERlTHNaLWtJRnVWY2FEZTJqNXJzQTg1YXFSdTVEQWVpYkxmbEVFNmhBYjlmbHliSGtWMTFESURPdE1taXN4X1Vubw?oc=5",
-   "source": "Nasdaq",
-   "published": "2026-12-18T22:55:02Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "aa2e3f511ff5",
    "title": "Ethena (ENA) rose 7.04% in four hours to $0.123...",
    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE94eFdjMVhxRXdTTzZ2U2RxQTdxNmRMVGRRdndwVlZ2UlpONzFIOEdlQWlieFR2T0R5ZzlZOVBrUmJnZ1k3czlna2dpMjdzaXNsQ2tLUXF3Ri1KN3pVQlVnWGszQlRrU1BHMlRBbkpzRmFiZFBHWFR1bnhn?oc=5",
@@ -6300,6 +6735,18 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "46e6f1527fe5",
+   "title": "LayerZero Plans Fee Switch Vote on Zero Without Quorum",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNa3lYWVZsOUY3eUtjS2R4Qll3eEdKVGdBT1N1SDlZUzI3R2hrMXJXbXFacWtYcElxVFA2VXJRczNBOUJNbUxkZ2VLdmNMUkxwcG5qSFJHX1RBaFRvMWZFcXhTS1d0NWhhX2RmTDFHQ0Vtd0c5cm4wd0tsdG1vZm5XZEFVT3Ric3lJczJwTUFhRQ?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-18T20:44:49Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "dbc64abfe9f3",
@@ -6350,6 +6797,30 @@
    "sentiment": "neutral"
   },
   {
+   "id": "43ebacaa74c8",
+   "title": "Telcoin opened its public network to more than 110 blockchains through its integration with LayerZero.",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUG9yaXBNNGNQZ3hXLVZuZnN0MHd6ZVdwVUVnVzJJYmw2N183alpPSEJLa1E5LVo1X2RFamxlNy1xZG9IUzhpVm41LWZzeGZPdlUxb2EyRW5ralJEQkE0eFFTY3prekdPTW1rbmp2Mm1DMGRXNUZyT2FuQlhQZnBKMFZETkJXWjRuTmlNTEQycnZiUzQxYmdKQjNkZVdRSmszZFZCWA?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-18T18:55:48Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "a62f07bbbe2b",
+   "title": "Telcoin Bridges Telecom and Crypto Across 110+ Chains with LayerZero",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbXNfMUNrOTlka3hOOFJoS1FSTGJVeGtGSWRfZFZReWszQzZOVC0zODlmYVo0QS1OMk56cXJ5dmYwVmNhc0s5N01KSkZUZWpobFZLR1V2UTJFTTl1elROUzdmMjdmZEVPMzZfRlhkMmY0ZnVYcC1DVFJsRE04Vkhicnk4QW5CblVvdllBM09IS0twU0dja1NxYUx6WQ?oc=5",
+   "source": "Crypto Economy",
+   "published": "2026-12-18T18:36:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "d6bcd8753162",
    "title": "Algorand (ALGO) Hits Block 68 Million, Now One Every 2.8 Seconds",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE81bWVCZFRyRlk0eWRrY3loQ0EyU3dWVThzMGxwTlNEa2JmT1lObnBrOWZ1NW5EQ3BPNkladmh5NGh4Z1FKSktuVzBDYzE2OFNHZVgzNWpkU2xBUQ?oc=5",
@@ -6357,6 +6828,18 @@
    "published": "2026-12-18T18:29:00Z",
    "coins": [
     "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "da0353985dc4",
+   "title": "USD.AI Switches from LayerZero to Chainlink CCIP",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQZUEta19wYlBrOG1hblBSSUY4Wkp0ME1FWjVsckNpcUltaFVGMHFIaktPNkNfTkVBRTQ2aTJ6UW5KQW1zclhyYTBHQWZTdFFoS1JnTEVodlZKRG84WlpBa0NuQ0JYaWJZT1BFa01ZOUNNN0p3MVZNTDh4Z29Tb091UHJ3?oc=5",
+   "source": "Crypto Economy",
+   "published": "2026-12-18T18:03:30Z",
+   "coins": [
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -6384,6 +6867,54 @@
    ],
    "lang": "es",
    "sentiment": "bullish"
+  },
+  {
+   "id": "6bda79567980",
+   "title": "USD.AI Drops LayerZero After Security Review, Moves Over $1 Billion in Assets to Chainlink CCIP",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01TF92Y0VpaU5sd2pLbDNIUXd6RXNWQlMyWHA5Ul9tZUhIMkZ1UDZyR0dYZVNmZTJ5UGpiYmhDQlU2NjNBWmlwZHllTV90aHc4UE1fR3gxLTBMMk5KTDQwS2x5TVVWa0JEc3B0NW9LNnVPcnpGNkE?oc=5",
+   "source": "BigGo Finance",
+   "published": "2026-12-18T15:25:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "766ceb33141a",
+   "title": "Telcoin opens its network to the public with LayerZero bridge",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdVhPUThTQ2xjN1JnYzJmYy1ONXJ6eXRrWEViM2FlZmxNUVZhem14LTg3d0VrWXBkcjFXVEtCZm52WmxNVWFrd2NpZ3lCZjFHdUV4dnBIVm1zMV9BZWd3ME9tZEFCXzR4UWpjUEM2VWxDc1ZrOXdFQXBEYk9rRlZtdWNuZUpBS1k5aVE?oc=5",
+   "source": "Crypto News",
+   "published": "2026-12-18T15:11:03Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "06895f7a2afe",
+   "title": "USD.AI replaces LayerZero with Chainlink for $1 billion in assets",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1sc2h6MFFNX0xfUmdyR0R5QnVqaWpfdlJyMVhUeEstVHUwOXFsMVk4X3R6WlFpX3ZfWEdrMW5lMVVPY282RlA0VDdSd240ZUh0ZXR5bUFpNzBLZmF2QUdoTEFIa0NPR2JUMTkyZHNMck5NRnU2Y3dGY213?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-12-18T14:29:59Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "25def4440f57",
+   "title": "USD.AI Replaces LayerZero With Chainlink CCIP for Cross-Chain Infrastructure",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOZmFaa1oxLTBGb3N5V1l2Y2hNdTlBdnRtR2loS3hzUkxyZl9zbmNuMzhVLWpVSmJ3TEZoYUUzeUlnWHFuNUpGcnJENlVZclF0MnFzMENfRGxqVEtweWhObklwM0g3dzdQNmdGeEdFRkRkdHk4Q1dJcWt0VVRra2M2SUxJRERUVXk4a0lXTU5HT3Z5YkxFalkzMHJ2NnVjdTl3azdSRGZXUDUwdlVFQTBtTVIyVTZpTDBtTnJydVZISXdsYU1oR2d0QUNVcl95NWc2cl9hQTB3?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-18T14:02:40Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "de0c301d6cfc",
@@ -6484,6 +7015,30 @@
    "sentiment": "neutral"
   },
   {
+   "id": "a87aced546da",
+   "title": "LayerZero Labs Canada Inc - 2026 Funding Rounds & List of Investors",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQMWQzaU5INUJDdXpDZURCOEhJVXJNVHdYRzhNVzFBQVhaWGEtdzJkWTRZY24xcnlqeERMa2JacmZTMF9NMmhRempsYUdUZkx4NnZ4bXotR21ZNEdjcmxqb0RQX2I2cWplZXdUbEJ5cFF6OVJBd0NyR1V3TnQ0Qy1sOEluYUZvS056aDI2bFM1bEFQWDI0SEUtVl9iUlZTMTVZaDB3dDg5SkdTZ3hlYzFyaEFFSS01SHBlaHNRc191Y1QxUQ?oc=5",
+   "source": "Tracxn",
+   "published": "2026-12-18T09:41:19Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "5d2703dee0c7",
+   "title": "LayerZero to pair NIST P-521 with ML-DSA-87 on Zero consensus; what to watch before the February 5 target",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVk9VaVlQSlJnRVhuRnVoY0RJSzJ3ZHhqX2M3bm1UUmZsT3pDVlZtOU5WTkM2ejdudUwwWGNvZFV0blNUTEk5SVlXNi1wdzkxVWktckFOdWQycG5fNGFNZHdrRnVxUENHZGpqamFQcXdLZlp0U1N2OHJlaXNQdlVGSDNmQk1US0RyQnJjbUhGdTFJMzBNNFhJekRRQ2twcW0xRElOLWtfWmdLemY1ZkRuQ3IwZVNTRDRlZy1YZ1Q2SXViMkhvbmNJZmd3?oc=5",
+   "source": "NewsAffinity",
+   "published": "2026-12-18T08:56:27Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "ba53caed12f3",
    "title": "Algorand rose 6.4% as it passed 6 million post-quantum mainnet transactions and launched Solidity support in alpha.",
    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQMW9mbU1HQmJ5dGpPb1lIT1ZPN2s3RXMzVVUxUk42dWJnNXRhUVgzQTNNSUxaVU1JT1dmR0t0Vi1hTWZZWk5kdXNBcDFNOUVwUjRCcWVpQl9xOGtkMUFZT1JHRHFwYnh6ckJqYmZPbU44Z3FEUE9VMmRFd3dXZFQ4YzZIRTlOMGQxaXc?oc=5",
@@ -6554,6 +7109,30 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "53be1e8afef9",
+   "title": "ZRO cae 49,58% en 52 semanas: señales mixtas al 17 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5JelZBcE5waTU1NktJM1o2dl9vMDJPajM4YkgtQVNFSGU1ZnYwaFEyQnkxYjBYOTVVeUdFLUxQQ3I3Sks4TFpnZEw1cFdhbVhJUVdkeWUxUTJqZ1gtOG5Z?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-18T08:06:12Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "c72ae6179beb",
+   "title": "LayerZero (ZRO) Governance Moves to Zero, Fee Switch Quorum Scrapped",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE83UmpqYURyR2MwZk1hUXlCNFBKS0VKeWFodTFjcDVITERRamNzbEtua3RvUUhSTDRBakV1bzB2TTJGQnlZLWxncTdrSEpoSlE3SVRrZEFvc2x0dw?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-18T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "be8bff3d26a9",
@@ -6732,6 +7311,18 @@
    "coins": [
     "BTC",
     "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "0aab9d5ce336",
+   "title": "Telcoin Network Connects to 110+ Blockchains Through LayerZero, With TEL Adopting the OFT Standard",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQQVVkUWdFQW01LTdEQ3I3U1lsQWxTT1pxTkJ2UHlLX21aaW1QSVQwbmh5YnZSMWtGUk1uUlhkYmI4amtLaGdadW92dXRXM2NyQmtGN1JIWE5pQXc4NEhTYm1VLXlTMkM1bms0dmdNLW9EWWFobU1mWXlYczZCVGdnVEdDSkg0T2NyZDZHR0cycXdnSFNFWkUxU3NobU5pa3ZySmxmX1JFaWlYZWRzd3Z5VC14M1l6ckFVdjRyd2s0Zzd6bEk5TmZWZHJFdy1oMXBPeEM3R1BNQWVpbDg3SzhYN2pnT1dRUE4yUnFR?oc=5",
+   "source": "PR Newswire",
+   "published": "2026-12-17T19:22:50Z",
+   "coins": [
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -6929,6 +7520,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "f7ed71f46c8d",
+   "title": "Telcoin integra LayerZero para transferencias entre cadenas",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE00cnZWZTQ3UXhMS1lxVHVYWlpCX0p1Y3o1SG5XN3J5eW04azdQUDkySjlJLTN6aE9Qd1BDaEY5UWc3dE1aOWhrbjFQZWVQS3ExN1VPMUtVSnd3allXLWhfQw?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-17T11:37:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "b246f7017130",
    "title": "Ethena SAFO Integration: What Could Go Wrong With USDe?",
    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY0lSY2RPV2Q2RFpSejJTSEdBUHRqbjRleE5Db0dfVlNVSm9WNm55NXJFcWhaOGF2ZnpjMGdJYXhjTXJHSWw5M0U4a1pVWUhLU2lnaHdKV0Ftb2tob05uRjZaTldKNjI3QkN6Q1hTNlFmOEo1VW1xMDNHV3MwQmxUTGNkaXRqLW1PX1BVRVlZb1Fadw?oc=5",
@@ -7013,6 +7616,18 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "57db2f53d104",
+   "title": "Telcoin Integrates LayerZero for Cross-Chain Transfers",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBGYzlWWWlMWTBCRG51MlQwN2Z5M0EwWnBwT2pxTFRFYmR5RHIyNHFWVl95UFg2ajNSLVg5YUVQcFRwUkY4NV9hV2c3N3JraEZ1N042bGgyRGpiSll1?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-17T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "a71c633ca16f",
@@ -7130,6 +7745,55 @@
    "published": "2026-12-17T04:23:11Z",
    "coins": [
     "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "e9107f42154c",
+   "title": "LayerZero Sets Dec. 18 for First Fork in Zero’s Post-Quantum Plan",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQYWotTURLeENOdnhjTnNfbmFIUHE4WDFFcE5VQWdvRlphQ2dBQkIza2FCVFozTnBEWTJtTlJraGVXYVpWQVU2cnppNW9sTEZ3enJHaWVIbG0wREZwTC1SLWdHaUVDYXpaZXNZdDhiMlpTVGhMVkJzTlJxUW4yUG9OdF9HaUx4bVVaX2p2MVFuV2RhRGgwUUVzbkJVV3ZmT21ORl9aOEtB?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-17T02:24:27Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6d7e751444bb",
+   "title": "LayerZero’s Zero Plans Eight-Week Quantum-Security Upgrade, First Rollout Planned for December 18",
+   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPQnJzTUZ6enVNcWNRZjA3cVdRRTVjZ0xSOGhRcjRGS3BNcEJjNUNDR1JPWkExVVhGeE9adXF5YjFsdURaa0tHNjE2VEwzRXpIRDNTeDk5d0NtaFc0MzVnSmdoOGYyZndIZ3VXTWFBMEdjVjk1U285Ymgwc2pGTG9nUHhtVEMzbWNlU1pRekoyZFBnREhRYWlCamsySFRuSXpGNWk0cHdpckNqSDFVRkM0dWtfbjlubzI4RDN2QW9yRS11WjQ1OEJidUtWLV95T1o4MmpGSW55Tm1NU2NRSmxWSG1mRVNBWnp6Yks3NDRpVms?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-17T01:44:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "78b99d023bb1",
+   "title": "LayerZero Indicators",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1jQTZvSkp6eVRlX1VOT21xbFdIelNyaUNFX3NFNENjb1lXX292ZXAxOXQ2ZGFONUxwT0R2WnE3ejJESElEdkJLMVF1MzF5VjRRMDVwN0FFaURUSEl3THc2ag?oc=5",
+   "source": "CoinGlass",
+   "published": "2026-12-17T00:45:59Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "667cd731ca2a",
+   "title": "LayerZero rose 9.69% in 24 hours, leading listed crypto gainers as Bitcoin and Ether fell.",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSDhTRHlENThZQW5Ra3c3UVBxbGV5SGo4SWtPZE5JdnZQeVVWNjk2cmhCeDBGVG9HMXFPNXV2RkRrUDU2Mk9fQ3JBeTF5N2JLS3pGcU5OeDRwOXFXTnAzQ1h3eDNFbkZGUjliaUJlRVpmbWVEbkw4S3ZreElybFhHNXJKMzh6SFljN3YzMHVJQkQ0dw?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-17T00:37:48Z",
+   "coins": [
+    "BTC",
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -7303,6 +7967,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "4baafc48e731",
+   "title": "Curve suma a Chainlink para reducir su dependencia de LayerZero",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQaldWRlFOZ3Q2em1UTkl4WUo4ZnBDek1yTjVIRnFzSmNOdkNYN09URzVxVkNGUk8tSEdVOFZWMHNUazN3MC1kVVdLaVR0d3lrc1RhT1RDOVFyUDdySjVKYzhaMkRzd3EyUmhQcEh0dkRUMUg2dEtEMl9QQWlrbFA3NVhwWVJ4SzJqMlZ0UjB6OHBWQ1dhYmVRNTBLSkVFN0pOb21UVERxMA?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-16T11:52:16Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
    "id": "0624c2159b66",
    "title": "Algorand (ALGO) cae 4,65% el 16 de diciembre de 2026 y enfrenta señales técnicas mixtas",
    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNUpGWWU5blVzQ1FfcmNEZTljSWxNV2JnY2l6eEdHUHhNSWJZbGlGeU13R0ctMFZ1ZzZ3TmMyUUZiay01Uk9RVFl0OFlEUDdDZ2pTY2dnQlJUT3FrTkJDdFhMYnlHQWV6MEtBYl95LWpiUDN0S1J6UjR6MW9nRFRpUTR2MDZMNGhoSHI4TkFjc1lXcXJwdnlHeE95TWhTWkF6NHA4ZWljREtYUnYyR1JMbm4wdkxKTUowX0t3Y29EaTY?oc=5",
@@ -7349,6 +8025,18 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
+  },
+  {
+   "id": "34732840c215",
+   "title": "LayerZero ZRO el 15 de diciembre de 2026: señales mixtas tras una fuerte caída",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOejJNWFRhWk1Sb3ZnMlFhZndSLWpaUWlwY1UweVgwdE8tUGNwaDdrMzB0NVNRNUpYcnpUeFdkX2YzWlBuclBGb0xzR1FjOFI3dzczbU41S3RDN0xoQ3hNZTZKb19EdzBmYnpzU0tScWVBNk5kTnFURUg1VDFpM0YxMFRDdzVrRENRbVFRZV9DWlBsNjFIM1c4Y0t2Z2c4d1I2X18weWNvaTJvT3JjTVh6NjFmZ0tMVXNH?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-16T05:12:06Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
   },
   {
    "id": "dd3acc23bb4d",
@@ -7445,6 +8133,18 @@
     "ALGO"
    ],
    "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "29ec826a72c1",
+   "title": "Curve's Block Oracle Now Needs Chainlink and LayerZero to Agree",
+   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5fRm5YNkFYZmxycnVrYm5CVGVUQjdWN0ExeGpRTzU1ODFnTjZNeW43OEJkMFlJbnAyQ0dzWUcxNUdwUUo0NW5fSXNXX2kwbzlGNVBwN2hJYjFOZU42QlNrZU8xdEVNdw?oc=5",
+   "source": "Altcoin Buzz",
+   "published": "2026-12-15T17:23:21Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -7761,6 +8461,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "11e586bc2121",
+   "title": "HashKey's HSK Chain Integrates with LayerZero, Enabling Cross-Chain Interoperability Across More Than 110 Chains",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1EU0pJR21DSzJLaHhwa0VIRzRDbGZJQTRQT1RQcGJmc1A1dzVXVGR2RGRoaXFGTWJRb2I3My1tQkhMMnZpUzIzMlFVYWZpMEpGbUFFOGRIOTdkWUxnREU5M2hHWGJiVjQwN0FXVWQ5Z0htNWRZNGc?oc=5",
+   "source": "BigGo Finance",
+   "published": "2026-12-14T15:35:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "87292300201d",
    "title": "Algorand (ALGO) el 13 de diciembre de 2026: rebote con señales técnicas mixtas",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPaUNqMlZCV0lJejVDbGY1cnJ5dFJzZFhkazBpREFJNzVEMDVQRUkzOG5tM1dzdThMSXRFbVFKZUV4U2RVSlo5Z2E3a2N4blpNWXBjWXlSSlJuc1NKMHQ0MFVDZWpUSFB3VDZ4aHZ3dVV2ZFNMWFptR2xrZHRTdXBocmRyaTlQX1BrZ2dqQzliUGpXYTdscW9PdzlfNUMwQmFzdkdrTGpuaEZEejZVc19xUDRIRE5sUQ?oc=5",
@@ -7782,6 +8494,18 @@
     "ENA"
    ],
    "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "08db3109c647",
+   "title": "LayerZero to End STG-To-ZRO Token Conversion on December 15",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPOE9ZSXNqRm92WXp6UnM1MW5aNnJySmJxQlY3QUtQYVQyTW8xcnF6OGtvYWpNdVN5RU1vRjc3WVpvamxOWVRQQk9oQlpvdFBDMC1hbzNXY2tIaXZQNk5HVWJWOWRsbmNER3FqTllTTzdlNThBdG9kNEZHdlhYUlowVVl3aG1HTC03WnE1N3BOUDIyOXQ4RHFDb1BBZldWRGp4cnBJbnVrVGdsWlRNN1d3WEV4dWdFVTY1?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-14T11:48:45Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -7906,6 +8630,18 @@
    "sentiment": "bullish"
   },
   {
+   "id": "d21545340f44",
+   "title": "ZRO cae y enfrenta presión de venta al 13 de diciembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSjRYVjk1SjZael9wSDBrM0VjX1UyUTB5YjhWRFBaSU5BU1VXTFZKQm9GTURiMmFUMllGZUtDQTViRDZBdzBpVy1lUDZzVmhTaC1QWUg5TktrT0lnbGFkcXVuaUpIU0F0eVhNUFpMelFzdmxtdFFKTWNLaW9qQ2Q3QVN0bzV3R3hlYlFyeXZWZjY2ZGhrZ0tSTWRDbFVZb2tTNlM5bQ?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-13T17:52:03Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "daf0b73497e5",
    "title": "Unidentified Wallet Transfers $140.2 Million in USDC to Ethena",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5PbUFqWU9BUl9ZVXFtMUFwWUNVWFdlZF9rQkRBSjRNZlZQUWxUVVU0X0dBZTF6b1RvU3pBZU5nRmdkM3BpaUo5YTU0THJ5YUh3LWdDUFJZdmZiUQ?oc=5",
@@ -7961,6 +8697,30 @@
    "published": "2026-12-13T08:00:00Z",
    "coins": [
     "ALGO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "5341b5a23276",
+   "title": "ZRO el 13 de diciembre de 2026: rebote diario con tendencia todavía débil",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPRzFOM3FQOHJwcmNwSW84azh5ZDJWbzRFdnFGaHNFUl9sR3N2LUlvZFptMUVpdHh5MlVLcFZyRVVxWEJQbUs4V0E4UUF5eXU5MlQ2RFdEc0tuYkoxVDN0WjNhZUhTaGd3Y2d0NGk5WVdYZWc5WnhYS1poazhxOE9IdlQ3SkdjNFhBb2JzOE80UUhLQ185dDdZLTRXNEZtWUFIQUhhZVRxaDN5WFNWTloxa3lR?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-13T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "3eb074837e76",
+   "title": "PIEVERSE, CRO, ZRO and Other Tokens Set for Unlocks Next Week; PIEVERSE Unlock Valued at Nearly $166 Million",
+   "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQRnBmMC1LSkdwNGJsLUhueFM4MUF6QWY3NlRlWFZvbjhRVWFiUGZrV0UzRmpyVHdsR3gwTnFmMmNjWVNCM19KVFVxSDg3aWRZZFlWek54LWRUcWVDN2xEUW13Zk1mU0doZGN6N2w4NnR1SUJqZUIxVlFmeWZwYUhEUHp5ZlIybHFvYmFHS1hJQ1pnYXUybzRncGtuYUdmazJUSF95azA2UFhhMlhWSDR1NzNWVUJNeHIzQW56V3RobjdCcmZta1VERlQ1VXZLSDRZdjlVbDQwVVoxTGVuY243Yk16RWd1NEpXOUwtRXgtbnVOMkFEZmUwR2xVbw?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-13T08:00:00Z",
+   "coins": [
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -8177,6 +8937,18 @@
    "published": "2026-12-12T12:06:40Z",
    "coins": [
     "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "74edcc7618d0",
+   "title": "What Is LayerZero? How ZRO Works Ahead of Its Next Token Unlock",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPU0RzVFFER1N5WTdyYTFvY3EwaXprX1lxM0IzS0RUZ2lmQUhqM2k0c1lfYkxHQ0F1M3JhT3lVbHRkYkFma0ZJNnZKTmZyUmlfNGZCWUVMNjVteDc4aGx3TFRwaW1EQy1xN2dUT3hDSDZzQlVSbGZHbHk1eDdwSVljSTZaRlFYVG8?oc=5",
+   "source": "CoinGabbar",
+   "published": "2026-12-12T11:11:00Z",
+   "coins": [
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -8871,6 +9643,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "76a8ae7e0b68",
+   "title": "LayerZero Introduces ZRO Buyback and Burn Mechanism: What Token Holders Need to Know",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWk5aZk11Y0NhS3FFeE02V3FyUFFYNmdCR3I5VHphd3dnSGFXeE5HcENfWHF3YUx3dm82WW1fTmFpdElyOHhiU1NQV3NxazFaZGhLTk1faWJ5LVJuMEd0RnRHTmQ3RkZtaHp5Sy1UOVpUV3ZEVzJSbVJOeWtuU2NBS0QzQUlOMzhQbjVjUF9raTN1Y05xeVAzdkZMeGVNZU9aa2c?oc=5",
+   "source": "MEXC",
+   "published": "2026-12-10T02:09:02Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "8e00ed137112",
    "title": "What Is Monad (MON)?",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA4NjdQREJwNjRvYlpKN29fMnExcENkZUxfOTBNQkpwN1JqWjJjbEJTenBYbG04bDlfOGEtQncyYUY3U3hoUEVzUmZYaFhmUHhjblFPNGNadVNiQ0EyS3JOenREaU1jMVYtNEExVQ?oc=5",
@@ -8878,6 +9662,30 @@
    "published": "2026-12-07T14:12:47Z",
    "coins": [
     "MON"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "1db5f05cb372",
+   "title": "LayerZero launched Zero, a blockchain with ATLA...",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZkpHWXhMRVJkalJQQXZHM3NIaWhHU05pODE5Vm1oc2E4UU90bldsS1lxTTJBRWp1VmFDenFCeWNQUkNkcU5xZEJIcGNCczg4bmNyT2ptOTVERXlzdTQ3SzJ6R2MyZEpCdmlLdHBpTHdJcmZNSmowX2FVUzhkN3JDS1h2S3NyeFZFUjZXWVBYZw?oc=5",
+   "source": "Pluang",
+   "published": "2026-12-07T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "cc0958a64d26",
+   "title": "Stargate’s Official STG-to-ZRO Redemption Ends Dec. 15",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPaE9IeS1vS2pZQ3RpMkVhcGROdVZQM3FXbmNrWXgwMkZIWVpQR3Y2N2pKTUE1Rm9OdEdPY0RjN0N3aXR3YnZuS0lwaU9WMW04MmJyWWdnNHFWVTFiWl9IajhCRUlHdUdmRk00dENYcXNtR3dCdFotOUdVU25WakxkdnNNSE9ObzZpQXRlaFdB?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-06T23:23:45Z",
+   "coins": [
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -8895,6 +9703,115 @@
    "sentiment": "neutral"
   },
   {
+   "id": "11b6948a1aff",
+   "title": "LayerZero lanza Zero y ATLAS: una nueva apuesta por el trading onchain",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOY0RkeTZicC1NbXZpaTVCNFB4bF9WZEdBbDhCZDU1Um5OMGVBWFlfV25iNmR0Q2V2cEt4NTExNGxfcF9ueUpvQjNlMGtiX0RBR2dnUVczc280TGM2SXFDVlNIYm5Td1VzbHFnUTFSN1F4cjB0ZmVvMk1KdEVBVVkzaG1WdGpDRFJyOE92QzJCZW5PNUV0R1Fsb3ZQb2dZQ1RLR2ROWUJjMk1ROHhfUGdRMQ?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-06T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "02299432a438",
+   "title": "ARK Invest joins LayerZero’s Zero chain as a genesis validator",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9DTk5RU1BfZkxDS2FXOThHdUp3bGFGZGFhMzA1NWdyTnVaMDZjY1JUcy1welpmT3JXY3IxZTVfd3VJaVh1MWlkb0tnSFR6UDZuYXJsVG5GTWFZZTZFUHBqY09sMTJNN2Y5ajAtLTROYy16cnBhSDBKblQ5bw?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-12-06T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "a53f568f8add",
+   "title": "LayerZero launches Zero mainnet with ATLAS onchain trading engine",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1qbG53ZkdtQ3lSUW8xanVhbGtzNG1YaDRCUjZxdGp0a2dFM3Brajg2ZFhBMUFjS1V6a1licGtYcU94eFVZSkYtN0FtZE05VHFPQVNwVTR2QnJuaEN4aHdZTlZmNW9kQ2lKSkJyRmtBQ2taMHVyR2podGJvMA?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-12-06T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4693d0fbefd8",
+   "title": "Sunrise Brings Canton Coin (CC) to Solana Using LayerZero Technology",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80RmRSeHYzR2RkbWZUUThabWtsS0hRWnZETlREVzBzVG9XbmkxSmtGck1MLTNyUFN3Q3FkSjRXaTJVeGtFVkgzOFU2RjlucFQ5eHdDTENMdFNhZw?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-12-06T08:00:00Z",
+   "coins": [
+    "SOL",
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "0e78126d7351",
+   "title": "ZRO el 5 de diciembre de 2026: presión técnica y recompra anunciada por LayerZero",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQ0J4bG02TUVkbW1zc05PVGN2c3hNWG04Z3ZObE9MREk0dS1EQjhmTVRuN0w0eHE0OGQyZzk2ZHluR29hU2FFUHpjM1BxeEtnTGhsU1EtOU5BUFNFWjFvdWNqTEV3RE5ZOGhSV1hkUTU5UmliUExmTWp2VFFiNWdmWWxkbzFNa2VoMVFDTHJmYXRPMmxNM2pBcWNhZy02SEFsUHNQbDN4STB3NHNZVVRyc2QxWGw4aXZQdE16SQ?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-05T12:31:10Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "1086826a5471",
+   "title": "LayerZero: Unlocks at least 23.28 million ZRO for investors and the team - 20 Jan 2027",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNU0djVVhfdlBOdjRYOXNpeW9TU25wUEZXMEdTbF9WVDJDZXpUWHlWb3pkSGllVHJpRHhFalB5RkNLdTZVdE9DMTFscjc3elhlc2hKNmtTSThTeUxGUngzRENmWVp3d3hXeHNKM3QtbERLOFRVbE10cUhaazlZMkw3eXdTSDdfYjYtSllBZmV3YWtubFJHN1Y0ajkwaDFsMVByZkdkU3lNQV9wNGFyWTBaSUNzaExMU0h2RFBtc29hZGJfNnMwMzhuZ28weER4V2xzbXF5dEdRanBnUkZCYzIxTg?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-05T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "7a035fbfe36a",
+   "title": "LayerZero: ZRO supply unlock releases at least 23.28 million tokens - 20 Dec 2026",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQbTNwLW03emx1WnJfQW4xX3ZHS2lUTHFITHlhcWU5VkhYRHNqT2FpUFh6RUFVcTVVN0lvUndWNXRYODZnbTlMM3dIQkZrWGJKY1YtTVl3R1NjemJmOW1wNndONE1WUWdXdTZiOElPX3VVR2NHdEc3WXZLVkcxTUdyWS15OVhYenBETFVrTlR2eDVSaG91VmlYdk9wOWZEMXFtYkhMb2x5RHNnVXBJdHE2R0JybEZUeklVTDJqbWw4X2o0RW1OMFh3LTV0TnV4LUZ3ektyT2QzODFFQQ?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-05T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "9b44426a82c1",
+   "title": "LayerZero Price Prediction to 2030: ZRO Forecast",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5ZZUdyQ0xIbWJ5WWd6RnFvQ0FwOUlka21QSzAwb210azhwTEhBRDhLTV9fTENyZjM4NGVXbDRHbTB2ZTBZN1RqTE9hcmJsSXM5OVRDZmdPNWNqcHk1Yl95cDRZejdrZkhZN21PdUZzb0tKVU4zbVhoUg?oc=5",
+   "source": "CoinDCX",
+   "published": "2026-12-05T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "a35b7473a366",
+   "title": "LayerZero: Monthly unlock releases 23.28 million ZRO - 20 Jun 2027",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOd2wzekEweThxX0wweVhLMnBQUC1jNHVJOTFpVjJKdXhxTWRKaDE4bHpiOWpKUE1iR1ZZZ2lVVkkyamlNUENQcDZ6R0FMZHJuWGtLUkNsQ3pGbG8zQ1ktQjBvbHdqWG5XMkFNZEk3ZlI1Vnh0NU54UzdULUxsR1Z5bkttRDJQVXd1ZVJDVDhLQXhaYkR3bE52SWhqcHRaWGRwZ0RlRm1ER0xSWWhxWUgyNmNlTndsXzF0NTRkYi1KMnQ3MGtxUXc?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-05T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "a3392665e943",
    "title": "Predicción precio Monad diciembre 2026: MON",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5VX1pwM2k3dzNWR0RydUJnRGhTM1JLRmRiTE9fdGVWSUhWZHlXUkJPZ0g4MHM5Y3cyM2NnNXBERVlMREdpcHdWajByTWY2b1gxbEJSajJfaEo2b3NSbFlFelROaG5HTVU3RTJ1c1drNA?oc=5",
@@ -8904,6 +9821,43 @@
     "MON"
    ],
    "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "649144b1b65c",
+   "title": "LayerZero: EVM Gains Post-Quantum Protection - Jan 2027",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQRXl2blA4YlNZOFhkVjZJRGZNX2Jab1llMkFiZURSQWdoMC1RVDRsc1ZjX0R3WENHeXZHNmlHWGNISHh0dXhpdFM4eHRxTldVNDRHSkFUWFZUdWRSRWV1b0FDYUIwQ1Jqc25hUmhGRGdQUUQyaVFtYTlDaFc5Y0h0a0F5OFJGUDcxQjBJajh2LWxFVFBMTTFvZjl1RnhlU2lwdmhPSGtkamFXWG5GWGZ5dWxuX3RnekE?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-03T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "f88f7b2e5a83",
+   "title": "Canton: LayerZero bridge opens Canton Coin transfers to three networks - 03 Dec 2026",
+   "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOZTVqSWZtSjFXTnRjRWwzalZLbU0tZnlGaktqT1RFb1pWY1MxeDlMZGJoVkNSSDBQa2hTdkt1b2NISkFHZ3J6NFVLX09XOGdGbFduTldfeDZzNURZSmlaU0UwV3Q2bkhDa2Q5dnB5WHE0SHJmeTYyYlktMmdwbW9wUmpTM2Q5cGczLTNBc1JhMzI5T01kS2ZUVVRpeUY4RnhoUk9mZ2hwUUZ6aVRyNjdyS3plT05LTHYzNzlTajRTVTdKV01obFNuWTRWdlhhY2ZQd2pxWXRueUZYSUpLMVE?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-03T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "485ed189d07e",
+   "title": "Canton Goes Live On Solana Via Sunrise & LayerZero",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9Zbm1PRTdVXzJSeENiYXl4R2NvckdzcnJwWXBCNHowVkp0WjM1WVIxMjltZnlGaE5PUmFNS2M0Qk1LNGJvcl9mOXZfYmZ0S1ZGdDh4bEVxbGVxVWRBRkpTM1FFOXR4eVMtcnROTDYxRU5TQTliamtqYW9HZw?oc=5",
+   "source": "DailyCoin",
+   "published": "2026-12-03T08:00:00Z",
+   "coins": [
+    "SOL",
+    "ZRO"
+   ],
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -8966,6 +9920,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "ae507959e427",
+   "title": "Exploit Pulls 138 Million APE From ApeCoin’s LayerZero Bridge",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQYlBVMThrNi12TFNha2xhcXF3aUJYS1kzRzFsWS12dkhEUVplT0thMFJETDByd2xKVFVLR21DRDMyU3kzOGRXZV8zRGhwMlhjQ3Ryb2RTc1lOc1RfVTdfaEQ5NTRQSFNldFVzSzY4T2xXTUh3Rk5MWEgwa2dLMFZOc0dFTU8xQ0g4LWtHbnc3NVA2cVNyaGs4ODdB?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-02T19:13:18Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
   },
   {
    "id": "dedf8f65fb6d",
@@ -9088,6 +10054,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "14c9179fddfa",
+   "title": "LayerZero’s ATLAS Trading Engine Goes Live After Two-Day Delay",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNQjlsRm42X0J0XzFfRGVyZ20xdER5VGJFRVRzZHJ3MVZvZFozZWw3ZzR3ODRiV29EVEVSeDdIZ0RPa0lZSkJDVVl4SnpERlA3dk1pYldneEJiS2xXWFBvTnF3RTVkXzZwNzFlalRSREV3VWtlV2dpdWlOdU9XaDlQZWJrMU5LbC1QN3JydldONi1DclFwaUU4b2t3ZmxDdEZFWEZB?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-02T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
    "id": "f92f03531022",
    "title": "Binance to list Monad with 850 million MON set aside for marketing",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNNGFvbjRCeUpHZDhnSWhGd0JBOUdDZjA3c01iOC1LZzJycUthVXgyUmVVdWVsOUlzSVVDNmszTlZNZXFVSVd2ZEZwcU52cS05UktXQl9aanZTT0VyVVRjYUFNQXhFWjZ1aWRtYm1xUlMtXzlRUE1DVmxtN3JwU0duQzg5b0h4T2NIeDc0bm9IQVM?oc=5",
@@ -9196,6 +10174,246 @@
    "sentiment": "neutral"
   },
   {
+   "id": "092de1ee5c5c",
+   "title": "Tether Brings USDT to LayerZero's Zero Chain With Built-In Cross-Chain Transfers",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbjZkdEhDbUtKVmludWVGYmNtcVBEcXNsTHprS3BDU29jY1VjbVJYWHE2TDB5a2xwMFhJTjBCYXdiOUhvbGV5N3dRdy1uZ2VTSmRxRFlDY2JGTXFTRHZnRGctRVNPc0NBNm1laGpERW03UWx0SVRYZks5SUpFYjgxMEtLOF9xNnM?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-01T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "e5c129297449",
+   "title": "Tether brings built-in cross-chain transfers to USDT for the first time on LayerZero’s new chain",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOeExmVnVlRU9XNkpxa0RHbjlVbnJZdFdNOE9GT2Y1VlZ6SFZpVmZieXpsNE1vcnJfckE2M1VMLU9OWVVYUU1qZ3k0YUsxU05YRERvRHk1ZzFCQTNaS0dmNVFZLVBJX2o4RVp1VDh0cHoyeGN3TEFNN3ktTTBvdEY2MDFockljYXlJNjRGWF9QaVNtMlNBWUFaTEdKOE1wOGV2WVNkTFlMV1hPZkprZjJsdjNrX3oxUWdRVXByTA?oc=5",
+   "source": "CryptoSlate",
+   "published": "2026-12-01T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "c3d4d0397f99",
+   "title": "Tether Launches USDT on LayerZero Labs’ New Zero Blockchain",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBNaDY2ZnZrbkphUk5YdmVOU2hVcXR4ckpXMy1iTzhMUUJ1eUZlci1vMkk5amxwRUN4LURrWHZCeEt6SUI2cTM5N1ZMVHZUQkswb0dpUg?oc=5",
+   "source": "bloomingbit",
+   "published": "2026-11-30T14:05:37Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "569f24688e50",
+   "title": "LayerZero desarrolla una segunda ruta poscuántica para las pruebas de Zero",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbmd6Qk1PQ0JzQ3hIUFBZajQtUVhlVGRfVm05UGFER2pudUttQ0hVQndGdnIzNnpKUVNPLThIYTBSM2xnVE1qaVJ1ZE5sMUhJdURWT05vY3c4enVPUVF5b3lKa2lmVlNhQU14SkdHVzFpdnhrV0U1UHJJVUQ1b0dfUGVHZ25MZklmOHNxMlZlbHBCQWMxT1RWOWxqa25EY2lON0pmdVNmal9nS1VMa3E5SDdBd2lDS1E?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-11-30T09:33:28Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6b624b8fff07",
+   "title": "LayerZero desarrolla un probador basado en hash para una segunda vía cuántica",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNTBwUnF0c2d4X21xODh6dXZxUzNESi1BMFpBSTBmWHVfcmtVdXExZFFrSk13ZXVTdkJtUzd2R3I1d1d1RzNZX1l0SUVEOEhyZUFmX0NIX3E0ZmlncVJKbEthMXBETGVTWXpiempqYmVyQ2pIVDd6Z0hKdjh4UVl0UzJNSGxSSWJ0ZnNvaV9scDJpYjB0SWRn?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "7a2f2ee78100",
+   "title": "LayerZero developing hash-based prover to add second post-quantum path",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxORnZmd0F0MWlTcHZ6MndqeFZkdWxlUWgxcTFHWXh0Z1lnMS1NM2hQOG81SFpETnQzRFlZSlpOZVJyWE5EalhZSTJHaTE5b1ZmU0tJY2Y0T056QnpHbXo3eTBJUmdBSk9lRGY1TXJTWGpsZEtWek9HTUhtX002QzhHZjJydkhQXzltTjRNYndnVmQxY3U0RUtB?oc=5",
+   "source": "The Block",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "2848ba88daad",
+   "title": "LayerZero lines up more than 10 trading venues for Zero’s November 30 debut",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9xTTI3NGdRVTVydXA3NzVuel9JQW51NlZKLXVESWVDakVNQWxWSnR3S2VHaVdDWmw5NmpobHJNTl9UNm9OVV9vajF4WjFIMldTYUZWRnNkUFZfNUtRc2FoX1B5amd3a1ZwZ2VKbXQ0RlpRQVNDTTQyRktlYw?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "75c4fa1f6aed",
+   "title": "Nearly 210 Million ZRO Staked on Zero, LayerZero CEO Says",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVjA0YWhma2V1ZjBFR2cyell2MEhBOTVkbjU4MjNUYXlEeFJDNzNjQVZmX0tmTzVLb3ZYTVhZZEpXTjhXWmUxa2Q5THJ6blROczRVQ2Z0YXFkTGlUSjZUVTNMNFAydWJzUTRrQWFMdFdCQ1ZCYllnRDJneU8wM2M3Tk8wZmJhblRSRkpKc3JiQTB5cDZD?oc=5",
+   "source": "The Defiant",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "2722133090ec",
+   "title": "LayerZero Delays ATLAS Launch by 48 Hours to December 2 at 3 p.m. PT",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPQnNybGJEWnpfald4SG9zYVY3cWRjWEk3VjR2QnNaTWcxZ1N5ZkQ0T0NCeDl1MUtCVFlDUURJc3RZdnE0R2VDN3oxeE9lYW5Yb093R0hFZi1scmVCSHJWaU9qRWUwWUlra3VnUXRWZmxtNjVXMi1fZkJldDFTVTVqbXVRZnpoVjY2UEdwR1RkYk9jQm5XcVhyMGYyZW45ZS12SFY4ZEItNXVmMjB6MkxNVnM2a2xvNEFydHhoWklNM3Q3RWExQjFKOEdB?oc=5",
+   "source": "TradingView",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "79267db1254c",
+   "title": "LayerZero Sets 10 Trading Venues for Zero’s Debut",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNVRlbl9UakphaURaVk5wMW5rbG0ydUlCVEE0WVItdlFTQlBIck0yLXF6M0NfbGVjZEx2VUNZT2d4Zm9FT2hVM093WVRCX2NJVFFUM0Nnbm5RcE1UR05Jd0dqdUxLODhoZXpNOGMwMmY3ZXBpR0VuYWNVRmpXbDluck5uMGxMYjNrcVI1MHhXQnl4dw?oc=5",
+   "source": "The Defiant",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4260bda96959",
+   "title": "LayerZero Builds Hash-Based Prover for Second Quantum Path",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWEt6X0pjQ3N1R3h3aVpnZjdPMlZ2cWE1ajhJdFJCRVp5QjA2SzNiUWlFVFpIMTEyWmxzdTJsOTVZYmlETVlWWW5CU2pDVnpsY0VJNUZMSTRpTDUzckN4Tjhwc3kwdlhUREpVMnYwa2lSSUtIMUJLM2lDTy1HRHFUVHJYOXZ2eGJQOFZPU0ttanU5Vmc?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "2611306047a1",
+   "title": "Tether Seeds LayerZero's \"Zero\" Blockchain With USDT on Day One to Mend Fragmented Cross-Chain Liquidity",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1JMDVvSEhicHdYbl9vNUp0blpfS1dtMjFQY3pZUWN3Yl9oeXFLVGhUNC1udVd5Smk2SG9YX3RoUzhEdW51ZW15OWpFbU5YLVlpcmpuQUFOeVhISzhraS1SWElkQlRGVDhuM2FqVkxRZS1GYUYwT3c?oc=5",
+   "source": "BigGo Finance",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "f0b4b80720e1",
+   "title": "LayerZero builds a hash-based Jolt Pro prover as a second post-quantum path for Zero",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE4wSkQ0Q0JEMGU1bkZ4MTlkNVNCeWVKS29tZEhKTzJIalA4X1hPX19sLXVxTi16UlQza1YxcWVhdVk1THJ3SUJYWDBxZmw3OUhkellST01ZNmtvdFFyMC1yZ3JIUzlBc0Y2UVdZQVJfLW5QMEhTN0NfWQ?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "d5253916acf5",
+   "title": "LayerZero develops second post-quantum proving system ahead of Zero mainnet launch",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5NaUQxYncyaUhGZ3drWklpUUdaMTFwcVJwbXFRT0UwWVRWdFpka204WEI5Rm01MDdQQkpkemZNQUI0bXNPU1lxUThGUWhMVGdDd3BfQTNPcTdVdEZiY1FyZThLNDMtLWFVdmJsa25oWTdwTmNIOTRpUlFR?oc=5",
+   "source": "Crypto News",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "1c534917bccc",
+   "title": "Tether brings USD₮ to LayerZero’s Zero blockchain with built-in USDT0 tech",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5wTWdZUHY0dWQ0RUVqYWtzMDM2REpyZ29LMXFid19oZ1drdHdxRi1zSVFUNjZLTWhmYW9WYWdDMEExN0YxWmd2S091NThiTzc1UUJPS20xUUUtNU1SNGRkTElvVklMUm1HY2JGZDRCMFRwelJfOFlIY0hIR3NFQQ?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "cbf747ef01b7",
+   "title": "Tether expands USD₮ to Zero blockchain as LayerZero interoperability push deepens",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQ18yWFNXVWQtel9VMjB3R2MtaUJXUy1lNW9vLTVUV1BqLTk4dlkwTkNQQkZkNGxPVkFZUUpUcTd0ME5VSVg4RmhzRmN4TjlNeUt6MnQzMVBtTG5DRDVhelhJUkdGT0l0NzN3ZXlycTdJQkNyNVJqZHQ2ZUFBM0IyMFdyTmE5ZlVHVW1yY1E4NnBtV3JVdTVmb0ZCT1YyazI3cFVZ?oc=5",
+   "source": "Traders Union",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "c54e2c7907e9",
+   "title": "LayerZero Names 40-Plus Validators for Zero Blockchain Launch, Including ARK Invest, Tether and T-Mobile",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBleHhWeFdubkRqV2lSZG9nN0p5WWJpNG0tdVVRNjBETlZTWHo5Z0ZuTVlLR3F3d1MtbUhSSDVXRnRteXFuOElWMWdkTl9WUEwwOV8yeXBTMmVyS2FU?oc=5",
+   "source": "Cryptonews.net",
+   "published": "2026-11-30T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "63b486dffeda",
+   "title": "ZRO ante el estreno previsto de Zero: señales mixtas el 30 de noviembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOSXlVUC10TFJ3V3J2MkI3dDJwTWxLLW1Va3F5WHQxWUVEUFF4SkJGY0J3QU4zVXU2SXA1eC1NQm5pWmo4SDdGRzBOUklOMXF3QXpoQnhxdU45aVFfaXJKem1uT3NJdTF6NUYwWkg3UURoZGY0VG15T28zRTE4T0ExS3oyT0w4S3F4bW9uZW9Vamd2OXFWUm9IRjhLejUweFdnWFItY3A2eEFBNFFnTEZ3YlBSSmZhSHFJc0E?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-11-30T05:34:53Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "d499266ef640",
+   "title": "ZRO sube 4,58% frente al cierre previo, pero sigue bajo sus medias clave el 2026-11-29",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNa0pVczhpNVlaVGp2ZE9kV254eEdITHVUU0RHS1pVcHZra1pGSW9zNWUtbTZlbWRBZkFFWm9PLVZGcmhLdDhRSGdKcF82bC1scGd2UUlIenJfdUpfZ1JTWjJpeDBnWFZTLTdabkIyc1p2cTRkN05GRnI4T0VLdTE1b0tlSDBVbDFST09GNDF1RHRvRXhHNkZ3MkZsa241RTF5Znh6TFBHRU9kaE1MWkRnWVNDQUtGaGhIQkI0c0h3WmI?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-11-29T23:34:50Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "b8e3107dab53",
+   "title": "LayerZero (ZRO) Drops 3.06 Points Amid Supply Fears",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBHMnF5Skl6RUhMYW5FLWpiSXJDYVREclpNVl8wNi1qWE9LcnpLdF80TEE3N0FUV01zMWVoM2piS3ZpSkY1TGpTRXJmSXhFT2JZRnpkWWRNdHcyVi1sc0Z6VnFrV21wNFBibGlHZ3JwZk4?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-11-29T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
    "id": "f2d7ff631a72",
    "title": "¿Comprar Monad (MON)? Análisis tras el mínimo histórico",
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE55SFpTbmpsWmFzbHN4TVlzRWdGYVc2OXV5M2FhdVBhcXZNVzFfU1p5cE94b0dvYlJGS3FndlN5U0pwaUFqa2ItWmFWOU1FN0dHLUE5UU5WejlCTWF3MUNZR2c3VVgya1RhVDRud3JIampvUQ?oc=5",
@@ -9203,6 +10421,42 @@
    "published": "2026-11-29T01:19:30Z",
    "coins": [
     "MON"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "bcfcecc98cf0",
+   "title": "Weekly Project Updates: LayerZero Launches Mainnet Pre-Staking, Base Prioritizes Post-Quantum Security, Jito Proposes Revenue Split Overhaul, etc",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ZX1BwdE5ySnhHdkFNdGNVcldycVhnR2R5dnNITTRlTmRTVUl0aC1tR3ZZVXhKV29YdlA4ZzlGODBGeXFqaFRfYWRVQldsXzVfa0dzRThfYWNyV1VFeS1ZbnhsRW1rMXBZblhLeHVndk5acEZyOEE?oc=5",
+   "source": "Substack",
+   "published": "2026-11-28T09:12:52Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "660ea0dad2dc",
+   "title": "LayerZero to launch ATLAS institutional exchange Nov 30 with ultra-fast, low-latency trading.",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPZndPdGZfSl9FTzBPNkVGYmtFRjJUdlNGVXpxb2RBaEhNNmNJT1VtbWx3WTdWTkduZjVyd3dPbWxKcUl1WHlFLW5FaDVNdEV2VXlrblRxYVBHYnhkWl9PWnFJenhneWVvVmQzcUtnazdfaU5PQWRpWGxVWWtjUl9YUVRNTVhtZ3Q3RmpYOEgzOWRHRzhIbDRkVjRocXg5QThM?oc=5",
+   "source": "Pluang",
+   "published": "2026-11-28T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "099e87917dec",
+   "title": "ZRO cae mientras los inversores evalúan los nuevos validadores de Zero | 28 de noviembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOTDdoR1JvTkd5ZW9Ja2ZaX2l4ci1aZThsc01xdE5GMmx3dmFvMGVFVllMMXdBSE9iLXhIU3hKd0lVZUg5OGhZZWQ2b2FjdUxZbnk3SUNJeDlFQVJhdmFXRndNUmVlS0MwN252OW12S0kwLTI3bzJWelN5ejNud3BQRXllZjJpdVVpVkh4WUVPXzR2MG92ZEJBM0RJSjl3RVhYcTRpYWZtSlVXQmpDOVhqcFNRalRib0dJaVBvVDR1SWg4c3NFckZ0bFJLOG9Bd0k?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-11-28T08:00:00Z",
+   "coins": [
+    "ZRO"
    ],
    "lang": "es",
    "sentiment": "bearish"
@@ -9244,6 +10498,126 @@
    "sentiment": "neutral"
   },
   {
+   "id": "0855ec34cc8e",
+   "title": "LayerZero’s Biggest Launch Is Days Away – Can ZRO Price Finally Break Its Downtrend?",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdGkzWmhPRnZzWU5iVml5dHNOTEVOODlNMDRlWDlLaEc5TXJPU0NGRW1YelN1aG5GWXU2Z3d2akwweVBuWFB5QXZzREVjcUszQ1IxVWZYV3FfakNwejFEcU5mU0dDODJLWWowS3J2WHBFbUtYWk50SFZPMFJUd0w0WFR1WXlaTEUxR1V4ejU0akpncl9sLV93elZaSk1Fd3ZhaW5zaXJDdUJTQjZEVVhtbmpGaXN1SU5YN0HSAb8BQVVfeXFMUDM5eUlSbEJFTzE3OGRsWExxeEhCZXBQZjNfSGpPRm5ab3Z6T19Hc2FZVEtGOFBOQURUZnVHcnl3cUtfY2hNaGNaQnZOS2E4bkM2c3d2cXBPRDJoS2M2M3BYWjR3SXRtQkhXcFJMLXluZThEaG9Bc3l5b2Y3ZzdfNzVJWmFqRXBJR3ZHeHZSR0VqalVTczl1Zmw5S24wWl9UUnJOOGJuYWVoY2VPOW9xQVU4ZS1PazA1VFN3a0dYcms?oc=5",
+   "source": "Coinpedia",
+   "published": "2026-11-27T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "713509f3b37e",
+   "title": "Flare, ARK Invest and Tether join global validator group for LayerZero’s Zero",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0yVnpYTklOdlo3WmVITi0ycVFxQ1UxWElDdHRkZEh0UGRtdlp2QVJHdlA5UEd5cWRhTTA2cVA5YkZYMEplQmxFVFVieGdGUnBUcDJjR1FGcjdmQ0NoaHI1Tnc3ZmxNM094WWc?oc=5",
+   "source": "Crypto Briefing",
+   "published": "2026-11-27T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "1b3545b0becb",
+   "title": "LayerZero Names 40-Plus Validators for Zero Launch",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOSUlSZEQ1eXV3MzRVbmNuU25HREJmNDItQm5YR1ZTN3Y1dmxkc2t4blNKZWpvOTNUQk04WjNFWHRGTlo1V0NCTm1WSHRjVTBqTHJMZS1OM1B1bXNRaFhiaFNlT0VvMWpIbjZRaDZXV2lqRWMyb3p1LTVuX183U0prMjBRZnltT3l0UjhxWERSS2lTMFU?oc=5",
+   "source": "The Defiant",
+   "published": "2026-11-27T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "8ed010ba154a",
+   "title": "Spectrum Nodes Is a Genesis Validator on Zero, the Layer 1 From LayerZero Labs",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGM3QlN4Wnl4SnhTQ2pCYnJXZXNYRGpGYWN4d1dOLWhrdU9PeTE2M0YtV215cTJoRkczVFdvUFlSN0J1ZEdTV2pTQkQ3UmVJQWp2YVN6MW4yZEgycXoxSi1kQVVfXzBWUGt6T3B1bGU3N3I4dEtYUS1hZ3d5Qy1SU2dIVmRxckl1ZnVhRV94bnRzVnNXOVJTSTV4MF9PcU93OWctdWlBZkQzdkxkV0JUZXNJOE01U1luODlJVmktaTZ5Zw?oc=5",
+   "source": "EIN Presswire",
+   "published": "2026-11-27T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "2945bf9c02b1",
+   "title": "ZRO retrocede un 5,31% el 27 de noviembre de 2026 mientras se acerca el lanzamiento de Zero",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOd2RhS2hud21rZm10U2xOVzdaSUNQTlg1MkQ0cVNZSV9UNGoxMG96Nkhsdjl3cFc5REhVbEV6WW9sdlN6YnNrcEVPdkFHVjd1NktiWlVIT29kbWZFak01dk94VnI3OTZubFM1LWd1c0E2eFBpNXlmN1ZSb3lCSDZDSzRzOEtQd0VoNWtQQ1R4LXctTWUzTDA4a29XWG4zSXJyZTVfbm5BdGlxd3czQXZOa0tNV1F4YUNqZFU3aC1tVE90SE43cEgwRw?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-11-27T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "0b8409526613",
+   "title": "Specter Maps $483 Million North Korea Laundering Subset Through THORChain, Tornado Cash, LayerZero",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQd0ZnN0xHRVZsQk5jQ3B4cTFvQThUOWh6UkY2bV9zaFlwLW9LVS1uaUtjczI1NEhNRXJEUDVVb2tCNVlGSElLdXdXRVpySURNSjI2SmF1N3JaeGU5RjhHNDB5NFhvTWt6dWxDM1Bwb1NDZlhTSWFaVWxQMS1XTkFrQmlqSlhUVTV4aGNSZlBVbG5BNklOWmRDWFRXdkhRNE53ZHpWMUI2NVVfcEtXU3JTTW9YWXZ2UGpaUlBYdll6OVNVWEJmeXR0VVBZNTl2dE1F?oc=5",
+   "source": "OneBullEx",
+   "published": "2026-11-26T23:43:54Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "f0a0265f0093",
+   "title": "ZRO analiza un rebote del 1,89% y la llegada de nuevos validadores el 26 de noviembre de 2026",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNbXphaWE2Rk9QLURkZDN2Yk5wV0h1T045aDEwSGpzNzVGSkJiQnFRYmpOQm9pTWVNUm1rTFVpNVhzaDVmOElvMGpNc3RQRVI3elA3ZG9NWWxmZFVVdDA2UlBpTWFVdE5MRnFqNDFhek9mSzB6RXk2NW9yTEtyNGhnTzdwMkl3dnNyczhBNFNySkdVcFJpQzNadHVnVlhRRXkwU2JHMVNhZ3d5Q0puN3I4SnBGVUp4eUthaWhmUTV6UHJSTHBqWDNpVHZKSQ?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-11-26T11:34:12Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "9b6806e70fc5",
+   "title": "LayerZero adds Samsung Card, Kakao Pay, ZAN as validators for upcoming Zero blockchain",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNaW9BZ0JiVXlfMHNsZUgyMU4zam5rQjZtOTNWTjNETFZfOU5KMEpjTDBzVDJsckNVeGMzOVdrLWRPRDZ2ZWxsYVhkQW5TbVlwUGJfRExqa1h2WWFSX3Iyc3VXOTdLNFo4NF9lTXdSV1BWNDhmQ2o3RHplZ1B2aGZnNkI5SUN1Z0xsWlE?oc=5",
+   "source": "The Block",
+   "published": "2026-11-26T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "125cf598680c",
+   "title": "LayerZero locks early ZRO deposits behind validators users cannot choose",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSlgxS1ZxWlRaQWdoVEY3ejhjYjZPamtfRlR6bmo4eXQxZUR2V1VWRWQ5STBIa2dwbXBENDlPV1pLbWYtREFtQ3lBTnZpenRfVU1MWjBMUXdCZk0zX2hVWFphZGY0N2EyZ3VsTjc5WE1mZkdsR296d3VFNjN0U2FqQjZvYmE4UGV3eWk0azA1WERUWnpvSDhjXzhJVmRtZw?oc=5",
+   "source": "CryptoSlate",
+   "published": "2026-11-26T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6ac899deea85",
+   "title": "ZRO rebota con cautela el 25 de noviembre de 2026: señales técnicas siguen débiles",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPTHNNb1pkTWRCMklfOG9OelhiS1NJMmpSbldCTnQ5YmdZSjAwSTZuUXZHMVZwWWlPMXZGaWx4OUNiVERIc2l0a2Y1YTFyM1ZVMktRRF9HNTdpZlUwelBsQW1MczdmWmlPLW1QZk1nZTVBbmoxOGZfOHlWVEtMR0lUXzZ6WV94VU1CTWZlMzBUSXRSM25nbWNvblBUZ2ZWUTNsdnJlX3owYjE5WnZUNGNqTUFMOWFCeVZsZTB5RDdR?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-11-26T04:59:10Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
    "id": "017d3e8376d2",
    "title": "Monad Price Prediction: MON Falls Under One Cent After a 16.6B Unlock, So Where Is Early Money Going?",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZzBqX09CRjh5R0prQUVfNU1QMDJrd3FQb2NPN0psM0M2MDJTcUNoeGxHODhfTW5zT1djQmpsQU1lME9QQ2R4ZVczMUJ6bDhmbDB4VTVsNXMyM2VDR0ZnZXEzbXFJazdqclZ0UVl0OV9ZQmVRTkZUTVBSV3dWajc4SUUwS3ZoMGVoRy1UWWNhbzZqcEhacHR1dWR1V2I4dw?oc=5",
@@ -9251,6 +10625,18 @@
    "published": "2026-11-25T18:29:32Z",
    "coins": [
     "MON"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "b13ca8a6b342",
+   "title": "LayerZero's ZRO Falls 27%, More Than Wormhole or Axelar",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZjNVSG1PTzVTMXBrMWFZMllZNFVTM0poWVRUT2RQbWZvRGk5VGdXZExlY21BTncteTFIMjN4X1dQMld5akd1ZUE3bnZycDRTekN5Qk1GT0tMa3lGVlpQM3g1MjdYXzRTcXBtT1hkMmhvZnM5enlfU2wxS3piX0xRaWFOaU5XUnlEeTZIbEZCNUNLdw?oc=5",
+   "source": "The Defiant",
+   "published": "2026-11-25T15:02:53Z",
+   "coins": [
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "bearish"
@@ -9302,6 +10688,30 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
+  },
+  {
+   "id": "cebbee4d4b27",
+   "title": "LayerZero Opens Canton Coin Bridge to BNB Smart Chain",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNNkFWbHd1eWxBdzZwWkpOdTBGNV9XVTd2bWpVNnk5Tzd1VUdzaXk0NVNxdERGNHBmOC1QdjAzU2Ffd3hoVnFMMFBhR2x0UUxXb2FLMlY3MzBZbldlZlR0VHNXOVRsMEp3NmJUbmZTTVl0Q0NtZXZZYXlRbURmcGtNenZENHhPdEF4UFIyNnNobVF6VFRKbkVIdXZnZw?oc=5",
+   "source": "The Defiant",
+   "published": "2026-11-25T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "267f7b21975d",
+   "title": "LayerZero ZRO Staking Explained: Rewards, Lock-Up and Zero Mainnet Launch",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNR1JHUEJUZmNJQUl2SWpBUFFwQ3kzakJYRjNnV3BTdnJFbk1hcjh0eE9lNWk1MFNGdDJKZzFrUnVvMDhyQlhKb1EySnBfOHdyemtSdGl0VzFQTk04QzdvZEJGci1FbUdBZXVVSzJhSlpNbXp1UXJZWEVHR1J2S1NLdm5vMjNwSVp1ck8zb2ZCTDdMZzlOV215YmplNmhGN0xHOEs4Ng?oc=5",
+   "source": "KuCoin",
+   "published": "2026-11-25T08:00:00Z",
+   "coins": [
+    "ZRO"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   }
  ]
 }

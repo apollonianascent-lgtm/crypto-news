@@ -107,9 +107,13 @@ export function init({ canvas, stage, coins, names, colors, onPick, onReady, onF
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const vh = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), vw = vh * camera.aspect;
-    rows = camera.aspect < (items.length > 6 ? 3.1 : 2.6) ? 2 : 1;  // 7 coins: 2 rows (4 + 3) except on very wide screens
-    const perRow = Math.ceil(items.length / rows), sp = vw / perRow, rg = vh / rows;
+    rows = camera.aspect < (items.length > 7 ? 3.6 : items.length > 6 ? 3.1 : 2.6) ? 2 : 1;  // 8 coins: 2 rows (4 + 4) unless the screen is very wide
+    const perRow = Math.ceil(items.length / rows), rg = vh / rows;
+    // 8 coins in one row: keep side room so the edge coins (ZEC, ZRO) are not cut off, also when selected (x1.3)
+    const sp = vw / (perRow + (rows === 1 && items.length > 7 ? 1.6 : 0));
     base = Math.min(1.3, sp * .4, rg * (rows === 2 ? .27 : .32));  // leave room under each coin for its sentiment meter
+    if (rows === 1 && items.length > 7) base *= .86;  // 8 coins in one row: keep a gap between neighbours
+    if (rows === 2 && items.length > 7) base *= .86;  // 8 coins in 2 rows: room under the bottom row for the selected coin's meter label
     items.forEach((m, i) => {
       const r = Math.floor(i / perRow), k = i % perRow, n = Math.min(perRow, items.length - r * perRow);
       m.userData.tx = (k - (n - 1) / 2) * sp;

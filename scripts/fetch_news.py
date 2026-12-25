@@ -18,7 +18,7 @@ CAP_PER_COIN = 150
 COINS = {
     "ZEC": "Zcash", "BTC": "Bitcoin", "MON": "Monad",
     "ALGO": "Algorand", "SOL": "Solana", "GRASS": "Grass",
-    "ENA": "Ethena",
+    "ENA": "Ethena", "ZRO": "LayerZero",
 }
 
 # Contexto cripto exigido para nombres ambiguos
@@ -57,6 +57,10 @@ def coin_tags(text, strict_ctx=True):
     elif re.search(r"\$ENA\b|\bENA\b", text) and (re.search(r"\$ENA\b", text) or
             re.search(r"crypto|cripto|token|stablecoin|synthetic dollar|defi|airdrop|unlock|buyback|binance|coinbase|bybit|okx|upbit|exchange|listing|price|precio", text, re.I)):
         tags.append("ENA")
+    # LayerZero (ZRO). "LayerZero" / "Layer Zero" es distintivo; "ZRO" solo en mayúsculas
+    # (o "$ZRO") y nunca como subcadena.
+    if re.search(r"\blayer[\s-]?zero\b", text, re.I) or re.search(r"\$ZRO\b|\bZRO\b", text):
+        tags.append("ZRO")
     return tags
 
 # ===================== Sentimiento (alcista / bajista / neutral) =====================
@@ -239,6 +243,7 @@ QUERIES = {
     "SOL": ["Solana", "Solana SOL crypto"],
     "GRASS": ["Grass crypto", "Grass network GRASS token", "Grass DePIN", "GRASS airdrop", "Grass token Wynd"],
     "ENA": ["Ethena", "Ethena USDe", "\"ENA token\" Ethena", "\"$ENA\" Ethena"],
+    "ZRO": ["LayerZero", "LayerZero ZRO", "\"ZRO token\" LayerZero", "\"$ZRO\" LayerZero"],
 }
 for coin, qs in QUERIES.items():
     for q in qs:
