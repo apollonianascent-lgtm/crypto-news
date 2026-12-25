@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T22:40:28Z",
+ "updated": "2026-12-25T23:36:33Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -13,7 +13,7 @@
  "counts": {
   "ZEC": 152,
   "BTC": 203,
-  "MON": 66,
+  "MON": 67,
   "ALGO": 150,
   "SOL": 153,
   "GRASS": 3,
@@ -21,6 +21,18 @@
   "ZRO": 125
  },
  "items": [
+  {
+   "id": "07a2b3591371",
+   "title": "Monad rebota 1,7% mientras cae el interés abierto medido en MON",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQSDdfS3dUR2IxdERhdXIxTXlXUHgzQnBSd1JBUXlNTUJpNmlYS29oUGlWMmUwYm0wVmh6Y1QwNlhuX2JmZ1dPNVFBSnliUkluNnRsM3lvVmRUSE9kSnpEbGd5amhWWDZRSlp0WDhuN0hCeFhoUVBMRlhfOFoybTgtNmdiOVFUNnVEeXByQWg4NDZUeVg4TGRVNGxQWnRYS3BQeno0?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-25T23:26:00Z",
+   "coins": [
+    "MON"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
   {
    "id": "c4ee79dc75b8",
    "title": "Solana: Post-quantum mainnet launches - Feb 2027",
@@ -888,10 +900,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "603ba56a2492",
-   "title": "Infiniti Markets Releases 2026 End-of-Year “InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
-   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOZEg4ZjFmTTZoZmhIZWFCbnpEX0JJRzFKRF96NGpyWGJoWXRoOS04V0JHUEFhbU12cExBdFpSbVMzaVlBdFUybWUzUHhhUG4zNVBENWFRN1o5YkZ4U2IyZWF5UTRGcUNuQks2ajNrRVhTUmd3T0VaLU1GcFRGdFBQU1Z0VHRvYWRNSDd6Uk55ZVRKSG0tZ2RIdWRrSlhGelZzeHVGTmFxdlQyRDV4cWJEOEt5eWdlaWhmM0ZWVHNOUUlhc2NmOGp6X3VQRzJmaDRkS29WOENHRm5qdTd6eTFvWkhtVllKWXF6T2ZaUkVPWGtjcldIVUc5RE1BRWN6MmU4d0hBY0I0bVZJVGlj?oc=5",
-   "source": "NewsBreak: Local News & Alerts",
+   "id": "281366c5462b",
+   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization\" Research Series Covering Canton, Cardano, Casper, Monad and Solana",
+   "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNbjMwTHA2dkpObW80NGNYWkdhMmpWYlphTWtVdUNvdEZhZ2UwZUNuSWpsYjRRNWRTNnFKalVzY2dMYUFoTW0za3c0dEFWRzVUVDR5LWpqNlhvQUtTRGR3X0o0S0xtZlZkdjlhTHJpVDlIck45SVg0aWUweGtiUlNLamw5bTNuRVFNZk80ZzNza2RqYzNQN2JmZThoNkJjd0E0YU9FT25abmp0MDNKUHE0VGJiWnZwN3B3aU1OY3J0ekxrVHVrSXYtNXVydDFqRXlpQkRNRDRJeDMxc0owQ3htc01YaFNlMnRZU09IZmdTRDhhRHdNOV9zRDNNSnpZVmRmc2FTaFpYbUFkOEJHQ2V6eEtwVksyc19EaUNLc0pSTTVtYk0?oc=5",
+   "source": "TradingView",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
@@ -1239,6 +1251,18 @@
    "sentiment": "bearish"
   },
   {
+   "id": "fb03d11c9cbf",
+   "title": "Balance de Solana en 2026: el mercado fue cruel, pero la velocidad alcanzó nuevos máximos",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOVEM5UFRsYk9zYjZxOWJBREJrdVk3bHp6Q2JNNEgtSm9kQ2hTZ1VzWHRMVERjampleHFXeUNhQXhqb0pNRklJM1REZEYxTjNQdVVkczZUb1JnVnpRMm1FQVRKcmp0VjREeGF4SnhwNzJoQTVBRnUzSFRUSGl6RS1yemVLM0NlQU9OYlQzTEZCdXRRQkN4c2VYeWJobDlZMGIydkcwdkswRXJHSzNneDl0VExlZlVNdmZaYkpob0p1WGdIRmZiLXpkUVczalpSaGwt?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-24T19:44:30Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
    "id": "37b4bedafc27",
    "title": "Inside Russia’s $480 Million Dark Web Bitcoin Economy",
    "url": "https://beincrypto.com/russia-dark-web-bitcoin-480-million-investigation/",
@@ -1433,15 +1457,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "8931aa18354a",
+   "id": "5daac26a826f",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWXZ6bDBoeV9kODRVellSUnlEb0hoWS1qOXp5aUdiQklBMzFHenQyRHczT2UxWVY1bzB5ODdlSUJsc2kxRWtFaXlHYUtJNXpqYkZWdWZGSU5FQmNNRnZscWFEaTRxWUlSNUtMN0ZNMXZJc3RyV3RtTzVHR1lMLWhZMnh5cEpZaFRFY3kxSjRHX1FWWTJlN1hsOGlZbzJpcXNsN3BVczdOT1FHbm1Ga2k5bzBybGZKODJaQjJz?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcndYZFBGWEVQQmZNTTdMVmhIYlEzT09JMk5EeVY1V3Q2bEFXZ085d3M0OWltNVUzM0hrdjRhMnpoNHVpREhhd1hEZWFRS3hSUzJPNThkY1FsVkNMV2pwWVVJeXh2M3FNalA4VkVYckI2LW9yR0ZtRWJ4SHBxZmROUzVWSWFzc3VzTzF1a1VZc3NZUdIBtwFBVV95cUxOYlhCTG11V0o0N2Y3YUtHU2NNQjFJU290d2ZybHQ4R3VTY2JiSE5ScFZaNkU1NEFNNlZTc1ZsdnZTdWFkbmptZktHQjVNR0ZsVlQwaEpLaUdhbV9vVElKMFh3LTBJM3N5ZWRaTzR6UzZDcHVKbHl6THQwbF9WVW5PVzBmT295X3BuZFZkTG9BOHh2bU9GUGR5WkxEbkdUV3RGbkQzcVNXWmlhaXdpZDY0U19JVjhTbVk?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "bearish"
   },
   {
@@ -2670,10 +2694,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "37d463170a1e",
+   "id": "c5037066341e",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGNqVFR5WHF6VnhJSE1JVFhfLXlwTWYyNlh0T2l4RUsyOHZnX3VSNEFuYjFQbFpwbVhpVFFwUHdBSTNNaDZoS0RxUWI0R3R2OFU4b3ZwLU55QzVhV2RjY09BNzBzZkN2c19rTDh6LTdsa0FSdTJ2WFFreTNqVHpRXzdkXzMzQ2d2Mk1nUDFLN1JfSXN0RU5z?oc=5",
-   "source": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-23T22:32:07Z",
    "coins": [
     "ZEC"
@@ -5763,15 +5787,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "ad8153e455ca",
+   "id": "6f756989546e",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQUFUQlpxZUI3NVN4RWpmbVdOWHpwQzE2V3FYMERRZjJiSExDd2Z0dG1LZmtVU1U2cXMyNEwxTkpIdGxJWm0tWjRqQjZIa2EwcEN5QnZPSHhDVzZuNUcwYlRudVJ5Q3RkQV9xbDNYQWFoTUdCaUJpS1ozRVIzUE1BUVZjRTlzZXJvNkhGRDQwcUZtbHRKWW1ndGV6TTZQaDhTRWV2QUJrVzZVS0IxbTEzWHpFeGNkZkZE0gG4AUFVX3lxTE1BQVRCWnFlQjc1U3hFamZtV05YenBDMTZXcVgwRFFmMmJITEN3ZnR0bUtma1VTVTZxczI0TDFOSkh0bElabS1aNGpCNkhrYTBwQ3lCdk9IeENXNm41RzBiVG51UnlDdGRBX3FsM1hBYWhNR0JpQmlLWjNFUjNQTUFRVmNFOXNlcm82SEZENDBxRm1sdEpZbWd0ZXpNNlBoOFNFZXZBQmtXNlVLQjFtMTNYekV4Y2RmRkQ?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
+   "source": "TradingView",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -6854,18 +6878,6 @@
     "SOL"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "7b2c89f6e67b",
-   "title": "Previsión del precio de Solana (SOL) a cinco años: ¿puede alcanzar los 1.000 $ para 2030?",
-   "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPWXNhS2JBcmdnVVNVRFpTVmZGbWp2NFhxSzBLbmtvUXBmWXM5MzJVemNYRnkzb0ctM0VtWnBQSzJFakw3bmQtUUxoLVdYOGFYUDU1NWh4QnhnYkdFOUNBeDRCZW9BVmYxSzRybEU0eWIxVlVkbkNBSWZVS09HbWZ6b1BhNVV0aUlzQW9UTVZFZkFHSmp2MkhTX29TRjFNWElCRFhCbV9LaFhuR3dxYTRyT2xyeTJibFc0Z1JWLWRiOGFFSnNjVnptQlFMWHVFa3VBT0NzQmJlSnpKa1AzbmJxUVpJNHBFZmktSUZVclFVTG0wLS1YYTZDQg?oc=5",
-   "source": "TradingKey",
-   "published": "2026-12-20T00:51:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
