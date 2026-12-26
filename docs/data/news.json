@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:36:31Z",
+ "updated": "2026-12-26T21:34:41Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -468,6 +468,18 @@
    "sentiment": "neutral"
   },
   {
+   "id": "2c9589d7ef04",
+   "title": "El miedo a un hackeo cuántico le costó a Bitcoin cinco veces más que el posible robo, según un experto",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOSHFPN05ORW50UG0ydUtJZU1TNjFiV3MtWnVEakVFOVNLVDhteWJPZjUydkJCTG01Qzh4MXlGNVgwVnlkRFVUcjY1c2czZGlMMGx4Y0NoMnlabVVHU2tCTEVfdHBqclN4X1llYkRuQm5jaGVUdjV3OEd4cERKMXdHQThIeTRjUVdFb2JoZXRNVjZ3RVpQcUpJZHJhTTlXMWlTU0VyejA5ZzFYWGh2YXVETzAwWFlWQi0xcTZzZlV1WHVYSHJsY0E?oc=5",
+   "source": "Incrypted",
+   "published": "2026-12-26T09:34:02Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
    "id": "58cc328fd3ab",
    "title": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash",
    "url": "https://beincrypto.com/arthur-hayes-ai-bubble-bitcoin-crash-prediction/",
@@ -707,6 +719,18 @@
     "SOL"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6e52bfb162a3",
+   "title": "Las 10 mejores monederos Solana en 2026",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBhWHBtcVlDckJIWjV2V0IxWk0taEI2c0tVVC1SNUlNWW50Z01BaFlpOVJldVlNNWpkU1hDdEtHeUhlakx5LVdFQzFOZ0pkRmp4U3dadWVHTU9QemJDM3phU01mZmpydWJnZFBBYVNrOHNfTXc?oc=5",
+   "source": "FinanceFeeds",
+   "published": "2026-12-25T20:45:11Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -1625,16 +1649,16 @@
    "sentiment": "bullish"
   },
   {
-   "id": "603ba56a2492",
-   "title": "Infiniti Markets Releases 2026 End-of-Year “InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
-   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOZEg4ZjFmTTZoZmhIZWFCbnpEX0JJRzFKRF96NGpyWGJoWXRoOS04V0JHUEFhbU12cExBdFpSbVMzaVlBdFUybWUzUHhhUG4zNVBENWFRN1o5YkZ4U2IyZWF5UTRGcUNuQks2ajNrRVhTUmd3T0VaLU1GcFRGdFBQU1Z0VHRvYWRNSDd6Uk55ZVRKSG0tZ2RIdWRrSlhGelZzeHVGTmFxdlQyRDV4cWJEOEt5eWdlaWhmM0ZWVHNOUUlhc2NmOGp6X3VQRzJmaDRkS29WOENHRm5qdTd6eTFvWkhtVllKWXF6T2ZaUkVPWGtjcldIVUc5RE1BRWN6MmU4d0hBY0I0bVZJVGlj?oc=5",
-   "source": "NewsBreak: Local News & Alerts",
+   "id": "d828203d8b45",
+   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization\" Research Series Covering Canton, Cardano, Casper, Monad and Solana",
+   "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPWVR0Nkg2Vi1Pd2V1bVhhM0VRWEFxcHFlQTBZVzlHZ2xvQ1FTc1U0WE05S3MtTmZDcHdiWlRRUVNWbGJGeWdCUFVwSFF2b0ltUlMxQ0FjeDRjYzNhTkNxNlczNld3QUs4QTFBZFZWajNHRzQyakZFelBrQnFPVnY4RjVUUkxyeDZoajlFRXd6U09NRTBtQkZEWUsxdG5sb2Q0MWRFOGo4bE5WYllOLUpFSzB6bXZ2SkxFX1RMZmc2YzVrR3FrQjNRT2VhSGkyMzJqR0dENExCUVpQaHNMU0xzOWY0RGN4SWRSMFRFNEZyc1U4RWlSZWhJd1pBS1JhT1ZwbEUwZGxtVExsRmhHbjc3MUF5bmhPN1VlWU9GOXhidEFVdw?oc=5",
+   "source": "TradingView",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -2194,15 +2218,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "990357ebb9fc",
+   "id": "8931aa18354a",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcndYZFBGWEVQQmZNTTdMVmhIYlEzT09JMk5EeVY1V3Q2bEFXZ085d3M0OWltNVUzM0hrdjRhMnpoNHVpREhhd1hEZWFRS3hSUzJPNThkY1FsVkNMV2pwWVVJeXh2M3FNalA4VkVYckI2LW9yR0ZtRWJ4SHBxZmROUzVWSWFzc3VzTzF1a1VZc3NZUdIBlwFBVV95cUxQSmR0QkJkQVYtZVhGZWJyZmV1U3pEU3hEeXAxUnc2dXRuYXc2X0V4WGcydU5hdlhWZFItOVJwdFR0YjBDcHlDOHhGWXNSb3JUdG9nU1daZF8yeTc5U1VSYkJEbl9NNU0xR050V0Etb3BIMWtid200Q0R5cHFhcFZudDBzVzZQVXlnTEkxZFBNZ2o1bllaUkpB?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWXZ6bDBoeV9kODRVellSUnlEb0hoWS1qOXp5aUdiQklBMzFHenQyRHczT2UxWVY1bzB5ODdlSUJsc2kxRWtFaXlHYUtJNXpqYkZWdWZGSU5FQmNNRnZscWFEaTRxWUlSNUtMN0ZNMXZJc3RyV3RtTzVHR1lMLWhZMnh5cEpZaFRFY3kxSjRHX1FWWTJlN1hsOGlZbzJpcXNsN3BVczdOT1FHbm1Ga2k5bzBybGZKODJaQjJz?oc=5",
+   "source": "TradingView",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bearish"
   },
   {
@@ -2281,15 +2305,15 @@
    "sentiment": "bullish"
   },
   {
-   "id": "e63bc0d3afb3",
+   "id": "e23bdd54fcc0",
    "title": "Solana Price Eyes $98.1 Breakout While Holding $52.0 Support",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRTdCUW5ubHFObHpodmhGY3dIbWQ1RjNFTkdUSXl6QjlhMUNzN0M3TEJrYnc2enZhX2k0S2ljMTl6WXJiemx1Q2hxNnhoSUVrVTM3MlctUWR5ckU4TVI0a1czQ056MktmMWtPV05YTjBuY3M1OVhOcHNnN3Vic3BrRXdCT1RuV092enpiOEZzUVYwZDh2RktIcEU0SnJ3R1J3NXRyYzZQVS1YWHBCZlVsOS1RVmlKRlFB?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMmtlaU5aVTk1amx0YzBwejJ4akxFWk1Ld0F6NHg5aFc1WWc0UEF5eENkelc4SDlwWnAzOGw4WDRaMWtiNkRSWkZsTy1KeWZ5QWVfUVE0VmJ6SDVTRGltRjZHX081djRzVEJDRWJldDMwY2FNbFl6Q1JoazhKUmQzYi1WN3gtRkY0VThTWGhHcVJXRUsyN1J5N3RJUlnSAaIBQVVfeXFMUEhVenk1d3VHaU1JVlRlUGRtZ1M2WkxzaE5RODg1Z0xLUmU1Z1RtazlqN3F1enZHd3Y4cV94NEppOVgwX0pTeWhlVnhORG8zQkNkaU5KYW41RWVTYlFEbnBVMk56dXBHeUE1RTJ5MzRvUm1BX3VtdG9aVExvQW42T1JuaHVqaWZRb09xNFYxYnpqLXl1cmNWc2tKZG5xaVRIbHhB?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-24T16:31:30Z",
    "coins": [
     "SOL"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -3467,10 +3491,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "c5037066341e",
+   "id": "37d463170a1e",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGNqVFR5WHF6VnhJSE1JVFhfLXlwTWYyNlh0T2l4RUsyOHZnX3VSNEFuYjFQbFpwbVhpVFFwUHdBSTNNaDZoS0RxUWI0R3R2OFU4b3ZwLU55QzVhV2RjY09BNzBzZkN2c19rTDh6LTdsa0FSdTJ2WFFreTNqVHpRXzdkXzMzQ2d2Mk1nUDFLN1JfSXN0RU5z?oc=5",
+   "source": "Yahoo Finance",
    "published": "2026-12-23T23:00:07Z",
    "coins": [
     "ZEC"
@@ -3721,18 +3745,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "b9dfd656710f",
-   "title": "Claude estimates just over 300 Bitcoin payments per block with a quantum backup",
-   "url": "https://cryptoslate.com/claude-estimates-just-over-300-bitcoin-payments-per-block-with-a-quantum-backup/",
-   "source": "CryptoSlate",
-   "published": "2026-12-23T19:00:33Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "14cf10776f03",
    "title": "Algorand Asks Ten Questions To Check Your Custodian’s Quantum Safety Plan",
    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBRaDBaNUxqekhSYWpSMFl3eTBFZGo3Zmx0UTBXNWVyVVZtUTFoRlV3WDVoOUlnQjExMEk1WE9aRk9qU21mODlXZnlJLVpXV1k1N0d0dGNOemM0WEJBMThZdVZwM2dlR3ZhRTdPcGxab1ZmN3pCZ0hr?oc=5",
@@ -3937,16 +3949,16 @@
    "sentiment": "neutral"
   },
   {
-   "id": "6f006672eae6",
+   "id": "d3f1d6b1815e",
    "title": "Why Is Zcash Price Up Today? ZEC Rallies 19% to Outperform Bitcoin",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcDdHSjRja1NHRGZKYnBnUDdMVWV1YzNQRmdHYm4tVERHc3BDVUVzUl9PeVVzTUEyOGhGWXFiT0pvSzdKQkVQeTF2Wm1MVjlNYVh4TFAzeGxTa0ZZZWtiUnU3bHZvSlJlRlUxVHM1OUhSaUN5LS0wQnNyNmJfRWU1MFhjSlhIRHFuSDE5RzNmcDFNckFHX0xB0gGcAUFVX3lxTE1VTHRvQUJiVnRxd1VnbFF6bTlsZ1R0Mm41R3pxRzZweHgyMC1WS0pVZjVlRHdQSUliU2c0Q3NFQWlVeGdvSTI5OGgzMklpWWZ4NEJWWmRHN3QtSWtIWjFfc1djeldpVjFSNXYtTzJHV3JTc2dZTThxR0U3MUZtenRib1dCQk1hWlhKVk5GM3NmdWwwRmdmMlRVNzFWNg?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOemk2aENDMXRIUGtFTkFxVEZxY0lVVHFGWnI4QUZQSE0tWFpuZXFFS2Z1OV8wWUY2MVhWQjZpcHpuR1c3OFd4SFZZZXZsNTFrU2RYc0xsd2o0OFpxUXU5V2ljOGtWQUI1aVBJOWpxMkNkMTc5M0hoZkV0eUczTFpNenZaS0wzcjlid1R6MndqdW5MbEl2N2tnNmpPLUhlN3N1dHRxdHl4WExMamY4MlBTX0tReW1oa192ZVhibEd2N00?oc=5",
+   "source": "TradingView",
    "published": "2026-12-23T15:57:02Z",
    "coins": [
     "ZEC",
     "BTC"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -6684,18 +6696,6 @@
    ],
    "lang": "es",
    "sentiment": "bullish"
-  },
-  {
-   "id": "8c912a4e88b1",
-   "title": "Solana developer proposes Ed25519 ban and quantum-resistant asset recovery",
-   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9DYkpKdElIVjVLQ1RuMzFqNEpGQ1gwakwweEg2UXpkRlBvcXM4MS01UXgtc0stSDNYQWswc1JReDZOVHl6MWUwZktId2VfdXVJSktkTGN3N0dFVzN3ckdvb1BrQTFzTzVpc3E0eG1scXVJQ0ZEZUFNUmtHUWQ?oc=5",
-   "source": "Crypto News",
-   "published": "2026-12-21T07:48:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "40858e0ea6de",
