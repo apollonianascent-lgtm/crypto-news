@@ -18,7 +18,9 @@
   const DEFAULT_PANES = [
     { coin: 'BTC', tf: '1h' }, { coin: 'SOL', tf: '1h' }, { coin: 'ZEC', tf: '1h' }, { coin: 'MON', tf: '1h' },
   ];
-  const DEFAULT_IND = { vol: true, ema20: true, ema50: true, ema200: true, rsi: true };
+  const DEFAULT_IND = { vol: true, ema20: true, ema50: true, ema200: true, rsi: true, trend: true, structure: false };
+  const BULL = '#3fb950', BEAR = '#f85149';
+  const ST_PERIOD = 10, ST_MULT = 3, PIVOT_LR = 5, MAX_BOS = 8;
   const EMA_COLORS = { ema20: '#f7b731', ema50: '#4ea1ff', ema200: '#c084fc' };
   const FIB_LEVELS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
   const FIB_COLORS = ['#9aa0a6', '#f85149', '#f7b731', '#3fb950', '#2dd4bf', '#4ea1ff', '#9aa0a6'];
@@ -97,6 +99,95 @@
       out[i] = rv();
     }
     return out;
+  }
+
+  /* ---------- Supertrend (ATR 10, multiplier 3, Wilder/RMA ATR) ---------- */
+  // Returns { line: number|null[], dir: 1 (bullish) | -1 (bearish) | 0 (not ready)[] }
+  function supertrendCalc(cs, period, mult) {
+    const n = cs.length;
+    const line = new Array(n).fill(null);
+    const dir = new Array(n).fill(0);
+    if (n <= period) return { line, dir };
+    const tr = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) {
+      const hl = cs[i].high - cs[i].low;
+      if (i === 0) { tr[i] = hl; continue; }
+      const pc = cs[i - 1].close;
+      tr[i] = Math.max(hl, Math.abs(cs[i].high - pc), Math.abs(cs[i].low - pc));
+    }
+    let atr = 0;
+    for (let i = 0; i < period; i++) atr += tr[i];
+    atr /= period;
+    let fUp = null, fLo = null, prevDir = 0;
+    for (let i = period - 1; i < n; i++) {
+      if (i >= period) atr = (atr * (period - 1) + tr[i]) / period;
+      const hl2 = (cs[i].high + cs[i].low) / 2;
+      const bUp = hl2 + mult * atr;
+      const bLo = hl2 - mult * atr;
+      if (fUp == null) {
+        fUp = bUp; fLo = bLo;
+        prevDir = cs[i].close >= hl2 ? 1 : -1;
+      } else {
+        const prevClose = cs[i - 1].close;
+        const pUp = fUp, pLo = fLo;
+        // trailing bands: only tighten unless the previous close broke the band
+        fUp = (bUp < pUp || prevClose > pUp) ? bUp : pUp;
+        fLo = (bLo > pLo || prevClose < pLo) ? bLo : pLo;
+        let d = prevDir;
+        if (prevDir === -1 && cs[i].close > pUp) d = 1;
+        else if (prevDir === 1 && cs[i].close < pLo) d = -1;
+        prevDir = d;
+      }
+      dir[i] = prevDir;
+      line[i] = prevDir === 1 ? fLo : fUp;
+    }
+    return { line, dir };
+  }
+
+  /* ---------- Market structure (pivots left/right = 5) ---------- */
+  // A swing at bar i is only confirmed once 'right' later bars exist (no look-ahead repaint).
+  // Returns { swings: [{ i, kind: 'high'|'low', price, label }], bos: [{ from, to, price, dir }] }
+  function structureCalc(cs, lr) {
+    const n = cs.length;
+    const swings = [];
+    const bosAll = [];
+    let prevHigh = null, prevLow = null;
+    let lastHigh = null, lastLow = null; // most recent confirmed swing, with broken flag
+    for (let j = 0; j < n; j++) {
+      const p = j - lr;
+      if (p >= lr) {
+        let isHigh = true, isLow = true;
+        for (let k = p - lr; k <= p + lr && (isHigh || isLow); k++) {
+          if (k === p) continue;
+          // ties: keep the first bar of a plateau (strict on the left, tolerant on the right)
+          if (k < p ? cs[k].high >= cs[p].high : cs[k].high > cs[p].high) isHigh = false;
+          if (k < p ? cs[k].low <= cs[p].low : cs[k].low < cs[p].low) isLow = false;
+        }
+        if (isHigh) {
+          let label = null;
+          if (prevHigh) label = cs[p].high > prevHigh.price ? 'HH' : cs[p].high < prevHigh.price ? 'LH' : null;
+          const sw = { i: p, kind: 'high', price: cs[p].high, label, broken: false };
+          swings.push(sw); prevHigh = sw; lastHigh = sw;
+        }
+        if (isLow) {
+          let label = null;
+          if (prevLow) label = cs[p].low > prevLow.price ? 'HL' : cs[p].low < prevLow.price ? 'LL' : null;
+          const sw = { i: p, kind: 'low', price: cs[p].low, label, broken: false };
+          swings.push(sw); prevLow = sw; lastLow = sw;
+        }
+      }
+      // Break of structure: candle close beyond the most recent confirmed swing (once per swing)
+      const c = cs[j].close;
+      if (lastHigh && !lastHigh.broken && j >= lastHigh.i + lr && c > lastHigh.price) {
+        lastHigh.broken = true;
+        bosAll.push({ from: lastHigh.i, to: j, price: lastHigh.price, dir: 1 });
+      }
+      if (lastLow && !lastLow.broken && j >= lastLow.i + lr && c < lastLow.price) {
+        lastLow.broken = true;
+        bosAll.push({ from: lastLow.i, to: j, price: lastLow.price, dir: -1 });
+      }
+    }
+    return { swings, bos: bosAll.slice(-MAX_BOS) };
   }
 
   /* ---------- data ---------- */
@@ -227,6 +318,9 @@
           '<button type="button" data-ind="ema50" aria-pressed="false" title="EMA 50">EMA 50</button>' +
           '<button type="button" data-ind="ema200" aria-pressed="false" title="EMA 200">EMA 200</button>' +
           '<button type="button" data-ind="rsi" aria-pressed="false" title="RSI 14">RSI</button>' +
+          '<span class="isep" aria-hidden="true"></span>' +
+          '<button type="button" data-ind="trend" aria-pressed="false" title="Trend: Supertrend (ATR 10, multiplier 3) with Bullish/Bearish flips">Trend</button>' +
+          '<button type="button" data-ind="structure" aria-pressed="false" title="Structure: swing labels HH / HL / LH / LL and Break of Structure (BOS)">Structure</button>' +
         '</div>' +
         '<div class="quote"><span class="live" title="Live"></span><span class="px">—</span><span class="chg"></span></div>' +
       '</div>' +
@@ -283,6 +377,12 @@
       for (const k of ['ema20', 'ema50', 'ema200']) {
         this.ema[k] = this.chart.addLineSeries({ color: EMA_COLORS[k], lineWidth: k === 'ema200' ? 2 : 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
       }
+      // Supertrend: one line series per regime so the line never connects across a flip
+      const stOpts = { lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, visible: false };
+      this.stBull = this.chart.addLineSeries(Object.assign({ color: BULL }, stOpts));
+      this.stBear = this.chart.addLineSeries(Object.assign({ color: BEAR }, stOpts));
+      this.st = null;
+      this.ms = null;
       const ro = baseChartOpts();
       ro.rightPriceScale = { borderColor: '#242424', scaleMargins: { top: 0.12, bottom: 0.12 } };
       ro.timeScale = Object.assign({}, ro.timeScale, { visible: true });
@@ -377,6 +477,8 @@
         savePanes();
         this.applyIndicatorVisibility();
         this.renderIndicators();
+        this.updateLegend(null);
+        this.scheduleDraw();
         requestAnimationFrame(() => this.resize());
       }));
       const cv = this.canvas;
@@ -398,6 +500,8 @@
       for (const k of ['ema20', 'ema50', 'ema200']) this.ema[k].applyOptions({ visible: !!ind[k] });
       this.rsiWrap.hidden = !ind.rsi;
       this.chart.applyOptions({ timeScale: { visible: !ind.rsi } });
+      this.stBull.applyOptions({ visible: !!ind.trend });
+      this.stBear.applyOptions({ visible: !!ind.trend });
       this.el.querySelectorAll('.inds button').forEach((b) => b.setAttribute('aria-pressed', String(!!ind[b.dataset.ind])));
       this.el.querySelectorAll('.tfs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tf === this.tf)));
       this.el.querySelector('.coinpick').value = this.coin;
@@ -469,7 +573,49 @@
       this.rsiSeries.setData(cs.map((c, i) => (r[i] == null ? { time: c.time } : { time: c.time, value: r[i] })));
       const lastR = [...r].reverse().find((x) => x != null);
       this.el.querySelector('.rsilabel b').textContent = lastR != null ? lastR.toFixed(2) : '—';
+      this.renderTrendStructure();
       this.alignScales();
+    }
+
+    /* Supertrend line + merged Bullish/Bearish and HH/HL/LH/LL markers */
+    renderTrendStructure() {
+      const cs = this.candles;
+      if (!cs.length) return;
+      const ind = this.cfg.ind;
+      this.st = supertrendCalc(cs, ST_PERIOD, ST_MULT);
+      this.ms = structureCalc(cs, PIVOT_LR);
+      const bull = [], bear = [];
+      const markers = [];
+      const st = this.st;
+      for (let i = 0; i < cs.length; i++) {
+        const t = cs[i].time;
+        if (st.line[i] == null) { bull.push({ time: t }); bear.push({ time: t }); continue; }
+        if (st.dir[i] === 1) { bull.push({ time: t, value: st.line[i] }); bear.push({ time: t }); }
+        else { bear.push({ time: t, value: st.line[i] }); bull.push({ time: t }); }
+        if (ind.trend && i > 0 && st.dir[i - 1] !== 0 && st.dir[i] !== st.dir[i - 1]) {
+          markers.push(st.dir[i] === 1
+            ? { time: t, position: 'belowBar', color: BULL, shape: 'arrowUp', text: 'Bullish', _o: 0 }
+            : { time: t, position: 'aboveBar', color: BEAR, shape: 'arrowDown', text: 'Bearish', _o: 0 });
+        }
+      }
+      this.stBull.setData(bull);
+      this.stBear.setData(bear);
+      if (ind.structure) {
+        for (const sw of this.ms.swings) {
+          if (!sw.label) continue;
+          const up = sw.label === 'HH' || sw.label === 'HL';
+          markers.push({ time: cs[sw.i].time, position: sw.kind === 'high' ? 'aboveBar' : 'belowBar', color: up ? BULL : BEAR, shape: 'circle', text: sw.label, _o: 1 });
+        }
+      }
+      // Lightweight Charts requires markers strictly ascending by time
+      markers.sort((a, b) => (a.time - b.time) || (a._o - b._o));
+      this.candleSeries.setMarkers(markers.map((m) => ({ time: m.time, position: m.position, color: m.color, shape: m.shape, text: m.text })));
+    }
+
+    trendRegime() {
+      if (!this.st) return 0;
+      for (let i = this.st.dir.length - 1; i >= 0; i--) if (this.st.dir[i] !== 0) return this.st.dir[i];
+      return 0;
     }
 
     /* live trade from websocket */
@@ -570,11 +716,18 @@
         '<span>O <b>' + fmtPrice(c.open, ref) + '</b></span><span>H <b>' + fmtPrice(c.high, ref) + '</b></span>' +
         '<span>L <b>' + fmtPrice(c.low, ref) + '</b></span><span>C <b>' + fmtPrice(c.close, ref) + '</b></span>';
       if (this.cfg.ind.vol) h += '<span>Vol <b>' + fmtVol(c.volume) + '</b></span>';
+      if (this.cfg.ind.trend) {
+        const rg = this.trendRegime();
+        if (rg !== 0) h += '<span class="trendpill ' + (rg === 1 ? 'bull' : 'bear') + '" title="Supertrend (ATR 10, multiplier 3)">' + (rg === 1 ? 'BULLISH' : 'BEARISH') + '</span>';
+      }
       h += '</div><div class="iv">';
       for (const [k, lbl] of [['ema20', 'EMA 20'], ['ema50', 'EMA 50'], ['ema200', 'EMA 200']]) {
         if (!this.cfg.ind[k]) continue;
         const v = this.emaVals && this.emaVals[k] ? this.emaVals[k][idx] : null;
         h += '<span style="color:' + EMA_COLORS[k] + '">' + lbl + ' ' + (v == null ? 'n/a' : fmtPrice(v, ref)) + '</span>';
+      }
+      if (this.cfg.ind.trend && this.st && this.st.line[idx] != null) {
+        h += '<span style="color:' + (this.st.dir[idx] === 1 ? BULL : BEAR) + '">Supertrend ' + fmtPrice(this.st.line[idx], ref) + '</span>';
       }
       h += '</div>';
       this.legend.innerHTML = h;
@@ -645,6 +798,7 @@
       ctx.beginPath();
       ctx.rect(0, 0, area.plotW, area.plotH);
       ctx.clip();
+      if (this.cfg.ind.structure && this.ms) this.paintBos(area);
       const list = getDrawings(this.coin);
       list.forEach((d, idx) => this.paintDrawing(d, area, false, idx));
       if (this.pending && this.hover) {
@@ -658,6 +812,36 @@
       ctx.restore();
       // price labels on the axis (outside clip)
       for (const d of getDrawings(this.coin)) this.paintAxisLabels(d, area);
+    }
+
+    paintBos(area) {
+      const ctx = this.ctx;
+      const cs = this.candles;
+      ctx.save();
+      ctx.font = 'bold 10px system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      for (const b of this.ms.bos) {
+        const x1 = this.timeToX(cs[b.from].time), x2 = this.timeToX(cs[b.to].time), y = this.priceToY(b.price);
+        if (x1 == null || x2 == null || y == null) continue;
+        const col = b.dir === 1 ? BULL : BEAR;
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = hexA(col, 0.85);
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x1, y + 0.5); ctx.lineTo(x2, y + 0.5); ctx.stroke();
+        ctx.restore();
+        const txt = 'BOS';
+        const tw = ctx.measureText(txt).width + 8;
+        const lx = Math.max(tw / 2, Math.min((x1 + x2) / 2, area.plotW - tw / 2));
+        const ly = b.dir === 1 ? y - 8 : y + 8;
+        if (ly < 6 || ly > area.plotH - 6) continue;
+        ctx.fillStyle = 'rgba(0,0,0,.7)';
+        ctx.fillRect(lx - tw / 2, ly - 6, tw, 12);
+        ctx.fillStyle = col;
+        ctx.fillText(txt, lx, ly + 0.5);
+      }
+      ctx.restore();
     }
 
     paintAnchor(pt) {
@@ -1147,6 +1331,7 @@
       panes,
       state: () => ({ layout, activeIdx, tool, live: live.state }),
       drawings: (coin) => getDrawings(coin),
+      panesCfg: () => paneCfg,
     };
   }
   init();
