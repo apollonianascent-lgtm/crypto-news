@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T15:35:51Z",
+ "updated": "2026-12-26T16:37:42Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -21,6 +21,42 @@
   "ZRO": 129
  },
  "items": [
+  {
+   "id": "6db6ada0fbd6",
+   "title": "Circle’s USDC went from controlling 70% of Solana’s stablecoin market to less than half",
+   "url": "https://cryptoslate.com/circles-usdc-went-from-controlling-70-of-solanas-stablecoin-market-to-less-than-half/",
+   "source": "CryptoSlate",
+   "published": "2026-12-26T16:30:55Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "3c3039207c92",
+   "title": "US spot bitcoin ETFs head for first year of net outflows after $7.45 billion exit",
+   "url": "https://cryptonews.com/news/us-spot-bitcoin-etfs-first-annual-net-outflow-2026/",
+   "source": "CryptoNews",
+   "published": "2026-12-26T16:29:50Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "294a399a9342",
+   "title": "Mid Sized Bitcoin Whales Are Down Just 2%. BTC Misses a $50K Close by $93",
+   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-whales-paper-losses-50000/",
+   "source": "NewsBTC",
+   "published": "2026-12-26T15:36:52Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "33632ef467ac",
    "title": "Crypto’s biggest buyback tokens all beat Bitcoin in 2026 but most still lost money",
@@ -1421,10 +1457,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "f86dd0af37ab",
-   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization\" Research Series Covering Canton, Cardano, Casper, Monad and Solana",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNeDdRSkhNZEZXTjU2V3NVcmhSTktmM2lYT2pNa0tIb1ljS05jNGwzcUNpZmpxNjJuT0NFQ21nNU8ta2g3bE5ibXhfcE40WDVRVDVtdUpIOXJ2WEJEc1BXR1BUQVNCUnhmQjNsQkpDbFVQZlZQN1d1dWRhclJCSjgyN2d6SU9zX2hLd251enk5VDNaSXVMWG1oY1U4NldCNTV0ZWpZSERHOXYyRGVHdDlNSmdhYkFsVVY1bTA4LTFpZEFRVEhmUEZTamQyZ25za3F3RVd3a2tNTXRWdy1MeEZvbHo4aC0?oc=5",
-   "source": "ACCESS Newswire",
+   "id": "603ba56a2492",
+   "title": "Infiniti Markets Releases 2026 End-of-Year “InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOZEg4ZjFmTTZoZmhIZWFCbnpEX0JJRzFKRF96NGpyWGJoWXRoOS04V0JHUEFhbU12cExBdFpSbVMzaVlBdFUybWUzUHhhUG4zNVBENWFRN1o5YkZ4U2IyZWF5UTRGcUNuQks2ajNrRVhTUmd3T0VaLU1GcFRGdFBQU1Z0VHRvYWRNSDd6Uk55ZVRKSG0tZ2RIdWRrSlhGelZzeHVGTmFxdlQyRDV4cWJEOEt5eWdlaWhmM0ZWVHNOUUlhc2NmOGp6X3VQRzJmaDRkS29WOENHRm5qdTd6eTFvWkhtVllKWXF6T2ZaUkVPWGtjcldIVUc5RE1BRWN6MmU4d0hBY0I0bVZJVGlj?oc=5",
+   "source": "NewsBreak: Local News & Alerts",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
@@ -2077,15 +2113,15 @@
    "sentiment": "bullish"
   },
   {
-   "id": "e63bc0d3afb3",
+   "id": "e23bdd54fcc0",
    "title": "Solana Price Eyes $98.1 Breakout While Holding $52.0 Support",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRTdCUW5ubHFObHpodmhGY3dIbWQ1RjNFTkdUSXl6QjlhMUNzN0M3TEJrYnc2enZhX2k0S2ljMTl6WXJiemx1Q2hxNnhoSUVrVTM3MlctUWR5ckU4TVI0a1czQ056MktmMWtPV05YTjBuY3M1OVhOcHNnN3Vic3BrRXdCT1RuV092enpiOEZzUVYwZDh2RktIcEU0SnJ3R1J3NXRyYzZQVS1YWHBCZlVsOS1RVmlKRlFB?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMmtlaU5aVTk1amx0YzBwejJ4akxFWk1Ld0F6NHg5aFc1WWc0UEF5eENkelc4SDlwWnAzOGw4WDRaMWtiNkRSWkZsTy1KeWZ5QWVfUVE0VmJ6SDVTRGltRjZHX081djRzVEJDRWJldDMwY2FNbFl6Q1JoazhKUmQzYi1WN3gtRkY0VThTWGhHcVJXRUsyN1J5N3RJUlnSAaIBQVVfeXFMUEhVenk1d3VHaU1JVlRlUGRtZ1M2WkxzaE5RODg1Z0xLUmU1Z1RtazlqN3F1enZHd3Y4cV94NEppOVgwX0pTeWhlVnhORG8zQkNkaU5KYW41RWVTYlFEbnBVMk56dXBHeUE1RTJ5MzRvUm1BX3VtdG9aVExvQW42T1JuaHVqaWZRb09xNFYxYnpqLXl1cmNWc2tKZG5xaVRIbHhB?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-24T16:31:30Z",
    "coins": [
     "SOL"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -3239,10 +3275,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "37d463170a1e",
+   "id": "c5037066341e",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGNqVFR5WHF6VnhJSE1JVFhfLXlwTWYyNlh0T2l4RUsyOHZnX3VSNEFuYjFQbFpwbVhpVFFwUHdBSTNNaDZoS0RxUWI0R3R2OFU4b3ZwLU55QzVhV2RjY09BNzBzZkN2c19rTDh6LTdsa0FSdTJ2WFFreTNqVHpRXzdkXzMzQ2d2Mk1nUDFLN1JfSXN0RU5z?oc=5",
-   "source": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-23T23:00:07Z",
    "coins": [
     "ZEC"
@@ -3589,18 +3625,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "e4cb4b94f663",
-   "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SMlZEalFuN2dmTmJLM1FRMm9waWpTcEJ0c0pmMUluVnByWVoyRGZGSkQ1SE53VnNpRkdVZm94azdyR1E1bC1JTDl4ekczMEdqMWdfd01sZWdmZ0REdEQzRWhOdUFLNWNBRVRzWlBZZGIxaWgzMG90Yk5LaUJSUdIBgwFBVV95cUxQVlpzSmdOb2NwcmZGYk45UTRjUms5aDlUd3FVZmZZOFhMdmF5d2VINEJDVC0xc2dlQmVEdXllUDhYNGlya0EzYlc2ckpNRFhYc1hNTDFCX1hWZVoyZ1JLcEx5YjhsRUxiSFlCVXNGd3FYTUxQam93d2QtU25PZGFXMEpNTQ?oc=5",
-   "source": "CNBC",
-   "published": "2026-12-23T17:48:13Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "a8ddde59d464",
    "title": "¿Ampliará Ethena sus ganancias gracias al sólido respaldo de los compradores y al impulso alcista?",
    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTWo0SThHOEdSemhGU0FoZnN0VFJ0WE5SanNKdWtxSmZrTWVtNVpLN0JKUnA4TDdWZjJ1MDlSRWhxUHFXakIwOW9SSjY2THp3VGJqeTlrRFoxRDE5aHNSRFRCUzJHV1BLR0RaMkt1QTAxbkdXQ0Z4QjBnVm85Yjhjd2pMTENmRzExc0R5bGlkeUxLMUdadE5Ya3poNDVuTjZpNUE?oc=5",
@@ -3623,18 +3647,6 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
-  },
-  {
-   "id": "3f5a45c045e9",
-   "title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
-   "url": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "published": "2026-12-23T17:40:18Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "f4a04a5f62e9",
@@ -3781,16 +3793,16 @@
    "sentiment": "neutral"
   },
   {
-   "id": "d3f1d6b1815e",
+   "id": "6f006672eae6",
    "title": "Why Is Zcash Price Up Today? ZEC Rallies 19% to Outperform Bitcoin",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOemk2aENDMXRIUGtFTkFxVEZxY0lVVHFGWnI4QUZQSE0tWFpuZXFFS2Z1OV8wWUY2MVhWQjZpcHpuR1c3OFd4SFZZZXZsNTFrU2RYc0xsd2o0OFpxUXU5V2ljOGtWQUI1aVBJOWpxMkNkMTc5M0hoZkV0eUczTFpNenZaS0wzcjlid1R6MndqdW5MbEl2N2tnNmpPLUhlN3N1dHRxdHl4WExMamY4MlBTX0tReW1oa192ZVhibEd2N00?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcDdHSjRja1NHRGZKYnBnUDdMVWV1YzNQRmdHYm4tVERHc3BDVUVzUl9PeVVzTUEyOGhGWXFiT0pvSzdKQkVQeTF2Wm1MVjlNYVh4TFAzeGxTa0ZZZWtiUnU3bHZvSlJlRlUxVHM1OUhSaUN5LS0wQnNyNmJfRWU1MFhjSlhIRHFuSDE5RzNmcDFNckFHX0xB0gGcAUFVX3lxTE1VTHRvQUJiVnRxd1VnbFF6bTlsZ1R0Mm41R3pxRzZweHgyMC1WS0pVZjVlRHdQSUliU2c0Q3NFQWlVeGdvSTI5OGgzMklpWWZ4NEJWWmRHN3QtSWtIWjFfc1djeldpVjFSNXYtTzJHV3JTc2dZTThxR0U3MUZtenRib1dCQk1hWlhKVk5GM3NmdWwwRmdmMlRVNzFWNg?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-23T15:57:02Z",
    "coins": [
     "ZEC",
     "BTC"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -6932,18 +6944,6 @@
    "id": "3744c5dd6577",
    "title": "Datos clave: Solana planea una actualización cuántica para febrero de 2027; nyk señala una falla en las comisiones y propone cargos adicionales",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE95V3NWMU9DeWx0aEJnNTZDd255STZSZUxfZWJqaW9zSHIwbnp4cHJ1UDBYQjhrVnRoVV9KQnV4c1E5Q2NhVVlYakcwenRXWV9MM3NvVWN6TkxQRFB4NDN6UWlHNHBVc3RzRy1GTw?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-20T12:00:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "1c43d5ccbac0",
-   "title": "Key facts: Solana plans February 2027 quantum upgrade; nyk flags fee flaw, proposes extra fees",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQUXRyWDBGSkkxS2h3LV96TzZnWXN5VW14STVsU201R0JmZGtOM2N5eXBrc0VnOVhvMGw4OWJzR2xuWmVzUUp2OTYzVEY0TFFfcExuUTVDZ19WalpBVktWcE9vVGh6c2ZpU1BxdTAyenBMX3dzeHZEc3hYYk9neGJ1SVBQLXJGaVFWbFo5VDhDaG5naEpwYVBuTTF5ZnBTdk5fQ3hwSjk2T0ZuVndhV0NSNXAzY1RYdkVjUnY4cE45b3hQVW1wNDNkUXFNWWZrdENra3dmWERTZzE1RDNiYjg5UmtvZWtILUE?oc=5",
    "source": "TradingView",
    "published": "2026-12-20T12:00:00Z",
    "coins": [
