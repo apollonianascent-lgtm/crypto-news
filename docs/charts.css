@@ -119,3 +119,34 @@ body::after{background-image:
   .rsiwrap{flex-basis:25%}
 }
 @media (prefers-reduced-motion:reduce){.live.on{animation:none}}
+
+/* floating drawing style toolbar (TradingView-style) */
+.dstool{position:absolute;top:8px;left:50%;z-index:7;display:flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid #333;border-radius:9px;background:rgba(18,18,18,.96);box-shadow:0 6px 20px rgba(0,0,0,.6);pointer-events:auto;touch-action:manipulation;max-width:calc(100% - 8px)}
+.dstool[hidden]{display:none}
+.dsswatches{display:inline-flex;align-items:center;gap:4px}
+.dsswatch{width:18px;height:18px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.18);background:var(--sw);cursor:pointer;flex:0 0 auto}
+.dsswatch:hover,.dsswatch:focus-visible{border-color:#fff;transform:scale(1.08)}
+.dsswatch.on{border-color:#fff;box-shadow:0 0 0 2px rgba(247,183,49,.85)}
+.dsswatch:focus-visible,.dsbtn:focus-visible,.dscustom:focus-within{outline:2px solid var(--ac);outline-offset:2px}
+.dscustom{position:relative;width:20px;height:20px;border-radius:50%;flex:0 0 auto;cursor:pointer;display:inline-grid;place-items:center;background:conic-gradient(#f85149,#f97316,#f5c451,#3fb950,#06b6d4,#3b82f6,#a855f7,#f85149);border:1px solid rgba(255,255,255,.35)}
+.dscustom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.dscustom-ring{width:8px;height:8px;border-radius:50%;background:#f7b731;border:1px solid rgba(0,0,0,.65);pointer-events:none}
+.dscustom.on{box-shadow:0 0 0 2px rgba(247,183,49,.85)}
+.dssep{width:1px;height:18px;background:#333;margin:0 1px}
+.dsbtn{width:26px;height:24px;display:inline-grid;place-items:center;border:1px solid transparent;border-radius:6px;background:transparent;color:#d4d4d4;cursor:pointer;padding:0;flex:0 0 auto}
+.dsbtn svg{width:16px;height:16px}
+.dsbtn:hover,.dsbtn:focus-visible{background:#262626;color:#fff}
+.dsstyle .dsstyle-dash{display:none}
+.dsstyle.dashed .dsstyle-solid{display:none}
+.dsstyle.dashed .dsstyle-dash{display:inline}
+.dsstyle.dashed{color:var(--ac);background:rgba(247,183,49,.14)}
+.dsdel:hover,.dsdel:focus-visible{color:#ff8a84;background:rgba(248,81,73,.16)}
+@media (max-width:760px){
+  .dstool{gap:4px;padding:4px 5px;top:6px}
+  .dsswatch{width:17px;height:17px}
+  .dsswatches{gap:3px}
+}
+@media (max-width:420px){
+  .dsswatch{width:16px;height:16px}
+  .dsbtn{width:24px}
+}

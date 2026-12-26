@@ -325,7 +325,8 @@
         '<div class="quote"><span class="live" title="Live"></span><span class="px">—</span><span class="chg"></span></div>' +
       '</div>' +
       '<div class="charts">' +
-        '<div class="mainwrap"><div class="mainchart"></div><canvas class="draw" aria-hidden="true"></canvas><div class="legend"></div></div>' +
+        '<div class="mainwrap"><div class="mainchart"></div><canvas class="draw" aria-hidden="true"></canvas><div class="legend"></div>' +
+        '<div class="dstool" hidden role="toolbar" aria-label="Selected drawing style"></div></div>' +
         '<div class="rsiwrap"><div class="rsichart"></div><div class="rsilabel">RSI 14 <b></b></div></div>' +
         '<div class="status" hidden></div>' +
       '</div>';
@@ -365,6 +366,8 @@
       this.legend = el.querySelector('.legend');
       this.status = el.querySelector('.status');
       this.ctx = this.canvas.getContext('2d');
+      this.styleBar = el.querySelector('.dstool');
+      this.buildStyleBar();
 
       const o = baseChartOpts();
       this.chart = LightweightCharts.createChart(this.mainEl, o);
@@ -793,7 +796,7 @@
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, area.w, area.h);
-      if (!this.candles.length) return;
+      if (!this.candles.length) { this.syncStyleBar(); return; }
       ctx.save();
       ctx.beginPath();
       ctx.rect(0, 0, area.plotW, area.plotH);
@@ -812,6 +815,7 @@
       ctx.restore();
       // price labels on the axis (outside clip)
       for (const d of getDrawings(this.coin)) this.paintAxisLabels(d, area);
+      this.syncStyleBar();
     }
 
     paintBos(area) {
@@ -861,16 +865,21 @@
       if (d.type === 'hline') {
         const y = this.priceToY(d.price);
         if (y != null) {
-          ctx.strokeStyle = '#f7b731'; ctx.lineWidth = 1.2;
+          ctx.strokeStyle = drawingColor(d); ctx.lineWidth = 1.2;
+          if (d.dashed && !preview) ctx.setLineDash([6, 4]);
           ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(area.plotW, y + 0.5); ctx.stroke();
+          if (d.dashed && !preview) ctx.setLineDash([]);
         }
       } else if (d.type === 'trend' && d.a && d.b) {
         const x1 = this.timeToX(d.a.t), y1 = this.priceToY(d.a.p), x2 = this.timeToX(d.b.t), y2 = this.priceToY(d.b.p);
         if ([x1, y1, x2, y2].every((v) => v != null)) {
-          ctx.strokeStyle = '#4ea1ff'; ctx.lineWidth = 1.6;
+          const tcol = drawingColor(d);
+          ctx.strokeStyle = tcol; ctx.lineWidth = 1.6;
+          if (d.dashed && !preview) ctx.setLineDash([6, 4]);
           ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          if (d.dashed && !preview) ctx.setLineDash([]);
           if (!preview) {
-            ctx.fillStyle = '#4ea1ff';
+            ctx.fillStyle = tcol;
             for (const [x, y] of [[x1, y1], [x2, y2]]) { ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill(); }
           }
         }
@@ -880,10 +889,12 @@
           const left = Math.min(xa, xb), right = area.plotW;
           const levelPrice = (lv) => d.b.p + (d.a.p - d.b.p) * lv;
           const ys = FIB_LEVELS.map((lv) => this.priceToY(levelPrice(lv)));
+          const fibCustom = normColor(d.color);
+          const fibCol = (i) => fibCustom || FIB_COLORS[i];
           // shaded bands
           for (let i = 0; i < ys.length - 1; i++) {
             if (ys[i] == null || ys[i + 1] == null) continue;
-            ctx.fillStyle = hexA(FIB_COLORS[i + 1], 0.07);
+            ctx.fillStyle = hexA(fibCustom || FIB_COLORS[i + 1], 0.07);
             ctx.fillRect(left, Math.min(ys[i], ys[i + 1]), right - left, Math.abs(ys[i + 1] - ys[i]));
           }
           // anchor connector
@@ -899,8 +910,10 @@
           FIB_LEVELS.forEach((lv, i) => {
             const y = ys[i];
             if (y == null) return;
-            ctx.strokeStyle = FIB_COLORS[i]; ctx.lineWidth = 1;
+            ctx.strokeStyle = fibCol(i); ctx.lineWidth = 1;
+            if (d.dashed && !preview) ctx.setLineDash([6, 4]);
             ctx.beginPath(); ctx.moveTo(left, y + 0.5); ctx.lineTo(right, y + 0.5); ctx.stroke();
+            if (d.dashed && !preview) ctx.setLineDash([]);
             // label at the right end; skip it when it would overlap a label already drawn
             if (y < 8 || y > area.plotH - 6) return;
             if (placed.some((py) => Math.abs(py - y) < 13)) return;
@@ -909,7 +922,7 @@
             const tw = ctx.measureText(txt).width;
             ctx.fillStyle = 'rgba(0,0,0,.72)';
             ctx.fillRect(right - tw - 10, y - 7, tw + 7, 14);
-            ctx.fillStyle = FIB_COLORS[i];
+            ctx.fillStyle = fibCol(i);
             ctx.fillText(txt, right - 6, y + 0.5);
           });
           ctx.textAlign = 'left';
@@ -933,9 +946,104 @@
         if (x == null || y == null) continue;
         ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff'; ctx.fill();
-        ctx.lineWidth = 2; ctx.strokeStyle = d.type === 'trend' ? '#4ea1ff' : '#f7b731'; ctx.stroke();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = d.type === 'fib' && !normColor(d.color) ? '#f7b731' : drawingColor(d);
+        ctx.stroke();
       }
       ctx.restore();
+    }
+
+    /* ---------- floating drawing style toolbar ---------- */
+    buildStyleBar() {
+      const bar = this.styleBar;
+      bar.innerHTML =
+        '<div class="dsswatches">' +
+          DRAW_SWATCHES.map((s) => '<button type="button" class="dsswatch" data-color="' + s.color + '" title="' + s.name + '" aria-label="' + s.name + '" style="--sw:' + s.color + '"></button>').join('') +
+        '</div>' +
+        '<label class="dscustom" title="Custom color"><input type="color" value="#f7b731" aria-label="Custom color" title="Custom color"><span class="dscustom-ring" aria-hidden="true"></span></label>' +
+        '<span class="dssep" aria-hidden="true"></span>' +
+        '<button type="button" class="dsbtn dsstyle" title="Line style: Solid / Dashed" aria-label="Toggle solid or dashed line" aria-pressed="false">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="dsstyle-solid" d="M3 12h18" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="dsstyle-dash" d="M3 12h4M10 12h4M17 12h4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' +
+        '</button>' +
+        '<button type="button" class="dsbtn dsdel" title="Delete drawing" aria-label="Delete selected drawing">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2"/></svg>' +
+        '</button>';
+      const stop = (e) => e.stopPropagation();
+      ['pointerdown', 'pointermove', 'pointerup', 'mousedown', 'mouseup', 'click', 'dblclick', 'touchstart', 'wheel'].forEach((ev) => bar.addEventListener(ev, stop));
+      bar.querySelectorAll('.dsswatch').forEach((b) => b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.updateSelected({ color: b.dataset.color });
+      }));
+      const inp = bar.querySelector('input[type=color]');
+      this.styleInput = inp;
+      const onCustom = (e) => { e.stopPropagation(); this.updateSelected({ color: inp.value }); };
+      inp.addEventListener('input', onCustom);
+      inp.addEventListener('change', onCustom);
+      bar.querySelector('.dsstyle').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const d = this.selectedDrawing();
+        if (d) this.updateSelected({ dashed: !d.dashed });
+      });
+      bar.querySelector('.dsdel').addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.deleteSelected();
+      });
+    }
+
+    selectedDrawing() {
+      if (this.selected < 0 || tool !== 'cursor') return null;
+      const list = getDrawings(this.coin);
+      return this.selected < list.length ? list[this.selected] : null;
+    }
+
+    updateSelected(patch) {
+      if (this.selected < 0) return;
+      const list = getDrawings(this.coin);
+      const d = list[this.selected];
+      if (!d) return;
+      Object.assign(d, patch);
+      if (patch.dashed === false) delete d.dashed;
+      setDrawings(this.coin, list);
+      redrawCoin(this.coin);
+    }
+
+    deleteSelected() {
+      if (this.selected < 0) return;
+      const list = getDrawings(this.coin);
+      if (this.selected < list.length) { list.splice(this.selected, 1); setDrawings(this.coin, list); }
+      this.selected = -1;
+      this.hoverHit = null;
+      setHint('Drawing deleted.');
+      redrawCoin(this.coin);
+    }
+
+    syncStyleBar() {
+      const bar = this.styleBar;
+      if (!bar) return;
+      const d = this.isVisible() ? this.selectedDrawing() : null;
+      if (!d) { if (!bar.hidden) bar.hidden = true; return; }
+      bar.hidden = false;
+      const custom = normColor(d.color);
+      const shown = custom || (d.type === 'fib' ? null : drawingColor(d));
+      bar.querySelectorAll('.dsswatch').forEach((b) => {
+        const on = !!shown && b.dataset.color.toLowerCase() === shown;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      const pick = shown || '#f7b731';
+      if (document.activeElement !== this.styleInput && this.styleInput.value.toLowerCase() !== pick) this.styleInput.value = pick;
+      bar.querySelector('.dscustom').classList.toggle('on', !!custom && !DRAW_SWATCHES.some((s) => s.color === custom));
+      bar.querySelector('.dscustom-ring').style.background = custom || pick;
+      const sb = bar.querySelector('.dsstyle');
+      sb.classList.toggle('dashed', !!d.dashed);
+      sb.setAttribute('aria-pressed', String(!!d.dashed));
+      sb.title = d.dashed ? 'Line style: Dashed (click for Solid)' : 'Line style: Solid (click for Dashed)';
+      const area = this.plotArea();
+      const bw = bar.offsetWidth || 0;
+      const maxLeft = Math.max(4, area.plotW - bw - 4);
+      const left = Math.max(4, Math.min((area.plotW - bw) / 2, maxLeft));
+      bar.style.left = Math.round(left) + 'px';
+      bar.style.transform = 'none';
     }
 
     /* ---------- editing drawings in cursor mode ---------- */
@@ -988,6 +1096,7 @@
     }
 
     onEditDown(e) {
+      if (e.target && e.target.closest && e.target.closest('.dstool')) return;
       if (tool !== 'cursor' || e.button > 0 || !this.candles.length) return;
       const { x, y } = this.localXY(e);
       const hit = this.hitTest(x, y);
@@ -1013,6 +1122,7 @@
     }
 
     onEditMove(e) {
+      if (e.target && e.target.closest && e.target.closest('.dstool') && !this.drag) return;
       if (tool !== 'cursor') return;
       const { x, y } = this.localXY(e);
       if (this.drag) {
@@ -1078,9 +1188,10 @@
       ctx.save();
       ctx.font = '11px system-ui, sans-serif';
       const tw = Math.min(area.axisW - 2, ctx.measureText(txt).width + 8);
-      ctx.fillStyle = '#f7b731';
+      const acol = drawingColor(d);
+      ctx.fillStyle = acol;
       ctx.fillRect(area.plotW + 1, y - 8, tw, 16);
-      ctx.fillStyle = '#111';
+      ctx.fillStyle = contrastText(acol);
       ctx.textBaseline = 'middle';
       ctx.fillText(txt, area.plotW + 5, y + 0.5);
       ctx.restore();
@@ -1137,6 +1248,31 @@
     return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
   }
 
+  const DRAW_SWATCHES = [
+    { name: 'Gold', color: '#f5c451' },
+    { name: 'Bullish Green', color: '#3fb950' },
+    { name: 'Bearish Red', color: '#f85149' },
+    { name: 'Blue', color: '#3b82f6' },
+    { name: 'Cyan', color: '#06b6d4' },
+    { name: 'Purple', color: '#a855f7' },
+    { name: 'Orange', color: '#f97316' },
+    { name: 'White', color: '#f3f4f6' },
+  ];
+  function normColor(c) {
+    if (typeof c !== 'string') return null;
+    let s = c.trim().toLowerCase();
+    if (/^#[0-9a-f]{3}$/.test(s)) s = '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+    return /^#[0-9a-f]{6}$/.test(s) ? s : null;
+  }
+  function drawingColor(d) {
+    return normColor(d && d.color) || (d && d.type === 'trend' ? '#4ea1ff' : '#f7b731');
+  }
+  function contrastText(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    const lum = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+    return lum > 0.55 ? '#111111' : '#ffffff';
+  }
+
   function hexA(hex, a) {
     const n = parseInt(hex.slice(1), 16);
     return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
@@ -1160,7 +1296,7 @@
   }
   function setTool(t) {
     tool = t;
-    panes.forEach((p) => { p.pending = null; });
+    panes.forEach((p) => { p.pending = null; if (t !== 'cursor') p.selected = -1; });
     document.querySelectorAll('.tool').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === t)));
     refreshDrawModes();
     const hints = {
@@ -1293,11 +1429,13 @@
       const list = getDrawings(p.coin);
       list.pop();
       setDrawings(p.coin, list);
+      if (p.selected >= list.length) p.selected = -1;
       redrawCoin(p.coin);
     });
     $('clear').addEventListener('click', () => {
       const p = panes[activeIdx];
       p.pending = null;
+      p.selected = -1;
       setDrawings(p.coin, []);
       redrawCoin(p.coin);
     });
