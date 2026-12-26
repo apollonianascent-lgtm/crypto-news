@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T09:38:01Z",
+ "updated": "2026-12-26T10:36:08Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,7 +12,7 @@
  },
  "counts": {
   "ZEC": 152,
-  "BTC": 201,
+  "BTC": 203,
   "MON": 67,
   "ALGO": 150,
   "SOL": 153,
@@ -21,6 +21,30 @@
   "ZRO": 129
  },
  "items": [
+  {
+   "id": "58cc328fd3ab",
+   "title": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash",
+   "url": "https://beincrypto.com/arthur-hayes-ai-bubble-bitcoin-crash-prediction/",
+   "source": "BeInCrypto",
+   "published": "2026-12-26T09:23:01Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6bf97534f7e1",
+   "title": "Arthur Hayes predice un rally de Bitcoin antes de una caída al estilo de 2008",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOckhaQzlBREZIVmhsM3U3Qy1UVjBYU1hVbmszSDdWQzZBWlFhaHdSSF9fQ3N2RkgtOTlESGhqcmlVVlpMM0tkZ05RLXpXbVJKOUhZZjVMMXpBLUFzaXVMc2l0UzNyVjJ2MW50X1RneWpodVFDVFZrTVhyN2Z5aFg5Tzl4bWlCRC05TDdxamZRUUU?oc=5",
+   "source": "Yahoo",
+   "published": "2026-12-26T09:23:01Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
   {
    "id": "2025db616579",
    "title": "Mercado cripto: BTC, ETH y ZEC buscan rebote tras diciembre",
@@ -44,6 +68,18 @@
     "ALGO"
    ],
    "lang": "es",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "7b667f8a71f7",
+   "title": "Algorand weekly forecast: Support at $0.1025 underpins outlook for further gains",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVkt4MFMzU3plZGk3ZUNob0gzQ05MME5VUGdFWFZLWWJabEdZODZ6UjdMYUY5M2h6WklkOWwweGVWOXFnQURWd0J1NWRiNHVkcFh3R1preG1TWGVkcnhOa0F2eERjMjdGWHB5MG1IQnZUTWhIS2pINGJXTEFtcHRhS0gyZVc3MWk1VE1hTWxJWWlRUGtZRlkxamx0aXAtakI4?oc=5",
+   "source": "Traders Union",
+   "published": "2026-12-26T07:02:25Z",
+   "coins": [
+    "ALGO"
+   ],
+   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -1095,10 +1131,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "12d498f3cb93",
+   "id": "603ba56a2492",
    "title": "Infiniti Markets Releases 2026 End-of-Year “InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
-   "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxPX2NwSzFlNUpvOWhyS0YxWkpjajBNLUxpekJHQ2szaVJMRi1TNkRmQ21mQnRwcklBTm5NclNLYXdDRzlHbDBHZVVFZEo5dFJMMThleDEzV01rMEhQeUViR19WQlItOFJsVmxRVDlPX1JXMUExaklxUl9fRzNpa0x5TVkwdms0WXI2RE9jWmZhT25veHBxaGJUQXBmUzJJdFp3RHVCbW56aF92aUVrcXRaZXplMWZoZWdRQm5uUkhNZFRvVU9jbTN6TS1wOXp3WEo1WDlMU09xaFc1bkFYX0tBbmk4X3lkLVdJVmFlckozb19HbkZhUjNNSEhLdXlqTTloLVR1UDZadG9oTElfMGFLTG9wamt6eFpJT05vZUpJRlVTSkRBQ3c?oc=5",
-   "source": "FinancialContent",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOZEg4ZjFmTTZoZmhIZWFCbnpEX0JJRzFKRF96NGpyWGJoWXRoOS04V0JHUEFhbU12cExBdFpSbVMzaVlBdFUybWUzUHhhUG4zNVBENWFRN1o5YkZ4U2IyZWF5UTRGcUNuQks2ajNrRVhTUmd3T0VaLU1GcFRGdFBQU1Z0VHRvYWRNSDd6Uk55ZVRKSG0tZ2RIdWRrSlhGelZzeHVGTmFxdlQyRDV4cWJEOEt5eWdlaWhmM0ZWVHNOUUlhc2NmOGp6X3VQRzJmaDRkS29WOENHRm5qdTd6eTFvWkhtVllKWXF6T2ZaUkVPWGtjcldIVUc5RE1BRWN6MmU4d0hBY0I0bVZJVGlj?oc=5",
+   "source": "NewsBreak: Local News & Alerts",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
@@ -1664,15 +1700,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "8931aa18354a",
+   "id": "5daac26a826f",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWXZ6bDBoeV9kODRVellSUnlEb0hoWS1qOXp5aUdiQklBMzFHenQyRHczT2UxWVY1bzB5ODdlSUJsc2kxRWtFaXlHYUtJNXpqYkZWdWZGSU5FQmNNRnZscWFEaTRxWUlSNUtMN0ZNMXZJc3RyV3RtTzVHR1lMLWhZMnh5cEpZaFRFY3kxSjRHX1FWWTJlN1hsOGlZbzJpcXNsN3BVczdOT1FHbm1Ga2k5bzBybGZKODJaQjJz?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcndYZFBGWEVQQmZNTTdMVmhIYlEzT09JMk5EeVY1V3Q2bEFXZ085d3M0OWltNVUzM0hrdjRhMnpoNHVpREhhd1hEZWFRS3hSUzJPNThkY1FsVkNMV2pwWVVJeXh2M3FNalA4VkVYckI2LW9yR0ZtRWJ4SHBxZmROUzVWSWFzc3VzTzF1a1VZc3NZUdIBtwFBVV95cUxOYlhCTG11V0o0N2Y3YUtHU2NNQjFJU290d2ZybHQ4R3VTY2JiSE5ScFZaNkU1NEFNNlZTc1ZsdnZTdWFkbmptZktHQjVNR0ZsVlQwaEpLaUdhbV9vVElKMFh3LTBJM3N5ZWRaTzR6UzZDcHVKbHl6THQwbF9WVW5PVzBmT295X3BuZFZkTG9BOHh2bU9GUGR5WkxEbkdUV3RGbkQzcVNXWmlhaXdpZDY0U19JVjhTbVk?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "bearish"
   },
   {
@@ -2565,8 +2601,7 @@
    "source": "CryptoPotato",
    "published": "2026-12-24T07:14:21Z",
    "coins": [
-    "BTC",
-    "SOL"
+    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -2901,10 +2936,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "37d463170a1e",
+   "id": "c5037066341e",
    "title": "These 9 Words From Anthropic Just Made Zcash Fly 18% in 1 Hour. Should You Buy It Right Now?",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMGNqVFR5WHF6VnhJSE1JVFhfLXlwTWYyNlh0T2l4RUsyOHZnX3VSNEFuYjFQbFpwbVhpVFFwUHdBSTNNaDZoS0RxUWI0R3R2OFU4b3ZwLU55QzVhV2RjY09BNzBzZkN2c19rTDh6LTdsa0FSdTJ2WFFreTNqVHpRXzdkXzMzQ2d2Mk1nUDFLN1JfSXN0RU5z?oc=5",
-   "source": "Yahoo Finance",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNjFRbzRvdGtCRmJObFV1cDNwNUxmb2xCWnY2OFZJZnBmYzZVWUJnSjRST1NOeW0yWHNNTHl5THJ3UTdIdFJlNnk4MXlLdnU2N2I3RUpBSTRDUHh0M1M1QXQzNEIzWWtGSXo4emNsOEYtS2p2aVlBYl9pQXRzd1NWRVJPWFVaTmJfSnVEdUJtM2xMVTd0MUZTRWRVS0s4Q1ItQWh5d0RrcDdzMGRDNzdsTFo3UmtiUTRuM082VWxqVnNMTG9hNUhGYWVEaWlDTTcy?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-23T23:00:07Z",
    "coins": [
     "ZEC"
@@ -3491,16 +3526,16 @@
    "sentiment": "bullish"
   },
   {
-   "id": "d3f1d6b1815e",
+   "id": "6f006672eae6",
    "title": "Why Is Zcash Price Up Today? ZEC Rallies 19% to Outperform Bitcoin",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOemk2aENDMXRIUGtFTkFxVEZxY0lVVHFGWnI4QUZQSE0tWFpuZXFFS2Z1OV8wWUY2MVhWQjZpcHpuR1c3OFd4SFZZZXZsNTFrU2RYc0xsd2o0OFpxUXU5V2ljOGtWQUI1aVBJOWpxMkNkMTc5M0hoZkV0eUczTFpNenZaS0wzcjlid1R6MndqdW5MbEl2N2tnNmpPLUhlN3N1dHRxdHl4WExMamY4MlBTX0tReW1oa192ZVhibEd2N00?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcDdHSjRja1NHRGZKYnBnUDdMVWV1YzNQRmdHYm4tVERHc3BDVUVzUl9PeVVzTUEyOGhGWXFiT0pvSzdKQkVQeTF2Wm1MVjlNYVh4TFAzeGxTa0ZZZWtiUnU3bHZvSlJlRlUxVHM1OUhSaUN5LS0wQnNyNmJfRWU1MFhjSlhIRHFuSDE5RzNmcDFNckFHX0xB0gGcAUFVX3lxTE1VTHRvQUJiVnRxd1VnbFF6bTlsZ1R0Mm41R3pxRzZweHgyMC1WS0pVZjVlRHdQSUliU2c0Q3NFQWlVeGdvSTI5OGgzMklpWWZ4NEJWWmRHN3QtSWtIWjFfc1djeldpVjFSNXYtTzJHV3JTc2dZTThxR0U3MUZtenRib1dCQk1hWlhKVk5GM3NmdWwwRmdmMlRVNzFWNg?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-23T15:57:02Z",
    "coins": [
     "ZEC",
     "BTC"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -3959,18 +3994,6 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
-  },
-  {
-   "id": "50bdaea15571",
-   "title": "Michael Saylor (Strategy) reafirma su apuesta por Bitcoin pese al desplome de la criptomoneda",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNUZmUnFQTnl0QUFaZ05CYmNqeFA0UjE5N1JYdzhyMmx5Z2lEcUNfM3ZrTHRDU09IQzM4bFZBU2ZkTjhIbkdQNnZ4V0RfLWpOTTc4M2NYUGc2NWJ6SXJoWWMzcFhvZE1NbEpFMFQ0SjdXdGxCRGZ3eXpGbjVoUWJYTnhFemFzR2VldnFjd0gtTDAtcXhmZ2kxUA?oc=5",
-   "source": "Yahoo",
-   "published": "2026-12-23T12:40:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
   },
   {
    "id": "aca45b7ea57f",
@@ -5932,15 +5955,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "ad8153e455ca",
+   "id": "6f756989546e",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNQUFUQlpxZUI3NVN4RWpmbVdOWHpwQzE2V3FYMERRZjJiSExDd2Z0dG1LZmtVU1U2cXMyNEwxTkpIdGxJWm0tWjRqQjZIa2EwcEN5QnZPSHhDVzZuNUcwYlRudVJ5Q3RkQV9xbDNYQWFoTUdCaUJpS1ozRVIzUE1BUVZjRTlzZXJvNkhGRDQwcUZtbHRKWW1ndGV6TTZQaDhTRWV2QUJrVzZVS0IxbTEzWHpFeGNkZkZE0gG4AUFVX3lxTE1BQVRCWnFlQjc1U3hFamZtV05YenBDMTZXcVgwRFFmMmJITEN3ZnR0bUtma1VTVTZxczI0TDFOSkh0bElabS1aNGpCNkhrYTBwQ3lCdk9IeENXNm41RzBiVG51UnlDdGRBX3FsM1hBYWhNR0JpQmlLWjNFUjNQTUFRVmNFOXNlcm82SEZENDBxRm1sdEpZbWd0ZXpNNlBoOFNFZXZBQmtXNlVLQjFtMTNYekV4Y2RmRkQ?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
+   "source": "TradingView",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -6975,6 +6998,19 @@
    ],
    "lang": "en",
    "sentiment": "bullish"
+  },
+  {
+   "id": "45d670826f90",
+   "title": "How Long Have Bitcoin, Ethereum, XRP, and Solana Taken to Recover From Past Crashes?",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNYVBUaGtiVmxWcGdzRGlaMkRGLW5uWjYxcEY5RmhKZHQxQ1EtMnVoSUdzeW1IZnNwMVl0Ym96MVpVcXBNbkpzdUhmTEpRT2pJZHJmbnBFQk1rc3dGeV82cmVXbXI1UHdTLWhVZ19hcUdDczlPNW1rNEVPeWY1cHZJVF9tckppemJrVE93ZnFJT3lLdm9NLU5fclF0ejdEbzVHRHE4S2dnbUxqWUVDNUFDZ0ZKaUtQcjB0ZVZJRzVBTkY4VEpQOE9FdkFVdVhjZDFMc1laU05R?oc=5",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-20T02:26:40Z",
+   "coins": [
+    "BTC",
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
   },
   {
    "id": "2e8c10a027a3",
@@ -10036,18 +10072,6 @@
     "ALGO"
    ],
    "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "82ecff860928",
-   "title": "Algorand Price Forecast: ALGO extends rebound as spot inflows support bullish outlook",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPVmtuYkRPRWZETHl2MEF6Ni1UZEVXLUM4YTJZYTkteG5aUHdaRGNHZ2RZcHRDTk84RTZhaXZUZnU3ck5ra1M3Rnp1Z09xNndDVEhEeEFIaDZEQ195TkszTzdvbE96cjRTVGVHdHdHYmVtdUFLV0ZNMmFjS1NPVXE1T1BrZE1heFVibnFrWTZLem5MQzBWNFBnNEVFRjdWelNzekRRVURhUDlQZXhHOEloVWh2bnN0UGtsZzhzWGtrMzd6ZENILU9HMUYxRmNYcHVMd0IwYmZySXNDVk41aWl1a1RGQ2I?oc=5",
-   "source": "tmgm.com",
-   "published": "2026-12-11T10:10:01Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "es",
    "sentiment": "bullish"
   },
   {
