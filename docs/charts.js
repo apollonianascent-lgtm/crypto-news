@@ -1,0 +1,930 @@
+/* Crypto Charts terminal: Lightweight Charts + Coinbase Exchange public data */
+(function () {
+  'use strict';
+
+  const COINS = ['BTC', 'SOL', 'ZEC', 'ALGO', 'MON', 'GRASS', 'ENA', 'ZRO'];
+  const NAMES = { BTC: 'Bitcoin', SOL: 'Solana', ZEC: 'Zcash', ALGO: 'Algorand', MON: 'Monad', GRASS: 'Grass', ENA: 'Ethena', ZRO: 'LayerZero' };
+  const TFS = {
+    '1m': { sec: 60, gran: 60, label: '1m' },
+    '5m': { sec: 300, gran: 300, label: '5m' },
+    '15m': { sec: 900, gran: 900, label: '15m' },
+    '1h': { sec: 3600, gran: 3600, label: '1h' },
+    '4h': { sec: 14400, gran: 3600, agg: 4, label: '4h' },
+    '1D': { sec: 86400, gran: 86400, label: '1D' },
+  };
+  const TF_KEYS = Object.keys(TFS);
+  const REST = 'https://api.exchange.coinbase.com';
+  const WS_URL = 'wss://ws-feed.exchange.coinbase.com';
+  const DEFAULT_PANES = [
+    { coin: 'BTC', tf: '1h' }, { coin: 'SOL', tf: '1h' }, { coin: 'ZEC', tf: '1h' }, { coin: 'MON', tf: '1h' },
+  ];
+  const DEFAULT_IND = { vol: true, ema20: true, ema50: true, ema200: true, rsi: true };
+  const EMA_COLORS = { ema20: '#f7b731', ema50: '#4ea1ff', ema200: '#c084fc' };
+  const FIB_LEVELS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
+  const FIB_COLORS = ['#9aa0a6', '#f85149', '#f7b731', '#3fb950', '#2dd4bf', '#4ea1ff', '#9aa0a6'];
+  const LS = { layout: 'cn_charts_layout_v1', panes: 'cn_charts_panes_v1', draw: (c) => 'cn_charts_draw_v1_' + c };
+
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k, fb) { try { const v = localStorage.getItem(k); return v == null ? fb : JSON.parse(v); } catch (e) { return fb; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } },
+  };
+
+  /* ---------- formatting ---------- */
+  function decimalsFor(p) {
+    const a = Math.abs(p);
+    if (!isFinite(a) || a === 0) return 2;
+    if (a >= 1000) return 2;
+    if (a >= 100) return 2;
+    if (a >= 1) return 4;
+    if (a >= 0.1) return 5;
+    if (a >= 0.001) return 6;
+    return 8;
+  }
+  function fmtPrice(p, ref) {
+    if (p == null || !isFinite(p)) return '—';
+    const d = decimalsFor(ref != null ? ref : p);
+    return p.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function fmtVol(v) {
+    if (v == null || !isFinite(v)) return '—';
+    if (v >= 1e9) return (v / 1e9).toFixed(2) + 'B';
+    if (v >= 1e6) return (v / 1e6).toFixed(2) + 'M';
+    if (v >= 1e3) return (v / 1e3).toFixed(2) + 'K';
+    return v.toFixed(v >= 10 ? 1 : 3);
+  }
+  const NY = 'America/New_York';
+  const fmtTick = {
+    time: new Intl.DateTimeFormat('en-US', { timeZone: NY, hour: '2-digit', minute: '2-digit', hour12: false }),
+    day: new Intl.DateTimeFormat('en-US', { timeZone: NY, month: 'short', day: 'numeric' }),
+    month: new Intl.DateTimeFormat('en-US', { timeZone: NY, month: 'short' }),
+    year: new Intl.DateTimeFormat('en-US', { timeZone: NY, year: 'numeric' }),
+    full: new Intl.DateTimeFormat('en-US', { timeZone: NY, month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }),
+  };
+  function tickMarkFormatter(time, type) {
+    const d = new Date(time * 1000);
+    if (type === 0) return fmtTick.year.format(d);
+    if (type === 1) return fmtTick.month.format(d);
+    if (type === 2) return fmtTick.day.format(d);
+    return fmtTick.time.format(d).replace('24:', '00:');
+  }
+  function timeFormatter(time) { return fmtTick.full.format(new Date(time * 1000)).replace('24:', '00:') + ' ET'; }
+
+  /* ---------- indicators ---------- */
+  function emaCalc(vals, n) {
+    const out = new Array(vals.length).fill(null);
+    if (vals.length < n) return out;
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += vals[i];
+    let prev = sum / n;
+    out[n - 1] = prev;
+    const k = 2 / (n + 1);
+    for (let i = n; i < vals.length; i++) { prev = vals[i] * k + prev * (1 - k); out[i] = prev; }
+    return out;
+  }
+  function rsiCalc(vals, n) {
+    const out = new Array(vals.length).fill(null);
+    if (vals.length <= n) return out;
+    let g = 0, l = 0;
+    for (let i = 1; i <= n; i++) { const d = vals[i] - vals[i - 1]; if (d >= 0) g += d; else l -= d; }
+    let ag = g / n, al = l / n;
+    const rv = () => (al === 0 ? (ag === 0 ? 50 : 100) : 100 - 100 / (1 + ag / al));
+    out[n] = rv();
+    for (let i = n + 1; i < vals.length; i++) {
+      const d = vals[i] - vals[i - 1];
+      ag = (ag * (n - 1) + (d > 0 ? d : 0)) / n;
+      al = (al * (n - 1) + (d < 0 ? -d : 0)) / n;
+      out[i] = rv();
+    }
+    return out;
+  }
+
+  /* ---------- data ---------- */
+  async function fetchJson(url) {
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+  // Coinbase rows: [time, low, high, open, close, volume], newest first, max 300 per request.
+  async function fetchRange(coin, gran, start, end) {
+    const u = REST + '/products/' + coin + '-USD/candles?granularity=' + gran +
+      '&start=' + new Date(start * 1000).toISOString() + '&end=' + new Date(end * 1000).toISOString();
+    const rows = await fetchJson(u);
+    if (!Array.isArray(rows)) throw new Error('Bad candle response');
+    return rows;
+  }
+  async function loadCandles(coin, tfKey) {
+    const tf = TFS[tfKey];
+    const pages = tf.agg ? 4 : 2;
+    const now = Math.floor(Date.now() / 1000);
+    const span = tf.gran * 299;
+    const reqs = [];
+    for (let p = 0; p < pages; p++) {
+      const end = now - p * span;
+      reqs.push(fetchRange(coin, tf.gran, end - span, end).catch((e) => { if (p === 0) throw e; return []; }));
+    }
+    const parts = await Promise.all(reqs);
+    const map = new Map();
+    for (const rows of parts) for (const r of rows) {
+      const t = +r[0];
+      if (!isFinite(t)) continue;
+      map.set(t, { time: t, open: +r[3], high: +r[2], low: +r[1], close: +r[4], volume: +r[5] || 0 });
+    }
+    let arr = [...map.values()].sort((a, b) => a.time - b.time);
+    if (tf.agg) arr = aggregate(arr, tf.sec);
+    return arr;
+  }
+  function aggregate(arr, sec) {
+    const out = [];
+    let cur = null;
+    for (const c of arr) {
+      const b = Math.floor(c.time / sec) * sec;
+      if (!cur || cur.time !== b) {
+        cur = { time: b, open: c.open, high: c.high, low: c.low, close: c.close, volume: c.volume };
+        out.push(cur);
+      } else {
+        cur.high = Math.max(cur.high, c.high); cur.low = Math.min(cur.low, c.low);
+        cur.close = c.close; cur.volume += c.volume;
+      }
+    }
+    return out;
+  }
+  async function loadStats(coin) {
+    const s = await fetchJson(REST + '/products/' + coin + '-USD/stats');
+    return { open: +s.open, last: +s.last };
+  }
+
+  /* ---------- drawings storage (per coin) ---------- */
+  function getDrawings(coin) {
+    const d = store.get(LS.draw(coin), []);
+    return Array.isArray(d) ? d.filter((x) => x && typeof x === 'object' && x.type) : [];
+  }
+  function setDrawings(coin, list) { store.set(LS.draw(coin), list); }
+
+  /* ---------- state ---------- */
+  let layout = store.get(LS.layout, 1);
+  if (![1, 2, 4].includes(layout)) layout = 1;
+  let savedPanes = store.get(LS.panes, null);
+  if (!Array.isArray(savedPanes)) savedPanes = [];
+  const paneCfg = DEFAULT_PANES.map((d, i) => {
+    const s = savedPanes[i] || {};
+    return {
+      coin: COINS.includes(s.coin) ? s.coin : d.coin,
+      tf: TF_KEYS.includes(s.tf) ? s.tf : d.tf,
+      ind: Object.assign({}, DEFAULT_IND, s.ind && typeof s.ind === 'object' ? s.ind : {}),
+    };
+  });
+  function savePanes() { store.set(LS.panes, paneCfg); }
+  let activeIdx = 0;
+  let tool = 'cursor';
+  const panes = [];
+
+  const visibleCount = () => layout;
+
+  /* ---------- pane DOM ---------- */
+  function buildPaneDom(i) {
+    const el = document.createElement('section');
+    el.className = 'pane';
+    el.dataset.idx = String(i);
+    el.setAttribute('aria-label', 'Chart ' + (i + 1));
+    el.innerHTML =
+      '<div class="phead">' +
+        '<select class="coinpick" aria-label="Coin for chart ' + (i + 1) + '">' +
+          COINS.map((c) => '<option value="' + c + '">' + c + '</option>').join('') +
+        '</select>' +
+        '<span class="pair">/ USD · Coinbase</span>' +
+        '<div class="tfs" role="group" aria-label="Timeframe">' +
+          TF_KEYS.map((t) => '<button type="button" data-tf="' + t + '" aria-pressed="false">' + t + '</button>').join('') +
+        '</div>' +
+        '<div class="inds" role="group" aria-label="Indicators">' +
+          '<button type="button" data-ind="vol" aria-pressed="false" title="Volume">Vol</button>' +
+          '<button type="button" data-ind="ema20" aria-pressed="false" title="EMA 20">EMA 20</button>' +
+          '<button type="button" data-ind="ema50" aria-pressed="false" title="EMA 50">EMA 50</button>' +
+          '<button type="button" data-ind="ema200" aria-pressed="false" title="EMA 200">EMA 200</button>' +
+          '<button type="button" data-ind="rsi" aria-pressed="false" title="RSI 14">RSI</button>' +
+        '</div>' +
+        '<div class="quote"><span class="live" title="Live"></span><span class="px">—</span><span class="chg"></span></div>' +
+      '</div>' +
+      '<div class="charts">' +
+        '<div class="mainwrap"><div class="mainchart"></div><canvas class="draw" aria-hidden="true"></canvas><div class="legend"></div></div>' +
+        '<div class="rsiwrap"><div class="rsichart"></div><div class="rsilabel">RSI 14 <b></b></div></div>' +
+        '<div class="status" hidden></div>' +
+      '</div>';
+    return el;
+  }
+
+  const baseChartOpts = () => ({
+    layout: { background: { type: 'solid', color: 'rgba(0,0,0,0)' }, textColor: '#a3a3a3', fontSize: 11 },
+    grid: { vertLines: { color: 'rgba(255,255,255,0.045)' }, horzLines: { color: 'rgba(255,255,255,0.045)' } },
+    rightPriceScale: { borderColor: '#242424', scaleMargins: { top: 0.08, bottom: 0.22 } },
+    timeScale: { borderColor: '#242424', timeVisible: true, secondsVisible: false, rightOffset: 6, barSpacing: 7, tickMarkFormatter },
+    crosshair: { mode: 0, vertLine: { color: 'rgba(255,255,255,0.3)', labelBackgroundColor: '#2a2a2a' }, horzLine: { color: 'rgba(255,255,255,0.3)', labelBackgroundColor: '#2a2a2a' } },
+    localization: { timeFormatter },
+    handleScroll: true,
+    handleScale: true,
+  });
+
+  class Pane {
+    constructor(i, el) {
+      this.i = i;
+      this.el = el;
+      this.cfg = paneCfg[i];
+      this.candles = [];
+      this.loadSeq = 0;
+      this.dayOpen = null;
+      this.lastPrice = null;
+      this.pending = null; // first point while drawing
+      this.hover = null;
+      this.rafDraw = 0;
+      this.mainEl = el.querySelector('.mainchart');
+      this.rsiEl = el.querySelector('.rsichart');
+      this.rsiWrap = el.querySelector('.rsiwrap');
+      this.canvas = el.querySelector('.draw');
+      this.legend = el.querySelector('.legend');
+      this.status = el.querySelector('.status');
+      this.ctx = this.canvas.getContext('2d');
+
+      const o = baseChartOpts();
+      this.chart = LightweightCharts.createChart(this.mainEl, o);
+      this.candleSeries = this.chart.addCandlestickSeries({
+        upColor: '#26a69a', downColor: '#ef5350', borderVisible: false, wickUpColor: '#26a69a', wickDownColor: '#ef5350',
+      });
+      this.volSeries = this.chart.addHistogramSeries({ priceFormat: { type: 'volume' }, priceScaleId: 'vol', lastValueVisible: false, priceLineVisible: false });
+      this.chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.84, bottom: 0 }, visible: false });
+      this.ema = {};
+      for (const k of ['ema20', 'ema50', 'ema200']) {
+        this.ema[k] = this.chart.addLineSeries({ color: EMA_COLORS[k], lineWidth: k === 'ema200' ? 2 : 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+      }
+      const ro = baseChartOpts();
+      ro.rightPriceScale = { borderColor: '#242424', scaleMargins: { top: 0.12, bottom: 0.12 } };
+      ro.timeScale = Object.assign({}, ro.timeScale, { visible: true });
+      this.rsiChart = LightweightCharts.createChart(this.rsiEl, ro);
+      this.rsiSeries = this.rsiChart.addLineSeries({ color: '#e879f9', lineWidth: 1, priceLineVisible: false, lastValueVisible: true });
+      this.rsiSeries.createPriceLine({ price: 70, color: 'rgba(248,81,73,.6)', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: '' });
+      this.rsiSeries.createPriceLine({ price: 30, color: 'rgba(63,185,80,.6)', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: '' });
+      this.rsiSeries.applyOptions({ autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }) });
+
+      this.syncScales();
+      this.bindEvents();
+      this.applyIndicatorVisibility();
+
+      const resize = () => this.resize();
+      this.ro = new ResizeObserver(resize);
+      this.ro.observe(this.mainEl);
+      this.ro.observe(this.rsiEl);
+    }
+
+    get coin() { return this.cfg.coin; }
+    get tf() { return this.cfg.tf; }
+    isVisible() { return this.i < visibleCount(); }
+
+    syncScales() {
+      let lock = false;
+      const link = (src, dst) => {
+        src.timeScale().subscribeVisibleLogicalRangeChange((r) => {
+          if (lock || !r) return;
+          lock = true;
+          try { dst.timeScale().setVisibleLogicalRange(r); } catch (e) { /* ignore */ }
+          lock = false;
+          this.scheduleDraw();
+        });
+      };
+      link(this.chart, this.rsiChart);
+      link(this.rsiChart, this.chart);
+      // crosshair sync
+      let chLock = false;
+      this.chart.subscribeCrosshairMove((p) => {
+        this.updateLegend(p && p.time != null ? p.time : null);
+        if (chLock) return;
+        chLock = true;
+        try {
+          if (p && p.time != null && this.cfg.ind.rsi) {
+            const v = this.rsiAt(p.time);
+            if (v != null) this.rsiChart.setCrosshairPosition(v, p.time, this.rsiSeries);
+          } else this.rsiChart.clearCrosshairPosition();
+        } catch (e) { /* ignore */ }
+        chLock = false;
+      });
+    }
+
+    rsiAt(time) {
+      const idx = this.candles.findIndex((c) => c.time === time);
+      return idx >= 0 && this.rsiVals ? this.rsiVals[idx] : null;
+    }
+
+    resize() {
+      const mw = this.mainEl.clientWidth, mh = this.mainEl.clientHeight;
+      if (mw > 0 && mh > 0) this.chart.resize(mw, mh);
+      const rw = this.rsiEl.clientWidth, rh = this.rsiEl.clientHeight;
+      if (rw > 0 && rh > 0) this.rsiChart.resize(rw, rh);
+      this.alignScales();
+      this.scheduleDraw();
+    }
+
+    alignScales() {
+      try { this.legend.style.right = ((this.chart.priceScale('right').width() || 68) + 8) + 'px'; } catch (e) { /* ignore */ }
+      try {
+        const a = this.chart.priceScale('right').width();
+        const b = this.rsiChart.priceScale('right').width();
+        const m = Math.max(a, b);
+        if (m > 0) {
+          this.chart.applyOptions({ rightPriceScale: { minimumWidth: m } });
+          this.rsiChart.applyOptions({ rightPriceScale: { minimumWidth: m } });
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    bindEvents() {
+      this.el.addEventListener('pointerdown', () => setActive(this.i), true);
+      const sel = this.el.querySelector('.coinpick');
+      sel.value = this.coin;
+      sel.addEventListener('change', () => { this.cfg.coin = sel.value; savePanes(); this.pending = null; this.load(true); refreshDrawModes(); });
+      this.el.querySelectorAll('.tfs button').forEach((b) => b.addEventListener('click', () => {
+        if (b.dataset.tf === this.tf) return;
+        this.cfg.tf = b.dataset.tf; savePanes(); this.pending = null; this.load(true);
+      }));
+      this.el.querySelectorAll('.inds button').forEach((b) => b.addEventListener('click', () => {
+        const k = b.dataset.ind;
+        this.cfg.ind[k] = !this.cfg.ind[k];
+        savePanes();
+        this.applyIndicatorVisibility();
+        this.renderIndicators();
+        requestAnimationFrame(() => this.resize());
+      }));
+      const cv = this.canvas;
+      cv.addEventListener('pointerdown', (e) => this.onDrawDown(e));
+      cv.addEventListener('pointermove', (e) => this.onDrawMove(e));
+      cv.addEventListener('pointerleave', () => { if (this.hover) { this.hover = null; this.scheduleDraw(); } });
+    }
+
+    applyIndicatorVisibility() {
+      const ind = this.cfg.ind;
+      this.volSeries.applyOptions({ visible: !!ind.vol });
+      for (const k of ['ema20', 'ema50', 'ema200']) this.ema[k].applyOptions({ visible: !!ind[k] });
+      this.rsiWrap.hidden = !ind.rsi;
+      this.chart.applyOptions({ timeScale: { visible: !ind.rsi } });
+      this.el.querySelectorAll('.inds button').forEach((b) => b.setAttribute('aria-pressed', String(!!ind[b.dataset.ind])));
+      this.el.querySelectorAll('.tfs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tf === this.tf)));
+      this.el.querySelector('.coinpick').value = this.coin;
+    }
+
+    setStatus(msg, retry) {
+      if (!msg) { this.status.hidden = true; return; }
+      this.status.hidden = false;
+      this.status.textContent = msg;
+      if (retry) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'tbtn'; b.textContent = 'Retry';
+        b.onclick = () => this.load(true);
+        this.status.appendChild(document.createElement('br'));
+        this.status.appendChild(b);
+      }
+    }
+
+    async load(resetView) {
+      const seq = ++this.loadSeq;
+      const coin = this.coin, tf = this.tf;
+      this.setStatus('Loading ' + coin + ' ' + tf + '…');
+      try {
+        const [candles, stats] = await Promise.all([loadCandles(coin, tf), loadStats(coin).catch(() => null)]);
+        if (seq !== this.loadSeq) return;
+        if (!candles.length) throw new Error('No candles');
+        this.candles = candles;
+        this.dayOpen = stats && isFinite(stats.open) ? stats.open : null;
+        this.lastPrice = candles[candles.length - 1].close;
+        const ref = this.lastPrice;
+        const d = decimalsFor(ref);
+        const pf = { type: 'price', precision: d, minMove: Math.pow(10, -d) };
+        this.candleSeries.applyOptions({ priceFormat: pf });
+        for (const k of Object.keys(this.ema)) this.ema[k].applyOptions({ priceFormat: pf });
+        this.candleSeries.setData(candles.map((c) => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
+        this.renderIndicators();
+        if (resetView) {
+          const n = candles.length;
+          const show = Math.min(n, window.innerWidth < 760 ? 90 : 160);
+          this.chart.timeScale().setVisibleLogicalRange({ from: n - show, to: n + 6 });
+        }
+        this.setStatus(null);
+        this.updateQuote();
+        this.updateLegend(null);
+        this.applyIndicatorVisibility();
+        requestAnimationFrame(() => { this.resize(); this.scheduleDraw(); });
+        this.loaded = { coin, tf };
+      } catch (e) {
+        if (seq !== this.loadSeq) return;
+        this.setStatus('Could not load ' + coin + ' data. ' + (e && e.message ? e.message : ''), true);
+      }
+    }
+
+    renderIndicators() {
+      const cs = this.candles;
+      if (!cs.length) return;
+      const closes = cs.map((c) => c.close);
+      this.volSeries.setData(cs.map((c) => ({ time: c.time, value: c.volume, color: c.close >= c.open ? 'rgba(38,166,154,.5)' : 'rgba(239,83,80,.5)' })));
+      this.emaVals = {};
+      for (const [k, n] of [['ema20', 20], ['ema50', 50], ['ema200', 200]]) {
+        const v = emaCalc(closes, n);
+        this.emaVals[k] = v;
+        const data = [];
+        for (let i = 0; i < cs.length; i++) data.push(v[i] == null ? { time: cs[i].time } : { time: cs[i].time, value: v[i] });
+        this.ema[k].setData(data);
+      }
+      const r = rsiCalc(closes, 14);
+      this.rsiVals = r;
+      this.rsiSeries.setData(cs.map((c, i) => (r[i] == null ? { time: c.time } : { time: c.time, value: r[i] })));
+      const lastR = [...r].reverse().find((x) => x != null);
+      this.el.querySelector('.rsilabel b').textContent = lastR != null ? lastR.toFixed(2) : '—';
+      this.alignScales();
+    }
+
+    /* live trade from websocket */
+    onTrade(price, size, tsMs) {
+      if (!this.candles.length || !this.loaded || this.loaded.coin !== this.coin) return;
+      const sec = TFS[this.tf].sec;
+      const t = Math.floor((tsMs || Date.now()) / 1000);
+      const bucket = Math.floor(t / sec) * sec;
+      const cs = this.candles;
+      const last = cs[cs.length - 1];
+      let c;
+      if (bucket > last.time) {
+        c = { time: bucket, open: last.close, high: Math.max(last.close, price), low: Math.min(last.close, price), close: price, volume: size || 0 };
+        cs.push(c);
+      } else if (bucket === last.time) {
+        c = last;
+        c.close = price; c.high = Math.max(c.high, price); c.low = Math.min(c.low, price); c.volume += size || 0;
+      } else {
+        // late trade inside an older bucket: only update price readout
+        this.lastPrice = price; this.updateQuote(); return;
+      }
+      this.lastPrice = price;
+      this.candleSeries.update({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close });
+      this.liveDirty = true;
+      this.scheduleLive();
+      this.updateQuote();
+    }
+
+    scheduleLive() {
+      if (this.liveRaf) return;
+      this.liveRaf = requestAnimationFrame(() => {
+        this.liveRaf = 0;
+        if (!this.liveDirty) return;
+        this.liveDirty = false;
+        this.renderIndicators();
+        this.updateLegend(null);
+        this.scheduleDraw();
+      });
+    }
+
+    /* polling fallback / gap repair: merge latest REST candles */
+    async refreshTail() {
+      if (!this.candles.length) return this.load(true);
+      const seq = this.loadSeq;
+      const tf = TFS[this.tf];
+      try {
+        const now = Math.floor(Date.now() / 1000);
+        const rows = await fetchRange(this.coin, tf.gran, now - tf.gran * 299, now);
+        if (seq !== this.loadSeq) return;
+        let fresh = rows.map((r) => ({ time: +r[0], open: +r[3], high: +r[2], low: +r[1], close: +r[4], volume: +r[5] || 0 })).sort((a, b) => a.time - b.time);
+        if (tf.agg) fresh = aggregate(fresh, tf.sec);
+        if (!fresh.length) return;
+        const map = new Map(this.candles.map((c) => [c.time, c]));
+        for (const c of fresh) map.set(c.time, c);
+        this.candles = [...map.values()].sort((a, b) => a.time - b.time);
+        this.lastPrice = this.candles[this.candles.length - 1].close;
+        this.candleSeries.setData(this.candles.map((c) => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
+        this.renderIndicators();
+        this.updateQuote();
+        this.updateLegend(null);
+        this.scheduleDraw();
+      } catch (e) { /* keep current data */ }
+    }
+
+    updateQuote() {
+      const px = this.el.querySelector('.px');
+      const chg = this.el.querySelector('.chg');
+      px.textContent = fmtPrice(this.lastPrice);
+      if (this.dayOpen && this.lastPrice) {
+        const pct = (this.lastPrice - this.dayOpen) / this.dayOpen * 100;
+        chg.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '% 24h';
+        chg.className = 'chg ' + (pct >= 0 ? 'up' : 'down');
+      } else { chg.textContent = ''; chg.className = 'chg'; }
+    }
+
+    updateLegend(time) {
+      const cs = this.candles;
+      if (!cs.length) { this.legend.innerHTML = ''; return; }
+      let idx = cs.length - 1;
+      if (time != null) { const j = cs.findIndex((c) => c.time === time); if (j >= 0) idx = j; }
+      const c = cs[idx];
+      const up = c.close >= c.open;
+      const ref = c.close;
+      let h = '<div class="ohlc ' + (up ? 'up' : 'down') + '"><span><b>' + this.coin + '</b> · ' + this.tf + '</span>' +
+        '<span>O <b>' + fmtPrice(c.open, ref) + '</b></span><span>H <b>' + fmtPrice(c.high, ref) + '</b></span>' +
+        '<span>L <b>' + fmtPrice(c.low, ref) + '</b></span><span>C <b>' + fmtPrice(c.close, ref) + '</b></span>';
+      if (this.cfg.ind.vol) h += '<span>Vol <b>' + fmtVol(c.volume) + '</b></span>';
+      h += '</div><div class="iv">';
+      for (const [k, lbl] of [['ema20', 'EMA 20'], ['ema50', 'EMA 50'], ['ema200', 'EMA 200']]) {
+        if (!this.cfg.ind[k]) continue;
+        const v = this.emaVals && this.emaVals[k] ? this.emaVals[k][idx] : null;
+        h += '<span style="color:' + EMA_COLORS[k] + '">' + lbl + ' ' + (v == null ? 'n/a' : fmtPrice(v, ref)) + '</span>';
+      }
+      h += '</div>';
+      this.legend.innerHTML = h;
+      if (this.cfg.ind.rsi && this.rsiVals) {
+        const rv = this.rsiVals[idx];
+        this.el.querySelector('.rsilabel b').textContent = rv != null ? rv.toFixed(2) : '—';
+      }
+    }
+
+    /* ---------- coordinate mapping (time <-> x), robust across timeframes ---------- */
+    timeToX(t) {
+      const cs = this.candles;
+      if (!cs.length) return null;
+      const ts = this.chart.timeScale();
+      const n = cs.length;
+      const sec = TFS[this.tf].sec;
+      let logical;
+      if (t <= cs[0].time) logical = (t - cs[0].time) / sec;
+      else if (t >= cs[n - 1].time) logical = n - 1 + (t - cs[n - 1].time) / sec;
+      else {
+        let lo = 0, hi = n - 1;
+        while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (cs[mid].time <= t) lo = mid; else hi = mid; }
+        const span = cs[hi].time - cs[lo].time || sec;
+        logical = lo + (t - cs[lo].time) / span;
+      }
+      return ts.logicalToCoordinate(logical);
+    }
+    xToTime(x) {
+      const cs = this.candles;
+      if (!cs.length) return null;
+      const logical = this.chart.timeScale().coordinateToLogical(x);
+      if (logical == null) return null;
+      const n = cs.length;
+      const sec = TFS[this.tf].sec;
+      if (logical <= 0) return Math.round(cs[0].time + logical * sec);
+      if (logical >= n - 1) return Math.round(cs[n - 1].time + (logical - (n - 1)) * sec);
+      const lo = Math.floor(logical), f = logical - lo;
+      return Math.round(cs[lo].time + f * (cs[lo + 1].time - cs[lo].time));
+    }
+    priceToY(p) { return this.candleSeries.priceToCoordinate(p); }
+    yToPrice(y) { return this.candleSeries.coordinateToPrice(y); }
+
+    plotArea() {
+      const w = this.mainEl.clientWidth, h = this.mainEl.clientHeight;
+      let pw = 0, th = 0;
+      try { pw = this.chart.priceScale('right').width(); } catch (e) { /* ignore */ }
+      try { th = this.cfg.ind.rsi ? 0 : this.chart.timeScale().height(); } catch (e) { /* ignore */ }
+      return { w, h, plotW: Math.max(0, w - pw), plotH: Math.max(0, h - th), axisW: pw };
+    }
+
+    /* ---------- drawing ---------- */
+    scheduleDraw() {
+      if (this.rafDraw) return;
+      this.rafDraw = requestAnimationFrame(() => { this.rafDraw = 0; this.drawOverlay(); });
+    }
+
+    drawOverlay() {
+      const cv = this.canvas, ctx = this.ctx;
+      const area = this.plotArea();
+      const dpr = window.devicePixelRatio || 1;
+      if (cv.width !== Math.round(area.w * dpr) || cv.height !== Math.round(area.h * dpr)) {
+        cv.width = Math.round(area.w * dpr); cv.height = Math.round(area.h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, area.w, area.h);
+      if (!this.candles.length) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, area.plotW, area.plotH);
+      ctx.clip();
+      for (const d of getDrawings(this.coin)) this.paintDrawing(d, area, false);
+      if (this.pending && this.hover) {
+        this.paintDrawing({ type: this.pending.type, a: this.pending.a, b: this.hover }, area, true);
+      } else if (this.pending) {
+        this.paintAnchor(this.pending.a);
+      }
+      if (tool !== 'cursor' && this.hover && this.i === activeIdx && !this.pending) {
+        // small crosshair hint
+      }
+      ctx.restore();
+      // price labels on the axis (outside clip)
+      for (const d of getDrawings(this.coin)) this.paintAxisLabels(d, area);
+    }
+
+    paintAnchor(pt) {
+      const x = this.timeToX(pt.t), y = this.priceToY(pt.p);
+      if (x == null || y == null) return;
+      this.ctx.fillStyle = '#f7b731';
+      this.ctx.beginPath(); this.ctx.arc(x, y, 4, 0, Math.PI * 2); this.ctx.fill();
+    }
+
+    paintDrawing(d, area, preview) {
+      const ctx = this.ctx;
+      ctx.save();
+      if (preview) ctx.setLineDash([5, 4]);
+      if (d.type === 'hline') {
+        const y = this.priceToY(d.price);
+        if (y != null) {
+          ctx.strokeStyle = '#f7b731'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(area.plotW, y + 0.5); ctx.stroke();
+        }
+      } else if (d.type === 'trend' && d.a && d.b) {
+        const x1 = this.timeToX(d.a.t), y1 = this.priceToY(d.a.p), x2 = this.timeToX(d.b.t), y2 = this.priceToY(d.b.p);
+        if ([x1, y1, x2, y2].every((v) => v != null)) {
+          ctx.strokeStyle = '#4ea1ff'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          if (!preview) {
+            ctx.fillStyle = '#4ea1ff';
+            for (const [x, y] of [[x1, y1], [x2, y2]]) { ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill(); }
+          }
+        }
+      } else if (d.type === 'fib' && d.a && d.b) {
+        const xa = this.timeToX(d.a.t), xb = this.timeToX(d.b.t);
+        if (xa != null && xb != null) {
+          const left = Math.min(xa, xb), right = area.plotW;
+          const levelPrice = (lv) => d.b.p + (d.a.p - d.b.p) * lv;
+          const ys = FIB_LEVELS.map((lv) => this.priceToY(levelPrice(lv)));
+          // shaded bands
+          for (let i = 0; i < ys.length - 1; i++) {
+            if (ys[i] == null || ys[i + 1] == null) continue;
+            ctx.fillStyle = hexA(FIB_COLORS[i + 1], 0.07);
+            ctx.fillRect(left, Math.min(ys[i], ys[i + 1]), right - left, Math.abs(ys[i + 1] - ys[i]));
+          }
+          // anchor connector
+          const ya = this.priceToY(d.a.p), yb = this.priceToY(d.b.p);
+          if (ya != null && yb != null) {
+            ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(xa, ya); ctx.lineTo(xb, yb); ctx.stroke(); ctx.restore();
+          }
+          ctx.font = '11px system-ui, sans-serif';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'right';
+          const placed = [];
+          FIB_LEVELS.forEach((lv, i) => {
+            const y = ys[i];
+            if (y == null) return;
+            ctx.strokeStyle = FIB_COLORS[i]; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(left, y + 0.5); ctx.lineTo(right, y + 0.5); ctx.stroke();
+            // label at the right end; skip it when it would overlap a label already drawn
+            if (y < 8 || y > area.plotH - 6) return;
+            if (placed.some((py) => Math.abs(py - y) < 13)) return;
+            placed.push(y);
+            const txt = lv.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + '  ' + fmtPrice(levelPrice(lv));
+            const tw = ctx.measureText(txt).width;
+            ctx.fillStyle = 'rgba(0,0,0,.72)';
+            ctx.fillRect(right - tw - 10, y - 7, tw + 7, 14);
+            ctx.fillStyle = FIB_COLORS[i];
+            ctx.fillText(txt, right - 6, y + 0.5);
+          });
+          ctx.textAlign = 'left';
+        }
+      }
+      ctx.restore();
+    }
+
+    paintAxisLabels(d, area) {
+      if (d.type !== 'hline' || !area.axisW) return;
+      const y = this.priceToY(d.price);
+      if (y == null || y < 0 || y > area.plotH) return;
+      const ctx = this.ctx;
+      const txt = fmtPrice(d.price);
+      ctx.save();
+      ctx.font = '11px system-ui, sans-serif';
+      const tw = Math.min(area.axisW - 2, ctx.measureText(txt).width + 8);
+      ctx.fillStyle = '#f7b731';
+      ctx.fillRect(area.plotW + 1, y - 8, tw, 16);
+      ctx.fillStyle = '#111';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(txt, area.plotW + 5, y + 0.5);
+      ctx.restore();
+    }
+
+    pointFromEvent(e) {
+      const r = this.canvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const t = this.xToTime(x), p = this.yToPrice(y);
+      if (t == null || p == null) return null;
+      return { t, p: +p };
+    }
+
+    onDrawDown(e) {
+      setActive(this.i);
+      if (tool === 'cursor' || !this.candles.length) return;
+      e.preventDefault();
+      const pt = this.pointFromEvent(e);
+      if (!pt) return;
+      const list = getDrawings(this.coin);
+      if (tool === 'hline') {
+        list.push({ type: 'hline', price: pt.p });
+        setDrawings(this.coin, list);
+        setTool('cursor');
+      } else if (tool === 'trend' || tool === 'fib') {
+        if (!this.pending || this.pending.type !== tool) {
+          this.pending = { type: tool, a: pt };
+          this.hover = pt;
+          setHint(tool === 'trend' ? 'Trendline: click the second point (Esc to cancel).' : 'Fibonacci: click the second point (Esc to cancel).');
+        } else {
+          list.push({ type: tool, a: this.pending.a, b: pt });
+          setDrawings(this.coin, list);
+          this.pending = null;
+          setTool('cursor');
+        }
+      }
+      redrawCoin(this.coin);
+    }
+
+    onDrawMove(e) {
+      if (tool === 'cursor') return;
+      const pt = this.pointFromEvent(e);
+      if (!pt) return;
+      this.hover = pt;
+      this.scheduleDraw();
+    }
+  }
+
+  function hexA(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+
+  function redrawCoin(coin) { panes.forEach((p) => { if (p.coin === coin) p.scheduleDraw(); }); }
+  function redrawAll() { panes.forEach((p) => p.scheduleDraw()); }
+
+  /* ---------- toolbar ---------- */
+  const hintEl = $('toolhint');
+  const defaultHint = 'Drawings apply to the highlighted chart and are saved per coin.';
+  function setHint(s) { hintEl.textContent = s || defaultHint; }
+  function setActive(i) {
+    if (i >= visibleCount()) return;
+    activeIdx = i;
+    panes.forEach((p) => p.el.classList.toggle('active', p.i === activeIdx));
+    refreshDrawModes();
+  }
+  function refreshDrawModes() {
+    panes.forEach((p) => p.canvas.classList.toggle('armed', tool !== 'cursor' && p.i === activeIdx));
+  }
+  function setTool(t) {
+    tool = t;
+    panes.forEach((p) => { p.pending = null; });
+    document.querySelectorAll('.tool').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === t)));
+    refreshDrawModes();
+    const hints = {
+      cursor: defaultHint,
+      trend: 'Trendline: click two points on the highlighted chart.',
+      hline: 'Horizontal line: click once on the highlighted chart.',
+      fib: 'Fibonacci: click the start point, then the end point.',
+    };
+    setHint(hints[t]);
+    redrawAll();
+  }
+  function setLayout(n) {
+    layout = n;
+    store.set(LS.layout, n);
+    const grid = $('grid');
+    grid.classList.remove('layout-1', 'layout-2', 'layout-4');
+    grid.classList.add('layout-' + n);
+    document.querySelectorAll('.lay').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.layout === n)));
+    if (activeIdx >= n) setActive(0);
+    panes.forEach((p) => {
+      if (p.isVisible() && !p.loaded) p.load(true);
+    });
+    requestAnimationFrame(() => panes.forEach((p) => { if (p.isVisible()) { p.resize(); p.scheduleDraw(); } }));
+  }
+
+  /* ---------- websocket ---------- */
+  const live = { ws: null, state: 'off', retry: 0, lastMsg: 0, timer: 0 };
+  function setLiveState(s) {
+    live.state = s;
+    panes.forEach((p) => {
+      const d = p.el.querySelector('.live');
+      d.className = 'live' + (s === 'live' ? ' on' : s === 'poll' ? ' poll' : '');
+      d.title = s === 'live' ? 'Live (WebSocket)' : s === 'poll' ? 'Updating by polling' : 'Connecting…';
+    });
+  }
+  function connectWs() {
+    clearTimeout(live.timer);
+    let ws;
+    try { ws = new WebSocket(WS_URL); } catch (e) { scheduleReconnect(); return; }
+    live.ws = ws;
+    ws.onopen = () => {
+      live.retry = 0;
+      live.lastMsg = Date.now();
+      ws.send(JSON.stringify({ type: 'subscribe', product_ids: COINS.map((c) => c + '-USD'), channels: ['matches', 'ticker', 'heartbeat'] }));
+      setLiveState('live');
+      // repair any gap after a reconnect
+      panes.forEach((p) => { if (p.isVisible() && p.loaded) p.refreshTail(); });
+    };
+    ws.onmessage = (ev) => {
+      live.lastMsg = Date.now();
+      let m;
+      try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (m.type === 'match') {
+        const coin = String(m.product_id || '').replace('-USD', '');
+        const price = +m.price, size = +m.size;
+        const ts = Date.parse(m.time);
+        if (!isFinite(price)) return;
+        panes.forEach((p) => { if (p.coin === coin) p.onTrade(price, isFinite(size) ? size : 0, isFinite(ts) ? ts : Date.now()); });
+      } else if (m.type === 'ticker') {
+        const coin = String(m.product_id || '').replace('-USD', '');
+        const price = +m.price;
+        if (!isFinite(price)) return;
+        panes.forEach((p) => {
+          if (p.coin !== coin) return;
+          if (isFinite(+m.open_24h) && +m.open_24h > 0) p.dayOpen = +m.open_24h;
+          // ticker carries the latest trade; update price display even if no match arrives
+          if (p.lastPrice !== price && p.loaded) p.onTrade(price, 0, Date.parse(m.time) || Date.now());
+          else p.updateQuote();
+        });
+      } else if (m.type === 'error') {
+        console.warn('Coinbase WS error', m.message);
+      }
+    };
+    ws.onclose = () => { if (live.ws === ws) scheduleReconnect(); };
+    ws.onerror = () => { try { ws.close(); } catch (e) { /* ignore */ } };
+  }
+  function scheduleReconnect() {
+    setLiveState('poll');
+    live.retry++;
+    const delay = Math.min(30000, 1000 * Math.pow(2, Math.min(live.retry, 5)));
+    clearTimeout(live.timer);
+    live.timer = setTimeout(connectWs, delay);
+  }
+  // watchdog: stale socket -> reconnect; polling fallback while not live
+  setInterval(() => {
+    if (live.state === 'live' && Date.now() - live.lastMsg > 45000) {
+      try { live.ws.close(); } catch (e) { /* ignore */ }
+    }
+  }, 15000);
+  setInterval(() => {
+    if (live.state === 'live') return;
+    panes.forEach((p) => { if (p.isVisible() && p.loaded) p.refreshTail(); });
+  }, 15000);
+  // periodic tail refresh keeps candles authoritative (volume) even while live
+  setInterval(() => {
+    if (document.hidden) return;
+    panes.forEach((p) => { if (p.isVisible() && p.loaded) p.refreshTail(); });
+  }, 120000);
+  // refresh 24h open periodically
+  setInterval(() => {
+    panes.forEach(async (p) => {
+      if (!p.isVisible() || !p.loaded) return;
+      try { const s = await loadStats(p.coin); if (isFinite(s.open)) { p.dayOpen = s.open; p.updateQuote(); } } catch (e) { /* ignore */ }
+    });
+  }, 300000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      panes.forEach((p) => { if (p.isVisible() && p.loaded) p.refreshTail(); });
+      if (!live.ws || live.ws.readyState > 1) connectWs();
+    }
+  });
+
+  /* ---------- init ---------- */
+  function init() {
+    if (typeof LightweightCharts === 'undefined') {
+      $('grid').innerHTML = '<p style="padding:20px;color:#a3a3a3">Chart library failed to load. Check your connection and reload.</p>';
+      return;
+    }
+    const grid = $('grid');
+    for (let i = 0; i < 4; i++) {
+      const el = buildPaneDom(i);
+      grid.appendChild(el);
+      panes.push(new Pane(i, el));
+    }
+    document.querySelectorAll('.lay').forEach((b) => b.addEventListener('click', () => setLayout(+b.dataset.layout)));
+    document.querySelectorAll('.tool').forEach((b) => b.addEventListener('click', () => setTool(b.dataset.tool)));
+    $('undo').addEventListener('click', () => {
+      const p = panes[activeIdx];
+      if (p.pending) { p.pending = null; redrawAll(); return; }
+      const list = getDrawings(p.coin);
+      list.pop();
+      setDrawings(p.coin, list);
+      redrawCoin(p.coin);
+    });
+    $('clear').addEventListener('click', () => {
+      const p = panes[activeIdx];
+      p.pending = null;
+      setDrawings(p.coin, []);
+      redrawCoin(p.coin);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setTool('cursor');
+    });
+    window.addEventListener('storage', (e) => { if (e.key && e.key.startsWith('cn_charts_draw_v1_')) redrawAll(); });
+    window.addEventListener('resize', () => panes.forEach((p) => { if (p.isVisible()) p.resize(); }));
+
+    setLayout(layout);
+    setActive(0);
+    setTool('cursor');
+    panes.forEach((p) => { if (p.isVisible()) p.load(true); });
+    setLiveState('off');
+    connectWs();
+
+    // debug/testing hook
+    window.__charts = {
+      panes,
+      state: () => ({ layout, activeIdx, tool, live: live.state }),
+      drawings: (coin) => getDrawings(coin),
+    };
+  }
+  init();
+})();
