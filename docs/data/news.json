@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T19:38:48Z",
+ "updated": "2026-12-27T20:36:58Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -21,6 +21,30 @@
   "ZRO": 127
  },
  "items": [
+  {
+   "id": "65a13b4d1ee6",
+   "title": "Nine major altcoins rallied during Christmas week but Bitcoin beat seven of them",
+   "url": "https://cryptoslate.com/nine-major-altcoins-rallied-during-christmas-week-but-bitcoin-beat-seven-of-them/",
+   "source": "CryptoSlate",
+   "published": "2026-12-27T20:04:16Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "e0719d57364f",
+   "title": "Ethena (ENA) - 0,1229 €",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBIUHZIQjhmUGh5WTU2Y2FFTVB5bEZTVWRKSlFKaFdlR1g1clV3aG41dm9DOFBBZ2pwOUwtQTJuUTNfTzlQTmxzNURrc245Rm13MFJkQkZFanZTWUg3TXA3SS1aa2p1eGpPM0E?oc=5",
+   "source": "Bleap",
+   "published": "2026-12-27T19:35:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
   {
    "id": "de4f7edbd74d",
    "title": "Zcash en 2026: crisis de privacidad, repunte del ZEC y acogida de Wall Street",
@@ -2424,16 +2448,16 @@
    "sentiment": "bullish"
   },
   {
-   "id": "d828203d8b45",
-   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization\" Research Series Covering Canton, Cardano, Casper, Monad and Solana",
-   "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPWVR0Nkg2Vi1Pd2V1bVhhM0VRWEFxcHFlQTBZVzlHZ2xvQ1FTc1U0WE05S3MtTmZDcHdiWlRRUVNWbGJGeWdCUFVwSFF2b0ltUlMxQ0FjeDRjYzNhTkNxNlczNld3QUs4QTFBZFZWajNHRzQyakZFelBrQnFPVnY4RjVUUkxyeDZoajlFRXd6U09NRTBtQkZEWUsxdG5sb2Q0MWRFOGo4bE5WYllOLUpFSzB6bXZ2SkxFX1RMZmc2YzVrR3FrQjNRT2VhSGkyMzJqR0dENExCUVpQaHNMU0xzOWY0RGN4SWRSMFRFNEZyc1U4RWlSZWhJd1pBS1JhT1ZwbEUwZGxtVExsRmhHbjc3MUF5bmhPN1VlWU9GOXhidEFVdw?oc=5",
-   "source": "TradingView",
+   "id": "0c96c3fe9019",
+   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
+   "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOMnBQa25EaTctQzFubXRhbnZYeWZiUjB0bndzZXBEcDcyWG00SVBGMmVpTEg1ZVhVMmI2N3BuaUcybnFPbFhrQVZfeVN0QWFRS0J6bmN5WkdRUmxPWm14X0MwQkNHd0ZTVE1EdUdMdG1TM1Q5dXNWN01WOVV5YVpQOUNpalFWR2RGcUhWRFMtT0N3MEExTG5wUTA1dHE1VWNSWmFKcDB0QjF4U0QxUmpSTUtBbTdqcHdsSlI4ZUJqdkt6SGJRSTZRanE4RWo3TkNIZVBhMVZiUW5wX1FZS29WTzM0NVBZWmJneDMwV2REcW1IeG9pYWxlb1huRlNQX3lKNEZIY1E3UmRCcDdUbUtCRHhTOS1DX3J2Rnhob9IBogJBVV95cUxNUXZZVFE0eGYxZmtfdlN3ZGNfMm1RODB3UVZ1VDFjeF9fSlZBMXpuWkREWHFyYjBZb1lfOTZaQ0JSOEp0cmxzUW9JdnUwY0h3bDhhbjROaFFmY0lXOExUbzhHYVZ6UnZBN3o1SnNuQjNnOXAxSnY5SmN5RDJDdF9wTm9tSnZmME1FSDc1VFl3THl3c3gzbUc4NXY2amYxY21XcWowLTh4LUg2SUthdkFJNV9hOHZWVUp0TmJEczNpdnJidlhyMm1yWmdLVU1aNFVaRFkxT0p2SWpWZWFUdUhDN2k2UlBRS0dDeWNTQl9mSWxRSXRFY1h4THdESXY5aUdNSGs0UzlRb2VyYTZnNWdwaVRONTJ2VXRKaWlvenRNbXV1Zw?oc=5",
+   "source": "The Manila Times",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
     "SOL"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -2678,10 +2702,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "4444518afd28",
+   "id": "39fcc665e2b4",
    "title": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto",
-   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNYUtzQmVkZ2JURTlpMHo1NVM3aUo1UFFfelNweUVkbVNaWkdwTGpaT3pMMTdRYjF3dEo3UDBuNmtDS09kSUhEOG1mOFJOaGxjR0VqMlVxUUJoTjEtRDZtZWlIYUVtMGFHX0ZuZzg1a0lmNXU0VkNnYjQyOGFVQ2VpcVFHWnFkekdla2ZUZE1HZlNZU21nZW5UVktmdEdGNFdLWUN3RXJwNE1HTmRXR3N5NVJsbGRrZXFzTTB6dEdUajdkTmhyNkhYZC1FdFpoejBKYldfVWlvbUVybk52bGJlT2hUWjVSVjZEMXYtU1Vac1RLRXBBRUxJMlc3NXFDQVBiNW1vOA?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPb1pWak52OXFBUFZvU2dYN2VtelVkVTZoNnYyVmRwczBmbktoanlPdy15N3NBMUVuYXVNakk4RDRqR21ORGpkWDVoV1ZYc3RiSktTdnV1bmtSR0xwU1BxQ1RIMHdzNXlGUk9GbkhSdzJMVmUyNzUxSTVJVENaem9BWEdvUTVVMmRpeUc3TFE4ZzkySmtLSXByZjcweEhVTkRocDFPQURwejB3dTZUSlJERFpBdUkxanVOVm5sOEgxMA?oc=5",
+   "source": "Nasdaq",
    "published": "2026-12-24T22:41:22Z",
    "coins": [
     "BTC",
@@ -3017,15 +3041,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "990357ebb9fc",
+   "id": "8931aa18354a",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcndYZFBGWEVQQmZNTTdMVmhIYlEzT09JMk5EeVY1V3Q2bEFXZ085d3M0OWltNVUzM0hrdjRhMnpoNHVpREhhd1hEZWFRS3hSUzJPNThkY1FsVkNMV2pwWVVJeXh2M3FNalA4VkVYckI2LW9yR0ZtRWJ4SHBxZmROUzVWSWFzc3VzTzF1a1VZc3NZUdIBlwFBVV95cUxQSmR0QkJkQVYtZVhGZWJyZmV1U3pEU3hEeXAxUnc2dXRuYXc2X0V4WGcydU5hdlhWZFItOVJwdFR0YjBDcHlDOHhGWXNSb3JUdG9nU1daZF8yeTc5U1VSYkJEbl9NNU0xR050V0Etb3BIMWtid200Q0R5cHFhcFZudDBzVzZQVXlnTEkxZFBNZ2o1bllaUkpB?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWXZ6bDBoeV9kODRVellSUnlEb0hoWS1qOXp5aUdiQklBMzFHenQyRHczT2UxWVY1bzB5ODdlSUJsc2kxRWtFaXlHYUtJNXpqYkZWdWZGSU5FQmNNRnZscWFEaTRxWUlSNUtMN0ZNMXZJc3RyV3RtTzVHR1lMLWhZMnh5cEpZaFRFY3kxSjRHX1FWWTJlN1hsOGlZbzJpcXNsN3BVczdOT1FHbm1Ga2k5bzBybGZKODJaQjJz?oc=5",
+   "source": "TradingView",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bearish"
   },
   {
@@ -3719,6 +3743,18 @@
    "sentiment": "bearish"
   },
   {
+   "id": "50cdff3141a1",
+   "title": "Solana or Avalanche: Which Has the More Realistic Road Back to $100?",
+   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOQWJWSk9janYtZkQ4cndCVWE4RzRlMDk3b2x0QUc5ZERpdjUtVHRtSVNSMXQwb3g1dDhYOUd1dm80N0k2b0JDVmprX2NOMU5KeTg0M1lDSXZmeVNrdEdrOGw3a0pVT21QN3cyNEJhRnIzUWRzZ0w1WTV0UTRSUktmTzVNSFBBV2ZJcEZkQ1FVRVllc0x0bUhZYjRTcGxUdm5OVEVTbDVINXdwS3ZFUlZ2RDVOeW1FZmRKOV9PME1ISlI2ejlhQ0V3SkVMQnZQYVh4aFJQN25Ubm1rbkI2TUs1ZUExaE1tdWdGbXRjaV9qQ0U?oc=5",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-24T10:56:56Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
    "id": "4246a16597de",
    "title": "Elon Musk’s Grok AI Predicts a Wild Solana Win Over Ethereum: Could SOL Beat ETH?",
    "url": "https://cryptonews.com/news/grok-ai-predicts-solana-beats-ethereum-2027/",
@@ -3786,18 +3822,6 @@
    "published": "2026-12-24T09:41:00Z",
    "coins": [
     "MON"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "3f7812ff0a6c",
-   "title": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
-   "url": "https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "source": "Cointelegraph",
-   "published": "2026-12-24T09:08:08Z",
-   "coins": [
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -4019,18 +4043,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "50cdff3141a1",
-   "title": "Solana or Avalanche: Which Has the More Realistic Road Back to $100?",
-   "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOQWJWSk9janYtZkQ4cndCVWE4RzRlMDk3b2x0QUc5ZERpdjUtVHRtSVNSMXQwb3g1dDhYOUd1dm80N0k2b0JDVmprX2NOMU5KeTg0M1lDSXZmeVNrdEdrOGw3a0pVT21QN3cyNEJhRnIzUWRzZ0w1WTV0UTRSUktmTzVNSFBBV2ZJcEZkQ1FVRVllc0x0bUhZYjRTcGxUdm5OVEVTbDVINXdwS3ZFUlZ2RDVOeW1FZmRKOV9PME1ISlI2ejlhQ0V3SkVMQnZQYVh4aFJQN25Ubm1rbkI2TUs1ZUExaE1tdWdGbXRjaV9qQ0U?oc=5",
-   "source": "24/7 Wall St.",
-   "published": "2026-12-24T02:01:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "1fe9af9d8ab5",
@@ -4482,16 +4494,16 @@
    "sentiment": "neutral"
   },
   {
-   "id": "6f006672eae6",
+   "id": "d3f1d6b1815e",
    "title": "Why Is Zcash Price Up Today? ZEC Rallies 19% to Outperform Bitcoin",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcDdHSjRja1NHRGZKYnBnUDdMVWV1YzNQRmdHYm4tVERHc3BDVUVzUl9PeVVzTUEyOGhGWXFiT0pvSzdKQkVQeTF2Wm1MVjlNYVh4TFAzeGxTa0ZZZWtiUnU3bHZvSlJlRlUxVHM1OUhSaUN5LS0wQnNyNmJfRWU1MFhjSlhIRHFuSDE5RzNmcDFNckFHX0xB0gGcAUFVX3lxTE1VTHRvQUJiVnRxd1VnbFF6bTlsZ1R0Mm41R3pxRzZweHgyMC1WS0pVZjVlRHdQSUliU2c0Q3NFQWlVeGdvSTI5OGgzMklpWWZ4NEJWWmRHN3QtSWtIWjFfc1djeldpVjFSNXYtTzJHV3JTc2dZTThxR0U3MUZtenRib1dCQk1hWlhKVk5GM3NmdWwwRmdmMlRVNzFWNg?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOemk2aENDMXRIUGtFTkFxVEZxY0lVVHFGWnI4QUZQSE0tWFpuZXFFS2Z1OV8wWUY2MVhWQjZpcHpuR1c3OFd4SFZZZXZsNTFrU2RYc0xsd2o0OFpxUXU5V2ljOGtWQUI1aVBJOWpxMkNkMTc5M0hoZkV0eUczTFpNenZaS0wzcjlid1R6MndqdW5MbEl2N2tnNmpPLUhlN3N1dHRxdHl4WExMamY4MlBTX0tReW1oa192ZVhibEd2N00?oc=5",
+   "source": "TradingView",
    "published": "2026-12-23T15:57:02Z",
    "coins": [
     "ZEC",
     "BTC"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -6461,15 +6473,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "85b2ea87b3dd",
+   "id": "6f756989546e",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVEU3ZHNmZUo2VFlRazRCYXJSYnYtT0JSdC1Ia2gyQk9sVWFCQ004cjlkMC1FdkZBU3FrQ2N6TnNPLUJKVHQ1SmdRNzd3Wmt3ZmxJa3NIWXJsMGZHRXBfRFBhbXp5cnJ5R05yOHpxUE9UVVRTMmNHdjVEYlZjeFdOMkF4dm8zWWJrWlc4cm5ma0pySjhDdDNjYzhKWWxaY2czUGlNdmJybjFLcUxuU0Vfd1hId9IB2AFBVV95cUxQdXBUS0ZBTzhPQVpEQVpnbjg0ZjFibmZRVTgyTG95MTd2UVNVNEZmMUEwdHBONTR2eE9KRXktTWwyODIyV3FWU2NNcVVrTXQ1aG8tdFhDOU1pejdXZ0d5ZUpCZmQyVmcwdUlnVHZQOXBSQjVhQXZGVlhyOFJ5cW1ldnE3a2hJdWpiV3doMUJpNG5sTU9hMF9qWEFkVThVMGxjck9oYVZWSlEtZ05VeGVqRjlveVdUOUZmUDV3d0NmWk45Sm5Pb2VKNGNDd09HTnRpTHRnS0hodjc?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
+   "source": "TradingView",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -10090,18 +10102,6 @@
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1HcG1JVlhNR3FCZUQwQkRLUUo0ZU5ZLW93OWVNMklKZHlROHNQcjVrdExIeTZxTk5hcjJqbjZMXzJvTDR3aVU1TUxhUzBrWFVMR3Vvd2U0OVZiQk5VeGc5ZG5lNkhjZmg4dkx4SjBqWWowSWUyT0M5YQ?oc=5",
    "source": "Crypto Briefing",
    "published": "2026-12-11T15:19:19Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "bec37c43a381",
-   "title": "Ethena Pay Links USDe to Bank Transfers via MoonPay Enterprise",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNalh2Rmp2eFk2MURVM0dkYlNjX2lSSUNmRlVORmRaR1FNTDBXR0dEX2NZQUxBUFF6SU5TcG5admctb3RaZ3h2ekpHdDVPQlpTUThjUUoxZG03bWlabEwtZjJBMTBWTnJRVzhHeldrRjREMi1rb0NMVzczSnBOLUlraDVHaThxRVFrU3BSS29MVXpwbW9Sa2xBVHktV3o3M05uY0E?oc=5",
-   "source": "FinanceX Magazine",
-   "published": "2026-12-11T15:14:09Z",
    "coins": [
     "ENA"
    ],
