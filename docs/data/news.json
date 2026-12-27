@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T07:53:45Z",
+ "updated": "2026-12-27T08:44:28Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,15 +12,39 @@
  },
  "counts": {
   "ZEC": 152,
-  "BTC": 197,
-  "MON": 68,
+  "BTC": 195,
+  "MON": 67,
   "ALGO": 150,
   "SOL": 154,
   "GRASS": 3,
   "ENA": 150,
-  "ZRO": 130
+  "ZRO": 125
  },
  "items": [
+  {
+   "id": "287ee01f5edc",
+   "title": "Zcash Foundation tells FROST multisig users to move ZEC now",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUkpqUEFQNDVqM05lVWozNWFEV0FCOHkydTY0dEtHVW5Eb0hUVFZfQ25CN0FXQ0FZbnlmNk5mODFNVFZKcm1kUkxtZkI1VHNXTF9UTjhBaFZyUUpRd3p0Q0hHOXZkV21EV3NVNDVsUjFhMDl1UGs2V0hsTDhtQWd3elpFNFBxWHdTaUktZnFBdw?oc=5",
+   "source": "PrimeXBT",
+   "published": "2026-12-27T08:01:57Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "4945d79a5813",
+   "title": "Zcash pide a usuarios de billeteras FROST trasladar sus fondos",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTmRKRXR0NlZnc1l4QktXeWY2WENqTjZNQ3ZqQU9tOUFITlFUYWFPYlFjbTN4aUpLcDZKT2tsekRrWXQ5SmlnY09WZjFyX1hiVlBMS3pVU3N6akt3LTJhRXNfNHNHWGpCdWpza3U5M1VYZDVOa3hnSld5a2w1anotczJDbnpwVHBmdnhNVHd1TjRkWWJWcmRRZklfYVZRSEl4TmFyUTZB?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-27T07:38:35Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
   {
    "id": "c16bd100dc1c",
    "title": "Zcash Foundation urges immediate FROST withdrawals as quantum upgrade threatens access to ZEC",
@@ -1831,10 +1855,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "6149aeb432b2",
+   "id": "603ba56a2492",
    "title": "Infiniti Markets Releases 2026 End-of-Year “InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
-   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOTVl0RkNUeklPQzdsOVg5Qk1pbXQ3ZUFUNG1NdnNBZXZBS3VQMzRDdGNEYjl4VDBkYThidDFvR2NoSWdBM20taFR1TE1YZ2pLNWFZV21uX1k3dGc0Nm1qT19GX1VKbVROSWljQk1GelZwakQyOGoyZmh2SkM4bHVrMWVYV05WUDNkY2d6WlN2Znc3QWp3c2lQRkFkYkZtSktlLTFEcWwwcU1WM2dGQXhEX0VjVHpQNm9YMUUwQnU2UEx4b19NdTZRVF9lNF9GR3hfTU5JTkhaM1ZZa2RkdUJoUllR?oc=5",
-   "source": "Macau Business",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOZEg4ZjFmTTZoZmhIZWFCbnpEX0JJRzFKRF96NGpyWGJoWXRoOS04V0JHUEFhbU12cExBdFpSbVMzaVlBdFUybWUzUHhhUG4zNVBENWFRN1o5YkZ4U2IyZWF5UTRGcUNuQks2ajNrRVhTUmd3T0VaLU1GcFRGdFBQU1Z0VHRvYWRNSDd6Uk55ZVRKSG0tZ2RIdWRrSlhGelZzeHVGTmFxdlQyRDV4cWJEOEt5eWdlaWhmM0ZWVHNOUUlhc2NmOGp6X3VQRzJmaDRkS29WOENHRm5qdTd6eTFvWkhtVllKWXF6T2ZaUkVPWGtjcldIVUc5RE1BRWN6MmU4d0hBY0I0bVZJVGlj?oc=5",
+   "source": "NewsBreak: Local News & Alerts",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
@@ -4081,16 +4105,16 @@
    "sentiment": "neutral"
   },
   {
-   "id": "6f006672eae6",
+   "id": "d3f1d6b1815e",
    "title": "Why Is Zcash Price Up Today? ZEC Rallies 19% to Outperform Bitcoin",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcDdHSjRja1NHRGZKYnBnUDdMVWV1YzNQRmdHYm4tVERHc3BDVUVzUl9PeVVzTUEyOGhGWXFiT0pvSzdKQkVQeTF2Wm1MVjlNYVh4TFAzeGxTa0ZZZWtiUnU3bHZvSlJlRlUxVHM1OUhSaUN5LS0wQnNyNmJfRWU1MFhjSlhIRHFuSDE5RzNmcDFNckFHX0xB0gGcAUFVX3lxTE1VTHRvQUJiVnRxd1VnbFF6bTlsZ1R0Mm41R3pxRzZweHgyMC1WS0pVZjVlRHdQSUliU2c0Q3NFQWlVeGdvSTI5OGgzMklpWWZ4NEJWWmRHN3QtSWtIWjFfc1djeldpVjFSNXYtTzJHV3JTc2dZTThxR0U3MUZtenRib1dCQk1hWlhKVk5GM3NmdWwwRmdmMlRVNzFWNg?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOemk2aENDMXRIUGtFTkFxVEZxY0lVVHFGWnI4QUZQSE0tWFpuZXFFS2Z1OV8wWUY2MVhWQjZpcHpuR1c3OFd4SFZZZXZsNTFrU2RYc0xsd2o0OFpxUXU5V2ljOGtWQUI1aVBJOWpxMkNkMTc5M0hoZkV0eUczTFpNenZaS0wzcjlid1R6MndqdW5MbEl2N2tnNmpPLUhlN3N1dHRxdHl4WExMamY4MlBTX0tReW1oa192ZVhibEd2N00?oc=5",
+   "source": "TradingView",
    "published": "2026-12-23T15:57:02Z",
    "coins": [
     "ZEC",
     "BTC"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -5466,32 +5490,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "d156be62609a",
-   "title": "Crypto Market Today, Dec. 22: Bitcoin Climbs 10%, Zcash Surges Nearly 20% as Anthropic Releases New Crypto Security Research",
-   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPdFVKbUI0VkgxVk9CX3IzYUh6UFpaMDBZVjIwZlR1M2FCZThadmpaUjk0TTIxQWFuSWhOb3pMem5vS0UzV0FUSWR1WWdJekNTMmFzQUZRaEJPbjlSQXZUZTM5YzJNOExqWTZ2WDdyNnY0QUNGc1JqOGNFa3NpVDMyZUViaWdja2VzdjQwVHhyT0xRY180VGVfZ0xfTzBTUm5kYzNOdkg1Y1BZS0hhdVdSMm5tSENVNF9rQzZSeDFKNmRRXzFsQ1VOaHl0ZkpwejZudDlmTE9VS0pia1pSWHZhZlBtclRrZzZKTHRQQk9NTXNrYy1kN3Q2aElwWXVvR1UzYWxrWTBSN05EWU0?oc=5",
-   "source": "The Motley Fool",
-   "published": "2026-12-22T23:09:29Z",
-   "coins": [
-    "ZEC",
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "bcd3d59d2a97",
-   "title": "Claude de Anthropic impulsa subida de bitcoin y Zcash por computación cuántica",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTDVScGgwbktxY3ZkNW9tNmlqZHo0eVIwamc3SHM5M2dwRnBVdWc0VlpBOExtNkt3WjJJd0VsajNPX1U2MDU0dmFETThITUsxRWRIb1NrTzRzUFpHQWZKMndBbHl1UUtBeFR1OTM0R1N3YnVHcWh2bVp4TW1TX2J4WXZ3X01ldEw0ZlBPZzNRenBRWVRVXzdvSlRKTFNfaU11d1hONDVYZVhtcVNvdlE3Qk1Rbmc1VTZrS0VDYlgwZw?oc=5",
-   "source": "Bitcoin News",
-   "published": "2026-12-22T23:02:28Z",
-   "coins": [
-    "ZEC",
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bullish"
-  },
-  {
    "id": "b9c2f2f65351",
    "title": "ALGO sube casi un 11 % gracias al sólido impulso y supera una resistencia técnica",
    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObFNzOUVGSUhlRU5BUk5GVG1rcXRFYW5FaTVUc2xGMms5ejhHdjVuZzBvam9DY3NrLU1pMERiRUtXQnZsYkI2QWRoRGw0OXBGc1ZrdTd1Z1BwS09WajBkMnFzRlkwbU1wV1FXbC11WkNDTkQxYnJfWU1wQmtCcHJSUEpTZ1dtTl9oSFMtRGpoczNWb24wMHo1bHpJTjUzRXJjNUJj?oc=5",
@@ -6227,15 +6225,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "85b2ea87b3dd",
+   "id": "6f756989546e",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVEU3ZHNmZUo2VFlRazRCYXJSYnYtT0JSdC1Ia2gyQk9sVWFCQ004cjlkMC1FdkZBU3FrQ2N6TnNPLUJKVHQ1SmdRNzd3Wmt3ZmxJa3NIWXJsMGZHRXBfRFBhbXp5cnJ5R05yOHpxUE9UVVRTMmNHdjVEYlZjeFdOMkF4dm8zWWJrWlc4cm5ma0pySjhDdDNjYzhKWWxaY2czUGlNdmJybjFLcUxuU0Vfd1hId9IB2AFBVV95cUxQdXBUS0ZBTzhPQVpEQVpnbjg0ZjFibmZRVTgyTG95MTd2UVNVNEZmMUEwdHBONTR2eE9KRXktTWwyODIyV3FWU2NNcVVrTXQ1aG8tdFhDOU1pejdXZ0d5ZUpCZmQyVmcwdUlnVHZQOXBSQjVhQXZGVlhyOFJ5cW1ldnE3a2hJdWpiV3doMUJpNG5sTU9hMF9qWEFkVThVMGxjck9oYVZWSlEtZ05VeGVqRjlveVdUOUZmUDV3d0NmWk45Sm5Pb2VKNGNDd09HTnRpTHRnS0hodjc?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
+   "source": "TradingView",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -11115,78 +11113,6 @@
     "MON"
    ],
    "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "c93398d52509",
-   "title": "Is Monad (MON) a Good Buy at Current Prices?",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5VM21pWG9WOHdGOWJTQ2ZGOTh2SjVwR09yeGlzVTJyUE1NV3FtenVQMFUtckRqTVFmVkNudlVMeFdwbU1td1ljX29WMExlc3FVUllWeWxVenFXVTQ1bjFpZXM5VjVpdkRzeklVRUw0ZWFCcTQ?oc=5",
-   "source": "CryptoTicker.io",
-   "published": "2026-11-27T08:00:00Z",
-   "coins": [
-    "MON"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "0855ec34cc8e",
-   "title": "LayerZero’s Biggest Launch Is Days Away – Can ZRO Price Finally Break Its Downtrend?",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdGkzWmhPRnZzWU5iVml5dHNOTEVOODlNMDRlWDlLaEc5TXJPU0NGRW1YelN1aG5GWXU2Z3d2akwweVBuWFB5QXZzREVjcUszQ1IxVWZYV3FfakNwejFEcU5mU0dDODJLWWowS3J2WHBFbUtYWk50SFZPMFJUd0w0WFR1WXlaTEUxR1V4ejU0akpncl9sLV93elZaSk1Fd3ZhaW5zaXJDdUJTQjZEVVhtbmpGaXN1SU5YN0HSAb8BQVVfeXFMUDM5eUlSbEJFTzE3OGRsWExxeEhCZXBQZjNfSGpPRm5ab3Z6T19Hc2FZVEtGOFBOQURUZnVHcnl3cUtfY2hNaGNaQnZOS2E4bkM2c3d2cXBPRDJoS2M2M3BYWjR3SXRtQkhXcFJMLXluZThEaG9Bc3l5b2Y3ZzdfNzVJWmFqRXBJR3ZHeHZSR0VqalVTczl1Zmw5S24wWl9UUnJOOGJuYWVoY2VPOW9xQVU4ZS1PazA1VFN3a0dYcms?oc=5",
-   "source": "Coinpedia",
-   "published": "2026-11-27T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "713509f3b37e",
-   "title": "Flare, ARK Invest and Tether join global validator group for LayerZero’s Zero",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0yVnpYTklOdlo3WmVITi0ycVFxQ1UxWElDdHRkZEh0UGRtdlp2QVJHdlA5UEd5cWRhTTA2cVA5YkZYMEplQmxFVFVieGdGUnBUcDJjR1FGcjdmQ0NoaHI1Tnc3ZmxNM094WWc?oc=5",
-   "source": "Crypto Briefing",
-   "published": "2026-11-27T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "1b3545b0becb",
-   "title": "LayerZero Names 40-Plus Validators for Zero Launch",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOSUlSZEQ1eXV3MzRVbmNuU25HREJmNDItQm5YR1ZTN3Y1dmxkc2t4blNKZWpvOTNUQk04WjNFWHRGTlo1V0NCTm1WSHRjVTBqTHJMZS1OM1B1bXNRaFhiaFNlT0VvMWpIbjZRaDZXV2lqRWMyb3p1LTVuX183U0prMjBRZnltT3l0UjhxWERSS2lTMFU?oc=5",
-   "source": "The Defiant",
-   "published": "2026-11-27T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "8ed010ba154a",
-   "title": "Spectrum Nodes Is a Genesis Validator on Zero, the Layer 1 From LayerZero Labs",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSGM3QlN4Wnl4SnhTQ2pCYnJXZXNYRGpGYWN4d1dOLWhrdU9PeTE2M0YtV215cTJoRkczVFdvUFlSN0J1ZEdTV2pTQkQ3UmVJQWp2YVN6MW4yZEgycXoxSi1kQVVfXzBWUGt6T3B1bGU3N3I4dEtYUS1hZ3d5Qy1SU2dIVmRxckl1ZnVhRV94bnRzVnNXOVJTSTV4MF9PcU93OWctdWlBZkQzdkxkV0JUZXNJOE01U1luODlJVmktaTZ5Zw?oc=5",
-   "source": "EIN Presswire",
-   "published": "2026-11-27T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "2945bf9c02b1",
-   "title": "ZRO retrocede un 5,31% el 27 de noviembre de 2026 mientras se acerca el lanzamiento de Zero",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOd2RhS2hud21rZm10U2xOVzdaSUNQTlg1MkQ0cVNZSV9UNGoxMG96Nkhsdjl3cFc5REhVbEV6WW9sdlN6YnNrcEVPdkFHVjd1NktiWlVIT29kbWZFak01dk94VnI3OTZubFM1LWd1c0E2eFBpNXlmN1ZSb3lCSDZDSzRzOEtQd0VoNWtQQ1R4LXctTWUzTDA4a29XWG4zSXJyZTVfbm5BdGlxd3czQXZOa0tNV1F4YUNqZFU3aC1tVE90SE43cEgwRw?oc=5",
-   "source": "DiarioBitcoin",
-   "published": "2026-11-27T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "es",
    "sentiment": "bearish"
   }
  ]
