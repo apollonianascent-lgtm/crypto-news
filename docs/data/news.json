@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T03:50:09Z",
+ "updated": "2026-12-27T04:50:45Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,7 +12,7 @@
  },
  "counts": {
   "ZEC": 152,
-  "BTC": 197,
+  "BTC": 198,
   "MON": 68,
   "ALGO": 150,
   "SOL": 153,
@@ -21,6 +21,18 @@
   "ZRO": 128
  },
  "items": [
+  {
+   "id": "8a715ab31101",
+   "title": "CZ Explains How Bitcoin Can Survive the Quantum and AI Threat",
+   "url": "https://cryptopotato.com/cz-explains-how-bitcoin-can-survive-the-quantum-and-ai-threat/",
+   "source": "CryptoPotato",
+   "published": "2026-12-27T04:40:45Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "b4a8c8be64f1",
    "title": "Solana Price Prediction: Can SOL Erase Its 2026 Losses Next Year?",
@@ -1735,16 +1747,16 @@
    "sentiment": "bullish"
   },
   {
-   "id": "0c96c3fe9019",
-   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
-   "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOMnBQa25EaTctQzFubXRhbnZYeWZiUjB0bndzZXBEcDcyWG00SVBGMmVpTEg1ZVhVMmI2N3BuaUcybnFPbFhrQVZfeVN0QWFRS0J6bmN5WkdRUmxPWm14X0MwQkNHd0ZTVE1EdUdMdG1TM1Q5dXNWN01WOVV5YVpQOUNpalFWR2RGcUhWRFMtT0N3MEExTG5wUTA1dHE1VWNSWmFKcDB0QjF4U0QxUmpSTUtBbTdqcHdsSlI4ZUJqdkt6SGJRSTZRanE4RWo3TkNIZVBhMVZiUW5wX1FZS29WTzM0NVBZWmJneDMwV2REcW1IeG9pYWxlb1huRlNQX3lKNEZIY1E3UmRCcDdUbUtCRHhTOS1DX3J2Rnhob9IBogJBVV95cUxNUXZZVFE0eGYxZmtfdlN3ZGNfMm1RODB3UVZ1VDFjeF9fSlZBMXpuWkREWHFyYjBZb1lfOTZaQ0JSOEp0cmxzUW9JdnUwY0h3bDhhbjROaFFmY0lXOExUbzhHYVZ6UnZBN3o1SnNuQjNnOXAxSnY5SmN5RDJDdF9wTm9tSnZmME1FSDc1VFl3THl3c3gzbUc4NXY2amYxY21XcWowLTh4LUg2SUthdkFJNV9hOHZWVUp0TmJEczNpdnJidlhyMm1yWmdLVU1aNFVaRFkxT0p2SWpWZWFUdUhDN2k2UlBRS0dDeWNTQl9mSWxRSXRFY1h4THdESXY5aUdNSGs0UzlRb2VyYTZnNWdwaVRONTJ2VXRKaWlvenRNbXV1Zw?oc=5",
-   "source": "The Manila Times",
+   "id": "d828203d8b45",
+   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization\" Research Series Covering Canton, Cardano, Casper, Monad and Solana",
+   "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPWVR0Nkg2Vi1Pd2V1bVhhM0VRWEFxcHFlQTBZVzlHZ2xvQ1FTc1U0WE05S3MtTmZDcHdiWlRRUVNWbGJGeWdCUFVwSFF2b0ltUlMxQ0FjeDRjYzNhTkNxNlczNld3QUs4QTFBZFZWajNHRzQyakZFelBrQnFPVnY4RjVUUkxyeDZoajlFRXd6U09NRTBtQkZEWUsxdG5sb2Q0MWRFOGo4bE5WYllOLUpFSzB6bXZ2SkxFX1RMZmc2YzVrR3FrQjNRT2VhSGkyMzJqR0dENExCUVpQaHNMU0xzOWY0RGN4SWRSMFRFNEZyc1U4RWlSZWhJd1pBS1JhT1ZwbEUwZGxtVExsRmhHbjc3MUF5bmhPN1VlWU9GOXhidEFVdw?oc=5",
+   "source": "TradingView",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -2391,15 +2403,15 @@
    "sentiment": "bullish"
   },
   {
-   "id": "e63bc0d3afb3",
+   "id": "e23bdd54fcc0",
    "title": "Solana Price Eyes $98.1 Breakout While Holding $52.0 Support",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNRTdCUW5ubHFObHpodmhGY3dIbWQ1RjNFTkdUSXl6QjlhMUNzN0M3TEJrYnc2enZhX2k0S2ljMTl6WXJiemx1Q2hxNnhoSUVrVTM3MlctUWR5ckU4TVI0a1czQ056MktmMWtPV05YTjBuY3M1OVhOcHNnN3Vic3BrRXdCT1RuV092enpiOEZzUVYwZDh2RktIcEU0SnJ3R1J3NXRyYzZQVS1YWHBCZlVsOS1RVmlKRlFB?oc=5",
-   "source": "TradingView",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQMmtlaU5aVTk1amx0YzBwejJ4akxFWk1Ld0F6NHg5aFc1WWc0UEF5eENkelc4SDlwWnAzOGw4WDRaMWtiNkRSWkZsTy1KeWZ5QWVfUVE0VmJ6SDVTRGltRjZHX081djRzVEJDRWJldDMwY2FNbFl6Q1JoazhKUmQzYi1WN3gtRkY0VThTWGhHcVJXRUsyN1J5N3RJUlnSAaIBQVVfeXFMUEhVenk1d3VHaU1JVlRlUGRtZ1M2WkxzaE5RODg1Z0xLUmU1Z1RtazlqN3F1enZHd3Y4cV94NEppOVgwX0pTeWhlVnhORG8zQkNkaU5KYW41RWVTYlFEbnBVMk56dXBHeUE1RTJ5MzRvUm1BX3VtdG9aVExvQW42T1JuaHVqaWZRb09xNFYxYnpqLXl1cmNWc2tKZG5xaVRIbHhB?oc=5",
+   "source": "Coinpedia",
    "published": "2026-12-24T16:31:30Z",
    "coins": [
     "SOL"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "bullish"
   },
   {
@@ -3998,16 +4010,16 @@
    "sentiment": "neutral"
   },
   {
-   "id": "6f006672eae6",
+   "id": "d3f1d6b1815e",
    "title": "Why Is Zcash Price Up Today? ZEC Rallies 19% to Outperform Bitcoin",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcDdHSjRja1NHRGZKYnBnUDdMVWV1YzNQRmdHYm4tVERHc3BDVUVzUl9PeVVzTUEyOGhGWXFiT0pvSzdKQkVQeTF2Wm1MVjlNYVh4TFAzeGxTa0ZZZWtiUnU3bHZvSlJlRlUxVHM1OUhSaUN5LS0wQnNyNmJfRWU1MFhjSlhIRHFuSDE5RzNmcDFNckFHX0xB0gGcAUFVX3lxTE1VTHRvQUJiVnRxd1VnbFF6bTlsZ1R0Mm41R3pxRzZweHgyMC1WS0pVZjVlRHdQSUliU2c0Q3NFQWlVeGdvSTI5OGgzMklpWWZ4NEJWWmRHN3QtSWtIWjFfc1djeldpVjFSNXYtTzJHV3JTc2dZTThxR0U3MUZtenRib1dCQk1hWlhKVk5GM3NmdWwwRmdmMlRVNzFWNg?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOemk2aENDMXRIUGtFTkFxVEZxY0lVVHFGWnI4QUZQSE0tWFpuZXFFS2Z1OV8wWUY2MVhWQjZpcHpuR1c3OFd4SFZZZXZsNTFrU2RYc0xsd2o0OFpxUXU5V2ljOGtWQUI1aVBJOWpxMkNkMTc5M0hoZkV0eUczTFpNenZaS0wzcjlid1R6MndqdW5MbEl2N2tnNmpPLUhlN3N1dHRxdHl4WExMamY4MlBTX0tReW1oa192ZVhibEd2N00?oc=5",
+   "source": "TradingView",
    "published": "2026-12-23T15:57:02Z",
    "coins": [
     "ZEC",
     "BTC"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
