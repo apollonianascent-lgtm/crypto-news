@@ -33,7 +33,11 @@
   };
 
   /* ---------- formatting ---------- */
+  // Coinbase quote increments: BTC/SOL/ZEC 0.01, GRASS/ZRO 0.0001, ALGO/ENA 0.00001, MON 0.000001
+  const COIN_DECIMALS = { BTC: 2, SOL: 2, ZEC: 2, ALGO: 5, MON: 6, GRASS: 4, ENA: 5, ZRO: 4 };
+  let fmtCoin = null; // coin whose precision the axis/labels should use (set per pane before formatting)
   function decimalsFor(p) {
+    if (fmtCoin && COIN_DECIMALS[fmtCoin]) return COIN_DECIMALS[fmtCoin];
     const a = Math.abs(p);
     if (!isFinite(a) || a === 0) return 2;
     if (a >= 1000) return 2;
@@ -191,10 +195,16 @@
   }
 
   /* ---------- data ---------- */
+  const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
   async function fetchJson(url) {
-    const r = await fetch(url, { cache: 'no-store' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
+    // Coinbase public REST allows ~10 req/s per IP; rapid coin/timeframe switching can hit 429.
+    // Retry those (and transient 5xx) with a short backoff instead of failing the chart.
+    for (let attempt = 0; ; attempt++) {
+      const r = await fetch(url, { cache: 'no-store' });
+      if (r.ok) return r.json();
+      if ((r.status === 429 || r.status >= 500) && attempt < 3) { await sleep(500 * Math.pow(2, attempt) + Math.random() * 300); continue; }
+      throw new Error('HTTP ' + r.status);
+    }
   }
   // Coinbase rows: [time, low, high, open, close, volume], newest first, max 300 per request.
   async function fetchRange(coin, gran, start, end) {
@@ -204,7 +214,21 @@
     if (!Array.isArray(rows)) throw new Error('Bad candle response');
     return rows;
   }
-  async function loadCandles(coin, tfKey) {
+  // Short-lived cache + in-flight sharing: re-selecting a coin/timeframe (or showing the same
+  // coin in several panes) reuses recent candles instead of re-requesting every page.
+  const candleCache = new Map();
+  const CANDLE_TTL = 20000;
+  function loadCandles(coin, tfKey) {
+    const key = coin + '|' + tfKey;
+    const hit = candleCache.get(key);
+    if (hit && Date.now() - hit.at < CANDLE_TTL) return hit.promise.then((a) => a.map((c) => ({ ...c })));
+    const promise = fetchCandles(coin, tfKey);
+    candleCache.set(key, { at: Date.now(), promise });
+    promise.catch(() => { if (candleCache.get(key) && candleCache.get(key).promise === promise) candleCache.delete(key); });
+    if (candleCache.size > 40) { const oldest = candleCache.keys().next().value; candleCache.delete(oldest); }
+    return promise.then((a) => a.map((c) => ({ ...c })));
+  }
+  async function fetchCandles(coin, tfKey) {
     const tf = TFS[tfKey];
     const pages = tf.agg ? 4 : 2;
     const now = Math.floor(Date.now() / 1000);
@@ -321,12 +345,15 @@
           '<span class="isep" aria-hidden="true"></span>' +
           '<button type="button" data-ind="trend" aria-pressed="false" title="Trend: Supertrend (ATR 10, multiplier 3) with Bullish/Bearish flips">Trend</button>' +
           '<button type="button" data-ind="structure" aria-pressed="false" title="Structure: swing labels HH / HL / LH / LL and Break of Structure (BOS)">Structure</button>' +
+          '<span class="isep" aria-hidden="true"></span>' +
+          '<button type="button" class="fitbtn" title="Reset zoom: fit the latest candles and auto-scale price (or double-click the chart)" aria-label="Reset zoom">Auto</button>' +
         '</div>' +
         '<div class="quote"><span class="live" title="Live"></span><span class="px">—</span><span class="chg"></span></div>' +
       '</div>' +
       '<div class="charts">' +
         '<div class="mainwrap"><div class="mainchart"></div><canvas class="draw" aria-hidden="true"></canvas><div class="legend"></div>' +
-        '<div class="dstool" hidden role="toolbar" aria-label="Selected drawing style"></div></div>' +
+        '<div class="dstool" hidden role="toolbar" aria-label="Selected drawing style"></div>' +
+        '<div class="drawhint" hidden aria-hidden="true"></div></div>' +
         '<div class="rsiwrap"><div class="rsichart"></div><div class="rsilabel">RSI 14 <b></b></div></div>' +
         '<div class="status" hidden></div>' +
       '</div>';
@@ -367,6 +394,8 @@
       this.status = el.querySelector('.status');
       this.ctx = this.canvas.getContext('2d');
       this.styleBar = el.querySelector('.dstool');
+      this.drawHint = el.querySelector('.drawhint');
+      this.pointerType = 'mouse';
       this.buildStyleBar();
 
       const o = baseChartOpts();
@@ -417,6 +446,7 @@
           lock = true;
           try { dst.timeScale().setVisibleLogicalRange(r); } catch (e) { /* ignore */ }
           lock = false;
+          this.scheduleStructureRefresh();
           this.scheduleDraw();
         });
       };
@@ -469,10 +499,12 @@
       this.el.addEventListener('pointerdown', () => setActive(this.i), true);
       const sel = this.el.querySelector('.coinpick');
       sel.value = this.coin;
-      sel.addEventListener('change', () => { this.cfg.coin = sel.value; this.selected = -1; savePanes(); this.pending = null; this.load(true); refreshDrawModes(); });
+      sel.addEventListener('change', () => { this.cfg.coin = sel.value; this.selected = -1; savePanes(); this.pending = null; this.queueLoad(); refreshDrawModes(); });
       this.el.querySelectorAll('.tfs button').forEach((b) => b.addEventListener('click', () => {
         if (b.dataset.tf === this.tf) return;
-        this.cfg.tf = b.dataset.tf; savePanes(); this.pending = null; this.load(true);
+        this.cfg.tf = b.dataset.tf; savePanes(); this.pending = null;
+        this.el.querySelectorAll('.tfs button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.tf === this.tf)));
+        this.queueLoad();
       }));
       this.el.querySelectorAll('.inds button').forEach((b) => b.addEventListener('click', () => {
         const k = b.dataset.ind;
@@ -484,12 +516,18 @@
         this.scheduleDraw();
         requestAnimationFrame(() => this.resize());
       }));
+      this.el.querySelector('.fitbtn').addEventListener('click', () => { setActive(this.i); this.resetView(); });
       const cv = this.canvas;
       cv.addEventListener('pointerdown', (e) => this.onDrawDown(e));
       cv.addEventListener('pointermove', (e) => this.onDrawMove(e));
       cv.addEventListener('pointerleave', () => { if (this.hover) { this.hover = null; this.scheduleDraw(); } });
       const wrap = this.el.querySelector('.mainwrap');
       this.wrap = wrap;
+      wrap.addEventListener('dblclick', (e) => {
+        if (e.target && e.target.closest && e.target.closest('.dstool')) return;
+        if (tool !== 'cursor' || this.drag) return;
+        this.resetView();
+      });
       wrap.addEventListener('pointerdown', (e) => this.onEditDown(e), true);
       wrap.addEventListener('pointermove', (e) => this.onEditMove(e), true);
       wrap.addEventListener('pointerup', (e) => this.onEditUp(e), true);
@@ -517,13 +555,45 @@
       if (retry) {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'tbtn'; b.textContent = 'Retry';
-        b.onclick = () => this.load(true);
+        b.onclick = () => { candleCache.delete(this.coin + '|' + this.tf); this.load(true); };
         this.status.appendChild(document.createElement('br'));
         this.status.appendChild(b);
       }
     }
 
+    // Structure labels are decluttered by pixel spacing, so re-space them after zoom/pan.
+    scheduleStructureRefresh() {
+      if (!this.cfg.ind.structure || this.structRaf) return;
+      this.structRaf = requestAnimationFrame(() => { this.structRaf = 0; if (this.candles.length) this.renderTrendStructure(); });
+    }
+
+    defaultVisibleRange() {
+      const n = this.candles.length;
+      const show = Math.min(n, window.innerWidth < 760 ? 90 : 160);
+      return { from: n - show, to: n + 6 };
+    }
+
+    resetView() {
+      if (!this.candles.length) return;
+      try {
+        this.chart.priceScale('right').applyOptions({ autoScale: true });
+        this.chart.timeScale().setVisibleLogicalRange(this.defaultVisibleRange());
+        this.rsiChart.timeScale().setVisibleLogicalRange(this.defaultVisibleRange());
+      } catch (e) { /* ignore */ }
+      this.scheduleDraw();
+    }
+
+    // Coalesce bursts of coin/timeframe changes: invalidate any in-flight response right away,
+    // then load only the final selection.
+    queueLoad() {
+      this.loadSeq++;
+      this.setStatus('Loading ' + this.coin + ' ' + this.tf + '…');
+      clearTimeout(this.loadTimer);
+      this.loadTimer = setTimeout(() => { this.loadTimer = 0; this.load(true); }, 180);
+    }
+
     async load(resetView) {
+      clearTimeout(this.loadTimer);
       const seq = ++this.loadSeq;
       const coin = this.coin, tf = this.tf;
       this.setStatus('Loading ' + coin + ' ' + tf + '…');
@@ -535,17 +605,14 @@
         this.dayOpen = stats && isFinite(stats.open) ? stats.open : null;
         this.lastPrice = candles[candles.length - 1].close;
         const ref = this.lastPrice;
+        fmtCoin = coin;
         const d = decimalsFor(ref);
         const pf = { type: 'price', precision: d, minMove: Math.pow(10, -d) };
         this.candleSeries.applyOptions({ priceFormat: pf });
         for (const k of Object.keys(this.ema)) this.ema[k].applyOptions({ priceFormat: pf });
         this.candleSeries.setData(candles.map((c) => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
         this.renderIndicators();
-        if (resetView) {
-          const n = candles.length;
-          const show = Math.min(n, window.innerWidth < 760 ? 90 : 160);
-          this.chart.timeScale().setVisibleLogicalRange({ from: n - show, to: n + 6 });
-        }
+        if (resetView) this.chart.timeScale().setVisibleLogicalRange(this.defaultVisibleRange());
         this.setStatus(null);
         this.updateQuote();
         this.updateLegend(null);
@@ -604,8 +671,16 @@
       this.stBull.setData(bull);
       this.stBear.setData(bear);
       if (ind.structure) {
-        for (const sw of this.ms.swings) {
+        // Declutter: on narrow panes (mobile, 4-chart) skip labels that would overlap a newer one.
+        const narrow = (this.mainEl.clientWidth || 1000) < 560;
+        const minGap = narrow ? 34 : 22;
+        const kept = { high: [], low: [] };
+        for (let k = this.ms.swings.length - 1; k >= 0; k--) {
+          const sw = this.ms.swings[k];
           if (!sw.label) continue;
+          const x = this.timeToX(cs[sw.i].time);
+          if (x != null && kept[sw.kind].some((kx) => Math.abs(kx - x) < minGap)) continue;
+          if (x != null) kept[sw.kind].push(x);
           const up = sw.label === 'HH' || sw.label === 'HL';
           markers.push({ time: cs[sw.i].time, position: sw.kind === 'high' ? 'aboveBar' : 'belowBar', color: up ? BULL : BEAR, shape: 'circle', text: sw.label, _o: 1 });
         }
@@ -697,6 +772,7 @@
     }
 
     updateQuote() {
+      fmtCoin = this.coin;
       const px = this.el.querySelector('.px');
       const chg = this.el.querySelector('.chg');
       px.textContent = fmtPrice(this.lastPrice);
@@ -708,6 +784,7 @@
     }
 
     updateLegend(time) {
+      fmtCoin = this.coin;
       const cs = this.candles;
       if (!cs.length) { this.legend.innerHTML = ''; return; }
       let idx = cs.length - 1;
@@ -825,6 +902,8 @@
       ctx.font = 'bold 10px system-ui, sans-serif';
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'center';
+      const bosLabels = [];
+      const narrowBos = (this.mainEl.clientWidth || 1000) < 560;
       for (const b of this.ms.bos) {
         const x1 = this.timeToX(cs[b.from].time), x2 = this.timeToX(cs[b.to].time), y = this.priceToY(b.price);
         if (x1 == null || x2 == null || y == null) continue;
@@ -840,6 +919,8 @@
         const lx = Math.max(tw / 2, Math.min((x1 + x2) / 2, area.plotW - tw / 2));
         const ly = b.dir === 1 ? y - 8 : y + 8;
         if (ly < 6 || ly > area.plotH - 6) continue;
+        if (narrowBos && bosLabels.some((q) => Math.abs(q[0] - lx) < 30 && Math.abs(q[1] - ly) < 13)) continue;
+        bosLabels.push([lx, ly]);
         ctx.fillStyle = 'rgba(0,0,0,.7)';
         ctx.fillRect(lx - tw / 2, ly - 6, tw, 12);
         ctx.fillStyle = col;
@@ -856,6 +937,7 @@
     }
 
     paintDrawing(d, area, preview, idx) {
+      fmtCoin = this.coin;
       const ctx = this.ctx;
       ctx.save();
       if (preview) ctx.setLineDash([5, 4]);
@@ -1044,6 +1126,16 @@
       const left = Math.max(4, Math.min((area.plotW - bw) / 2, maxLeft));
       bar.style.left = Math.round(left) + 'px';
       bar.style.transform = 'none';
+      // keep the bar clear of the legend: if they would overlap horizontally, drop the bar below the legend
+      let top = 8;
+      try {
+        const lr = this.legend.getBoundingClientRect();
+        const wr = this.wrap.getBoundingClientRect();
+        const lLeft = lr.left - wr.left, lRight = lr.right - wr.left, lBottom = lr.bottom - wr.top;
+        const legendHasContent = this.legend.childElementCount > 0 && lr.width > 0;
+        if (legendHasContent && left < lRight + 6 && left + bw > lLeft - 6) top = Math.max(8, Math.round(lBottom + 6));
+      } catch (e) { /* ignore */ }
+      bar.style.top = top + 'px';
     }
 
     /* ---------- editing drawings in cursor mode ---------- */
@@ -1056,7 +1148,8 @@
       const list = getDrawings(this.coin);
       const area = this.plotArea();
       if (x > area.plotW || y > area.plotH) return null;
-      const R = 9, L = 6;
+      const coarse = this.pointerType === 'touch' || this.pointerType === 'pen' || window.innerWidth < 760;
+      const R = coarse ? 20 : 13, L = coarse ? 16 : 11;
       for (let i = list.length - 1; i >= 0; i--) {
         const d = list[i];
         if ((d.type === 'trend' || d.type === 'fib') && d.a && d.b) {
@@ -1096,6 +1189,7 @@
     }
 
     onEditDown(e) {
+      if (e.pointerType) this.pointerType = e.pointerType;
       if (e.target && e.target.closest && e.target.closest('.dstool')) return;
       if (tool !== 'cursor' || e.button > 0 || !this.candles.length) return;
       const { x, y } = this.localXY(e);
@@ -1116,12 +1210,14 @@
         orig: JSON.parse(JSON.stringify(d)), pointerId: e.pointerId,
       };
       this.lockPan(true);
+      this.wrap.classList.add('dragging');
       try { this.wrap.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
       this.wrap.style.cursor = 'grabbing';
       this.scheduleDraw();
     }
 
     onEditMove(e) {
+      if (e.pointerType && !this.drag) this.pointerType = e.pointerType;
       if (e.target && e.target.closest && e.target.closest('.dstool') && !this.drag) return;
       if (tool !== 'cursor') return;
       const { x, y } = this.localXY(e);
@@ -1170,6 +1266,7 @@
       const moved = this.drag.moved;
       this.drag = null;
       this.lockPan(false);
+      this.wrap.classList.remove('dragging');
       try { this.wrap.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
       setDrawings(this.coin, getDrawings(this.coin));
       const { x, y } = this.localXY(e);
@@ -1180,6 +1277,7 @@
     }
 
     paintAxisLabels(d, area) {
+      fmtCoin = this.coin;
       if (d.type !== 'hline' || !area.axisW) return;
       const y = this.priceToY(d.price);
       if (y == null || y < 0 || y > area.plotH) return;
@@ -1215,19 +1313,32 @@
       if (tool === 'hline') {
         list.push({ type: 'hline', price: pt.p });
         setDrawings(this.coin, list);
-        setTool('cursor');
+        this.finishDrawing(list.length - 1);
+        return;
       } else if (tool === 'trend' || tool === 'fib') {
         if (!this.pending || this.pending.type !== tool) {
           this.pending = { type: tool, a: pt };
           this.hover = pt;
           setHint(tool === 'trend' ? 'Trendline: click the second point (Esc to cancel).' : 'Fibonacci: click the second point (Esc to cancel).');
+          refreshDrawModes();
         } else {
           list.push({ type: tool, a: this.pending.a, b: pt });
           setDrawings(this.coin, list);
           this.pending = null;
-          setTool('cursor');
+          this.finishDrawing(list.length - 1);
+          return;
         }
       }
+      redrawCoin(this.coin);
+    }
+
+    // TradingView-style: after finishing a drawing, return to Cursor and select it so the
+    // handles and the color/style bar appear right away.
+    finishDrawing(idx) {
+      setTool('cursor');
+      panes.forEach((p) => { if (p !== this && p.coin === this.coin) p.selected = -1; });
+      this.selected = idx;
+      setHint('Drawing selected: pick a color or style in the toolbar, drag to move, Esc to deselect.');
       redrawCoin(this.coin);
     }
 
@@ -1292,7 +1403,19 @@
     refreshDrawModes();
   }
   function refreshDrawModes() {
-    panes.forEach((p) => p.canvas.classList.toggle('armed', tool !== 'cursor' && p.i === activeIdx));
+    panes.forEach((p) => {
+      const armed = tool !== 'cursor' && p.i === activeIdx;
+      p.canvas.classList.toggle('armed', armed);
+      if (!p.drawHint) return;
+      p.drawHint.hidden = !armed;
+      if (armed) {
+        const second = p.pending && (tool === 'trend' || tool === 'fib');
+        p.drawHint.textContent = tool === 'hline' ? 'Click on chart to place H-Line · Esc to cancel'
+          : second ? 'Click the second point · Esc to cancel'
+          : tool === 'trend' ? 'Click 2 points to draw Trendline · Esc to cancel'
+          : 'Click 2 points to draw Fibonacci · Esc to cancel';
+      }
+    });
   }
   function setTool(t) {
     tool = t;
@@ -1399,7 +1522,8 @@
   setInterval(() => {
     panes.forEach(async (p) => {
       if (!p.isVisible() || !p.loaded) return;
-      try { const s = await loadStats(p.coin); if (isFinite(s.open)) { p.dayOpen = s.open; p.updateQuote(); } } catch (e) { /* ignore */ }
+      const coin = p.coin;
+      try { const s = await loadStats(coin); if (p.coin === coin && isFinite(s.open)) { p.dayOpen = s.open; p.updateQuote(); } } catch (e) { /* ignore */ }
     });
   }, 300000);
   document.addEventListener('visibilitychange', () => {
@@ -1440,7 +1564,21 @@
       redrawCoin(p.coin);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') setTool('cursor');
+      if (e.key === 'Escape') {
+        const p = panes[activeIdx];
+        if (p && p.pending) {
+          // cancel an in-progress 2-point drawing but keep the tool armed
+          p.pending = null; p.hover = null;
+          refreshDrawModes();
+          redrawAll();
+        } else if (tool !== 'cursor') {
+          setTool('cursor');
+        } else {
+          let any = false;
+          panes.forEach((q) => { if (q.selected !== -1) { q.selected = -1; any = true; } });
+          if (any) { setHint(defaultHint); redrawAll(); }
+        }
+      }
       if ((e.key === 'Delete' || e.key === 'Backspace') && tool === 'cursor') {
         const tag = (e.target && e.target.tagName) || '';
         if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
