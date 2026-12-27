@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T11:40:37Z",
+ "updated": "2026-12-27T12:50:17Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -13,7 +13,7 @@
  "counts": {
   "ZEC": 153,
   "BTC": 197,
-  "MON": 66,
+  "MON": 67,
   "ALGO": 150,
   "SOL": 154,
   "GRASS": 3,
@@ -21,6 +21,54 @@
   "ZRO": 125
  },
  "items": [
+  {
+   "id": "a76d15bc990a",
+   "title": "Bitcoin on Cusp of 50% January Rally? Analyst Spots Familiar Pattern",
+   "url": "https://u.today/bitcoin-on-cusp-of-50-january-rally-analyst-spots-familiar-pattern",
+   "source": "U.Today",
+   "published": "2026-12-27T12:33:27Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "81f2ad03218a",
+   "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
+   "url": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-27T12:00:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "71b3b939252e",
+   "title": "Datos clave: Los usuarios de Solana podrían enfrentar retrasos en las transferencias; Norby fija una meta de $25 mil millones en monedas estables para 2027",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9WMGQxTnI0S2dQSmdpUUppOUlFazBJcjhtVjRhanY0VmJwSUE2WW5CR2xKT2R4S0UyeWdiTFNBdUJ6MG4tRnZya1BKOGlEZjdRTE9xekpEYm9JZS1WWXlOTW5BVllmQkZYR3BCNg?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-27T12:00:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "6e9b68bd7da3",
+   "title": "Key facts: Solana users may face transfer delays; Norby sets $25B stablecoin goal for 2027",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQWEdTbUlCS3k2bDFXYlJSaF9JZEJlekVnaE1iNFRqazRUX1QzVVR3MG9PZnNWejdRZkZsVWphaFRCQnFmNnMweFNlVkVpeEFiLUJSQzNWV3NTY3dZa2lJQV8zWEdRblU5b0o4RDFQVDRvOGFpMU1aVUdzMXo4YVdxSEE3RDJnX2FGNjA5dnFSNzl3S18zUGR3SzZ1ZzY3WWVoVmZDOE1qcW9VM2o0djdTeThPNmxBN1dPSjQ1d0txeXAzZXRiOXJxakpKV0ZUcWhZcnR3LWxFdGtDQmpyLXl2MWp5UQ?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-27T12:00:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
   {
    "id": "ff76171b5139",
    "title": "Ethena (ENA) sube 1,1% con poco volumen y cae el interés abierto medido en ENA",
@@ -189,6 +237,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "70080704743d",
+   "title": "Key facts: Coinbase patches bug; Bybit freezes about $604,095; Solana sends may be delayed",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOVE9pMS1Ua2FnTXI4YmVmejhFS2hlSC1Ha1R5SHV4RGhLNE1QdFNFeXI3Z0ZBbkx4NVRqY25JTnlRUDZybnhNaU1jUGVuczNjRUQxNFRQbkNkNDFVVHd2bTZ5bkFZaDUzb0E4QnpmVENiWVAteFM1NHYwZktqMVNGMWV4eFpNbXRsV0hnZ1g0NVhVVE5xQmlzeHF3a3VtWUVDdXh2cUpqMlNSU1F2UkdtOXpkV3JoWUNCdWJXRWl2d0JBTlR0cVVBaGVqWi1MTHlOTnprUktVR1pGdEZzSUpTUjNR?oc=5",
+   "source": "TradingView",
+   "published": "2026-12-27T08:00:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
   },
   {
    "id": "4945d79a5813",
@@ -443,6 +503,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "0db1fb0e92e3",
+   "title": "La fama del «rally de Navidad» de Bitcoin es en gran medida un mito, según un análisis de 11 años de datos",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPNmhMX3RUWFZNanFJNEk1RGVBZDNodk15aERSdEllZENoWG5rdU9WVnhHLWlmb0NRdjN6VDg4eE92UDU5N1hQd2x2LXpZTmhJUk1pUzh3VFdoM3JhNkM3NkF0NFpQcHRtSmpUaWhoOXdwaDlZM3JBYmxJY3B1VWEzUzdET0E3ZExvS3dfR2NfdmFOZkFnVDBQbEdsYWZTSG9WOU41aW5ETDF5TlNZWTFQU0RRY01CRmVSc0d4bA?oc=5",
+   "source": "CoinDesk",
+   "published": "2026-12-26T17:30:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
   },
   {
    "id": "2c1992b15213",
@@ -975,6 +1047,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "eefaa6ea4d19",
+   "title": "Solana cae más que la mayoría del mercado y se acerca al soporte de USD 56,54",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSE1jQ21feTBmT2NFY1hYNUJQNmdrb3lrSDdCampRcTFpU0pLd2w5WlNiMWhRZTZCT0ZENjczSjVuejRKd0dhUTFjZzB3UVVlSG5sOFloYklkQjZiS1RfbVFQOHp1VGUyb201ajRxRkg1ZHJHWm5OY19jczBRYkY5NEhzckZtb2JBMnZteTNVMUVoeHRSX0tDZXRWLURUSGJjY1c4ekFWS0RXNDQyYjNJWFllUlFSY3c?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-26T05:10:01Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "bearish"
   },
   {
    "id": "dca55a9bfdf2",
@@ -2025,16 +2109,16 @@
    "sentiment": "bullish"
   },
   {
-   "id": "d828203d8b45",
-   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization\" Research Series Covering Canton, Cardano, Casper, Monad and Solana",
-   "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPWVR0Nkg2Vi1Pd2V1bVhhM0VRWEFxcHFlQTBZVzlHZ2xvQ1FTc1U0WE05S3MtTmZDcHdiWlRRUVNWbGJGeWdCUFVwSFF2b0ltUlMxQ0FjeDRjYzNhTkNxNlczNld3QUs4QTFBZFZWajNHRzQyakZFelBrQnFPVnY4RjVUUkxyeDZoajlFRXd6U09NRTBtQkZEWUsxdG5sb2Q0MWRFOGo4bE5WYllOLUpFSzB6bXZ2SkxFX1RMZmc2YzVrR3FrQjNRT2VhSGkyMzJqR0dENExCUVpQaHNMU0xzOWY0RGN4SWRSMFRFNEZyc1U4RWlSZWhJd1pBS1JhT1ZwbEUwZGxtVExsRmhHbjc3MUF5bmhPN1VlWU9GOXhidEFVdw?oc=5",
-   "source": "TradingView",
+   "id": "603ba56a2492",
+   "title": "Infiniti Markets Releases 2026 End-of-Year “InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxOZEg4ZjFmTTZoZmhIZWFCbnpEX0JJRzFKRF96NGpyWGJoWXRoOS04V0JHUEFhbU12cExBdFpSbVMzaVlBdFUybWUzUHhhUG4zNVBENWFRN1o5YkZ4U2IyZWF5UTRGcUNuQks2ajNrRVhTUmd3T0VaLU1GcFRGdFBQU1Z0VHRvYWRNSDd6Uk55ZVRKSG0tZ2RIdWRrSlhGelZzeHVGTmFxdlQyRDV4cWJEOEt5eWdlaWhmM0ZWVHNOUUlhc2NmOGp6X3VQRzJmaDRkS29WOENHRm5qdTd6eTFvWkhtVllKWXF6T2ZaUkVPWGtjcldIVUc5RE1BRWN6MmU4d0hBY0I0bVZJVGlj?oc=5",
+   "source": "NewsBreak: Local News & Alerts",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
     "SOL"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -2267,10 +2351,10 @@
    "sentiment": "bearish"
   },
   {
-   "id": "4444518afd28",
+   "id": "39fcc665e2b4",
    "title": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto",
-   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNYUtzQmVkZ2JURTlpMHo1NVM3aUo1UFFfelNweUVkbVNaWkdwTGpaT3pMMTdRYjF3dEo3UDBuNmtDS09kSUhEOG1mOFJOaGxjR0VqMlVxUUJoTjEtRDZtZWlIYUVtMGFHX0ZuZzg1a0lmNXU0VkNnYjQyOGFVQ2VpcVFHWnFkekdla2ZUZE1HZlNZU21nZW5UVktmdEdGNFdLWUN3RXJwNE1HTmRXR3N5NVJsbGRrZXFzTTB6dEdUajdkTmhyNkhYZC1FdFpoejBKYldfVWlvbUVybk52bGJlT2hUWjVSVjZEMXYtU1Vac1RLRXBBRUxJMlc3NXFDQVBiNW1vOA?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPb1pWak52OXFBUFZvU2dYN2VtelVkVTZoNnYyVmRwczBmbktoanlPdy15N3NBMUVuYXVNakk4RDRqR21ORGpkWDVoV1ZYc3RiSktTdnV1bmtSR0xwU1BxQ1RIMHdzNXlGUk9GbkhSdzJMVmUyNzUxSTVJVENaem9BWEdvUTVVMmRpeUc3TFE4ZzkySmtLSXByZjcweEhVTkRocDFPQURwejB3dTZUSlJERFpBdUkxanVOVm5sOEgxMA?oc=5",
+   "source": "Nasdaq",
    "published": "2026-12-24T22:41:22Z",
    "coins": [
     "BTC",
@@ -2606,15 +2690,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "990357ebb9fc",
+   "id": "8931aa18354a",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcndYZFBGWEVQQmZNTTdMVmhIYlEzT09JMk5EeVY1V3Q2bEFXZ085d3M0OWltNVUzM0hrdjRhMnpoNHVpREhhd1hEZWFRS3hSUzJPNThkY1FsVkNMV2pwWVVJeXh2M3FNalA4VkVYckI2LW9yR0ZtRWJ4SHBxZmROUzVWSWFzc3VzTzF1a1VZc3NZUdIBlwFBVV95cUxQSmR0QkJkQVYtZVhGZWJyZmV1U3pEU3hEeXAxUnc2dXRuYXc2X0V4WGcydU5hdlhWZFItOVJwdFR0YjBDcHlDOHhGWXNSb3JUdG9nU1daZF8yeTc5U1VSYkJEbl9NNU0xR050V0Etb3BIMWtid200Q0R5cHFhcFZudDBzVzZQVXlnTEkxZFBNZ2o1bllaUkpB?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWXZ6bDBoeV9kODRVellSUnlEb0hoWS1qOXp5aUdiQklBMzFHenQyRHczT2UxWVY1bzB5ODdlSUJsc2kxRWtFaXlHYUtJNXpqYkZWdWZGSU5FQmNNRnZscWFEaTRxWUlSNUtMN0ZNMXZJc3RyV3RtTzVHR1lMLWhZMnh5cEpZaFRFY3kxSjRHX1FWWTJlN1hsOGlZbzJpcXNsN3BVczdOT1FHbm1Ga2k5bzBybGZKODJaQjJz?oc=5",
+   "source": "TradingView",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bearish"
   },
   {
@@ -3669,18 +3753,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "bcbfaee0d248",
-   "title": "Bitcoin drops nearly $570 in an hour as US economic data delivers mixed signals",
-   "url": "https://cryptoslate.com/bitcoin-drops-nearly-570-in-an-hour-as-us-economic-data-delivers-mixed-signals/",
-   "source": "CryptoSlate",
-   "published": "2026-12-24T05:30:32Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
    "id": "29a37b5e048e",
    "title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWmxwcXV0TWtULXhTWV84LXhuUEpXNl9hRjZpYWs0ekNQWTItVFV0em12Y0MtTWlPeWlCdTlPX2dkNS1QWUlRR0dJNzdYWkRLdWotX3VMRDJTVVVhd1lmRGZfYTZqcHJ1elBuYVEtUFVYZW1SRHVwY3hiMjB6TjdwVHQ0NTN4SnA3LUlUb2pSdGhZODJWQmFMb3VRTXB3U0FHTjFXTzRZemFqV0hZR1M0SjZaUkEwd2lPSTZWRTJ6bGM0cV9LQnRlSEVtOXA?oc=5",
@@ -3727,18 +3799,6 @@
     "BTC"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "49c599b45d43",
-   "title": "Wall Street Underestimates Bitcoin’s Quantum Options, Strategist Says",
-   "url": "https://news.bitcoin.com/featured/wall-street-underestimates-bitcoins-quantum-options-strategist-says/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-24T04:30:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -4215,16 +4275,16 @@
    "sentiment": "neutral"
   },
   {
-   "id": "6f006672eae6",
+   "id": "d3f1d6b1815e",
    "title": "Why Is Zcash Price Up Today? ZEC Rallies 19% to Outperform Bitcoin",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcDdHSjRja1NHRGZKYnBnUDdMVWV1YzNQRmdHYm4tVERHc3BDVUVzUl9PeVVzTUEyOGhGWXFiT0pvSzdKQkVQeTF2Wm1MVjlNYVh4TFAzeGxTa0ZZZWtiUnU3bHZvSlJlRlUxVHM1OUhSaUN5LS0wQnNyNmJfRWU1MFhjSlhIRHFuSDE5RzNmcDFNckFHX0xB0gGcAUFVX3lxTE1VTHRvQUJiVnRxd1VnbFF6bTlsZ1R0Mm41R3pxRzZweHgyMC1WS0pVZjVlRHdQSUliU2c0Q3NFQWlVeGdvSTI5OGgzMklpWWZ4NEJWWmRHN3QtSWtIWjFfc1djeldpVjFSNXYtTzJHV3JTc2dZTThxR0U3MUZtenRib1dCQk1hWlhKVk5GM3NmdWwwRmdmMlRVNzFWNg?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOemk2aENDMXRIUGtFTkFxVEZxY0lVVHFGWnI4QUZQSE0tWFpuZXFFS2Z1OV8wWUY2MVhWQjZpcHpuR1c3OFd4SFZZZXZsNTFrU2RYc0xsd2o0OFpxUXU5V2ljOGtWQUI1aVBJOWpxMkNkMTc5M0hoZkV0eUczTFpNenZaS0wzcjlid1R6MndqdW5MbEl2N2tnNmpPLUhlN3N1dHRxdHl4WExMamY4MlBTX0tReW1oa192ZVhibEd2N00?oc=5",
+   "source": "TradingView",
    "published": "2026-12-23T15:57:02Z",
    "coins": [
     "ZEC",
     "BTC"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -4523,6 +4583,19 @@
    "published": "2026-12-23T13:04:00Z",
    "coins": [
     "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "5a31744ae05a",
+   "title": "Zcash Jumps 41%, Outpacing Bitcoin as AI Notes Surface",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPR0w5LTNlb1lxYnBKYkRCYUowOTVEb3l0N0tkSXVhcW9nOHJBQ3djYXVKX1oteUdpZ0NUOHdOSldEUDFISXhORFdDM1lESFFFcmlURG8xcFMwX0JoNHk0dUd1Sl96UGtUM3N5dWJidWdTMzB6VEFKYlEzY2NiZFQ3ODZnWDBKTEhOZlJ4eU9rZ2Y?oc=5",
+   "source": "The Defiant",
+   "published": "2026-12-23T12:55:32Z",
+   "coins": [
+    "ZEC",
+    "BTC"
    ],
    "lang": "en",
    "sentiment": "bullish"
@@ -4841,6 +4914,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "b4ea9bedd77e",
+   "title": "Predicción del precio de Zcash: el estudio de Anthropic impulsa la subida de ZEC",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOalRISXcxZVF6MkRMcWhCWU5WaDNoM0ZaaTM1OWZ5S29lWjNRVXFJWmJZMEJZSl9FN1ExRTctS2J1cmVHdl9abG5NcVNyb2NZZHRNbFVOU2t2cVlhTDdoRktURmVJbWRzZmNMcWdua3FLSUJIeTZxbFZlalRYV1JPWldyNS1WUVd6cER3ZU9Tc04tWU5QeHNNc2FXeG1ObGRSZ0JoOUU4Tmx4MElmM19Ib0dJRjR0alA3LU5UdUZXT0RydkJw0gHKAUFVX3lxTFBqc28tLVNQVXh4QVBNUTZyblh1SHZQWXFFb0gtTzNVNjZIYzB1UDNDWHkxWmYteU10WDNZbkp2YU54N00za0l1RFYzUHAyak1TYnJqSWlueWhFbW5xb2hSb3Ixb05uMDYtYUxIV3ZCR20wZDg1Uk5ucmhZb3M0UDI0TUt2X3Z6dkI5NzRZQTRzNl9BYzU1SUJaTUxpcUhmbGhBU2VuamRRS25hZUllZ0tLTUNsVWlMaU85aHBhNkNFZE9FM0RWTHM4c2c?oc=5",
+   "source": "The Coin Republic",
+   "published": "2026-12-23T10:33:18Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
   },
   {
    "id": "05220f06d2e9",
@@ -5482,32 +5567,6 @@
    "published": "2026-12-23T01:08:58Z",
    "coins": [
     "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "27e9bbe2d8ef",
-   "title": "Anthropic publica las notas poscuánticas de Claude sobre Bitcoin y Zcash",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQeUN1NXViNW5lWFgzRlY0STFWOGo3S3g3bkowdzBiOWxRZm1wZmttc3JSODBGZy1TWVllR0h4S2JlVmh0Q1F2dExwLVNEXzNnRFBPSTlROWM3QWx2XzNhX2YyTXpZNk1WcjdXTW9VamI3aTFzdHg0TDNaZ2JHM3hwVVpiTDlvUWRkTDZHaENzXzNfYzJoNkE?oc=5",
-   "source": "Unite.AI",
-   "published": "2026-12-23T01:02:05Z",
-   "coins": [
-    "ZEC",
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "e08bbc69c7dd",
-   "title": "Anthropic Releases Claude’s Post-Quantum Notes on Bitcoin and Zcash",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOMi1RZncxT2RuQ1JlaTdWZ0p3eWQ2Uk9obU5GZ1laQUNNUGdaTUhtZ3k1dnR2S3ZXR0xIZnB4WDl5NHJZaGppS2JZU3prZnZSb2U5cG1jRGpTSF9JOEFaSlhoblFMeHJmR2pYSEpwM2ZUQnpqN1MzRjkwMTM5dVhtTDFUb0ZpdXlsLU1wMHg0bnhwdw?oc=5",
-   "source": "Unite.AI",
-   "published": "2026-12-23T01:02:05Z",
-   "coins": [
-    "ZEC",
-    "BTC"
    ],
    "lang": "en",
    "sentiment": "neutral"
@@ -6310,15 +6369,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "85b2ea87b3dd",
+   "id": "6f756989546e",
    "title": "Ethena (ENA) Price Jumps 37% in a Week: Can the Rally Continue Without Buybacks?",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVEU3ZHNmZUo2VFlRazRCYXJSYnYtT0JSdC1Ia2gyQk9sVWFCQ004cjlkMC1FdkZBU3FrQ2N6TnNPLUJKVHQ1SmdRNzd3Wmt3ZmxJa3NIWXJsMGZHRXBfRFBhbXp5cnJ5R05yOHpxUE9UVVRTMmNHdjVEYlZjeFdOMkF4dm8zWWJrWlc4cm5ma0pySjhDdDNjYzhKWWxaY2czUGlNdmJybjFLcUxuU0Vfd1hId9IB2AFBVV95cUxQdXBUS0ZBTzhPQVpEQVpnbjg0ZjFibmZRVTgyTG95MTd2UVNVNEZmMUEwdHBONTR2eE9KRXktTWwyODIyV3FWU2NNcVVrTXQ1aG8tdFhDOU1pejdXZ0d5ZUpCZmQyVmcwdUlnVHZQOXBSQjVhQXZGVlhyOFJ5cW1ldnE3a2hJdWpiV3doMUJpNG5sTU9hMF9qWEFkVThVMGxjck9oYVZWSlEtZ05VeGVqRjlveVdUOUZmUDV3d0NmWk45Sm5Pb2VKNGNDd09HTnRpTHRnS0hodjc?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQdHZQV1dNLWhocDI0RXFvUHQ5YjFXMFB5VElPTmxGM3dEZndnZ2gxenZyMjI3OVMwSmJ1UjQxSk5ILVVTR0I2U3BRNmZYRTRqcGIweVBRYVpqRGpqYkRSVl9wQ3ZnM0FqNlludkR6NHVTNDJXVDF3bUwwVTIxYjdiUG01dWVLYVEyS2Z3VnM4TXNnWDJvT2N1cHljSVQtRTJHajMyRWo2Sms2dUtndm5MZzFLR0p1SE44NEtHMFZqVlg0V2tUQXZXMjdmN1RJMlk?oc=5",
+   "source": "TradingView",
    "published": "2026-12-21T22:06:44Z",
    "coins": [
     "ENA"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bullish"
   },
   {
@@ -6691,54 +6750,6 @@
     "SOL"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "4a6e1941eead",
-   "title": "Gala Games warns against trading GALA on Solana as Kraken and Bitget report transfer disruptions",
-   "url": "https://cryptoslate.com/gala-games-warns-against-trading-gala-on-solana-as-kraken-and-bitget-report-transfer-disruptions/",
-   "source": "CryptoSlate",
-   "published": "2026-12-21T10:20:44Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "70d2b0f4f429",
-   "title": "¿Por qué Solana no logra superar los 60 $ y podría caer hasta los 50 $?",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQY3RRWWVaYlBjRUFqVUhLVHB3bFBzelA0YmRhX3BNZkhwS2FNX3VYdWRLLTVLLWNNYklHa0dhR2c5MnJpRVY3U1pnSkJDR1JNVjZPUUg3eDdtZ1k0TW1WLXpCc3RZdGVTbXB5U0lmZXR3d2tOV1o1OEdJRWRWVXY1T0JuNXluaEdfSFA3dFREaWpKeHUtT19yT3VHekk2bDN5eHBOR3kzU3ZtSm1oTE9UWWVGdW1GY0tCckx5OXhYQQ?oc=5",
-   "source": "Invezz",
-   "published": "2026-12-21T10:15:17Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "628715fa9927",
-   "title": "Warum kommt Solana nicht über 60 $ – und könnte der Kurs auf 50 $ fallen?",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5EUEVPM0wtQnVobEFjWG5uRDZyNy05WEJqS0I1WVNzQ2xDOWRMb3Azb05aUGhMS1VkNEt3bmJQUFg3VGNLZnVqWWVsSGo0R0RmQVN1UjFNNjdhUTVuMC1fekVTeXB0UQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-21T10:08:51Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "6a19d34d8907",
-   "title": "Pourquoi Solana peine-t-elle à franchir les 60 $, et peut-elle tomber à 50 $ ?",
-   "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBQMTgta3ZHbjRFYnNKY3drUlpWc3FJWkI1ak9UMk5iRThGU3hyNXAyRzY5M3JBWnVXQzFCXzRDRHlWVndRMXBYQjlIQm9HODlOMDJ5RGVJNlVJMEZ3c3hDWTNYck5aZw?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-21T10:08:40Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -10683,6 +10694,18 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
+  },
+  {
+   "id": "f5bb997fe4d6",
+   "title": "BitGo Launches Monad Staking Service for Institutional Clients",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBGWkRxSVBNNnVUUnRTNlFQNWpERnBmOXdDaUJhNlh5NGhHUVdLRTlRTXA0YTRrd29iNjBSVV9OaVBKdW5rWU5zWmJVU2VHOERwTTdIVg?oc=5",
+   "source": "bloomingbit",
+   "published": "2026-12-02T08:00:00Z",
+   "coins": [
+    "MON"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
   },
   {
    "id": "f92f03531022",
