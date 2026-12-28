@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T21:40:57Z",
+ "updated": "2026-12-28T22:44:07Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -454,10 +454,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "f9df77360244",
-   "title": "Ethena adds USA₮ as mint, redeem and backing asset for USDe",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0wUGNMeUV4SWFSNlRySzNOMm1LRjdYN1pKVGVnaTI5ejE5alB0XzBGY3pLOVdpcUpBMk5aa0EzMXN0Ul9fOF9teEtlZkZMRk9FelpuQnZfZEYwV2drTVJ2N09XNXR0MUJ6bTExLU1OVk44cHRy?oc=5",
-   "source": "Crypto Briefing",
+   "id": "ed26fa73f871",
+   "title": "Ethena Adds USA₮ as Mint, Redeem & Backing Asset for USDe",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTXJqdTBMajhnZUZkWmlDODBrUEtqX3FpMXQyRWpYaFhjMjN5V2FnRzI4NzF4WmVULWlNRGdCaUtBcHpuNng5N2RaN0xMTGpSOFl0aTEyeTFiNDluRkVHU0dhaVJiaWhtb1JmdFluek5mbzFOdUw0OW9nZlFidTc4R0E5SVl5Z3BZSnNidVJKNXBCU1QxQTJUcm9vdmxmandnS1Bj?oc=5",
+   "source": "The Crypto Times",
    "published": "2026-12-28T15:44:31Z",
    "coins": [
     "ENA"
@@ -788,6 +788,18 @@
     "ZRO"
    ],
    "lang": "es",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "4faae3ba0565",
+   "title": "Down 45% for the Year, Is Bitcoin a Buy Right Now?",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNN1lvNTBicUhUZFQxNGk2elVBZkxrZmhRMUlDOTFZdUM1dC16ZDNfZEtmWFRrLVN0TUgyRUc5dzlCX29YbFRGNjZ0c3lkbHVPRVFzUWVlakJGNkYzZF9aTkZYb2R6YmVPX3UzX0llX0IyQTNpa0kzMkVlcHJvME9RR1RmT2h6aEZDVHp0eDdFQUpIQQ?oc=5",
+   "source": "Yahoo Finance",
+   "published": "2026-12-28T11:35:02Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
    "sentiment": "bearish"
   },
   {
@@ -1789,6 +1801,18 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "ceb7be87fc3f",
+   "title": "ETF de Solana de Bitwise registra US$ 152,5 millones en entradas netas en sus primeros 3 días",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPVEtheTV4TXZZaGQ2VlU0dzFnTXkxdnYzeWZTZUpPTzlOVWVTc19hM0poTjZyMlM0ekFlbHFETFpOaWNLOFFOeDVXYXpMTFlGWXBoM2RzRmN1eVZMN2g2NGE2ajB0elB0R0dQempTQ25sSDNJdVdzamYycEhadlhvck5fWExTX3djMUpUVVVkRlY4Sm82UTBaQlpxOWk5S3NKWllvQ0pYbWpFTHR4ZkE?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-27T17:37:43Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "bullish"
   },
   {
    "id": "c74fec10b987",
@@ -3517,18 +3541,6 @@
    "sentiment": "bearish"
   },
   {
-   "id": "2e034d9adcee",
-   "title": "Bitcoin’s Christmas Comeback, Coinbase Security Breach, XRP’s Quantum Push: Weekly Recap",
-   "url": "https://cryptopotato.com/bitcoins-christmas-comeback-coinbase-security-breach-xrps-quantum-push-weekly-recap/",
-   "source": "CryptoPotato",
-   "published": "2026-12-25T16:23:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
    "id": "0cb1a94dfaf5",
    "title": "Zcash Is Beating XRP and Solana in One Key ETF Metric",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNd1dYeUlwbWgwVzFZT1R2NGtPaFlmd0Ntb3dlU3BEeXQ2NkNXeFZlZU82X1lacXVyN0l4V3Nld0NzVEVFZTBMUlRUdVk3X1pmLXFiNzItWHNaZjFlQmVZSElSb1h4Sk1zUlIxUEtCa1lfUnFSNldzenJ2YTFmcllpSDdCZWxURTRt?oc=5",
@@ -3952,16 +3964,16 @@
    "sentiment": "bullish"
   },
   {
-   "id": "0c96c3fe9019",
-   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
-   "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOMnBQa25EaTctQzFubXRhbnZYeWZiUjB0bndzZXBEcDcyWG00SVBGMmVpTEg1ZVhVMmI2N3BuaUcybnFPbFhrQVZfeVN0QWFRS0J6bmN5WkdRUmxPWm14X0MwQkNHd0ZTVE1EdUdMdG1TM1Q5dXNWN01WOVV5YVpQOUNpalFWR2RGcUhWRFMtT0N3MEExTG5wUTA1dHE1VWNSWmFKcDB0QjF4U0QxUmpSTUtBbTdqcHdsSlI4ZUJqdkt6SGJRSTZRanE4RWo3TkNIZVBhMVZiUW5wX1FZS29WTzM0NVBZWmJneDMwV2REcW1IeG9pYWxlb1huRlNQX3lKNEZIY1E3UmRCcDdUbUtCRHhTOS1DX3J2Rnhob9IBogJBVV95cUxNUXZZVFE0eGYxZmtfdlN3ZGNfMm1RODB3UVZ1VDFjeF9fSlZBMXpuWkREWHFyYjBZb1lfOTZaQ0JSOEp0cmxzUW9JdnUwY0h3bDhhbjROaFFmY0lXOExUbzhHYVZ6UnZBN3o1SnNuQjNnOXAxSnY5SmN5RDJDdF9wTm9tSnZmME1FSDc1VFl3THl3c3gzbUc4NXY2amYxY21XcWowLTh4LUg2SUthdkFJNV9hOHZWVUp0TmJEczNpdnJidlhyMm1yWmdLVU1aNFVaRFkxT0p2SWpWZWFUdUhDN2k2UlBRS0dDeWNTQl9mSWxRSXRFY1h4THdESXY5aUdNSGs0UzlRb2VyYTZnNWdwaVRONTJ2VXRKaWlvenRNbXV1Zw?oc=5",
-   "source": "The Manila Times",
+   "id": "d828203d8b45",
+   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization\" Research Series Covering Canton, Cardano, Casper, Monad and Solana",
+   "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPWVR0Nkg2Vi1Pd2V1bVhhM0VRWEFxcHFlQTBZVzlHZ2xvQ1FTc1U0WE05S3MtTmZDcHdiWlRRUVNWbGJGeWdCUFVwSFF2b0ltUlMxQ0FjeDRjYzNhTkNxNlczNld3QUs4QTFBZFZWajNHRzQyakZFelBrQnFPVnY4RjVUUkxyeDZoajlFRXd6U09NRTBtQkZEWUsxdG5sb2Q0MWRFOGo4bE5WYllOLUpFSzB6bXZ2SkxFX1RMZmc2YzVrR3FrQjNRT2VhSGkyMzJqR0dENExCUVpQaHNMU0xzOWY0RGN4SWRSMFRFNEZyc1U4RWlSZWhJd1pBS1JhT1ZwbEUwZGxtVExsRmhHbjc3MUF5bmhPN1VlWU9GOXhidEFVdw?oc=5",
+   "source": "TradingView",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -4098,10 +4110,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "39fcc665e2b4",
+   "id": "4444518afd28",
    "title": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPb1pWak52OXFBUFZvU2dYN2VtelVkVTZoNnYyVmRwczBmbktoanlPdy15N3NBMUVuYXVNakk4RDRqR21ORGpkWDVoV1ZYc3RiSktTdnV1bmtSR0xwU1BxQ1RIMHdzNXlGUk9GbkhSdzJMVmUyNzUxSTVJVENaem9BWEdvUTVVMmRpeUc3TFE4ZzkySmtLSXByZjcweEhVTkRocDFPQURwejB3dTZUSlJERFpBdUkxanVOVm5sOEgxMA?oc=5",
-   "source": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNYUtzQmVkZ2JURTlpMHo1NVM3aUo1UFFfelNweUVkbVNaWkdwTGpaT3pMMTdRYjF3dEo3UDBuNmtDS09kSUhEOG1mOFJOaGxjR0VqMlVxUUJoTjEtRDZtZWlIYUVtMGFHX0ZuZzg1a0lmNXU0VkNnYjQyOGFVQ2VpcVFHWnFkekdla2ZUZE1HZlNZU21nZW5UVktmdEdGNFdLWUN3RXJwNE1HTmRXR3N5NVJsbGRrZXFzTTB6dEdUajdkTmhyNkhYZC1FdFpoejBKYldfVWlvbUVybk52bGJlT2hUWjVSVjZEMXYtU1Vac1RLRXBBRUxJMlc3NXFDQVBiNW1vOA?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-24T22:41:22Z",
    "coins": [
     "BTC",
@@ -6987,18 +6999,6 @@
    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9EYmFaUS1nM1hPNTI0UklqZ1ZzMlJySUluRjNhOU9FNVNnTTNZVWRhaThIZXBQMXJ4SmJ3aXFSUWt2d3ZVYTNkamNWLVQzcXhIajVsY25HbTdDS1F4cURnSC1wQW9lWjZXYTVNUFhtVzZzdw?oc=5",
    "source": "Ayuntamiento de La Solana",
    "published": "2026-12-22T09:13:57Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "a4e4e46347f5",
-   "title": "Geodnet: GEOD Migration From Polygon to Solana Closes - 28 Feb 2027",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOb3dMT2doYnNWcGRsbjhKVmRGbk82dXpESkJmckZyZHBXYmdWdHJfd0VNc2VibEFTRUI0N3pVLTdPY0dlVXlidzNNckdwVUlBcE5QTDJGVE93LTJqVV9ILWpRajZWRjBtQ2ZwbUZqSERWdVBMUE5FYm9HUC1weWtyU3dFdE55N09nZngySXh2RFJoa09jazY3a0dibXFmZXBFWkFYUWFNd3hhS2Jua2gzUHJTRy05YUljMmxpQzEtd0Q4bmRsTXc?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-22T09:00:12Z",
    "coins": [
     "SOL"
    ],
