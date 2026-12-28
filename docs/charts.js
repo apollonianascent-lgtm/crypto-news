@@ -18,7 +18,7 @@
   const DEFAULT_PANES = [
     { coin: 'BTC', tf: '1h' }, { coin: 'SOL', tf: '1h' }, { coin: 'ZEC', tf: '1h' }, { coin: 'MON', tf: '1h' },
   ];
-  const DEFAULT_IND = { vol: true, ema20: true, ema50: true, ema200: true, rsi: true, trend: true, structure: false };
+  const DEFAULT_IND = { vol: true, ema20: true, ema50: true, ema200: true, rsi: true, trend: true, structure: false, heat: false };
   const BULL = '#3fb950', BEAR = '#f85149';
   const ST_PERIOD = 10, ST_MULT = 3, PIVOT_LR = 5, MAX_BOS = 8;
   const EMA_COLORS = { ema20: '#f7b731', ema50: '#4ea1ff', ema200: '#c084fc' };
@@ -194,6 +194,61 @@
     return { swings, bos: bosAll.slice(-MAX_BOS) };
   }
 
+  /* ---------- Heatmap Volume ---------- */
+  // Ordered from lowest to highest volume. Pine's default standard deviation is population-based.
+  const HEAT_LEN = 610, HEAT_MIN = 20;
+  const HEAT_LEVELS = [
+    { label: 'Low', color: '#1f9cac', rule: 'z ≤ -0.5' },
+    { label: 'Normal', color: '#a0d6dc', rule: '-0.5 < z ≤ 1' },
+    { label: 'Medium', color: '#ffcf03', rule: '1 < z ≤ 2.5' },
+    { label: 'High', color: '#ff7800', rule: '2.5 < z ≤ 4' },
+    { label: 'Extra High', color: '#ff0000', rule: '4 < z' },
+  ];
+  const HEAT_TIP = 'Heatmap Volume: volume compared with up to 610 bars (adaptive with shorter history). Colors from low to high: ' +
+    HEAT_LEVELS.map((l) => l.label + ' (' + l.rule + ')').join(', ');
+  const HEAT_KEY = '<span class="heatkey" aria-label="Heatmap Volume colors from low to high">' +
+    HEAT_LEVELS.map((l) => '<i style="background:' + l.color + '" title="' + l.label + ': ' + l.rule + '"></i>').join('') + '</span>';
+
+  function heatLevel(z) {
+    return z > 4 ? 4 : z > 2.5 ? 3 : z > 1 ? 2 : z > -0.5 ? 1 : 0;
+  }
+
+  function heatCalc(cs) {
+    const out = new Array(cs.length);
+    const vol = (i) => { const v = +cs[i].volume; return isFinite(v) && v > 0 ? v : 0; };
+    let sum = 0, sumSq = 0;
+    for (let i = 0; i < cs.length; i++) {
+      const v = vol(i);
+      const start = Math.max(0, i - HEAT_LEN + 1);
+      const n = i - start + 1;
+      sum += v; sumSq += v * v;
+      if (i >= HEAT_LEN) { const old = vol(i - HEAT_LEN); sum -= old; sumSq -= old * old; }
+      // Recompute occasionally to limit floating-point drift during long live sessions.
+      if (i > 0 && i % 512 === 0) {
+        sum = 0; sumSq = 0;
+        for (let j = start; j <= i; j++) { const x = vol(j); sum += x; sumSq += x * x; }
+      }
+      const mean = sum / n;
+      let variance = sumSq / n - mean * mean;
+      if (variance <= 1e-12 * Math.max(1, mean * mean)) variance = 0;
+      const std = Math.sqrt(variance);
+      const z = std > 0 ? (v - mean) / std : 0;
+      // The first few bars have too little history to classify reliably.
+      if (i + 1 < HEAT_MIN) out[i] = null;
+      else out[i] = { z, level: heatLevel(z), n };
+    }
+    // Very short histories: use all available bars if the whole chart is under the minimum.
+    if (cs.length < HEAT_MIN && cs.length > 0) {
+      const mean = cs.reduce((a, c, i) => a + vol(i), 0) / cs.length;
+      const std = Math.sqrt(cs.reduce((a, c, i) => a + (vol(i) - mean) ** 2, 0) / cs.length);
+      for (let i = 0; i < cs.length; i++) {
+        const z = std > 0 ? (vol(i) - mean) / std : 0;
+        out[i] = { z, level: heatLevel(z), n: cs.length };
+      }
+    }
+    return out;
+  }
+
   /* ---------- data ---------- */
   const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
   async function fetchJson(url) {
@@ -338,6 +393,7 @@
         '</div>' +
         '<div class="inds" role="group" aria-label="Indicators">' +
           '<button type="button" data-ind="vol" aria-pressed="false" title="Volume">Vol</button>' +
+          '<button type="button" data-ind="heat" aria-pressed="false" title="' + HEAT_TIP + '">Heat</button>' +
           '<button type="button" data-ind="ema20" aria-pressed="false" title="EMA 20">EMA 20</button>' +
           '<button type="button" data-ind="ema50" aria-pressed="false" title="EMA 50">EMA 50</button>' +
           '<button type="button" data-ind="ema200" aria-pressed="false" title="EMA 200">EMA 200</button>' +
@@ -537,7 +593,7 @@
 
     applyIndicatorVisibility() {
       const ind = this.cfg.ind;
-      this.volSeries.applyOptions({ visible: !!ind.vol });
+      this.volSeries.applyOptions({ visible: !!(ind.vol || ind.heat) });
       for (const k of ['ema20', 'ema50', 'ema200']) this.ema[k].applyOptions({ visible: !!ind[k] });
       this.rsiWrap.hidden = !ind.rsi;
       this.chart.applyOptions({ timeScale: { visible: !ind.rsi } });
@@ -629,7 +685,15 @@
       const cs = this.candles;
       if (!cs.length) return;
       const closes = cs.map((c) => c.close);
-      this.volSeries.setData(cs.map((c) => ({ time: c.time, value: c.volume, color: c.close >= c.open ? 'rgba(38,166,154,.5)' : 'rgba(239,83,80,.5)' })));
+      const heat = !!this.cfg.ind.heat;
+      this.heatVals = heat ? heatCalc(cs) : null;
+      this.volSeries.setData(cs.map((c, i) => {
+        if (heat) {
+          const hv = this.heatVals[i];
+          return { time: c.time, value: c.volume, color: hv ? HEAT_LEVELS[hv.level].color : 'rgba(160,160,160,.4)' };
+        }
+        return { time: c.time, value: c.volume, color: c.close >= c.open ? 'rgba(38,166,154,.5)' : 'rgba(239,83,80,.5)' };
+      }));
       this.emaVals = {};
       for (const [k, n] of [['ema20', 20], ['ema50', 50], ['ema200', 200]]) {
         const v = emaCalc(closes, n);
@@ -795,7 +859,7 @@
       let h = '<div class="ohlc ' + (up ? 'up' : 'down') + '"><span><b>' + this.coin + '</b> · ' + this.tf + '</span>' +
         '<span>O <b>' + fmtPrice(c.open, ref) + '</b></span><span>H <b>' + fmtPrice(c.high, ref) + '</b></span>' +
         '<span>L <b>' + fmtPrice(c.low, ref) + '</b></span><span>C <b>' + fmtPrice(c.close, ref) + '</b></span>';
-      if (this.cfg.ind.vol) h += '<span>Vol <b>' + fmtVol(c.volume) + '</b></span>';
+      if (this.cfg.ind.vol || this.cfg.ind.heat) h += '<span>Vol <b>' + fmtVol(c.volume) + '</b></span>';
       if (this.cfg.ind.trend) {
         const rg = this.trendRegime();
         if (rg !== 0) h += '<span class="trendpill ' + (rg === 1 ? 'bull' : 'bear') + '" title="Supertrend (ATR 10, multiplier 3)">' + (rg === 1 ? 'BULLISH' : 'BEARISH') + '</span>';
@@ -808,6 +872,13 @@
       }
       if (this.cfg.ind.trend && this.st && this.st.line[idx] != null) {
         h += '<span style="color:' + (this.st.dir[idx] === 1 ? BULL : BEAR) + '">Supertrend ' + fmtPrice(this.st.line[idx], ref) + '</span>';
+      }
+      if (this.cfg.ind.heat && this.heatVals) {
+        const hv = this.heatVals[idx];
+        const lv = hv ? HEAT_LEVELS[hv.level] : null;
+        const tip = HEAT_TIP + (hv ? '. This bar: ' + hv.n + ' bars.' : '');
+        h += '<span class="heatlegend" title="' + tip + '"><span style="color:' + (lv ? lv.color : '#a3a3a3') + '">Heat: ' +
+          (hv ? lv.label + ' (z ' + (Math.abs(hv.z) < 0.05 ? '0.0' : hv.z.toFixed(1)) + ')' : 'n/a') + '</span>' + HEAT_KEY + '</span>';
       }
       h += '</div>';
       this.legend.innerHTML = h;
