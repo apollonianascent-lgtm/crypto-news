@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:50:04Z",
+ "updated": "2026-12-28T12:57:38Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,7 +12,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 185,
+  "BTC": 184,
   "MON": 67,
   "ALGO": 150,
   "SOL": 154,
@@ -21,6 +21,30 @@
   "ZRO": 129
  },
  "items": [
+  {
+   "id": "6978024db9be",
+   "title": "Bitcoin’s $53 billion mystery deepens as hidden whitepaper fingerprints reveal no trace of Satoshi Nakamoto",
+   "url": "https://cryptoslate.com/bitcoins-53-billion-mystery-deepens-as-hidden-whitepaper-fingerprints-reveal-no-trace-of-satoshi-nakamoto/",
+   "source": "CryptoSlate",
+   "published": "2026-12-28T12:20:02Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "70a45653d131",
+   "title": "Zcash ETFs draw $20.5 million in weekly inflows as ZEC rally nears $840",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcjh6YnVwVWNvWGlEVmJqbWUtUmNHNWJibTF2YmYwOHhSRnF6aXdtRjAtdXp0TWZHNUVHUkN2NUpia2QtbXo5Q2RacWtDeDdacGJTTUl2amdWVmduS0pEc0NYRFF6TjVqOWxZRmxGOXZrMS1yNzB2d0ZRMkhmTG5KYWYtTjJFak9EVzdfY0Z4Z0M0VEE5ck9tbWpsd18?oc=5",
+   "source": "PrimeXBT",
+   "published": "2026-12-28T12:02:11Z",
+   "coins": [
+    "ZEC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
   {
    "id": "9efa7137b528",
    "title": "BTC Shows Resilience Despite US Strikes on Cuba, XRP Loses Important Support: Market Watch",
@@ -3401,16 +3425,16 @@
    "sentiment": "bullish"
   },
   {
-   "id": "0c96c3fe9019",
-   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
-   "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOMnBQa25EaTctQzFubXRhbnZYeWZiUjB0bndzZXBEcDcyWG00SVBGMmVpTEg1ZVhVMmI2N3BuaUcybnFPbFhrQVZfeVN0QWFRS0J6bmN5WkdRUmxPWm14X0MwQkNHd0ZTVE1EdUdMdG1TM1Q5dXNWN01WOVV5YVpQOUNpalFWR2RGcUhWRFMtT0N3MEExTG5wUTA1dHE1VWNSWmFKcDB0QjF4U0QxUmpSTUtBbTdqcHdsSlI4ZUJqdkt6SGJRSTZRanE4RWo3TkNIZVBhMVZiUW5wX1FZS29WTzM0NVBZWmJneDMwV2REcW1IeG9pYWxlb1huRlNQX3lKNEZIY1E3UmRCcDdUbUtCRHhTOS1DX3J2Rnhob9IBogJBVV95cUxNUXZZVFE0eGYxZmtfdlN3ZGNfMm1RODB3UVZ1VDFjeF9fSlZBMXpuWkREWHFyYjBZb1lfOTZaQ0JSOEp0cmxzUW9JdnUwY0h3bDhhbjROaFFmY0lXOExUbzhHYVZ6UnZBN3o1SnNuQjNnOXAxSnY5SmN5RDJDdF9wTm9tSnZmME1FSDc1VFl3THl3c3gzbUc4NXY2amYxY21XcWowLTh4LUg2SUthdkFJNV9hOHZWVUp0TmJEczNpdnJidlhyMm1yWmdLVU1aNFVaRFkxT0p2SWpWZWFUdUhDN2k2UlBRS0dDeWNTQl9mSWxRSXRFY1h4THdESXY5aUdNSGs0UzlRb2VyYTZnNWdwaVRONTJ2VXRKaWlvenRNbXV1Zw?oc=5",
-   "source": "The Manila Times",
+   "id": "d828203d8b45",
+   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization\" Research Series Covering Canton, Cardano, Casper, Monad and Solana",
+   "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPWVR0Nkg2Vi1Pd2V1bVhhM0VRWEFxcHFlQTBZVzlHZ2xvQ1FTc1U0WE05S3MtTmZDcHdiWlRRUVNWbGJGeWdCUFVwSFF2b0ltUlMxQ0FjeDRjYzNhTkNxNlczNld3QUs4QTFBZFZWajNHRzQyakZFelBrQnFPVnY4RjVUUkxyeDZoajlFRXd6U09NRTBtQkZEWUsxdG5sb2Q0MWRFOGo4bE5WYllOLUpFSzB6bXZ2SkxFX1RMZmc2YzVrR3FrQjNRT2VhSGkyMzJqR0dENExCUVpQaHNMU0xzOWY0RGN4SWRSMFRFNEZyc1U4RWlSZWhJd1pBS1JhT1ZwbEUwZGxtVExsRmhHbjc3MUF5bmhPN1VlWU9GOXhidEFVdw?oc=5",
+   "source": "TradingView",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -3559,18 +3583,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "bb407b33927b",
-   "title": "La peor pesadilla de Bitcoin: el regreso de Satoshi y una paradoja de 52 mil millones de dólares",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYS1IRHZjMkFjdTlhUUlRQU5aQ0Z4cERSM25TM19PNDlKbzNEb2ZJNjQ4MFFnNDcwTEwxOUM3WW1vZGJ4bHlJUjAwNXdDaGxXOXZyRjV1M1lNY2VBVEtURmFkbjk4bDhCQ0lEM2xfbENGYy03aVhjNFJKLU1jWDJPTWFRajBHMEJZMHo0M3Q2aFFpb3AyZVE?oc=5",
-   "source": "Yahoo",
-   "published": "2026-12-25T00:30:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
    "id": "3e2264f659d8",
    "title": "Algorand Puts Nine Signature Schemes Through Their Paces on FNet Before January Upgrade",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9EVV9VRWxQTXV3M1dSelhITGhoeUl5M3pqTlRzcm1xWnB2RkxNRXpiNmxncmwxaGFiR0N5U0RwaHVGRFRDUHhVdTh3eFg5a3JmU1E4N3FlSmgwQ0Zpcm93bThEbktLQWprQnE5ZVl3VFlLczJiTkE?oc=5",
@@ -3643,10 +3655,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "39fcc665e2b4",
+   "id": "4444518afd28",
    "title": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPb1pWak52OXFBUFZvU2dYN2VtelVkVTZoNnYyVmRwczBmbktoanlPdy15N3NBMUVuYXVNakk4RDRqR21ORGpkWDVoV1ZYc3RiSktTdnV1bmtSR0xwU1BxQ1RIMHdzNXlGUk9GbkhSdzJMVmUyNzUxSTVJVENaem9BWEdvUTVVMmRpeUc3TFE4ZzkySmtLSXByZjcweEhVTkRocDFPQURwejB3dTZUSlJERFpBdUkxanVOVm5sOEgxMA?oc=5",
-   "source": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNYUtzQmVkZ2JURTlpMHo1NVM3aUo1UFFfelNweUVkbVNaWkdwTGpaT3pMMTdRYjF3dEo3UDBuNmtDS09kSUhEOG1mOFJOaGxjR0VqMlVxUUJoTjEtRDZtZWlIYUVtMGFHX0ZuZzg1a0lmNXU0VkNnYjQyOGFVQ2VpcVFHWnFkekdla2ZUZE1HZlNZU21nZW5UVktmdEdGNFdLWUN3RXJwNE1HTmRXR3N5NVJsbGRrZXFzTTB6dEdUajdkTmhyNkhYZC1FdFpoejBKYldfVWlvbUVybk52bGJlT2hUWjVSVjZEMXYtU1Vac1RLRXBBRUxJMlc3NXFDQVBiNW1vOA?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-24T22:41:22Z",
    "coins": [
     "BTC",
@@ -3838,15 +3850,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "990357ebb9fc",
+   "id": "8931aa18354a",
    "title": "SOL Strategies Dumps 35% of Its Solana Holdings to Repay Debt",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcndYZFBGWEVQQmZNTTdMVmhIYlEzT09JMk5EeVY1V3Q2bEFXZ085d3M0OWltNVUzM0hrdjRhMnpoNHVpREhhd1hEZWFRS3hSUzJPNThkY1FsVkNMV2pwWVVJeXh2M3FNalA4VkVYckI2LW9yR0ZtRWJ4SHBxZmROUzVWSWFzc3VzTzF1a1VZc3NZUdIBlwFBVV95cUxQSmR0QkJkQVYtZVhGZWJyZmV1U3pEU3hEeXAxUnc2dXRuYXc2X0V4WGcydU5hdlhWZFItOVJwdFR0YjBDcHlDOHhGWXNSb3JUdG9nU1daZF8yeTc5U1VSYkJEbl9NNU0xR050V0Etb3BIMWtid200Q0R5cHFhcFZudDBzVzZQVXlnTEkxZFBNZ2o1bllaUkpB?oc=5",
-   "source": "Coinpedia",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWXZ6bDBoeV9kODRVellSUnlEb0hoWS1qOXp5aUdiQklBMzFHenQyRHczT2UxWVY1bzB5ODdlSUJsc2kxRWtFaXlHYUtJNXpqYkZWdWZGSU5FQmNNRnZscWFEaTRxWUlSNUtMN0ZNMXZJc3RyV3RtTzVHR1lMLWhZMnh5cEpZaFRFY3kxSjRHX1FWWTJlN1hsOGlZbzJpcXNsN3BVczdOT1FHbm1Ga2k5bzBybGZKODJaQjJz?oc=5",
+   "source": "TradingView",
    "published": "2026-12-24T17:08:00Z",
    "coins": [
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "bearish"
   },
   {
@@ -5752,19 +5764,6 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
-  },
-  {
-   "id": "7dca03dbaae4",
-   "title": "Zcash, Pieverse y Hyperliquid superan a Bitcoin en 2026, pero diciembre pone a prueba las ganancias",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWTZzTjF1S05NWlVZQ2lfQ2JTU0FZamY1QVNhYjhkTDNPdGl1aVBmQXlRNlBqRmdjYktkTDlId2NRRG56RmJLRDhkejRKSUNyS3p1TjRObGVCV1RlOHdheHRKYVpxZWFFbGRQSVNzNXhVZnBLZERhY0lFV0hXZ1c0X0ZSZ2hzUHUyZXgtOTZGeGxTOUpQOHhjMGZDeVlBM0VwdVFxOERIeER4UzBnZmNld052QTViTDVzbjBrRFNTeld4YVU?oc=5",
-   "source": "Coin Edition",
-   "published": "2026-12-23T09:26:36Z",
-   "coins": [
-    "ZEC",
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bullish"
   },
   {
    "id": "8eff8ec7cd67",
