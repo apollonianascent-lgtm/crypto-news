@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T19:49:56Z",
+ "updated": "2026-12-28T20:42:33Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,15 +12,75 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 182,
+  "BTC": 183,
   "MON": 68,
   "ALGO": 150,
   "SOL": 154,
   "GRASS": 3,
   "ENA": 150,
-  "ZRO": 131
+  "ZRO": 132
  },
  "items": [
+  {
+   "id": "da13f753a369",
+   "title": "How losses on less than half of Bitcoin can erase gains across the rest",
+   "url": "https://cryptoslate.com/how-losses-on-less-than-half-of-bitcoin-can-erase-gains-across-the-rest/",
+   "source": "CryptoSlate",
+   "published": "2026-12-28T20:30:22Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "251e6c460895",
+   "title": "Gemini AI Predicts Solana’s Price for the First Half of 2027",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZXg0dlZRTHZPbFpQaUZDbkNBRTg1NVhfbnAyV0VRTFJPeE05THdsTU9YY3N3NHUzaHBvSFhaUTRsM0tyYzJZNzB2ZUdvMzFVWVpRel85SUI1c0pnZlFLOC1tbnhYbW9rcENNX2FDXzNDdXpETlhoNE5LRjZLdzVxRzRPU2ctTEI4c3VVLV9NS0pUTDlGc0o0RHkzTDFQREdvSWtCNTJWNlBfX1lVVFRBXzZlbWpsenpEQUE?oc=5",
+   "source": "24/7 Wall St.",
+   "published": "2026-12-28T20:13:00Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "88ebf5093813",
+   "title": "Strategy pauses Bitcoin purchases after eight weeks and buys back $243 million of preferred stock",
+   "url": "https://cryptoslate.com/strategy-pauses-bitcoin-purchases-after-eight-weeks-and-buys-back-243-million-of-preferred-stock/",
+   "source": "CryptoSlate",
+   "published": "2026-12-28T20:04:22Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "62c3ae08dba6",
+   "title": "Satoshi’s Bitcoin Could Be at Risk, but Coinbase Exec Opposes a Freeze",
+   "url": "https://cryptopotato.com/satoshis-bitcoin-could-be-at-risk-but-coinbase-exec-opposes-a-freeze/",
+   "source": "CryptoPotato",
+   "published": "2026-12-28T19:55:26Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "45a3f24b19ac",
+   "title": "Peter Schiff Sees a Disaster Brewing at MicroStrategy After Latest Bitcoin Move",
+   "url": "https://beincrypto.com/peter-schiff-microstrategy-strc-bitcoin-warning/",
+   "source": "BeInCrypto",
+   "published": "2026-12-28T19:51:53Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "fd9b93fc4755",
    "title": "Zcash Is Up 55% in 2026 While Monero Is Down 8%. Why are the top privacy coins having different returns?",
@@ -310,16 +370,28 @@
    "sentiment": "neutral"
   },
   {
-   "id": "f9df77360244",
-   "title": "Ethena adds USA₮ as mint, redeem and backing asset for USDe",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0wUGNMeUV4SWFSNlRySzNOMm1LRjdYN1pKVGVnaTI5ejE5alB0XzBGY3pLOVdpcUpBMk5aa0EzMXN0Ul9fOF9teEtlZkZMRk9FelpuQnZfZEYwV2drTVJ2N09XNXR0MUJ6bTExLU1OVk44cHRy?oc=5",
-   "source": "Crypto Briefing",
+   "id": "ed26fa73f871",
+   "title": "Ethena Adds USA₮ as Mint, Redeem & Backing Asset for USDe",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTXJqdTBMajhnZUZkWmlDODBrUEtqX3FpMXQyRWpYaFhjMjN5V2FnRzI4NzF4WmVULWlNRGdCaUtBcHpuNng5N2RaN0xMTGpSOFl0aTEyeTFiNDluRkVHU0dhaVJiaWhtb1JmdFluek5mbzFOdUw0OW9nZlFidTc4R0E5SVl5Z3BZSnNidVJKNXBCU1QxQTJUcm9vdmxmandnS1Bj?oc=5",
+   "source": "The Crypto Times",
    "published": "2026-12-28T15:44:31Z",
    "coins": [
     "ENA"
    ],
    "lang": "en",
    "sentiment": "neutral"
+  },
+  {
+   "id": "22a6e2b36cc4",
+   "title": "Bitcoin Falls After Coinbase Hack, Pushing Crypto Toward Historic Loss",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQc3dBelJIQlNaZGdMOTY4RkNZVzRvbkw5ckRsYTM5OEFWR3hmTVVTQkRUQlZfV0RfdlE1SVhkQ3MyTXdoMFo5QWRHVk81b0UwV1VBd2IzajhTMVhUZERVR19yNFhYOHIxZ0RTcl9nNFRqVFRlU2Zub3lYRGZXbVN6eWZMZi1xX1FWdmpr?oc=5",
+   "source": "Barron's",
+   "published": "2026-12-28T15:44:00Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
   },
   {
    "id": "cb4f6ebc727f",
@@ -2810,7 +2882,8 @@
    "source": "CryptoPotato",
    "published": "2026-12-26T11:09:14Z",
    "coins": [
-    "BTC"
+    "BTC",
+    "ZRO"
    ],
    "lang": "en",
    "sentiment": "bearish"
@@ -3494,42 +3567,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "8387d0dd38c9",
-   "title": "Michael Saylor’s Bitcoin security prediction faces a billion-dollar question long before 2140",
-   "url": "https://cryptoslate.com/michael-saylors-bitcoin-security-prediction-faces-a-billion-dollar-question-long-before-2140/",
-   "source": "CryptoSlate",
-   "published": "2026-12-25T13:30:13Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "aa8bc535a289",
-   "title": "Bitcoin Is Down for 2026. Is It a Buy for 2027?",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE51ZW0yZTJIR0F1YmwwV0ZpbmttQmhBbG5DbUxLUl9uOTE2M2JveDl5elFBRVdNLWJmdHN1M1VRTTRmY3ZieVJ3czZKWnlOVEtuRlFnaVNGSHYtYXNpazZ1R3FXM0JoSndtRktSeW13?oc=5",
-   "source": "Nasdaq",
-   "published": "2026-12-25T13:28:00Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "87d292409f3f",
-   "title": "All I Want for Christmas Is a Bitcoin Bottom — Week in Review",
-   "url": "https://news.bitcoin.com/opinion-and-analysis/all-i-want-for-christmas-is-a-bitcoin-bottom-week-in-review/",
-   "source": "Bitcoin.com News",
-   "published": "2026-12-25T13:27:46Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "0eb92052fee0",
    "title": "Zcash (ZEC) Price Prediction: $1,000 Target Emerges as ZEC Breaks Descending Trendline",
    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcmYxQ0h0eHJ6VU1nNkhTZk5jR0V4Qm1Bc2puZFNMMGxFbWF3RE1pM1NXaWhacDctQ01pQXhBS2I3UFpEa3RDNnQ5T24wN3c5SFM3ZlAtU05iUjVUc0E3cTRoTDB3bmoweHU5X1ZERlZLLUROZ1FLVlBlZHVnZUl3OXVtNzNZNTVscFMta2VhaXFnRTdmampCMm1qZnBtSjVIdXduWlNLLUVObFFmVkI3c255VFB2QQ?oc=5",
@@ -3540,18 +3577,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "212c17235459",
-   "title": "Not a normal Christmas for Bitcoin – $12B Options expiry, 56% dominance, and a falling USD",
-   "url": "https://ambcrypto.com/not-a-normal-christmas-for-bitcoin-12b-options-expiry-56-dominance-and-a-falling-usd/",
-   "source": "AMBCrypto",
-   "published": "2026-12-25T13:00:09Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
   },
   {
    "id": "8cb535d904c4",
@@ -3891,16 +3916,16 @@
    "sentiment": "bullish"
   },
   {
-   "id": "0c96c3fe9019",
-   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
-   "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOMnBQa25EaTctQzFubXRhbnZYeWZiUjB0bndzZXBEcDcyWG00SVBGMmVpTEg1ZVhVMmI2N3BuaUcybnFPbFhrQVZfeVN0QWFRS0J6bmN5WkdRUmxPWm14X0MwQkNHd0ZTVE1EdUdMdG1TM1Q5dXNWN01WOVV5YVpQOUNpalFWR2RGcUhWRFMtT0N3MEExTG5wUTA1dHE1VWNSWmFKcDB0QjF4U0QxUmpSTUtBbTdqcHdsSlI4ZUJqdkt6SGJRSTZRanE4RWo3TkNIZVBhMVZiUW5wX1FZS29WTzM0NVBZWmJneDMwV2REcW1IeG9pYWxlb1huRlNQX3lKNEZIY1E3UmRCcDdUbUtCRHhTOS1DX3J2Rnhob9IBogJBVV95cUxNUXZZVFE0eGYxZmtfdlN3ZGNfMm1RODB3UVZ1VDFjeF9fSlZBMXpuWkREWHFyYjBZb1lfOTZaQ0JSOEp0cmxzUW9JdnUwY0h3bDhhbjROaFFmY0lXOExUbzhHYVZ6UnZBN3o1SnNuQjNnOXAxSnY5SmN5RDJDdF9wTm9tSnZmME1FSDc1VFl3THl3c3gzbUc4NXY2amYxY21XcWowLTh4LUg2SUthdkFJNV9hOHZWVUp0TmJEczNpdnJidlhyMm1yWmdLVU1aNFVaRFkxT0p2SWpWZWFUdUhDN2k2UlBRS0dDeWNTQl9mSWxRSXRFY1h4THdESXY5aUdNSGs0UzlRb2VyYTZnNWdwaVRONTJ2VXRKaWlvenRNbXV1Zw?oc=5",
-   "source": "The Manila Times",
+   "id": "d828203d8b45",
+   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization\" Research Series Covering Canton, Cardano, Casper, Monad and Solana",
+   "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPWVR0Nkg2Vi1Pd2V1bVhhM0VRWEFxcHFlQTBZVzlHZ2xvQ1FTc1U0WE05S3MtTmZDcHdiWlRRUVNWbGJGeWdCUFVwSFF2b0ltUlMxQ0FjeDRjYzNhTkNxNlczNld3QUs4QTFBZFZWajNHRzQyakZFelBrQnFPVnY4RjVUUkxyeDZoajlFRXd6U09NRTBtQkZEWUsxdG5sb2Q0MWRFOGo4bE5WYllOLUpFSzB6bXZ2SkxFX1RMZmc2YzVrR3FrQjNRT2VhSGkyMzJqR0dENExCUVpQaHNMU0xzOWY0RGN4SWRSMFRFNEZyc1U4RWlSZWhJd1pBS1JhT1ZwbEUwZGxtVExsRmhHbjc3MUF5bmhPN1VlWU9GOXhidEFVdw?oc=5",
+   "source": "TradingView",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -4037,10 +4062,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "39fcc665e2b4",
+   "id": "4444518afd28",
    "title": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPb1pWak52OXFBUFZvU2dYN2VtelVkVTZoNnYyVmRwczBmbktoanlPdy15N3NBMUVuYXVNakk4RDRqR21ORGpkWDVoV1ZYc3RiSktTdnV1bmtSR0xwU1BxQ1RIMHdzNXlGUk9GbkhSdzJMVmUyNzUxSTVJVENaem9BWEdvUTVVMmRpeUc3TFE4ZzkySmtLSXByZjcweEhVTkRocDFPQURwejB3dTZUSlJERFpBdUkxanVOVm5sOEgxMA?oc=5",
-   "source": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNYUtzQmVkZ2JURTlpMHo1NVM3aUo1UFFfelNweUVkbVNaWkdwTGpaT3pMMTdRYjF3dEo3UDBuNmtDS09kSUhEOG1mOFJOaGxjR0VqMlVxUUJoTjEtRDZtZWlIYUVtMGFHX0ZuZzg1a0lmNXU0VkNnYjQyOGFVQ2VpcVFHWnFkekdla2ZUZE1HZlNZU21nZW5UVktmdEdGNFdLWUN3RXJwNE1HTmRXR3N5NVJsbGRrZXFzTTB6dEdUajdkTmhyNkhYZC1FdFpoejBKYldfVWlvbUVybk52bGJlT2hUWjVSVjZEMXYtU1Vac1RLRXBBRUxJMlc3NXFDQVBiNW1vOA?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-24T22:41:22Z",
    "coins": [
     "BTC",
@@ -7000,18 +7025,6 @@
    "published": "2026-12-22T06:29:38Z",
    "coins": [
     "ALGO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "414006453cd4",
-   "title": "Solana whale moves $30.9 million worth of SOL to four exchanges",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQlpibFk1UXQ2SV9TTDZEcDc4MWJJcmlGZlVBbXNMVVFBTU1ZZ2l0UWZSZWpydW9tWW5oZmZ5UlQxRWFZMmpTZnFzVDRsX2EzRUNsd2Nvc1NRYm9RNk91c1F6ajNaZ05jWEFMajZETHpNRGs2TWUtSjZTYXY3SW1LRTZvMlJJSFQ0Q0Jz?oc=5",
-   "source": "Crypto News",
-   "published": "2026-12-22T06:22:00Z",
-   "coins": [
-    "SOL"
    ],
    "lang": "en",
    "sentiment": "neutral"
