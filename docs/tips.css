@@ -153,3 +153,40 @@ footer .disc{color:#cfcfcf}
   .heroacts{gap:8px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body::before,body::after{animation:none;opacity:.5}}
+
+/* heat volume */
+.hv-sub{margin:22px 0 10px;font-size:1.12rem;color:var(--ac)}
+.hv-steps{margin:.3rem 0 .6rem;padding-left:20px;color:#cfcfcf;font-size:.93rem}
+.hv-steps li{margin:4px 0}
+.hv-steps b{color:var(--tx)}
+.card .hv-formula{margin:10px 0;padding:8px 10px;border:1px solid rgba(247,183,49,.4);border-radius:8px;background:rgba(247,183,49,.08);color:var(--ac);font-weight:600;overflow-wrap:anywhere}
+.hv-key{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.hv-level{padding:12px}
+.hv-level h4{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:.96rem}
+.hv-sw{display:inline-block;flex:0 0 auto;width:16px;height:16px;border-radius:4px}
+.hv-z{display:block;color:var(--mut);font-size:.82rem;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.hv-level p{font-size:.87rem}
+.card .hv-red{color:#ff4d4d}
+.card .hv-orange{color:#ff7800}
+.card .hv-blue{color:#a0d6dc}
+.card .hv-teal{color:#3cc0cf}
+.hv-diagram{margin:14px 0 0}
+.hv-illus{display:flex;gap:10px;padding:12px 8px 4px;background:#070707;border-radius:10px}
+.hv-group{min-width:0;display:flex;flex-direction:column;gap:6px;border-bottom:2px solid #262626;padding-bottom:6px}
+.hv-bars{height:110px;display:flex;align-items:flex-end;justify-content:center;gap:5px}
+.hv-bars i{display:block;flex:1 1 0;max-width:48px;min-width:0;border-radius:3px 3px 0 0}
+.hv-group>span{text-align:center;font-size:.8rem;line-height:1.25;color:#cfcfcf;overflow-wrap:anywhere}
+.hv-disc{margin:12px 0 0;color:var(--mut);font-size:.82rem}
+@media (max-width:1000px){
+  .hv-key{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .hv-key{grid-template-columns:1fr;gap:8px}
+  .hv-level{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:10px 12px}
+  .hv-level h4{margin:0}
+  .hv-z{margin:0;text-align:right}
+  .hv-level p{grid-column:1 / -1}
+  .hv-illus{gap:5px;padding:10px 5px 4px}
+  .hv-bars{height:90px;gap:3px}
+  .hv-group>span{font-size:.72rem;overflow-wrap:normal}
+}

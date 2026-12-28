@@ -8,7 +8,7 @@
 <meta name="description" content="Practical trading tips: Fibonacci retracement, EMAs 20/50/200, RSI and volume, bullish, bearish and neutral chart patterns, candlestick signals and a pre-trade checklist.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="tips.css?v=tips1">
+<link rel="stylesheet" href="tips.css?v=tips2">
 </head>
 <body class="tips-page">
 <header class="hero">
@@ -26,6 +26,7 @@
     <a href="#fibonacci">Fibonacci</a>
     <a href="#emas">EMAs</a>
     <a href="#rsi">RSI &amp; Volume</a>
+    <a href="#heatmap-volume">Heat Volume</a>
     <a href="#patterns">Patterns</a>
     <a href="#candlesticks">Candlesticks</a>
     <a href="#checklist">Checklist</a>
@@ -166,18 +167,112 @@
         <p>Rising volume in the direction of the trend supports the move.</p>
       </div>
     </div>
-    <div class="card gold" id="heatmap-volume" style="margin-top:14px">
-      <h3>Heatmap Volume</h3>
-      <p>Turn on <b>Heat</b> in Charts to color volume bars by how unusual each bar is compared with recent volume.
-      <b style="color:#1f9cac">Teal</b> is low, <b style="color:#a0d6dc">light blue</b> is normal, <b style="color:#ffcf03">yellow</b> is medium,
-      <b style="color:#ff7800">orange</b> is high, and <b style="color:#ff0000">red</b> is extra high.
-      Orange and red bars can confirm a breakout or mark a climax, so check the candle's direction before acting.</p>
-    </div>
   </section>
 
-  <!-- 4. Patterns -->
+  <!-- 4. Heat Volume -->
+  <section class="sec" id="heatmap-volume" aria-labelledby="hv-h">
+    <div class="sechead"><span class="kicker">Section 4</span><h2 id="hv-h">Heat Volume</h2></div>
+    <p class="secintro">Heatmap Volume colors the volume bars at the bottom of the chart by how unusual each bar is compared with recent volume on that coin and timeframe. Only the volume bars change color; candles keep their usual colors.</p>
+
+    <div class="cards c2">
+      <div class="card gold">
+        <h3>How to turn it on</h3>
+        <ol class="hv-steps">
+          <li>Open the <a href="charts.html">Charts</a> tab.</li>
+          <li>On the chart you want, click <b>Heat</b>, next to <b>Vol</b>. It is off by default.</li>
+          <li>Click <b>Heat</b> again to turn it off.</li>
+        </ol>
+        <p>Heat still shows the colored volume bars when <b>Vol</b> is off. To hide volume completely, turn both off.</p>
+        <p>Your choice is saved separately for each chart in this browser, so it stays the same after a reload.</p>
+      </div>
+      <div class="card gold">
+        <h3>How to read the legend</h3>
+        <p>The legend shows the latest candle, or the candle under your cursor (touch the chart on mobile). Example: <b style="color:#ff7800">Heat: High (z 3.0)</b>. The five swatches beside it run from low volume (teal) to extra high (red).</p>
+        <p class="hv-formula">z-score = (volume − average volume) ÷ standard deviation</p>
+        <p>The z-score is how many standard deviations volume is from its average. <b>0</b> is average, <b>3.0</b> is far above average, and a negative value is below average.</p>
+        <p>The average uses up to the last 610 bars, or fewer when there is less history. The earliest bars, with fewer than 20 bars of history, are gray and show <b>n/a</b>.</p>
+      </div>
+    </div>
+
+    <h3 class="hv-sub">Color key</h3>
+    <div class="hv-key">
+      <div class="card hv-level"><h4><i class="hv-sw" style="background:#ff0000" aria-hidden="true"></i>Extra High</h4><span class="hv-z">z &gt; 4</span><p>Extreme volume. Can confirm a major breakout or mark a climax.</p></div>
+      <div class="card hv-level"><h4><i class="hv-sw" style="background:#ff7800" aria-hidden="true"></i>High</h4><span class="hv-z">2.5 &lt; z ≤ 4</span><p>Unusually high participation. Supports breakouts and strong moves.</p></div>
+      <div class="card hv-level"><h4><i class="hv-sw" style="background:#ffcf03" aria-hidden="true"></i>Medium</h4><span class="hv-z">1 &lt; z ≤ 2.5</span><p>Above-average activity. Interest is building.</p></div>
+      <div class="card hv-level"><h4><i class="hv-sw" style="background:#a0d6dc" aria-hidden="true"></i>Normal</h4><span class="hv-z">−0.5 &lt; z ≤ 1</span><p>Typical volume. Not a strong signal by itself.</p></div>
+      <div class="card hv-level"><h4><i class="hv-sw" style="background:#1f9cac" aria-hidden="true"></i>Low</h4><span class="hv-z">z ≤ −0.5</span><p>Quiet trading. Common during healthy pullbacks and weak breakouts.</p></div>
+    </div>
+
+    <figure class="diagram hv-diagram">
+      <div class="hv-illus" role="img" aria-label="Illustration of heat volume bars: low teal volume during a pullback, rising to orange on a breakout, red at a climax, then low volume on a weak break">
+        <div class="hv-group" style="flex:4"><div class="hv-bars"><i style="height:22%;background:#1f9cac"></i><i style="height:16%;background:#1f9cac"></i><i style="height:26%;background:#1f9cac"></i><i style="height:34%;background:#a0d6dc"></i></div><span>Quiet pullback</span></div>
+        <div class="hv-group" style="flex:3"><div class="hv-bars"><i style="height:40%;background:#a0d6dc"></i><i style="height:55%;background:#ffcf03"></i><i style="height:80%;background:#ff7800"></i></div><span>Breakout</span></div>
+        <div class="hv-group" style="flex:4"><div class="hv-bars"><i style="height:60%;background:#ffcf03"></i><i style="height:78%;background:#ff7800"></i><i style="height:100%;background:#ff0000"></i><i style="height:42%;background:#a0d6dc"></i></div><span>Climax</span></div>
+        <div class="hv-group" style="flex:3"><div class="hv-bars"><i style="height:36%;background:#a0d6dc"></i><i style="height:24%;background:#1f9cac"></i><i style="height:20%;background:#1f9cac"></i></div><span>Weak break</span></div>
+      </div>
+      <figcaption>The same hot color can mean different things. Where the bar appears, and what the candle does, tells you how to read it.</figcaption>
+    </figure>
+
+    <h3 class="hv-sub">How to use it</h3>
+    <div class="cards c2">
+      <div class="card">
+        <h3>Confirm breakouts</h3>
+        <p>If price closes above resistance, below support, or through a trendline on a <b class="hv-red">red</b> or <b class="hv-orange">orange</b> bar, the breakout is confirmed by strong participation.</p>
+        <p>A break on <b class="hv-teal">teal</b> or <b class="hv-blue">light-blue</b> volume is suspect and often turns into a <b>fakeout</b>. Wait for a retest or skip the trade.</p>
+      </div>
+      <div class="card">
+        <h3>Spot a climax or exhaustion</h3>
+        <p>A <b class="hv-red">red</b> bar after a long, extended move, especially with a long wick, can mark a top or a bottom: a long upper wick after a rally, or a long lower wick after a sell-off.</p>
+        <p>Consider taking partial profits or tightening your stop. Wait for the next candles to confirm before trading a reversal.</p>
+      </div>
+      <div class="card">
+        <h3>Look for absorption</h3>
+        <p>A <b class="hv-red">red</b> or <b class="hv-orange">orange</b> bar with a <b>small-bodied candle</b> means a lot was traded while price barely moved. A large buyer or seller may be absorbing the other side.</p>
+        <p>At support, buyers may be absorbing selling; at resistance, sellers may be absorbing buying. Watch which direction price leaves that area.</p>
+      </div>
+      <div class="card">
+        <h3>Enter on low-volume pullbacks</h3>
+        <p>In an uptrend, a pullback on <b class="hv-teal">teal</b> bars is healthy: sellers lack conviction. In a downtrend, the same applies to a quiet bounce.</p>
+        <p>Look for a continuation entry when price reaches support or resistance and turns back in the trend direction, ideally with volume picking up.</p>
+      </div>
+    </div>
+
+    <div class="card gold mt">
+      <h3>Combine it with your other tools</h3>
+      <ul>
+        <li><b>Trend and EMAs:</b> favor setups in the direction of Trend (Supertrend) and the EMA 20 / 50 / 200.</li>
+        <li><b>Structure:</b> a break of structure (BOS) on orange or red volume is more convincing than one on low volume.</li>
+        <li><b>Fibonacci:</b> a teal pullback into the 0.5–0.618 Golden Pocket that bounces is a classic continuation setup.</li>
+        <li><b>RSI:</b> a red climax bar plus an <a href="#rsi">RSI divergence</a> makes a reversal warning stronger.</li>
+      </ul>
+      <p><b>Example:</b> Trend is bullish, price pulls back to Fib 0.618 and EMA 50 on teal bars, then a green candle closes higher with rising volume. That gives you several reasons to consider a long, with a stop below the pullback low.</p>
+    </div>
+
+    <div class="cards c2 mt">
+      <div class="card">
+        <h3>Timeframes and coins</h3>
+        <ul>
+          <li>Higher timeframes, such as <b>4h and 1D</b>, are more reliable.</li>
+          <li><b>1m</b> is noisy, with many spikes that lead nowhere.</li>
+          <li>Thinly traded coins like <b>GRASS, ZRO and MON</b> spike more easily. Check them against a higher timeframe before trusting a hot bar.</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h3>Common mistakes</h3>
+        <ul>
+          <li><b>Reading color as direction:</b> a red heat bar does not mean price fell. Check whether the candle closed green (up) or red (down).</li>
+          <li><b>Trading color alone:</b> use price levels, the trend and a planned stop.</li>
+          <li><b>Chasing news spikes:</b> news can create a sudden red bar that reverses quickly. Let the market settle first.</li>
+          <li><b>Acting before the close:</b> the current candle's volume, and its color, can still change.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="hv-disc">Educational reference only — not financial advice.</p>
+  </section>
+
+  <!-- 5. Patterns -->
   <section class="sec" id="patterns" aria-labelledby="pat-h">
-    <div class="sechead"><span class="kicker">Section 4</span><h2 id="pat-h">Chart Patterns</h2></div>
+    <div class="sechead"><span class="kicker">Section 5</span><h2 id="pat-h">Chart Patterns</h2></div>
     <p class="secintro">Patterns show the battle between buyers and sellers. A pattern is only confirmed when price <b>closes</b> beyond its breakout line; the invalidation tells you where the idea is wrong.</p>
     <div class="filters" role="group" aria-label="Filter patterns by type">
       <button type="button" data-filter="all" aria-pressed="true">All <small>13</small></button>
@@ -307,9 +402,9 @@
     <p class="sr-status" id="filterstatus" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
   </section>
 
-  <!-- 5. Candlesticks -->
+  <!-- 6. Candlesticks -->
   <section class="sec" id="candlesticks" aria-labelledby="cs-h">
-    <div class="sechead"><span class="kicker">Section 5</span><h2 id="cs-h">Key Candlestick Signals</h2></div>
+    <div class="sechead"><span class="kicker">Section 6</span><h2 id="cs-h">Key Candlestick Signals</h2></div>
     <p class="secintro">Single candles and pairs show who won that period. They matter most <b>at support, resistance or Fib levels</b>, not in the middle of a range.</p>
     <div class="cgrid">
       <article class="ccard">
@@ -340,9 +435,9 @@
     </div>
   </section>
 
-  <!-- 6. Checklist -->
+  <!-- 7. Checklist -->
   <section class="sec" id="checklist" aria-labelledby="ck-h">
-    <div class="sechead"><span class="kicker">Section 6</span><h2 id="ck-h">Pre-Trade Checklist &amp; Risk Basics</h2></div>
+    <div class="sechead"><span class="kicker">Section 7</span><h2 id="ck-h">Pre-Trade Checklist &amp; Risk Basics</h2></div>
     <p class="secintro">Run through these five checks before every trade.</p>
     <ol class="checklist">
       <li><div><b>Check the higher timeframe trend first.</b><span>Look at the 4h or 1D and the EMA 200 before trading a lower timeframe setup.</span></div></li>
