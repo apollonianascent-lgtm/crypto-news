@@ -8,11 +8,11 @@
 <meta name="description" content="Practical trading tips: Fibonacci retracement, EMAs 20/50/200, RSI and volume, bullish, bearish and neutral chart patterns, candlestick signals and a pre-trade checklist.">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Crypto News">
+<meta name="apple-mobile-web-app-title" content="Saturn">
 <meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="tips.css?v=tips2">
 <link rel="stylesheet" href="pwa.css?v=pwa1">
@@ -34,6 +34,7 @@
     <a href="#emas">EMAs</a>
     <a href="#rsi">RSI &amp; Volume</a>
     <a href="#heatmap-volume">Heat Volume</a>
+    <a href="#anchored-volume-profile">Anchored Volume Profile</a>
     <a href="#patterns">Patterns</a>
     <a href="#candlesticks">Candlesticks</a>
     <a href="#checklist">Checklist</a>
@@ -279,8 +280,31 @@
   </section>
 
   <!-- 5. Patterns -->
+  <section class="sec" id="anchored-volume-profile" aria-labelledby="avp-h">
+    <div class="sechead"><span class="kicker">Section 5</span><h2 id="avp-h">Anchored Volume Profile</h2></div>
+    <p class="secintro">Anchored Volume Profile (AVP) shows how much volume traded at different prices, starting from a candle you choose and continuing to the latest candle. It updates as new trades arrive.</p>
+    <div class="cards c2">
+      <div class="card gold">
+        <h3>How to place it</h3>
+        <ol class="hv-steps">
+          <li>Open <a href="charts.html">Charts</a> and choose a coin and timeframe.</li>
+          <li>Select <b>AVP</b> in the drawing tools.</li>
+          <li>Click or tap the candle where you want the profile to start, such as a swing high, a swing low or a breakout.</li>
+        </ol>
+        <p>In Cursor mode, drag the anchor handle to move the start to another candle. Select the profile to change its color, line style or number of rows (24 by default). Use the trash button, Delete, Undo or Clear to remove profiles. Each coin and timeframe saves its own profiles in this browser.</p>
+      </div>
+      <div class="card">
+        <h3>How to read it</h3>
+        <p><b>POC (Point of Control):</b> the price row with the most volume since the anchor. It often acts as a reference level where price may find support or resistance.</p>
+        <p><b>Value area:</b> the range around the POC that contains about 70% of the volume. It expands outward from the POC, adding the neighboring row with more volume.</p>
+        <p><b>VAH and VAL:</b> Value Area High and Value Area Low are the upper and lower edges of that range. Price moving outside them can signal a breakout or a move away from the area where most trading occurred.</p>
+      </div>
+    </div>
+    <p class="secintro" style="margin-top:16px">This profile is an <b>estimate based on candle volume</b>. Each candle's volume is spread across its high-to-low range and colored by that candle's direction: teal for up candles and red for down candles. It is not a record of every trade at each price, and its levels may differ slightly from TradingView. If the anchor is older than the loaded history, the profile uses the available candles and shows "partial history".</p>
+  </section>
+
   <section class="sec" id="patterns" aria-labelledby="pat-h">
-    <div class="sechead"><span class="kicker">Section 5</span><h2 id="pat-h">Chart Patterns</h2></div>
+    <div class="sechead"><span class="kicker">Section 6</span><h2 id="pat-h">Chart Patterns</h2></div>
     <p class="secintro">Patterns show the battle between buyers and sellers. A pattern is only confirmed when price <b>closes</b> beyond its breakout line; the invalidation tells you where the idea is wrong.</p>
     <div class="filters" role="group" aria-label="Filter patterns by type">
       <button type="button" data-filter="all" aria-pressed="true">All <small>13</small></button>
@@ -412,7 +436,7 @@
 
   <!-- 6. Candlesticks -->
   <section class="sec" id="candlesticks" aria-labelledby="cs-h">
-    <div class="sechead"><span class="kicker">Section 6</span><h2 id="cs-h">Key Candlestick Signals</h2></div>
+    <div class="sechead"><span class="kicker">Section 7</span><h2 id="cs-h">Key Candlestick Signals</h2></div>
     <p class="secintro">Single candles and pairs show who won that period. They matter most <b>at support, resistance or Fib levels</b>, not in the middle of a range.</p>
     <div class="cgrid">
       <article class="ccard">
@@ -445,7 +469,7 @@
 
   <!-- 7. Checklist -->
   <section class="sec" id="checklist" aria-labelledby="ck-h">
-    <div class="sechead"><span class="kicker">Section 7</span><h2 id="ck-h">Pre-Trade Checklist &amp; Risk Basics</h2></div>
+    <div class="sechead"><span class="kicker">Section 8</span><h2 id="ck-h">Pre-Trade Checklist &amp; Risk Basics</h2></div>
     <p class="secintro">Run through these five checks before every trade.</p>
     <ol class="checklist">
       <li><div><b>Check the higher timeframe trend first.</b><span>Look at the 4h or 1D and the EMA 200 before trading a lower timeframe setup.</span></div></li>

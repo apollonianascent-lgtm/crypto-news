@@ -1,6 +1,6 @@
 'use strict';
 const CACHE_PREFIX = 'crypto-news-';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 const SCOPE = new URL('./', self.location.href);
 const at = path => new URL(path, SCOPE).href;
 
@@ -9,7 +9,7 @@ const PRECACHE = [
   './style.css', './app.js', './charts.css', './charts.js', './tips.css', './tips.js',
   './pwa.css', './pwa.js', './manifest.webmanifest', './data/news.json',
   './icons/icon-192.png', './icons/icon-512.png',
-  './icons/icon-maskable-512.png', './icons/apple-touch-icon.png',
+  './icons/icon-maskable-512.png',
   './offline.html'
 ];
 

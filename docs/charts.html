@@ -8,13 +8,13 @@
 <meta name="description" content="Live crypto charts for Bitcoin, Solana, Zcash, Algorand, Monad, Grass, Ethena and LayerZero with EMA, RSI, volume, drawing tools and multi-chart layouts.">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Crypto News">
+<meta name="apple-mobile-web-app-title" content="Saturn">
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="charts.css?v=charts8">
+<link rel="stylesheet" href="charts.css?v=charts9">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
 <link rel="stylesheet" href="pwa.css?v=pwa1">
 </head>
@@ -44,6 +44,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.2"/></svg><span>H-Line</span></button>
       <button type="button" class="tbtn tool" data-tool="fib" aria-pressed="false" title="Fibonacci retracement: click two points">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 9.5h18M3 14h18M3 19h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Fib</span></button>
+      <button type="button" class="tbtn tool" data-tool="avp" aria-pressed="false" title="Anchored Volume Profile" aria-label="Anchored Volume Profile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M20 5h-8v4h8M20 11H9v4h11M20 17h-7v3h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>AVP</span></button>
       <span class="sep" aria-hidden="true"></span>
       <button type="button" class="tbtn" id="undo" title="Undo last drawing on the active chart's coin and timeframe">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12h-2" fill="none" stroke="currentColor" stroke-width="2" transform="translate(0,-3)"/></svg><span>Undo</span></button>
@@ -57,7 +59,7 @@
 <footer class="cfoot">
   <span>Market data: Coinbase Exchange (USD pairs) · Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts</a> · Times shown in New York time · Not financial advice.</span>
 </footer>
-<script src="charts.js?v=charts8"></script>
+<script src="charts.js?v=charts9"></script>
 <script src="pwa.js?v=pwa1"></script>
 </body>
 </html>

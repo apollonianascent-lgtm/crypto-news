@@ -451,6 +451,88 @@
     return out;
   }
 
+  /* ---------- Anchored Volume Profile ---------- */
+  const AVP_ROWS = [12, 24, 48, 72];
+  function avpRows(d) { return AVP_ROWS.includes(d.rows) ? d.rows : 24; }
+  function lowerBoundTime(cs, t) {
+    let lo = 0, hi = cs.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (cs[mid].time < t) lo = mid + 1; else hi = mid;
+    }
+    return lo;
+  }
+  function calcVolumeProfile(cs, anchorTime, count) {
+    if (!cs.length || !isFinite(anchorTime) || anchorTime > cs[cs.length - 1].time) return null;
+    const start = lowerBoundTime(cs, anchorTime);
+    if (start >= cs.length) return null;
+    let low = Infinity, high = -Infinity;
+    for (let i = start; i < cs.length; i++) {
+      const c = cs[i];
+      if (c.low < low) low = c.low;
+      if (c.high > high) high = c.high;
+    }
+    if (!isFinite(low) || !isFinite(high)) return null;
+    const flat = high === low;
+    if (flat) {
+      const pad = Math.max(Math.abs(low) * 0.0005, 1e-9);
+      low -= pad; high += pad;
+    }
+    const step = (high - low) / count;
+    const rows = Array.from({ length: count }, (_, i) => ({
+      low: low + i * step, high: i === count - 1 ? high : low + (i + 1) * step, up: 0, down: 0, total: 0,
+    }));
+    const bin = (p) => Math.max(0, Math.min(count - 1, Math.floor((p - low) / step)));
+    let total = 0;
+    for (let i = start; i < cs.length; i++) {
+      const c = cs[i], v = +c.volume;
+      if (!(v > 0) || !isFinite(v)) continue;
+      const side = c.close >= c.open ? 'up' : 'down';
+      total += v;
+      const range = c.high - c.low;
+      if (flat || !(range > 0)) {
+        rows[flat ? Math.floor(count / 2) : bin(c.close)][side] += v;
+        continue;
+      }
+      const first = bin(c.low), last = bin(c.high);
+      for (let j = first; j <= last; j++) {
+        const overlap = Math.min(c.high, rows[j].high) - Math.max(c.low, rows[j].low);
+        if (overlap > 0) rows[j][side] += v * overlap / range;
+      }
+    }
+    let poc = 0;
+    for (let j = 0; j < count; j++) rows[j].total = rows[j].up + rows[j].down;
+    const center = (count - 1) / 2;
+    for (let j = 1; j < count; j++) {
+      if (rows[j].total > rows[poc].total ||
+          (rows[j].total === rows[poc].total && Math.abs(j - center) < Math.abs(poc - center))) poc = j;
+    }
+    const base = { start, partial: anchorTime < cs[0].time, low, high, rows, total, max: rows[poc].total, pocIndex: poc };
+    if (!(total > 0)) return Object.assign(base, { empty: true });
+
+    // Expand outward from the POC, adding the larger neighboring row while it fits within 70%.
+    let vaLow = poc, vaHigh = poc, included = rows[poc].total;
+    const target = total * 0.70;
+    while (included < target) {
+      const below = vaLow > 0 ? vaLow - 1 : -1;
+      const above = vaHigh < count - 1 ? vaHigh + 1 : -1;
+      if (below < 0 && above < 0) break;
+      let pick;
+      if (below < 0) pick = above;
+      else if (above < 0) pick = below;
+      else if (rows[above].total !== rows[below].total) pick = rows[above].total > rows[below].total ? above : below;
+      else pick = (poc - below) < (above - poc) ? below : above;
+      if (included + rows[pick].total > target + total * 1e-10) break;
+      included += rows[pick].total;
+      if (pick === above) vaHigh = pick; else vaLow = pick;
+    }
+    return Object.assign(base, {
+      empty: false, vaLow, vaHigh, valueVolume: included,
+      poc: (rows[poc].low + rows[poc].high) / 2,
+      vah: rows[vaHigh].high, val: rows[vaLow].low,
+    });
+  }
+
   /* ---------- drawings storage (per coin and timeframe) ---------- */
   function getDrawings(coin, tf) {
     const d = store.get(LS.draw(coin, tf), []);
@@ -798,6 +880,13 @@
       wrap.addEventListener('pointermove', (e) => this.onEditMove(e), true);
       wrap.addEventListener('pointerup', (e) => this.onEditUp(e), true);
       wrap.addEventListener('pointercancel', (e) => this.onEditUp(e), true);
+      // Keep the browser from taking over a touch gesture that is moving a volume profile anchor.
+      const holdAVPTouch = (e) => {
+        if (!this.drag || this.drag.part !== 'a' || !this.drag.orig || this.drag.orig.type !== 'avp') return;
+        if (e.cancelable) e.preventDefault();
+      };
+      wrap.addEventListener('touchstart', holdAVPTouch, { capture: true, passive: false });
+      wrap.addEventListener('touchmove', holdAVPTouch, { capture: true, passive: false });
       wrap.addEventListener('pointerleave', () => { if (this.hoverHit && !this.drag) { this.hoverHit = null; wrap.style.cursor = ''; this.scheduleDraw(); } });
     }
 
@@ -885,6 +974,8 @@
         if (seq !== this.loadSeq) return;
         if (!candles.length) throw new Error('No candles');
         this.candles = candles;
+        this.avpCache = new Map();
+        this.avpVersion = (this.avpVersion || 0) + 1;
         this.dayOpen = stats && isFinite(stats.open) ? stats.open : null;
         this.lastPrice = candles[candles.length - 1].close;
         const ref = this.lastPrice;
@@ -1108,6 +1199,7 @@
         // Ignore late trades so an older price cannot overwrite the latest quote.
         return;
       }
+      this.avpVersion = (this.avpVersion || 0) + 1;
       this.lastPrice = price;
       this.candleSeries.update({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close });
       this.liveFrom = this.liveDirty && this.liveFrom != null ? Math.min(this.liveFrom, changed) : changed;
@@ -1167,6 +1259,7 @@
         }
         if (unchanged && !this.liveDirty) { this.updateQuote(); return; }
         this.candles = next;
+        this.avpVersion = (this.avpVersion || 0) + 1;
         this.lastPrice = this.candles[this.candles.length - 1].close;
         this.candleSeries.setData(this.candles.map((c) => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
         this.renderIndicators();
@@ -1309,7 +1402,22 @@
       ctx.clip();
       if (this.cfg.ind.structure && this.ms) this.paintBos(area);
       const list = getDrawings(this.coin, this.tf);
-      list.forEach((d, idx) => this.paintDrawing(d, area, false, idx));
+      // Profiles sit behind the user's lines so those lines stay easy to read.
+      this.avpLabelBoxes = [];
+      list.forEach((d, idx) => { if (d.type === 'avp' && idx !== this.selected) this.paintDrawing(d, area, false, idx); });
+      list.forEach((d, idx) => { if (d.type === 'avp' && idx === this.selected) this.paintDrawing(d, area, false, idx); });
+      list.forEach((d, idx) => { if (d.type !== 'avp') this.paintDrawing(d, area, false, idx); });
+      if (tool === 'avp' && this.hover && this.i === activeIdx && this.avpReady()) {
+        const hx = this.timeToX(this.hover.t);
+        const hi = hx == null ? -1 : this.avpIndexAtX(hx);
+        const px = hi < 0 ? null : this.timeToX(this.candles[hi].time);
+        if (px != null) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(247,183,49,.65)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(Math.round(px) + 0.5, 0); ctx.lineTo(Math.round(px) + 0.5, area.plotH); ctx.stroke();
+          ctx.restore();
+        }
+      }
       if (this.pending && this.hover) {
         this.paintDrawing({ type: this.pending.type, a: this.pending.a, b: this.hover }, area, true);
       } else if (this.pending) {
@@ -1368,6 +1476,220 @@
       ctx.restore();
     }
 
+    /* ---------- anchored volume profile drawing ---------- */
+    avpReady() {
+      return !!(this.candles.length && this.loaded && this.loaded.coin === this.coin && this.loaded.tf === this.tf);
+    }
+
+    getAVP(d) {
+      if (!d || !d.a || !this.avpReady()) return null;
+      if (!this.avpCache) this.avpCache = new Map();
+      const count = avpRows(d);
+      const key = this.coin + '|' + this.tf + '|' + d.a.t + '|' + count;
+      const version = this.avpVersion || 0;
+      const hit = this.avpCache.get(key);
+      if (hit && hit.candles === this.candles && hit.version === version) return hit.profile;
+      const profile = calcVolumeProfile(this.candles, d.a.t, count);
+      this.avpComputations = (this.avpComputations || 0) + 1;
+      if (this.avpCache.size >= 32 && !this.avpCache.has(key)) this.avpCache.delete(this.avpCache.keys().next().value);
+      this.avpCache.set(key, { candles: this.candles, version, profile });
+      return profile;
+    }
+
+    avpIndexAtX(x) {
+      const cs = this.candles;
+      if (!cs.length) return -1;
+      const logical = this.chart.timeScale().coordinateToLogical(x);
+      if (logical == null || !isFinite(logical)) return -1;
+      return Math.max(0, Math.min(cs.length - 1, Math.round(logical)));
+    }
+
+    avpGeometry(d, area) {
+      const p = this.getAVP(d);
+      if (!p) return null;
+      const cs = this.candles;
+      const sx = this.timeToX(cs[p.start].time);
+      const ex = this.timeToX(cs[cs.length - 1].time);
+      const top = this.priceToY(p.high), bottom = this.priceToY(p.low);
+      if ([sx, ex, top, bottom].some((v) => v == null || !isFinite(v))) return null;
+      const spacing = this.chart.timeScale().options().barSpacing || 7;
+      let right = Math.min(area.plotW, ex + spacing / 2);
+      const visibleLeft = Math.max(0, sx);
+      const hidden = sx > area.plotW || ex + spacing / 2 < 0;
+      const minW = Math.min(64, area.plotW * 0.2);
+      let maxW = Math.max(0, right - sx) * 0.30;
+      maxW = Math.min(maxW, area.plotW * 0.32);
+      // A recently anchored profile uses some of the space after the latest candle.
+      if (maxW < minW) {
+        right = Math.min(area.plotW, Math.max(right, sx + minW));
+        maxW = Math.min(minW, Math.max(0, right));
+      }
+      // Keep the histogram visible when the user has scrolled so the anchor is off-screen.
+      if (sx < 0 && right > visibleLeft) maxW = Math.min(maxW, Math.max(minW, (right - visibleLeft) * 0.45));
+
+      const handleX = p.partial ? Math.max(6, Math.min(area.plotW - 6, sx)) : sx;
+      let handleY = this.priceToY(d.a.p);
+      if (handleY == null || !isFinite(handleY)) handleY = (top + bottom) / 2;
+      handleY = Math.max(Math.min(top, bottom), Math.min(Math.max(top, bottom), handleY));
+      handleY = Math.max(10, Math.min(area.plotH - 10, handleY));
+      return { p, sx, ex, right, top, bottom, maxW, hidden, handleX, handleY };
+    }
+
+    paintAVP(d, area, selected, hovered) {
+      const ctx = this.ctx;
+      const g = this.avpGeometry(d, area);
+      if (!g || g.hidden) return;
+      const p = g.p;
+      const custom = normColor(d.color);
+      const accent = custom || '#f7b731';
+      const levelColor = custom || '#a0b4cc';
+      ctx.save();
+      ctx.shadowBlur = 0;
+      ctx.shadowColor = 'transparent';
+      ctx.setLineDash([]);
+
+      const bars = p.rows.map((r) => {
+        const y1 = this.priceToY(r.high), y2 = this.priceToY(r.low);
+        const width = p.max > 0 ? g.maxW * r.total / p.max : 0;
+        return { r, y1, y2, width };
+      });
+      bars.forEach((b, j) => {
+        if (b.y1 == null || b.y2 == null || b.width <= 0) return;
+        const y = Math.min(b.y1, b.y2), h = Math.abs(b.y2 - b.y1);
+        if (y + h < 0 || y > area.plotH) return;
+        const gap = h >= 5 ? 1 : 0;
+        const inVA = j >= p.vaLow && j <= p.vaHigh;
+        const alpha = (inVA ? 0.38 : 0.20) + (selected || hovered ? 0.07 : 0);
+        const upW = b.r.total > 0 ? b.width * b.r.up / b.r.total : 0;
+        const upColor = custom ? custom : '#26a69a';
+        const downColor = custom ? custom : '#ef5350';
+        // Up volume starts at the right edge; down volume continues outward to the left.
+        ctx.fillStyle = hexA(upColor, alpha);
+        ctx.fillRect(g.right - upW, y, upW, Math.max(1, h - gap));
+        ctx.fillStyle = hexA(downColor, custom ? alpha * 0.55 : alpha);
+        ctx.fillRect(g.right - b.width, y, b.width - upW, Math.max(1, h - gap));
+      });
+
+      // Subtle anchor at the starting candle, with a handle that is always visible for dragging.
+      const ax = p.partial ? g.handleX : g.sx;
+      if (ax >= -1 && ax <= area.plotW + 1) {
+        ctx.strokeStyle = hexA(accent, selected ? 0.75 : hovered ? 0.6 : 0.32);
+        ctx.lineWidth = selected ? 1.3 : 1;
+        ctx.setLineDash(d.dashed ? [5, 4] : [3, 4]);
+        ctx.beginPath();
+        ctx.moveTo(Math.round(ax) + 0.5, Math.min(g.top, g.handleY));
+        ctx.lineTo(Math.round(ax) + 0.5, Math.max(g.bottom, g.handleY));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(ax, g.handleY, selected ? 5.5 : 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = selected ? '#ffffff' : hexA(accent, 0.85);
+        ctx.fill();
+        if (selected) { ctx.lineWidth = 2; ctx.strokeStyle = accent; ctx.stroke(); }
+      }
+
+      const mobile = area.plotW < 500;
+      ctx.font = (mobile ? '10px' : '11px') + ' system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      if (!this.avpLabelBoxes) this.avpLabelBoxes = [];
+
+      const label = (txt, y, color, preferX) => {
+        if (y < 0 || y > area.plotH) return;
+        const tw = ctx.measureText(txt).width + 8;
+        const lh = mobile ? 13 : 15;
+        const x = Math.max(2, Math.min(preferX, area.plotW - tw - 2));
+        const offsets = [0];
+        for (let k = 1; k <= 5; k++) offsets.push(-k * (lh + 1), k * (lh + 1));
+        let ly = null;
+        for (const off of offsets) {
+          const cy = y + off;
+          if (cy < lh / 2 || cy > area.plotH - lh / 2) continue;
+          const clash = this.avpLabelBoxes.some((b) => x < b.x + b.w + 2 && x + tw + 2 > b.x && Math.abs(cy - b.y) < lh);
+          if (!clash) { ly = cy; break; }
+        }
+        if (ly == null) {
+          if (!selected) return;
+          ly = Math.max(lh / 2, Math.min(area.plotH - lh / 2, y));
+        }
+        this.avpLabelBoxes.push({ x, y: ly, w: tw });
+        ctx.fillStyle = 'rgba(0,0,0,.76)';
+        ctx.fillRect(x, ly - lh / 2, tw, lh);
+        ctx.fillStyle = color;
+        ctx.fillText(txt, x + 4, ly + 0.5);
+      };
+
+      const lx = Math.max(4, g.sx + 8);
+      if (p.empty) {
+        label('AVP: no volume', g.handleY - 14, accent, lx);
+        ctx.restore();
+        return;
+      }
+
+      const levels = [
+        { name: 'POC', price: p.poc, color: accent, width: selected ? 1.8 : 1.4, dash: d.dashed ? [6, 4] : [] },
+        { name: 'VAH', price: p.vah, color: levelColor, width: 1, dash: d.dashed ? [2, 4] : [5, 4] },
+        { name: 'VAL', price: p.val, color: levelColor, width: 1, dash: d.dashed ? [2, 4] : [5, 4] },
+      ];
+      for (const lv of levels) {
+        const y = this.priceToY(lv.price);
+        if (y == null) continue;
+        ctx.strokeStyle = lv.name === 'POC' ? hexA(lv.color, 0.95) : hexA(lv.color, 0.72);
+        ctx.lineWidth = lv.width;
+        ctx.setLineDash(lv.dash);
+        ctx.beginPath();
+        ctx.moveTo(Math.max(0, g.sx), Math.round(y) + 0.5);
+        ctx.lineTo(g.right, Math.round(y) + 0.5);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      // Put labels to the left of the histogram when there is room.
+      for (const lv of levels) {
+        const y = this.priceToY(lv.price);
+        if (y == null) continue;
+        const txt = lv.name + ' ' + fmtPrice(lv.price);
+        const tw = ctx.measureText(txt).width + 8;
+        let x = lx;
+        if (x + tw > g.right - g.maxW - 4) {
+          // Not enough room after the anchor: try placing the label before the anchor.
+          if (g.sx - tw - 6 >= 2) x = g.sx - tw - 6;
+        }
+        label(txt, y, lv.color, x);
+      }
+      if (p.partial) {
+        const y = Math.max(8, Math.min(area.plotH - 8, Math.min(g.top, g.handleY) - 10));
+        label('AVP: partial history', y, accent, lx);
+      }
+      ctx.restore();
+    }
+
+    hitAVP(d, x, y, area, tolerance) {
+      const g = this.avpGeometry(d, area);
+      if (!g || g.hidden) return null;
+      const p = g.p;
+      const ax = p.partial ? g.handleX : g.sx;
+      const top = Math.min(g.top, g.handleY), bottom = Math.max(g.bottom, g.handleY);
+      const lineTol = Math.min(tolerance, 6);
+      if (Math.abs(x - ax) <= lineTol && y >= top - lineTol && y <= bottom + lineTol) return 'a';
+      if (!p.empty) {
+        const near = Math.min(tolerance, 6);
+        if (x >= g.sx - near && x <= g.right + near) {
+          for (const price of [p.poc, p.vah, p.val]) {
+            const py = this.priceToY(price);
+            if (py != null && Math.abs(py - y) <= near) return 'avp-body';
+          }
+        }
+        for (const r of p.rows) {
+          if (!(r.total > 0)) continue;
+          const y1 = this.priceToY(r.high), y2 = this.priceToY(r.low);
+          if (y1 == null || y2 == null) continue;
+          const width = g.maxW * r.total / p.max;
+          if (y >= Math.min(y1, y2) && y <= Math.max(y1, y2) && x <= g.right && x >= g.right - Math.max(width, 3)) return 'avp-body';
+        }
+      }
+      return null;
+    }
+
     paintAnchor(pt) {
       const x = this.timeToX(pt.t), y = this.priceToY(pt.p);
       if (x == null || y == null) return;
@@ -1383,7 +1705,9 @@
       const selected = idx != null && idx === this.selected && tool === 'cursor';
       const hovered = idx != null && this.hoverHit && this.hoverHit.idx === idx && !selected && tool === 'cursor';
       if (selected || hovered) { ctx.shadowColor = 'rgba(255,255,255,.85)'; ctx.shadowBlur = selected ? 8 : 5; }
-      if (d.type === 'hline') {
+      if (d.type === 'avp') {
+        this.paintAVP(d, area, selected, hovered);
+      } else if (d.type === 'hline') {
         const y = this.priceToY(d.price);
         if (y != null) {
           ctx.strokeStyle = drawingColor(d); ctx.lineWidth = 1.2;
@@ -1483,6 +1807,12 @@
         '</div>' +
         '<label class="dscustom" title="Custom color"><input type="color" value="#f7b731" aria-label="Custom color" title="Custom color"><span class="dscustom-ring" aria-hidden="true"></span></label>' +
         '<span class="dssep" aria-hidden="true"></span>' +
+        '<span class="dsavp" hidden>' +
+          '<select class="dsrows" title="Volume profile rows" aria-label="Volume profile rows">' +
+            AVP_ROWS.map((n) => '<option value="' + n + '">' + n + ' rows</option>').join('') +
+          '</select>' +
+          '<button type="button" class="dsdefault" title="Reset to default up/down colors" aria-label="Reset to default colors" hidden>Default</button>' +
+        '</span>' +
         '<button type="button" class="dsbtn dsstyle" title="Line style: Solid / Dashed" aria-label="Toggle solid or dashed line" aria-pressed="false">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="dsstyle-solid" d="M3 12h18" fill="none" stroke="currentColor" stroke-width="2.4"/><path class="dsstyle-dash" d="M3 12h4M10 12h4M17 12h4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>' +
         '</button>' +
@@ -1504,6 +1834,16 @@
         e.stopPropagation();
         const d = this.selectedDrawing();
         if (d) this.updateSelected({ dashed: !d.dashed });
+      });
+      bar.querySelector('.dsrows').addEventListener('change', (e) => {
+        e.stopPropagation();
+        const d = this.selectedDrawing();
+        const n = +e.target.value;
+        if (d && d.type === 'avp' && AVP_ROWS.includes(n)) this.updateSelected({ rows: n });
+      });
+      bar.querySelector('.dsdefault').addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.updateSelected({ color: null });
       });
       bar.querySelector('.dsdel').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1545,8 +1885,16 @@
       const d = this.isVisible() ? this.selectedDrawing() : null;
       if (!d) { if (!bar.hidden) bar.hidden = true; return; }
       bar.hidden = false;
+      const isAVP = d.type === 'avp';
+      bar.querySelector('.dsavp').hidden = !isAVP;
+      if (isAVP) {
+        const rowsEl = bar.querySelector('.dsrows');
+        const value = String(avpRows(d));
+        if (rowsEl.value !== value) rowsEl.value = value;
+        bar.querySelector('.dsdefault').hidden = !normColor(d.color);
+      }
       const custom = normColor(d.color);
-      const shown = custom || (d.type === 'fib' ? null : drawingColor(d));
+      const shown = custom || (d.type === 'fib' || isAVP ? null : drawingColor(d));
       bar.querySelectorAll('.dsswatch').forEach((b) => {
         const on = !!shown && b.dataset.color.toLowerCase() === shown;
         b.classList.toggle('on', on);
@@ -1592,6 +1940,13 @@
       const R = coarse ? 20 : 13, L = coarse ? 16 : 11;
       for (let i = list.length - 1; i >= 0; i--) {
         const d = list[i];
+        if (d.type === 'avp') {
+          const g = this.avpGeometry(d, area);
+          if (g && !g.hidden) {
+            const ax = g.p.partial ? g.handleX : g.sx;
+            if (ax >= 0 && ax <= area.plotW && Math.hypot(ax - x, g.handleY - y) <= R) return { idx: i, part: 'a' };
+          }
+        }
         if ((d.type === 'trend' || d.type === 'fib') && d.a && d.b) {
           for (const k of ['a', 'b']) {
             const px = this.timeToX(d[k].t), py = this.priceToY(d[k].p);
@@ -1619,6 +1974,31 @@
               if (py != null && Math.abs(py - y) <= L) return { idx: i, part: 'body' };
             }
           }
+        }
+      }
+      // Lines the user drew take priority over the broader profile area.
+      for (let i = list.length - 1; i >= 0; i--) {
+        const d = list[i];
+        if (d.type === 'avp' && d.a) {
+          const g = this.avpGeometry(d, area);
+          if (g && !g.hidden) {
+            const ax = g.p.partial ? g.handleX : g.sx;
+            if (Math.abs(x - ax) <= Math.min(L, 6) &&
+                y >= Math.min(g.top, g.handleY) && y <= Math.max(g.bottom, g.handleY)) return { idx: i, part: 'a' };
+          }
+        }
+      }
+      // The selected profile wins ties where several profiles overlap.
+      const order = list.map((d, i) => i).reverse();
+      if (this.selected >= 0 && this.selected < list.length && list[this.selected].type === 'avp') {
+        order.splice(order.indexOf(this.selected), 1);
+        order.unshift(this.selected);
+      }
+      for (const i of order) {
+        const d = list[i];
+        if (d.type === 'avp' && d.a) {
+          const part = this.hitAVP(d, x, y, area, L);
+          if (part) return { idx: i, part };
         }
       }
       return null;
@@ -1670,7 +2050,22 @@
         if (!d) return;
         const o = this.drag.orig;
         if (Math.abs(x - this.drag.startX) + Math.abs(y - this.drag.startY) > 2) this.drag.moved = true;
-        if (d.type === 'hline') {
+        if (d.type === 'avp') {
+          // Dragging the anchor changes the start; clicking the histogram only selects the profile.
+          if (this.drag.part !== 'a' || !this.drag.moved || !this.avpReady()) return;
+          const start = lowerBoundTime(this.candles, o.a.t);
+          const originTime = this.candles[Math.min(start, this.candles.length - 1)].time;
+          const originX = this.timeToX(originTime);
+          if (originX == null) return;
+          const area = this.plotArea();
+          const visibleX = o.a.t < this.candles[0].time ? Math.max(6, originX) : originX;
+          const targetX = Math.max(0, Math.min(area.plotW, visibleX + (x - this.drag.startX)));
+          const idx = this.avpIndexAtX(targetX);
+          if (idx < 0) return;
+          const time = this.candles[idx].time;
+          if (d.a.t === time) return;
+          d.a = { t: time, p: o.a.p };
+        } else if (d.type === 'hline') {
           const p = this.yToPrice(y);
           if (p != null) d.price = +p;
         } else if (this.drag.part === 'a' || this.drag.part === 'b') {
@@ -1694,7 +2089,8 @@
       this.hoverHit = hit;
       if (hit) {
         const d = getDrawings(this.coin, this.tf)[hit.idx];
-        this.wrap.style.cursor = d && d.type === 'hline' ? 'ns-resize' : (hit.part === 'body' ? 'grab' : 'pointer');
+        this.wrap.style.cursor = d && d.type === 'avp' ? (hit.part === 'a' ? 'ew-resize' : 'pointer') :
+          d && d.type === 'hline' ? 'ns-resize' : (hit.part === 'body' ? 'grab' : 'pointer');
       } else if (prev) {
         this.wrap.style.cursor = '';
       }
@@ -1752,7 +2148,18 @@
       const pt = this.pointFromEvent(e);
       if (!pt) return;
       const list = getDrawings(this.coin, this.tf);
-      if (tool === 'hline') {
+      if (tool === 'avp') {
+        const { x, y } = this.localXY(e);
+        const area = this.plotArea();
+        if (x < 0 || y < 0 || x > area.plotW || y > area.plotH) return;
+        const idx = this.avpIndexAtX(x);
+        if (idx < 0) return;
+        list.push({ type: 'avp', a: { t: this.candles[idx].time, p: pt.p }, rows: 24 });
+        setDrawings(this.coin, this.tf, list);
+        this.finishDrawing(list.length - 1);
+        setHint('Anchored Volume Profile: drag the anchor to another candle, or choose the number of rows.');
+        return;
+      } else if (tool === 'hline') {
         list.push({ type: 'hline', price: pt.p });
         setDrawings(this.coin, this.tf, list);
         this.finishDrawing(list.length - 1);
@@ -1861,7 +2268,8 @@
       p.drawHint.hidden = !armed;
       if (armed) {
         const second = p.pending && (tool === 'trend' || tool === 'fib');
-        p.drawHint.textContent = tool === 'hline' ? 'Click on chart to place H-Line · Esc to cancel'
+        p.drawHint.textContent = tool === 'avp' ? 'Click a candle to anchor Volume Profile · Esc to cancel'
+          : tool === 'hline' ? 'Click on chart to place H-Line · Esc to cancel'
           : second ? 'Click the second point · Esc to cancel'
           : tool === 'trend' ? 'Click 2 points to draw Trendline · Esc to cancel'
           : 'Click 2 points to draw Fibonacci · Esc to cancel';
@@ -1878,6 +2286,7 @@
       trend: 'Trendline: click two points on the highlighted chart.',
       hline: 'Horizontal line: click once on the highlighted chart.',
       fib: 'Fibonacci: click the start point, then the end point.',
+      avp: 'Anchored Volume Profile: click a candle to start the profile from that bar to the latest bar.',
     };
     setHint(hints[t]);
     redrawAll();
