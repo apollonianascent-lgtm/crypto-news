@@ -24,7 +24,7 @@
   const EMA_COLORS = { ema20: '#f7b731', ema50: '#4ea1ff', ema200: '#c084fc' };
   const FIB_LEVELS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
   const FIB_COLORS = ['#9aa0a6', '#f85149', '#f7b731', '#3fb950', '#2dd4bf', '#4ea1ff', '#9aa0a6'];
-  const LS = { layout: 'cn_charts_layout_v1', panes: 'cn_charts_panes_v1', draw: (c) => 'cn_charts_draw_v1_' + c };
+  const LS = { layout: 'cn_charts_layout_v1', panes: 'cn_charts_panes_v1', draw: (c, tf) => 'cn_charts_draw_v2_' + c + '_' + tf, legacyDraw: (c) => 'cn_charts_draw_v1_' + c };
 
   const $ = (id) => document.getElementById(id);
   const store = {
@@ -451,12 +451,12 @@
     return out;
   }
 
-  /* ---------- drawings storage (per coin) ---------- */
-  function getDrawings(coin) {
-    const d = store.get(LS.draw(coin), []);
+  /* ---------- drawings storage (per coin and timeframe) ---------- */
+  function getDrawings(coin, tf) {
+    const d = store.get(LS.draw(coin, tf), []);
     return Array.isArray(d) ? d.filter((x) => x && typeof x === 'object' && x.type) : [];
   }
-  function setDrawings(coin, list) { store.set(LS.draw(coin), list); }
+  function setDrawings(coin, tf, list) { store.set(LS.draw(coin, tf), list); }
 
   /* ---------- state ---------- */
   let layout = store.get(LS.layout, 1);
@@ -476,6 +476,32 @@
     };
   });
   function savePanes() { store.set(LS.panes, paneCfg); }
+
+  // One-time migration from the previous per-coin storage.
+  (function migrateDrawings() {
+    for (const coin of COINS) {
+      try {
+        const oldKey = LS.legacyDraw(coin);
+        const raw = localStorage.getItem(oldKey);
+        if (raw == null) continue;
+        let old;
+        try { old = JSON.parse(raw); } catch (e) { continue; } // preserve unreadable data
+        const open = paneCfg.slice(0, layout).find((p) => p.coin === coin);
+        const tf = open ? open.tf : '4h';
+        if (Array.isArray(old) && old.length) {
+          const existing = getDrawings(coin, tf);
+          const merged = existing.slice();
+          // Avoid duplicating entries if a previous migration wrote the new key but
+          // could not remove the old one.
+          for (const d of old) {
+            if (!existing.some((x) => JSON.stringify(x) === JSON.stringify(d))) merged.push(d);
+          }
+          localStorage.setItem(LS.draw(coin, tf), JSON.stringify(merged));
+        }
+        localStorage.removeItem(oldKey);
+      } catch (e) { /* keep legacy data if storage is unavailable or full */ }
+    }
+  })();
   let activeIdx = 0;
   let tool = 'cursor';
   const panes = [];
@@ -728,12 +754,15 @@
 
     bindEvents() {
       this.el.addEventListener('pointerdown', () => setActive(this.i), true);
+      this.el.querySelector('.charts').addEventListener('pointerdown', () => { this.viewTouched = true; }, true);
+      this.el.querySelector('.charts').addEventListener('wheel', () => { this.viewTouched = true; }, { capture: true, passive: true });
       const sel = this.el.querySelector('.coinpick');
       sel.value = this.coin;
-      sel.addEventListener('change', () => { this.cfg.coin = sel.value; this.selected = -1; savePanes(); this.pending = null; this.queueLoad(); refreshDrawModes(); });
+      sel.addEventListener('change', () => { this.resetDrawingInteraction(); this.cfg.coin = sel.value; savePanes(); this.queueLoad(); this.scheduleDraw(); refreshDrawModes(); });
       this.el.querySelectorAll('.tfs button').forEach((b) => b.addEventListener('click', () => {
         if (b.dataset.tf === this.tf) return;
-        this.cfg.tf = b.dataset.tf; savePanes(); this.pending = null;
+        this.resetDrawingInteraction();
+        this.cfg.tf = b.dataset.tf; savePanes(); this.scheduleDraw(); refreshDrawModes();
         this.el.querySelectorAll('.tfs button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.tf === this.tf)));
         this.queueLoad();
       }));
@@ -823,6 +852,22 @@
 
     // Coalesce bursts of coin/timeframe changes: invalidate any in-flight response right away,
     // then load only the final selection.
+    resetDrawingInteraction() {
+      this.selected = -1;
+      this.pending = null;
+      this.hover = null;
+      this.hoverHit = null;
+      if (this.drag) {
+        this.drag = null;
+        this.lockPan(false);
+      }
+      if (this.wrap) {
+        this.wrap.classList.remove('dragging');
+        this.wrap.style.cursor = '';
+      }
+      this.syncStyleBar();
+    }
+
     queueLoad() {
       this.loadSeq++;
       this.setStatus('Loading ' + this.coin + ' ' + this.tf + '…');
@@ -869,6 +914,23 @@
         this.scheduleStructureRefresh();
         this.applyIndicatorVisibility();
         requestAnimationFrame(() => { this.resize(); this.scheduleDraw(); });
+        clearTimeout(this.initialSyncTimer);
+        if (resetView) {
+          this.viewTouched = false;
+          // Reapply the initial view after both charts have settled their final widths.
+          this.initialSyncTimer = setTimeout(() => {
+            this.initialSyncTimer = 0;
+            if (seq !== this.loadSeq || this.viewTouched || !this.isVisible()) return;
+            const a = this.chart.timeScale().getVisibleLogicalRange();
+            const b = this.rsiChart.timeScale().getVisibleLogicalRange();
+            const d = this.defaultVisibleRange();
+            const different = (x, y) => !x || !y || Math.abs(x.from-y.from) > 0.1 || Math.abs(x.to-y.to) > 0.1;
+            if ((this.cfg.ind.rsi && different(a, b)) || different(a, d)) {
+              this.chart.timeScale().setVisibleLogicalRange(d);
+              this.rsiChart.timeScale().setVisibleLogicalRange(d);
+            }
+          }, 300);
+        }
         this.loaded = { coin, tf };
       } catch (e) {
         if (seq !== this.loadSeq) return;
@@ -1246,7 +1308,7 @@
       ctx.rect(0, 0, area.plotW, area.plotH);
       ctx.clip();
       if (this.cfg.ind.structure && this.ms) this.paintBos(area);
-      const list = getDrawings(this.coin);
+      const list = getDrawings(this.coin, this.tf);
       list.forEach((d, idx) => this.paintDrawing(d, area, false, idx));
       if (this.pending && this.hover) {
         this.paintDrawing({ type: this.pending.type, a: this.pending.a, b: this.hover }, area, true);
@@ -1258,7 +1320,7 @@
       }
       ctx.restore();
       // price labels on the axis (outside clip)
-      for (const d of getDrawings(this.coin)) this.paintAxisLabels(d, area);
+      for (const d of getDrawings(this.coin, this.tf)) this.paintAxisLabels(d, area);
       this.syncStyleBar();
     }
 
@@ -1451,29 +1513,30 @@
 
     selectedDrawing() {
       if (this.selected < 0 || tool !== 'cursor') return null;
-      const list = getDrawings(this.coin);
+      const list = getDrawings(this.coin, this.tf);
       return this.selected < list.length ? list[this.selected] : null;
     }
 
     updateSelected(patch) {
       if (this.selected < 0) return;
-      const list = getDrawings(this.coin);
+      const list = getDrawings(this.coin, this.tf);
       const d = list[this.selected];
       if (!d) return;
       Object.assign(d, patch);
       if (patch.dashed === false) delete d.dashed;
-      setDrawings(this.coin, list);
-      redrawCoin(this.coin);
+      setDrawings(this.coin, this.tf, list);
+      redrawCoin(this.coin, this.tf);
     }
 
     deleteSelected() {
       if (this.selected < 0) return;
-      const list = getDrawings(this.coin);
-      if (this.selected < list.length) { list.splice(this.selected, 1); setDrawings(this.coin, list); }
+      const list = getDrawings(this.coin, this.tf);
+      if (this.selected < list.length) { list.splice(this.selected, 1); setDrawings(this.coin, this.tf, list); }
       this.selected = -1;
+      clearOtherDrawingSelections(this);
       this.hoverHit = null;
       setHint('Drawing deleted.');
-      redrawCoin(this.coin);
+      redrawCoin(this.coin, this.tf);
     }
 
     syncStyleBar() {
@@ -1522,7 +1585,7 @@
     }
 
     hitTest(x, y) {
-      const list = getDrawings(this.coin);
+      const list = getDrawings(this.coin, this.tf);
       const area = this.plotArea();
       if (x > area.plotW || y > area.plotH) return null;
       const coarse = this.pointerType === 'touch' || this.pointerType === 'pen' || window.innerWidth < 760;
@@ -1569,6 +1632,7 @@
       if (e.pointerType) this.pointerType = e.pointerType;
       if (e.target && e.target.closest && e.target.closest('.dstool')) return;
       if (tool !== 'cursor' || e.button > 0 || !this.candles.length) return;
+      if (!this.loaded || this.loaded.coin !== this.coin || this.loaded.tf !== this.tf) return;
       const { x, y } = this.localXY(e);
       const hit = this.hitTest(x, y);
       if (!hit) {
@@ -1578,7 +1642,7 @@
       e.preventDefault();
       e.stopPropagation();
       setActive(this.i);
-      const list = getDrawings(this.coin);
+      const list = getDrawings(this.coin, this.tf);
       const d = list[hit.idx];
       const pt = this.pointFromEvent(e);
       this.selected = hit.idx;
@@ -1601,7 +1665,7 @@
       if (this.drag) {
         e.preventDefault();
         e.stopPropagation();
-        const list = getDrawings(this.coin);
+        const list = getDrawings(this.coin, this.tf);
         const d = list[this.drag.idx];
         if (!d) return;
         const o = this.drag.orig;
@@ -1621,15 +1685,15 @@
             d.b = { t: Math.round(o.b.t + dt), p: o.b.p + dp };
           }
         }
-        setDrawings(this.coin, list);
-        redrawCoin(this.coin);
+        setDrawings(this.coin, this.tf, list);
+        redrawCoin(this.coin, this.tf);
         return;
       }
       const hit = this.hitTest(x, y);
       const prev = this.hoverHit;
       this.hoverHit = hit;
       if (hit) {
-        const d = getDrawings(this.coin)[hit.idx];
+        const d = getDrawings(this.coin, this.tf)[hit.idx];
         this.wrap.style.cursor = d && d.type === 'hline' ? 'ns-resize' : (hit.part === 'body' ? 'grab' : 'pointer');
       } else if (prev) {
         this.wrap.style.cursor = '';
@@ -1645,12 +1709,12 @@
       this.lockPan(false);
       this.wrap.classList.remove('dragging');
       try { this.wrap.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-      setDrawings(this.coin, getDrawings(this.coin));
+      setDrawings(this.coin, this.tf, getDrawings(this.coin, this.tf));
       const { x, y } = this.localXY(e);
       const hit = this.hitTest(x, y);
       this.wrap.style.cursor = hit ? 'grab' : '';
       if (moved) setHint('Drawing moved and saved.');
-      redrawCoin(this.coin);
+      redrawCoin(this.coin, this.tf);
     }
 
     paintAxisLabels(d, area) {
@@ -1683,13 +1747,14 @@
     onDrawDown(e) {
       setActive(this.i);
       if (tool === 'cursor' || !this.candles.length) return;
+      if (!this.loaded || this.loaded.coin !== this.coin || this.loaded.tf !== this.tf) return;
       e.preventDefault();
       const pt = this.pointFromEvent(e);
       if (!pt) return;
-      const list = getDrawings(this.coin);
+      const list = getDrawings(this.coin, this.tf);
       if (tool === 'hline') {
         list.push({ type: 'hline', price: pt.p });
-        setDrawings(this.coin, list);
+        setDrawings(this.coin, this.tf, list);
         this.finishDrawing(list.length - 1);
         return;
       } else if (tool === 'trend' || tool === 'fib') {
@@ -1700,23 +1765,23 @@
           refreshDrawModes();
         } else {
           list.push({ type: tool, a: this.pending.a, b: pt });
-          setDrawings(this.coin, list);
+          setDrawings(this.coin, this.tf, list);
           this.pending = null;
           this.finishDrawing(list.length - 1);
           return;
         }
       }
-      redrawCoin(this.coin);
+      redrawCoin(this.coin, this.tf);
     }
 
     // TradingView-style: after finishing a drawing, return to Cursor and select it so the
     // handles and the color/style bar appear right away.
     finishDrawing(idx) {
       setTool('cursor');
-      panes.forEach((p) => { if (p !== this && p.coin === this.coin) p.selected = -1; });
+      panes.forEach((p) => { if (p !== this && p.coin === this.coin && p.tf === this.tf) { p.selected = -1; p.scheduleDraw(); } });
       this.selected = idx;
       setHint('Drawing selected: pick a color or style in the toolbar, drag to move, Esc to deselect.');
-      redrawCoin(this.coin);
+      redrawCoin(this.coin, this.tf);
     }
 
     onDrawMove(e) {
@@ -1766,12 +1831,21 @@
     return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
   }
 
-  function redrawCoin(coin) { panes.forEach((p) => { if (p.coin === coin) p.scheduleDraw(); }); }
+  function redrawCoin(coin, tf) { panes.forEach((p) => { if (p.coin === coin && p.tf === tf) p.scheduleDraw(); }); }
+  function clearOtherDrawingSelections(p) {
+    panes.forEach((q) => {
+      if (q !== p && q.coin === p.coin && q.tf === p.tf) {
+        q.selected = -1;
+        q.hoverHit = null;
+        q.scheduleDraw();
+      }
+    });
+  }
   function redrawAll() { panes.forEach((p) => p.scheduleDraw()); }
 
   /* ---------- toolbar ---------- */
   const hintEl = $('toolhint');
-  const defaultHint = 'Drawings apply to the highlighted chart and are saved per coin. In Cursor mode, drag a drawing to move it.';
+  const defaultHint = 'Drawings apply to the highlighted chart and are saved per coin and timeframe. In Cursor mode, drag a drawing to move it.';
   function setHint(s) { hintEl.textContent = s || defaultHint; }
   function setActive(i) {
     if (i >= visibleCount()) return;
@@ -1927,18 +2001,20 @@
     $('undo').addEventListener('click', () => {
       const p = panes[activeIdx];
       if (p.pending) { p.pending = null; redrawAll(); return; }
-      const list = getDrawings(p.coin);
+      const list = getDrawings(p.coin, p.tf);
       list.pop();
-      setDrawings(p.coin, list);
+      setDrawings(p.coin, p.tf, list);
       if (p.selected >= list.length) p.selected = -1;
-      redrawCoin(p.coin);
+      clearOtherDrawingSelections(p);
+      redrawCoin(p.coin, p.tf);
     });
     $('clear').addEventListener('click', () => {
       const p = panes[activeIdx];
       p.pending = null;
       p.selected = -1;
-      setDrawings(p.coin, []);
-      redrawCoin(p.coin);
+      setDrawings(p.coin, p.tf, []);
+      clearOtherDrawingSelections(p);
+      redrawCoin(p.coin, p.tf);
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -1961,15 +2037,16 @@
         if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
         const p = panes[activeIdx];
         if (p && p.selected >= 0) {
-          const list = getDrawings(p.coin);
-          if (p.selected < list.length) { list.splice(p.selected, 1); setDrawings(p.coin, list); }
+          const list = getDrawings(p.coin, p.tf);
+          if (p.selected < list.length) { list.splice(p.selected, 1); setDrawings(p.coin, p.tf, list); }
           p.selected = -1;
           e.preventDefault();
-          redrawCoin(p.coin);
+          clearOtherDrawingSelections(p);
+          redrawCoin(p.coin, p.tf);
         }
       }
     });
-    window.addEventListener('storage', (e) => { if (e.key && e.key.startsWith('cn_charts_draw_v1_')) redrawAll(); });
+    window.addEventListener('storage', (e) => { if (!e.key || e.key.startsWith('cn_charts_draw_v2_')) redrawAll(); });
     window.addEventListener('resize', () => panes.forEach((p) => { if (p.isVisible()) p.resize(); }));
 
     setLayout(layout);
@@ -1983,7 +2060,10 @@
     window.__charts = {
       panes,
       state: () => ({ layout, activeIdx, tool, live: live.state }),
-      drawings: (coin) => getDrawings(coin),
+      drawings: (coin, tf) => {
+        const p = panes.find((q) => q.isVisible() && q.coin === coin);
+        return getDrawings(coin, tf || (p ? p.tf : '4h'));
+      },
       panesCfg: () => paneCfg,
     };
   }
