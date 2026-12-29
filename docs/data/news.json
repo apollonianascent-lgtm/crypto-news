@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:18:46Z",
+ "updated": "2026-12-29T08:55:49Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -13,14 +13,62 @@
  "counts": {
   "ZEC": 153,
   "BTC": 182,
-  "MON": 68,
+  "MON": 67,
   "ALGO": 150,
   "SOL": 154,
   "GRASS": 3,
   "ENA": 150,
-  "ZRO": 136
+  "ZRO": 135
  },
  "items": [
+  {
+   "id": "13193362147e",
+   "title": "Strategy boosts net Bitcoin per share by 77 sats without buying any BTC",
+   "url": "https://cryptoslate.com/strategy-boosts-net-bitcoin-per-share-by-77-sats-without-buying-any-btc/",
+   "source": "CryptoSlate",
+   "published": "2026-12-29T08:50:15Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "c2ea6d1210bd",
+   "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
+   "url": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-29T08:29:09Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "88aa7ba258c1",
+   "title": "SolanaCry: kit de inicio falso de Solana, afirmación sobre IA sin probar",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSDRVQ3B2dlp6OUNKcVRUcmt6VlB5T0Z5WUt2UXpudkl2WnF5MDBTTktKVDNqeWpSNEVPSC1xVVZUQzFMeEpvZnBIdDFFSEFlWFRHbUN3QlM2cktmdFp0SXBfX1FaRF9GcWhraURCTUNIQ01zM1lBbDBFcmtRdzZHRmJneG4?oc=5",
+   "source": "OrcaRouter",
+   "published": "2026-12-29T08:16:53Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "fc27c7673efe",
+   "title": "Ethena adds Tether's USAT to USDe backing",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE11REVuSWdYQXc3eFZOa1o0ZmVhdG9pd3paRWFCbmVra001bUxmcExXSk5qVno5TzNMem40TnRGdzVlVmVyY1hiWFM4SmpyRWJZWnJHN212eW5EclNfUE9IbmNTVE8wQS0xSFQxbUstb3R5aUFRa3dCNmhMRQ?oc=5",
+   "source": "grafa.com",
+   "published": "2026-12-29T07:52:30Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "95747a51dd8a",
    "title": "Strategy Skips Bitcoin Buys, Spends $242.6M on STRC Buyback",
@@ -322,6 +370,18 @@
     "SOL"
    ],
    "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "46ec9fdd05d4",
+   "title": "Las aplicaciones de Solana ganaron más que las de Ethereum durante la semana de Navidad, aunque los usuarios pagaron 8 millones de dólares menos",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNRUs0MUhrREVNV09ZQVVpdWNlMnY2UENHbUQ5WFVPQ09RSEpqODAtME5GYl9ORXpSSWdPMVNYZUhiVUFtU1BTenI4a3hTRHdsS3FtZVBXY3kxZ1cyTi15dVlPVzMxVkUzcDhqZE1YZG8tN2hQMnBfc1lZanh2N0J5VHpYRWJoRzYwN2EyU2U5VVZSZWFIRG5rc0NzVmR0UmlLeHFpR3pRdmRIU1FkU2hOMVRVN2QxVGNqbEs4bFV1dzFsRjdMajY3NWFsZ0EzSGhicjQwNE81NjZIc3NUY19DaGNGR0tINVJFQ001WExBUQ?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-28T21:36:12Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -805,10 +865,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "f9df77360244",
-   "title": "Ethena adds USA₮ as mint, redeem and backing asset for USDe",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0wUGNMeUV4SWFSNlRySzNOMm1LRjdYN1pKVGVnaTI5ejE5alB0XzBGY3pLOVdpcUpBMk5aa0EzMXN0Ul9fOF9teEtlZkZMRk9FelpuQnZfZEYwV2drTVJ2N09XNXR0MUJ6bTExLU1OVk44cHRy?oc=5",
-   "source": "Crypto Briefing",
+   "id": "ed26fa73f871",
+   "title": "Ethena Adds USA₮ as Mint, Redeem & Backing Asset for USDe",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTXJqdTBMajhnZUZkWmlDODBrUEtqX3FpMXQyRWpYaFhjMjN5V2FnRzI4NzF4WmVULWlNRGdCaUtBcHpuNng5N2RaN0xMTGpSOFl0aTEyeTFiNDluRkVHU0dhaVJiaWhtb1JmdFluek5mbzFOdUw0OW9nZlFidTc4R0E5SVl5Z3BZSnNidVJKNXBCU1QxQTJUcm9vdmxmandnS1Bj?oc=5",
+   "source": "The Crypto Times",
    "published": "2026-12-28T15:44:31Z",
    "coins": [
     "ENA"
@@ -853,10 +913,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "797404307d61",
-   "title": "Ethena Adds USAT as a USDe Backing and Redemption Asset",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOS2p4RGo4MUp0aU9XUjNVSFJYbnRBZHktYjJ2T29yVGx1cGRoeUM3QlAwUHRyTWxRMmhSZTE2WC1mcU9WVVg1d3liQVpVeENGeHJyUFlQbVViR1NJZWtyRHVhRjJNX3hRV2dNN3FUdjUtRG0xV2IwajFUN0RQTEJrQkFTRURSTEV1eXQtMkpUWTQ?oc=5",
-   "source": "The Defiant",
+   "id": "dba957689563",
+   "title": "Ethena Adds USAT as a Minting, Redemption, and Backing Asset for USDe",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNcVoyM2tCcXdOM1Joa1k1UG5MeDNJVWZTQk5QSE1mNHlienQtVTUya29fWFp6TUJwV2Q2eUNSOUwxeVEzY3ZISDNXVGlHMk5CekVaQ3k3NDJXXzF3Rll4ZndTRXAtYjdCNXNDcDFSUzhkc2FSako1U2hIQzU1ZHNrNGNrTlJSNFBQV01VYU13bkhOakNTZWJUQm1hMEZVVXgycEJPUThxZTFPNWhDWGtfNWhpNUxGU1VfTHBEY0hTa1JMS01Lcy1DSndB?oc=5",
+   "source": "TradingView",
    "published": "2026-12-28T14:48:45Z",
    "coins": [
     "ENA"
@@ -1727,6 +1787,18 @@
    "coins": [
     "ZEC",
     "BTC"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "403e5527b07a",
+   "title": "Algorand registra más de 6 millones de transacciones poscuánticas en su red principal",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQTkRWcldKNnJmZXBqR0F3WHJxb0NkdExwWFh6NVNETzBGRkEySlhfTDVxa3RwWHdvZGx0cVNyZVctZkQ0WWZNNm9EUXoxYTBBdURwVUJJQW9oYW00R0JZNEhCeW5uMEF1bC1BMlB5aFU1LVA5R2JXcXlSVzJMaDFWVGhjMXBIQzRBY3BHekRobUJQelBpejl2bkpXNkJxVWRXYWhwNFFCa2lKS1dUbnFQUWhZVC12LVFIMEI3a0JjVm1NdVpmRmtVenpQZmZQSndjOXZ4M0dGbWE?oc=5",
+   "source": "WEEX",
+   "published": "2026-12-28T04:50:32Z",
+   "coins": [
+    "ALGO"
    ],
    "lang": "es",
    "sentiment": "neutral"
@@ -3494,30 +3566,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "d556d9337339",
-   "title": "Perplexity AI Predicts a Monster Bull Run for Bitcoin: Could $150,000 Happen?",
-   "url": "https://cryptonews.com/news/perplexity-ai-predicts-monster-bitcoin-bull-run-150000/",
-   "source": "CryptoNews",
-   "published": "2026-12-26T10:33:03Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "2c9589d7ef04",
-   "title": "El miedo a un hackeo cuántico le costó a Bitcoin cinco veces más que el posible robo, según un experto",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOSHFPN05ORW50UG0ydUtJZU1TNjFiV3MtWnVEakVFOVNLVDhteWJPZjUydkJCTG01Qzh4MXlGNVgwVnlkRFVUcjY1c2czZGlMMGx4Y0NoMnlabVVHU2tCTEVfdHBqclN4X1llYkRuQm5jaGVUdjV3OEd4cERKMXdHQThIeTRjUVdFb2JoZXRNVjZ3RVpQcUpJZHJhTTlXMWlTU0VyejA5ZzFYWGh2YXVETzAwWFlWQi0xcTZzZlV1WHVYSHJsY0E?oc=5",
-   "source": "Incrypted",
-   "published": "2026-12-26T09:34:02Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
-  },
-  {
    "id": "30a489fe1eb9",
    "title": "Solana Privacy Layer Umbra Closes V1 Pool After Suspicious Activity; Some Funds May Be Affected",
    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQN3Y5aDZjWmlNeURpSzUtNDNpSnlpTG5MajV6SkxlUVh1MFlRSm9obG1QMzhfXzA2U0ItcmZUZVlHQnl3RG5jV2w3YlZkWk0xeUV1T09Jb0ZWbTVwSTRUMmF3MWhZSWdjLWlHOEpxNFJiQm9fc3oyNWt2dlpFM3FwRUZDUGI2eU9fZXd1S0RGcHcyenNzS3JWeXFwUFNfMUFOMThKUXZVemRMVU1fSFctUG5KLUxNTFVxNDFET2JhMlBmTWoyUTVCS0NaLWt6TE5xdDN3dHFLN1kxYXk1OUlTOGdERFdXN3EwV3ZlLQ?oc=5",
@@ -4267,16 +4315,16 @@
    "sentiment": "bullish"
   },
   {
-   "id": "0c96c3fe9019",
-   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
-   "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOMnBQa25EaTctQzFubXRhbnZYeWZiUjB0bndzZXBEcDcyWG00SVBGMmVpTEg1ZVhVMmI2N3BuaUcybnFPbFhrQVZfeVN0QWFRS0J6bmN5WkdRUmxPWm14X0MwQkNHd0ZTVE1EdUdMdG1TM1Q5dXNWN01WOVV5YVpQOUNpalFWR2RGcUhWRFMtT0N3MEExTG5wUTA1dHE1VWNSWmFKcDB0QjF4U0QxUmpSTUtBbTdqcHdsSlI4ZUJqdkt6SGJRSTZRanE4RWo3TkNIZVBhMVZiUW5wX1FZS29WTzM0NVBZWmJneDMwV2REcW1IeG9pYWxlb1huRlNQX3lKNEZIY1E3UmRCcDdUbUtCRHhTOS1DX3J2Rnhob9IBogJBVV95cUxNUXZZVFE0eGYxZmtfdlN3ZGNfMm1RODB3UVZ1VDFjeF9fSlZBMXpuWkREWHFyYjBZb1lfOTZaQ0JSOEp0cmxzUW9JdnUwY0h3bDhhbjROaFFmY0lXOExUbzhHYVZ6UnZBN3o1SnNuQjNnOXAxSnY5SmN5RDJDdF9wTm9tSnZmME1FSDc1VFl3THl3c3gzbUc4NXY2amYxY21XcWowLTh4LUg2SUthdkFJNV9hOHZWVUp0TmJEczNpdnJidlhyMm1yWmdLVU1aNFVaRFkxT0p2SWpWZWFUdUhDN2k2UlBRS0dDeWNTQl9mSWxRSXRFY1h4THdESXY5aUdNSGs0UzlRb2VyYTZnNWdwaVRONTJ2VXRKaWlvenRNbXV1Zw?oc=5",
-   "source": "The Manila Times",
+   "id": "d828203d8b45",
+   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization\" Research Series Covering Canton, Cardano, Casper, Monad and Solana",
+   "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPWVR0Nkg2Vi1Pd2V1bVhhM0VRWEFxcHFlQTBZVzlHZ2xvQ1FTc1U0WE05S3MtTmZDcHdiWlRRUVNWbGJGeWdCUFVwSFF2b0ltUlMxQ0FjeDRjYzNhTkNxNlczNld3QUs4QTFBZFZWajNHRzQyakZFelBrQnFPVnY4RjVUUkxyeDZoajlFRXd6U09NRTBtQkZEWUsxdG5sb2Q0MWRFOGo4bE5WYllOLUpFSzB6bXZ2SkxFX1RMZmc2YzVrR3FrQjNRT2VhSGkyMzJqR0dENExCUVpQaHNMU0xzOWY0RGN4SWRSMFRFNEZyc1U4RWlSZWhJd1pBS1JhT1ZwbEUwZGxtVExsRmhHbjc3MUF5bmhPN1VlWU9GOXhidEFVdw?oc=5",
+   "source": "TradingView",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
     "SOL"
    ],
-   "lang": "en",
+   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -4413,10 +4461,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "39fcc665e2b4",
+   "id": "4444518afd28",
    "title": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPb1pWak52OXFBUFZvU2dYN2VtelVkVTZoNnYyVmRwczBmbktoanlPdy15N3NBMUVuYXVNakk4RDRqR21ORGpkWDVoV1ZYc3RiSktTdnV1bmtSR0xwU1BxQ1RIMHdzNXlGUk9GbkhSdzJMVmUyNzUxSTVJVENaem9BWEdvUTVVMmRpeUc3TFE4ZzkySmtLSXByZjcweEhVTkRocDFPQURwejB3dTZUSlJERFpBdUkxanVOVm5sOEgxMA?oc=5",
-   "source": "Nasdaq",
+   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNYUtzQmVkZ2JURTlpMHo1NVM3aUo1UFFfelNweUVkbVNaWkdwTGpaT3pMMTdRYjF3dEo3UDBuNmtDS09kSUhEOG1mOFJOaGxjR0VqMlVxUUJoTjEtRDZtZWlIYUVtMGFHX0ZuZzg1a0lmNXU0VkNnYjQyOGFVQ2VpcVFHWnFkekdla2ZUZE1HZlNZU21nZW5UVktmdEdGNFdLWUN3RXJwNE1HTmRXR3N5NVJsbGRrZXFzTTB6dEdUajdkTmhyNkhYZC1FdFpoejBKYldfVWlvbUVybk52bGJlT2hUWjVSVjZEMXYtU1Vac1RLRXBBRUxJMlc3NXFDQVBiNW1vOA?oc=5",
+   "source": "The Motley Fool",
    "published": "2026-12-24T22:41:22Z",
    "coins": [
     "BTC",
@@ -6905,30 +6953,6 @@
     "SOL"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "b5cc6fb732c8",
-   "title": "Formation Securities LLC Plans Solana Trading and Collateral Access for fJX",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQRHFIVV96bEhoUjRCVGFrTzZUaDc0VVMtalozMk50QlhwdGxZUng2cy1uZld3MUxuZ3ZHd1l2NDRWZlVOYTZCSDJTTjI5cHp5dENRSUpneVJfbEVSczhWbzFFcHBFSVpiaTRfUkNVTDRiOHR5OW5qTEgxbnYzSDNhY2NtaUl0WkRKeVA1czh5dWlsYzhBYW5kT0liZDA2eERSaFhGNDFlZlhSMERodVpJMjlpMGZYeGZVd0xDOG9qenlfaUJ1M3h1eUVYdnRPMDI0WHc?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-22T15:26:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "49e6ab553484",
-   "title": "Formation and DigiFT to Bring JX to Solana's DeFi Ecosystem as fJX, Expanding Trading and Collateral Capabilities for Tokenized Japanese Equities",
-   "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxOVGx1V3RLNjFDZXFHTEczR1gyU0pQNS1OMGNJdFRaeHF3QTQyUVpMakJybWtLUWxCSEc2c2RPMnJCNTdPcjJhVDV2eFdIYk1CV3hvY05wckRDc0l4RWFQRTg0Zjg5bnVjaGdlY0d5MEgyRnlSQjRxendpTFNKSmh3Skg2QVMtb0lXWjhVYWJjSUp1b2hTdXF0UEdWTzFIM05KaUpFeTNRVE50VUZ3cjQ1YTFsZ2V4UlRKSnpiNW1ReGFKVlpHTDJXRmJ1RWctdkhyYU12TXVOQ3Jhajc3LWhhbm42RzJRTC10c2dxc2RJcV84UWh2cWxLN2F2REozcGpFWVBzZ3RJNG5FQnQzQVFaeE9KV2NWbENrQ1hxMGFHWDI2SlBxZTgwYVJSSko3QQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-12-22T15:26:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -10244,18 +10268,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "d8ef60253dbc",
-   "title": "Ethena Pay Adds MoonPay Bank Transfers as AVAX Gains 6%",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zLTRpX19uUjZjTGp6VExNYk5CajVEZjRSc1UwcXRlTzVHbFo2dnIySktsUVdNeTN5UmtvTDlSWk1OTGJGM0c4Qm9nQ0ZDYjJoZWVSRnFtbDJFQQ?oc=5",
-   "source": "www.tokenpost.com",
-   "published": "2026-12-12T17:15:04Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
    "id": "66fc57d9ec84",
    "title": "Algorand impulsa Pera Wallet para usuarios de EVM",
    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQT2R3VjFGd2JJdnB2Q0txM0ltbDd5U0pfREEwd2FlV2RjSEQ0elhVMjd2dWtGTjdrRlh2Uy1kbGRzeUxNOW1UWHVvVW5tQVZ5bEE3S0hLSGpYSU1Ia3REbWQ1R29MWVNIRE84NkJ6STVLc3YzamUwcGFGcE9SWUhucDNfSlVPRGFmMTltSg?oc=5",
@@ -10277,18 +10289,6 @@
     "ZRO"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "ae1bbfb9aaf2",
-   "title": "Previsión semanal de Algorand: los compradores defienden un soporte clave mientras el mercado busca dirección",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZUFhc0FLWWZTN3FoTlJkSE9YQm9ld0xwLUl3MHJ4bnREbVFCTktPQzJZRDVvdXptbGtrX2VEeEs4VHljUko0Y295YnF5aFVZdmJaSEFDSFZWZ2RScUZyZWQ4MDV3Q1JGNkxXandodWc4MmI2ZGExVmVIWE9TZ0tkMG8yOVNTU1c1Q2hMRm1meXJ3emItQWJhLUV0N0F2WE1iVDNmSg?oc=5",
-   "source": "Traders Union",
-   "published": "2026-12-12T07:00:39Z",
-   "coins": [
-    "ALGO"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
@@ -11255,30 +11255,6 @@
    ],
    "lang": "es",
    "sentiment": "bullish"
-  },
-  {
-   "id": "b8e3107dab53",
-   "title": "LayerZero (ZRO) Drops 3.06 Points Amid Supply Fears",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBHMnF5Skl6RUhMYW5FLWpiSXJDYVREclpNVl8wNi1qWE9LcnpLdF80TEE3N0FUV01zMWVoM2piS3ZpSkY1TGpTRXJmSXhFT2JZRnpkWWRNdHcyVi1sc0Z6VnFrV21wNFBibGlHZ3JwZk4?oc=5",
-   "source": "CoinMarketCap",
-   "published": "2026-11-29T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "bearish"
-  },
-  {
-   "id": "f2d7ff631a72",
-   "title": "¿Comprar Monad (MON)? Análisis tras el mínimo histórico",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE55SFpTbmpsWmFzbHN4TVlzRWdGYVc2OXV5M2FhdVBhcXZNVzFfU1p5cE94b0dvYlJGS3FndlN5U0pwaUFqa2ItWmFWOU1FN0dHLUE5UU5WejlCTWF3MUNZR2c3VVgya1RhVDRud3JIampvUQ?oc=5",
-   "source": "CryptoTicker.io",
-   "published": "2026-11-29T08:00:00Z",
-   "coins": [
-    "MON"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
   }
  ]
 }
