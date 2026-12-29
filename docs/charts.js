@@ -480,6 +480,7 @@
     return Math.abs(diff) < 0.10 ? 0 : diff > 0 ? 1 : -1;
   }
   function avpRows(d) { return AVP_ROWS.includes(d.rows) ? d.rows : 24; }
+  function isProfile(d) { return !!d && (d.type === 'avp' || d.type === 'frvp'); }
   function lowerBoundTime(cs, t) {
     let lo = 0, hi = cs.length;
     while (lo < hi) {
@@ -488,12 +489,12 @@
     }
     return lo;
   }
-  function calcVolumeProfile(cs, anchorTime, count) {
+  function calcVolumeProfile(cs, anchorTime, count, limit = cs.length) {
     if (!cs.length || !isFinite(anchorTime) || anchorTime > cs[cs.length - 1].time) return null;
     const start = lowerBoundTime(cs, anchorTime);
     if (start >= cs.length) return null;
     let low = Infinity, high = -Infinity;
-    for (let i = start; i < cs.length; i++) {
+    for (let i = start; i < limit; i++) {
       const c = cs[i];
       if (c.low < low) low = c.low;
       if (c.high > high) high = c.high;
@@ -510,7 +511,7 @@
     }));
     const bin = (p) => Math.max(0, Math.min(count - 1, Math.floor((p - low) / step)));
     let total = 0;
-    for (let i = start; i < cs.length; i++) {
+    for (let i = start; i < limit; i++) {
       const c = cs[i], v = +c.volume;
       if (!(v > 0) || !isFinite(v)) continue;
       const side = c.close >= c.open ? 'up' : 'down';
@@ -924,12 +925,16 @@
       const cv = this.canvas;
       cv.addEventListener('pointerdown', (e) => this.onDrawDown(e));
       cv.addEventListener('pointermove', (e) => this.onDrawMove(e));
-      cv.addEventListener('pointerleave', () => { if (this.hover) { this.hover = null; this.scheduleDraw(); } });
+      cv.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'touch' && this.pending && this.pending.type === 'frvp') return;
+        if (this.hover) { this.hover = null; this.scheduleDraw(); }
+      });
       const wrap = this.el.querySelector('.mainwrap');
       this.wrap = wrap;
       wrap.addEventListener('dblclick', (e) => {
         if (e.target && e.target.closest && e.target.closest('.dstool')) return;
         if (tool !== 'cursor' || this.drag) return;
+        if (this.frvpFinishedAt && Date.now() - this.frvpFinishedAt < 600) return;
         this.resetView();
       });
       wrap.addEventListener('pointerdown', (e) => this.onEditDown(e), true);
@@ -1542,10 +1547,11 @@
       // Profiles sit behind the user's lines so those lines stay easy to read.
       this.avpLabelBoxes = [];
       this.avpBadgeBoxes = [];
+      this.frvpBadges = new Map();
       this.positionLabelBoxes = [];
-      list.forEach((d, idx) => { if (d.type === 'avp' && idx !== this.selected) this.paintDrawing(d, area, false, idx); });
-      list.forEach((d, idx) => { if (d.type === 'avp' && idx === this.selected) this.paintDrawing(d, area, false, idx); });
-      list.forEach((d, idx) => { if (d.type !== 'avp') this.paintDrawing(d, area, false, idx); });
+      list.forEach((d, idx) => { if (isProfile(d) && idx !== this.selected) this.paintDrawing(d, area, false, idx); });
+      list.forEach((d, idx) => { if (isProfile(d) && idx === this.selected) this.paintDrawing(d, area, false, idx); });
+      list.forEach((d, idx) => { if (!isProfile(d)) this.paintDrawing(d, area, false, idx); });
       if (tool === 'avp' && this.hover && this.i === activeIdx && this.avpReady()) {
         const hx = this.timeToX(this.hover.t);
         const hi = hx == null ? -1 : this.avpIndexAtX(hx);
@@ -1621,6 +1627,7 @@
     }
 
     getAVP(d) {
+      if (d && d.type === 'frvp') return this.getFRVP(d);
       if (!d || !d.a || !this.avpReady()) return null;
       if (!this.avpCache) this.avpCache = new Map();
       const count = avpRows(d);
@@ -1635,6 +1642,145 @@
       return profile;
     }
 
+    frvpIndex(t) {
+      const cs = this.candles, n = cs.length;
+      if (!n || !Number.isFinite(t)) return 0;
+      const sec = TFS[this.tf].sec;
+      if (t <= cs[0].time) return Math.round((t - cs[0].time) / sec);
+      if (t >= cs[n - 1].time) return n - 1 + Math.round((t - cs[n - 1].time) / sec);
+      const i = lowerBoundTime(cs, t);
+      return Math.abs(cs[i - 1].time - t) < Math.abs(cs[i].time - t) ? i - 1 : i;
+    }
+
+    frvpTime(i) {
+      const cs = this.candles, n = cs.length, sec = TFS[this.tf].sec;
+      if (i <= 0) return cs[0].time + i * sec;
+      if (i >= n - 1) return cs[n - 1].time + (i - n + 1) * sec;
+      return cs[i].time;
+    }
+
+    getFRVP(d) {
+      if (!d || !d.a || !d.b || !this.avpReady()) return null;
+      const cs = this.candles;
+      const t1 = Math.min(d.a.t, d.b.t), t2 = Math.max(d.a.t, d.b.t);
+      if (!Number.isFinite(t1) || !Number.isFinite(t2)) return null;
+      if (t2 < cs[0].time || t1 > cs[cs.length - 1].time) return null;
+      if (!this.avpCache) this.avpCache = new Map();
+      const count = avpRows(d), version = this.avpVersion || 0;
+      const key = this.coin + '|' + this.tf + '|frvp|' + t1 + '|' + t2 + '|' + count;
+      const start = lowerBoundTime(cs, t1);
+      const limit = lowerBoundTime(cs, t2 + 0.001);
+      if (start >= limit) return null;
+      const hit = this.avpCache.get(key);
+      // Historical ranges do not need recalculation on every live tick.
+      if (hit && hit.candles === cs && (hit.version === version ||
+          (hit.historical && limit < cs.length && hit.start === start && hit.limit === limit))) return hit.profile;
+      const profile = calcVolumeProfile(cs, t1, count, limit);
+      if (profile) profile.end = limit - 1;
+      this.avpComputations = (this.avpComputations || 0) + 1;
+      if (this.avpCache.size >= 32 && !this.avpCache.has(key)) this.avpCache.delete(this.avpCache.keys().next().value);
+      this.avpCache.set(key, { candles: cs, version, profile, historical: limit < cs.length, start, limit });
+      return profile;
+    }
+
+    frvpGeometry(d, area) {
+      const p = this.getFRVP(d);
+      if (!p) return null;
+      const cs = this.candles;
+      const spacing = this.chart.timeScale().options().barSpacing || 7;
+      const firstX = this.timeToX(cs[p.start].time), ex = this.timeToX(cs[p.end].time);
+      const top = this.priceToY(p.high), bottom = this.priceToY(p.low);
+      if ([firstX, ex, top, bottom].some((v) => v == null || !Number.isFinite(v))) return null;
+      const sx = firstX - spacing / 2;
+      const endX = ex + spacing / 2;
+      const right = Math.min(area.plotW, endX);
+      const hidden = sx > area.plotW || endX < 0;
+      const maxW = Math.max(0, endX - sx) * 0.50;
+      const mid = (top + bottom) / 2;
+      const handleY = Math.max(8, Math.min(area.plotH - 8, mid));
+      return { fixed: true, p, sx, ex, endX, right, top, bottom, maxW, hidden,
+        handleX: Math.max(5, Math.min(area.plotW - 5, sx)),
+        endHandleX: Math.max(5, Math.min(area.plotW - 5, endX)), handleY };
+    }
+
+    hitFRVPHandle(d, x, y, area, radius) {
+      const g = this.frvpGeometry(d, area);
+      if (!g || g.hidden) return null;
+      let best = null, dist = Infinity;
+      const handles = [['a', g.handleX, g.p.partial || g.sx >= -1], ['b', g.endHandleX, g.endX <= area.plotW + 1]];
+      for (const [part, hx, visible] of handles) {
+        if (!visible) continue;
+        if ((part === 'a' && g.sx > area.plotW) || (part === 'b' && g.endX < 0)) continue;
+        const dd = Math.hypot(hx - x, g.handleY - y);
+        if (dd <= radius && dd < dist) { best = part; dist = dd; }
+      }
+      return best;
+    }
+
+    hitFRVP(d, x, y, area, tolerance, selected) {
+      const g = this.frvpGeometry(d, area);
+      if (!g || g.hidden) return null;
+      const p = g.p, top = Math.min(g.top, g.bottom), bottom = Math.max(g.top, g.bottom);
+      const key = d.a.t + '|' + d.b.t;
+      const badge = this.frvpBadges && this.frvpBadges.get(key);
+      if (badge && x >= badge.x && x <= badge.x + badge.w && y >= badge.y && y <= badge.y + badge.h) return 'body';
+      const near = this.pointerType === 'touch' || window.innerWidth < 760 ? 12 : 6;
+      if (y >= top - near && y <= bottom + near) {
+        const da = Math.abs(x - g.handleX), db = Math.abs(x - g.endHandleX);
+        const va = g.p.partial || (g.sx >= 0 && g.sx <= area.plotW);
+        const vb = g.endX >= 0 && g.endX <= area.plotW;
+        if (va && da <= near && (!vb || da <= db)) return 'a';
+        if (vb && db <= near) return 'b';
+      }
+      if (x < g.sx || x > g.endX) return null;
+      if (!p.empty) {
+        for (const price of [p.poc, p.vah, p.val]) {
+          const py = this.priceToY(price);
+          if (py != null && Math.abs(py - y) <= near) return 'body';
+        }
+        for (const r of p.rows) {
+          if (!(r.total > 0)) continue;
+          const y1 = this.priceToY(r.high), y2 = this.priceToY(r.low);
+          if (y1 == null || y2 == null) continue;
+          const width = Math.max(3, g.maxW * r.total / p.max);
+          if (y >= Math.min(y1, y2) && y <= Math.max(y1, y2) && x <= g.sx + width) return 'body';
+        }
+      }
+      // Selected ranges can also be moved by dragging anywhere inside their box.
+      if (selected && y >= top && y <= bottom) return 'body';
+      return null;
+    }
+
+    dragFRVP(d, x) {
+      const drag = this.drag, o = drag.orig, cs = this.candles;
+      if (!drag.moved || !this.avpReady()) return false;
+      const spacing = this.chart.timeScale().options().barSpacing || 7;
+      const delta = Math.round((x - drag.startX) / spacing);
+      const last = cs.length - 1;
+      let ia = this.frvpIndex(o.a.t), ib = this.frvpIndex(o.b.t);
+      if (drag.part === 'a' || drag.part === 'b') {
+        // Identify the visual edge even if a previous interaction left reversed endpoints.
+        let lo = Math.min(ia, ib), hi = Math.max(ia, ib);
+        if (drag.part === 'a') {
+          const origin = o.a.t !== o.b.t && ia > ib ? lo : ia;
+          const base = o.a.t < cs[0].time || o.b.t < cs[0].time ? 0 : origin;
+          lo = Math.max(0, Math.min(last, base + delta));
+        } else {
+          hi = Math.max(0, Math.min(last, Math.max(ia, ib) + delta));
+        }
+        ia = Math.min(lo, hi); ib = Math.max(lo, hi);
+      } else {
+        let lo = Math.min(ia, ib), hi = Math.max(ia, ib);
+        const move = Math.max(-hi, Math.min(last - hi, delta));
+        ia = lo + move; ib = hi + move;
+      }
+      const pa = o.a.t <= o.b.t ? o.a.p : o.b.p;
+      const pb = o.a.t <= o.b.t ? o.b.p : o.a.p;
+      d.a = { t: this.frvpTime(ia), p: pa };
+      d.b = { t: this.frvpTime(ib), p: pb };
+      return true;
+    }
+
     avpIndexAtX(x) {
       const cs = this.candles;
       if (!cs.length) return -1;
@@ -1644,6 +1790,7 @@
     }
 
     avpGeometry(d, area) {
+      if (d && d.type === 'frvp') return this.frvpGeometry(d, area);
       const p = this.getAVP(d);
       if (!p) return null;
       const cs = this.candles;
@@ -1687,6 +1834,14 @@
       ctx.shadowColor = 'transparent';
       ctx.setLineDash([]);
 
+      const fixed = d.type === 'frvp';
+      if (fixed) {
+        const left = Math.max(0, g.sx), rightEdge = Math.min(area.plotW, g.endX);
+        if (rightEdge > left) {
+          ctx.fillStyle = hexA(accent, selected ? 0.075 : 0.035);
+          ctx.fillRect(left, g.top, rightEdge - left, g.bottom - g.top);
+        }
+      }
       const bars = p.rows.map((r) => {
         const y1 = this.priceToY(r.high), y2 = this.priceToY(r.low);
         const width = p.max > 0 ? g.maxW * r.total / p.max : 0;
@@ -1706,6 +1861,21 @@
         const boost = selected || hovered ? 0.05 : 0;
         const alphaFor = (s) => (side === 0 ? balanced : side === s ? strong + boost : weak);
         const upW = b.r.total > 0 ? b.width * b.r.up / b.r.total : 0;
+        if (fixed) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(g.sx, 0, Math.max(0, g.endX - g.sx), area.plotH);
+          ctx.clip();
+          ctx.fillStyle = hexA(AVP_UP, alphaFor(1));
+          ctx.fillRect(g.sx, y, upW, bh);
+          ctx.fillStyle = hexA(AVP_DOWN, alphaFor(-1));
+          ctx.fillRect(g.sx + upW, y, b.width - upW, bh);
+          const markW = Math.min(b.width, area.plotW < 220 ? 2 : b.width < 6 ? Math.max(1.5, b.width) : 3);
+          ctx.fillStyle = side === 0 ? AVP_EVEN : side > 0 ? AVP_UP : AVP_DOWN;
+          ctx.fillRect(g.sx, y, markW, bh);
+          ctx.restore();
+          return;
+        }
         // Up volume starts at the right edge; down volume continues outward to the left.
         // Directional colors stay consistent when a custom color tints the profile's lines.
         ctx.fillStyle = hexA(AVP_UP, alphaFor(1));
@@ -1718,9 +1888,31 @@
         ctx.fillStyle = side === 0 ? AVP_EVEN : side > 0 ? AVP_UP : AVP_DOWN;
         ctx.fillRect(g.right - markW, y, markW, bh);
       });
+      if (fixed) {
+        const edges = [[g.handleX, g.p.partial || (g.sx >= -1 && g.sx <= area.plotW + 1)],
+                       [g.endHandleX, g.endX >= -1 && g.endX <= area.plotW + 1]];
+        for (const [edge, visible] of edges) {
+          if (!visible) continue;
+          ctx.strokeStyle = hexA(accent, selected ? 0.75 : hovered ? 0.6 : 0.35);
+          ctx.lineWidth = selected ? 1.3 : 1;
+          ctx.setLineDash(d.dashed ? [5, 4] : [3, 4]);
+          ctx.beginPath();
+          ctx.moveTo(Math.round(edge) + 0.5, g.top);
+          ctx.lineTo(Math.round(edge) + 0.5, g.bottom);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          if (!this.drawingFRVPPreview) {
+            ctx.beginPath();
+            ctx.arc(edge, g.handleY, selected ? 5.5 : 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = selected ? '#ffffff' : hexA(accent, 0.85);
+            ctx.fill();
+            if (selected) { ctx.lineWidth = 2; ctx.strokeStyle = accent; ctx.stroke(); }
+          }
+        }
+      }
       // Subtle anchor at the starting candle, with a handle that is always visible for dragging.
       const ax = p.partial ? g.handleX : g.sx;
-      if (ax >= -1 && ax <= area.plotW + 1) {
+      if (!fixed && ax >= -1 && ax <= area.plotW + 1) {
         ctx.strokeStyle = hexA(accent, selected ? 0.75 : hovered ? 0.6 : 0.32);
         ctx.lineWidth = selected ? 1.3 : 1;
         ctx.setLineDash(d.dashed ? [5, 4] : [3, 4]);
@@ -1769,7 +1961,7 @@
 
       const lx = Math.max(4, g.sx + 8);
       if (p.empty) {
-        label('AVP: no volume', g.handleY - 14, accent, lx);
+        label((fixed ? 'FRVP' : 'AVP') + ': no volume', g.handleY - 14, accent, lx);
         ctx.restore();
         return;
       }
@@ -1798,7 +1990,13 @@
         const txt = lv.name + ' ' + fmtPrice(lv.price);
         const tw = ctx.measureText(txt).width + 8;
         let x = lx;
-        if (x + tw > g.right - g.maxW - 4) {
+        if (fixed) {
+          x = Math.max(2, g.sx + g.maxW + 5);
+          if (x + tw > g.right - 2) {
+            x = g.right - tw - 4;
+            if (tw > g.right - Math.max(0, g.sx)) continue;
+          }
+        } else if (x + tw > g.right - g.maxW - 4) {
           // Not enough room after the anchor: try placing the label before the anchor.
           if (g.sx - tw - 6 >= 2) x = g.sx - tw - 6;
         }
@@ -1806,7 +2004,7 @@
       }
       if (p.partial) {
         const y = Math.max(8, Math.min(area.plotH - 8, Math.min(g.top, g.handleY) - 10));
-        label('AVP: partial history', y, accent, lx);
+        label((fixed ? 'FRVP' : 'AVP') + ': partial history', y, accent, lx);
       }
       this.paintAVPSummary(d, g, area, selected, hovered);
       ctx.restore();
@@ -1859,7 +2057,9 @@
       const pocW = pocText ? ctx.measureText(pocText).width : 0;
       const w = Math.min(area.plotW - 4, Math.ceil(Math.max(textW, pocW)) + 12);
       const h = pocText ? 34 : 20;
-      const x = Math.max(2, area.plotW - w - 2);
+      const fixed = d.type === 'frvp';
+      const centerX = fixed ? (Math.max(0, g.sx) + Math.min(area.plotW, g.endX) - w) / 2 : 0;
+      const x = fixed ? Math.max(2, Math.min(area.plotW - w - 2, centerX)) : Math.max(2, area.plotW - w - 2);
 
       if (!this.avpBadgeBoxes) this.avpBadgeBoxes = [];
       const overlaps = (a, b) => a.x < b.x + b.w + 2 && a.x + a.w + 2 > b.x && a.y < b.y + b.h + 2 && a.y + a.h + 2 > b.y;
@@ -1888,11 +2088,45 @@
         Math.max(2, Math.min(area.plotH - h - 2, g.bottom - h - 2)));
 
       let chosen = null, best = Infinity;
-      for (let i = 0; i < candidates.length; i++) {
-        const y0 = candidates[i];
+      const boxes = [];
+      if (!fixed) {
+        for (const y0 of candidates) boxes.push({ x, y0 });
+      } else {
+        // Keep the fixed-range summary beside the range, preferring space above or below it.
+        const left = Math.max(0, g.sx), right = Math.min(area.plotW, g.endX);
+        const xs = [x, left, right - w].map(v => Math.max(2, Math.min(area.plotW - w - 2, v)));
+        const ys = [above, below];
+        for (let k = 1; k <= 3; k++) ys.push(above - k * (h + 3), below + k * (h + 3));
+        for (const y0 of ys) for (const xx of xs) boxes.push({ x: xx, y0 });
+        // Side positions help when the range fills most of the chart vertically.
+        boxes.push({ x: Math.max(2, Math.min(area.plotW - w - 2, right + 5)), y0: g.top });
+        boxes.push({ x: Math.max(2, Math.min(area.plotW - w - 2, left - w - 5)), y0: g.top });
+        boxes.push({ x, y0: Math.max(2, Math.min(area.plotH - h - 2, g.top + 2)) });
+        boxes.push({ x, y0: Math.max(2, Math.min(area.plotH - h - 2, g.bottom - h - 2)) });
+      }
+      const candleBoxes = [];
+      if (fixed) {
+        const range = this.chart.timeScale().getVisibleLogicalRange();
+        if (range) {
+          const from = Math.max(0, Math.floor(range.from)), to = Math.min(this.candles.length - 1, Math.ceil(range.to));
+          const half = Math.max(1, (this.chart.timeScale().options().barSpacing || 7) / 2);
+          for (let i = from; i <= to; i++) {
+            const c = this.candles[i], cx = this.timeToX(c.time), hi = this.priceToY(c.high), lo = this.priceToY(c.low);
+            if (cx != null && hi != null && lo != null) candleBoxes.push({ x: cx - half, y: Math.min(hi, lo), w: half * 2, h: Math.abs(lo - hi) });
+          }
+        }
+      }
+      for (let i = 0; i < boxes.length; i++) {
+        const { y0 } = boxes[i], boxX = boxes[i].x;
         const y = Math.max(2, Math.min(area.plotH - h - 2, y0));
-        const box = { x, y, w, h };
-        let score = i * 0.1;
+        const box = { x: boxX, y, w, h };
+        let score = i * (fixed ? 0.3 : 0.1);
+        if (fixed) {
+          for (const c of candleBoxes) {
+            if (c.x < box.x + w && c.x + c.w > box.x && c.y < y + h && c.y + c.h > y) score += 2;
+          }
+          if (this.avpLabelBoxes && this.avpLabelBoxes.some(l => overlaps(box, { x: l.x, y: l.y - 7, w: l.w, h: 14 }))) score += 12;
+        }
         if (Math.abs(y - y0) > 0.5) score += 20;
         if (this.avpBadgeBoxes.some((b) => overlaps(box, b))) score += 1000;
         if (obstacles.some((b) => overlaps(box, b))) score += 100;
@@ -1902,20 +2136,25 @@
         if (score === 0) break;
       }
       if (!chosen) return;
+      const badgeX = chosen.x;
       const y = chosen.y;
       this.avpBadgeBoxes.push(chosen);
+      if (fixed && !this.drawingFRVPPreview) {
+        if (!this.frvpBadges) this.frvpBadges = new Map();
+        this.frvpBadges.set(d.a.t + '|' + d.b.t, chosen);
+      }
 
       ctx.save();
       ctx.fillStyle = 'rgba(8,8,8,.90)';
-      ctx.fillRect(x, y, w, h);
+      ctx.fillRect(badgeX, y, w, h);
       const custom = normColor(d.color);
       ctx.strokeStyle = custom ? hexA(custom, 0.85) : selected ? 'rgba(247,183,49,.75)' : 'rgba(255,255,255,.18)';
       ctx.lineWidth = 1;
-      ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+      ctx.strokeRect(badgeX + 0.5, y + 0.5, w - 1, h - 1);
 
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
-      let tx = x + (w - textW) / 2;
+      let tx = badgeX + (w - textW) / 2;
       for (const part of parts) {
         ctx.font = part.bold ? bold : regular;
         ctx.fillStyle = part.color;
@@ -1926,9 +2165,9 @@
         ctx.font = regular;
         ctx.fillStyle = pocColor;
         ctx.textAlign = 'center';
-        ctx.fillText(pocText, x + w / 2, y + 23);
+        ctx.fillText(pocText, badgeX + w / 2, y + 23);
       }
-      const barX = x + 1, barW = w - 2, upW = barW * up / p.total;
+      const barX = badgeX + 1, barW = w - 2, upW = barW * up / p.total;
       ctx.fillStyle = hexA(AVP_UP, side === -1 ? 0.35 : 1);
       ctx.fillRect(barX, y + h - 3, upW, 2);
       ctx.fillStyle = hexA(AVP_DOWN, side === 1 ? 0.35 : 1);
@@ -2224,8 +2463,10 @@
       if (selected || hovered) { ctx.shadowColor = 'rgba(255,255,255,.85)'; ctx.shadowBlur = selected ? 8 : 5; }
       if (isPosition(d)) {
         this.paintPosition(d, area, selected, hovered);
-      } else if (d.type === 'avp') {
-        this.paintAVP(d, area, selected, hovered);
+      } else if (isProfile(d)) {
+        this.drawingFRVPPreview = d.type === 'frvp' && !!preview;
+        try { this.paintAVP(d, area, selected, hovered); }
+        finally { this.drawingFRVPPreview = false; }
       } else if (d.type === 'hline') {
         const y = this.priceToY(d.price);
         if (y != null) {
@@ -2359,7 +2600,7 @@
         e.stopPropagation();
         const d = this.selectedDrawing();
         const n = +e.target.value;
-        if (d && d.type === 'avp' && AVP_ROWS.includes(n)) this.updateSelected({ rows: n });
+        if (d && isProfile(d) && AVP_ROWS.includes(n)) this.updateSelected({ rows: n });
       });
       bar.querySelector('.dsdefault').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -2413,7 +2654,7 @@
         const text = d.type === 'long' ? 'Long position' : 'Short position';
         if (posLabel.textContent !== text) posLabel.textContent = text;
       }
-      const isAVP = d.type === 'avp';
+      const isAVP = isProfile(d);
       bar.querySelector('.dsavp').hidden = !isAVP;
       if (isAVP) {
         const rowsEl = bar.querySelector('.dsrows');
@@ -2479,8 +2720,17 @@
           if (part) return { idx: i, part };
         }
       }
+      // Selected fixed ranges get first chance at their handles.
+      if (this.selected >= 0 && list[this.selected] && list[this.selected].type === 'frvp') {
+        const part = this.hitFRVPHandle(list[this.selected], x, y, area, R);
+        if (part) return { idx: this.selected, part };
+      }
       for (let i = list.length - 1; i >= 0; i--) {
         const d = list[i];
+        if (d.type === 'frvp') {
+          const part = this.hitFRVPHandle(d, x, y, area, R);
+          if (part) return { idx: i, part };
+        }
         if (d.type === 'avp') {
           const g = this.avpGeometry(d, area);
           if (g && !g.hidden) {
@@ -2540,12 +2790,16 @@
       }
       // The selected profile wins ties where several profiles overlap.
       const order = list.map((d, i) => i).reverse();
-      if (this.selected >= 0 && this.selected < list.length && list[this.selected].type === 'avp') {
+      if (this.selected >= 0 && this.selected < list.length && isProfile(list[this.selected])) {
         order.splice(order.indexOf(this.selected), 1);
         order.unshift(this.selected);
       }
       for (const i of order) {
         const d = list[i];
+        if (d.type === 'frvp' && d.a && d.b) {
+          const part = this.hitFRVP(d, x, y, area, L, i === this.selected);
+          if (part) return { idx: i, part };
+        }
         if (d.type === 'avp' && d.a) {
           const part = this.hitAVP(d, x, y, area, L);
           if (part) return { idx: i, part };
@@ -2630,6 +2884,8 @@
         if (this.drag.moved && !(d.type === 'avp' && this.drag.part !== 'a')) this.freezeDragScale();
         if (isPosition(d)) {
           if (!this.dragPosition(d, x, y)) return;
+        } else if (d.type === 'frvp') {
+          if (!this.dragFRVP(d, x)) return;
         } else if (d.type === 'avp') {
           // Dragging the anchor changes the start; clicking the histogram only selects the profile.
           if (this.drag.part !== 'a' || !this.drag.moved || !this.avpReady()) return;
@@ -2688,6 +2944,7 @@
         const d = getDrawings(this.coin, this.tf)[hit.idx];
         this.wrap.style.cursor = isPosition(d) ? (hit.part === 'target' || hit.part === 'stop' ? 'ns-resize' : hit.part === 'width' ? 'ew-resize' : hit.part === 'entry' ? 'move' : 'grab') :
           d && d.type === 'avp' ? (hit.part === 'a' ? 'ew-resize' : 'pointer') :
+          d && d.type === 'frvp' ? (hit.part === 'body' ? 'grab' : 'ew-resize') :
           d && d.type === 'hline' ? 'ns-resize' : (hit.part === 'body' ? 'grab' : 'pointer');
       } else if (prev) {
         this.wrap.style.cursor = '';
@@ -2780,6 +3037,31 @@
         this.finishDrawing(list.length - 1);
         setHint('Anchored Volume Profile: drag the anchor to another candle, or choose the number of rows.');
         return;
+      } else if (tool === 'frvp') {
+        if (e.pointerType === 'touch' && e.isPrimary === false) return;
+        const { x, y } = this.localXY(e);
+        const area = this.plotArea();
+        if (x < 0 || y < 0 || x > area.plotW || y > area.plotH) return;
+        const idx = this.avpIndexAtX(x);
+        if (idx < 0) return;
+        const point = { t: this.candles[idx].time, p: pt.p };
+        if (!this.pending || this.pending.type !== 'frvp') {
+          this.pending = { type: 'frvp', a: point };
+          this.hover = point;
+          setHint('Fixed Range Volume Profile: click the end candle (Esc to cancel).');
+          refreshDrawModes();
+        } else {
+          const first = this.pending.a;
+          const a = first.t <= point.t ? first : point;
+          const b = first.t <= point.t ? point : first;
+          list.push({ type: 'frvp', a: { t: a.t, p: a.p }, b: { t: b.t, p: b.p }, rows: 24 });
+          setDrawings(this.coin, this.tf, list);
+          this.pending = null;
+          this.finishDrawing(list.length - 1);
+          this.frvpFinishedAt = Date.now();
+          setHint('Fixed Range Volume Profile: drag either edge to resize, or drag the profile to move the whole range.');
+          return;
+        }
       } else if (tool === 'hline') {
         list.push({ type: 'hline', price: pt.p });
         setDrawings(this.coin, this.tf, list);
@@ -2905,9 +3187,10 @@
       if (!p.drawHint) return;
       p.drawHint.hidden = !armed;
       if (armed) {
-        const second = p.pending && (tool === 'trend' || tool === 'fib');
+        const second = p.pending && (tool === 'trend' || tool === 'fib' || tool === 'frvp');
         p.drawHint.textContent = tool === 'long' || tool === 'short' ? 'Click on chart to set ' + (tool === 'long' ? 'Long' : 'Short') + ' entry · Esc to cancel'
           : tool === 'avp' ? 'Click a candle to anchor Volume Profile · Esc to cancel'
+          : tool === 'frvp' ? (second ? 'Click end candle · Esc to cancel' : 'Click start candle · Esc to cancel')
           : tool === 'hline' ? 'Click on chart to place H-Line · Esc to cancel'
           : second ? 'Click the second point · Esc to cancel'
           : tool === 'trend' ? 'Click 2 points to draw Trendline · Esc to cancel'
@@ -2926,6 +3209,7 @@
       hline: 'Horizontal line: click once on the highlighted chart.',
       fib: 'Fibonacci: click the start point, then the end point.',
       avp: 'Anchored Volume Profile: click a candle to start the profile from that bar to the latest bar.',
+      frvp: 'Fixed Range Volume Profile: click the start candle, then the end candle.',
       long: 'Long Position: click the chart to set the entry.',
       short: 'Short Position: click the chart to set the entry.',
     };

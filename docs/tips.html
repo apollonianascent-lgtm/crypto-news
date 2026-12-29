@@ -35,6 +35,7 @@
     <a href="#rsi">RSI &amp; Volume</a>
     <a href="#heatmap-volume">Heat Volume</a>
     <a href="#anchored-volume-profile">Anchored Volume Profile</a>
+    <a href="#fixed-range-volume-profile">Fixed Range Volume Profile</a>
     <a href="#long-short-positions">Long &amp; Short</a>
     <a href="#patterns">Patterns</a>
     <a href="#candlesticks">Candlesticks</a>
@@ -407,6 +408,22 @@
       <p class="avp-estimate">This profile is an <b>estimate based on candle volume</b>. Each candle's volume is spread across its high-to-low range. The entire volume of a candle counts as <b>up</b> if that candle closed at or above its open, and as <b>down</b> if it closed below its open. Up and down are therefore inferred from candle direction; they are <b>not real buy/sell order flow</b>, and the levels may differ slightly from TradingView.</p>
     </div>
     <p class="hv-disc">Educational reference only — not financial advice.</p>
+  </section>
+
+  <section class="sec" id="fixed-range-volume-profile" aria-labelledby="frvp-h">
+    <div class="sechead"><span class="kicker">Volume Profile</span><h2 id="frvp-h">Fixed Range Volume Profile</h2></div>
+    <div class="cards c2">
+      <div class="card gold">
+        <h3>How to place and move it</h3>
+        <p>On <a href="charts.html">Charts</a>, select <b>FRVP</b>, then click or tap the start candle and the end candle. A preview appears after the first click. You can choose the two candles in either order, or press Esc to cancel.</p>
+        <p>Drag either edge to resize the range. Drag the histogram or its levels to move the whole range; once selected, you can also drag anywhere inside it. Select the profile to change its color or number of rows.</p>
+      </div>
+      <div class="card">
+        <h3>How it differs from AVP</h3>
+        <p><a href="#anchored-volume-profile">AVP</a> starts at one candle and extends to the latest candle. <b>FRVP</b> uses only the candles between your start and end, including both. It draws the histogram from the left edge of that range and updates live only if the range includes the current candle.</p>
+        <p>Both use the same estimated candle-volume calculation, with up and down volume, POC, VAH and VAL. If part of the range is before the loaded history, FRVP uses the candles that are available.</p>
+      </div>
+    </div>
   </section>
 
   <section class="sec" id="long-short-positions" aria-labelledby="positions-h">

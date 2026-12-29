@@ -228,3 +228,13 @@ body::after{background-image:
  .draws{flex-wrap:wrap}
  .draws .tbtn{flex:1 1 18%}
 }
+
+/* Fixed Range Volume Profile */
+@media (max-width: 760px) {
+ .draws .frvp-tool{flex-grow:1.35}
+ .draws .frvp-tool svg{display:none}
+ .draws .frvp-tool span{display:inline;font-size:.68rem}
+}
+@media (min-width:761px) and (max-width:1599px) {
+ .draws .frvp-tool svg,.draws [data-tool="avp"] svg{display:none}
+}
