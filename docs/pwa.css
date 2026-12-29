@@ -1,0 +1,31 @@
+/* Keep content clear of notches and the home indicator on mobile. */
+body {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+/* Cover the top safe area when scrolling past the header. */
+html::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: #000;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.controls,
+.jumpbar {
+  top: env(safe-area-inset-top, 0px);
+}
+
+@media (min-width: 1024px) {
+  main.wrap:has(> #chartpanel:not([hidden])) > #chartpanel {
+    top: calc(var(--ctrl-h, 140px) + 16px + env(safe-area-inset-top, 0px));
+  }
+}
