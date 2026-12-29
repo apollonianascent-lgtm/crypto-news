@@ -77,54 +77,83 @@
   function timeFormatter(time) { return fmtTick.full.format(new Date(time * 1000)).replace('24:', '00:') + ' ET'; }
 
   /* ---------- indicators ---------- */
-  function emaCalc(vals, n) {
-    const out = new Array(vals.length).fill(null);
-    if (vals.length < n) return out;
-    let sum = 0;
-    for (let i = 0; i < n; i++) sum += vals[i];
-    let prev = sum / n;
-    out[n - 1] = prev;
+  // Every calculator can resume from 'start', reusing the unchanged prefix on live ticks.
+  function emaCalc(vals, n, start = 0, previous = null) {
+    const resume = !!previous && start >= n;
+    const out = resume ? previous : new Array(vals.length).fill(null);
+    out.length = vals.length;
+    if (vals.length < n) { out.fill(null); return out; }
+    let i0 = start;
+    if (!resume) {
+      let sum = 0;
+      for (let i = 0; i < n; i++) sum += vals[i];
+      out[n - 1] = sum / n;
+      i0 = n;
+    }
     const k = 2 / (n + 1);
-    for (let i = n; i < vals.length; i++) { prev = vals[i] * k + prev * (1 - k); out[i] = prev; }
+    for (let i = i0; i < vals.length; i++) out[i] = vals[i] * k + out[i - 1] * (1 - k);
     return out;
   }
-  function rsiCalc(vals, n) {
-    const out = new Array(vals.length).fill(null);
-    if (vals.length <= n) return out;
-    let g = 0, l = 0;
-    for (let i = 1; i <= n; i++) { const d = vals[i] - vals[i - 1]; if (d >= 0) g += d; else l -= d; }
-    let ag = g / n, al = l / n;
-    const rv = () => (al === 0 ? (ag === 0 ? 50 : 100) : 100 - 100 / (1 + ag / al));
-    out[n] = rv();
-    for (let i = n + 1; i < vals.length; i++) {
+
+  function rsiCalc(vals, n, start = 0, previous = null) {
+    const resume = !!previous && !!previous.gains && start > n;
+    const out = resume ? previous : new Array(vals.length).fill(null);
+    out.length = vals.length;
+    if (vals.length <= n) { out.fill(null); return out; }
+    const gains = resume ? out.gains : new Array(vals.length);
+    const losses = resume ? out.losses : new Array(vals.length);
+    gains.length = vals.length; losses.length = vals.length;
+    let i0 = start, ag, al;
+    if (resume) { ag = gains[start - 1]; al = losses[start - 1]; }
+    else {
+      let g = 0, l = 0;
+      for (let i = 1; i <= n; i++) { const d = vals[i] - vals[i - 1]; if (d >= 0) g += d; else l -= d; }
+      ag = g / n; al = l / n;
+      gains[n] = ag; losses[n] = al;
+      out[n] = rsiValue(ag, al);
+      i0 = n + 1;
+    }
+    for (let i = i0; i < vals.length; i++) {
       const d = vals[i] - vals[i - 1];
       ag = (ag * (n - 1) + (d > 0 ? d : 0)) / n;
       al = (al * (n - 1) + (d < 0 ? -d : 0)) / n;
-      out[i] = rv();
+      gains[i] = ag; losses[i] = al;
+      out[i] = rsiValue(ag, al);
     }
+    out.gains = gains; out.losses = losses;
     return out;
+  }
+  function rsiValue(ag, al) {
+    return al === 0 ? (ag === 0 ? 50 : 100) : 100 - 100 / (1 + ag / al);
   }
 
   /* ---------- Supertrend (ATR 10, multiplier 3, Wilder/RMA ATR) ---------- */
   // Returns { line: number|null[], dir: 1 (bullish) | -1 (bearish) | 0 (not ready)[] }
-  function supertrendCalc(cs, period, mult) {
+  function supertrendCalc(cs, period, mult, start = 0, previous = null) {
     const n = cs.length;
-    const line = new Array(n).fill(null);
-    const dir = new Array(n).fill(0);
-    if (n <= period) return { line, dir };
-    const tr = new Array(n).fill(0);
-    for (let i = 0; i < n; i++) {
+    const resume = !!previous && !!previous.atr && start >= period;
+    const st = resume ? previous : { line: new Array(n).fill(null), dir: new Array(n).fill(0), atr: new Array(n), upper: new Array(n), lower: new Array(n) };
+    const { line, dir } = st;
+    for (const k of ['line', 'dir', 'atr', 'upper', 'lower']) st[k].length = n;
+    if (n <= period) { line.fill(null); dir.fill(0); return st; }
+    const tr = (i) => {
       const hl = cs[i].high - cs[i].low;
-      if (i === 0) { tr[i] = hl; continue; }
+      if (i === 0) return hl;
       const pc = cs[i - 1].close;
-      tr[i] = Math.max(hl, Math.abs(cs[i].high - pc), Math.abs(cs[i].low - pc));
+      return Math.max(hl, Math.abs(cs[i].high - pc), Math.abs(cs[i].low - pc));
+    };
+    let atr, fUp = null, fLo = null, prevDir = 0, i0;
+    if (resume) {
+      i0 = start;
+      atr = st.atr[start - 1]; fUp = st.upper[start - 1]; fLo = st.lower[start - 1]; prevDir = dir[start - 1];
+    } else {
+      atr = 0;
+      for (let i = 0; i < period; i++) atr += tr(i);
+      atr /= period;
+      i0 = period - 1;
     }
-    let atr = 0;
-    for (let i = 0; i < period; i++) atr += tr[i];
-    atr /= period;
-    let fUp = null, fLo = null, prevDir = 0;
-    for (let i = period - 1; i < n; i++) {
-      if (i >= period) atr = (atr * (period - 1) + tr[i]) / period;
+    for (let i = i0; i < n; i++) {
+      if (i >= period) atr = (atr * (period - 1) + tr(i)) / period;
       const hl2 = (cs[i].high + cs[i].low) / 2;
       const bUp = hl2 + mult * atr;
       const bLo = hl2 - mult * atr;
@@ -137,28 +166,39 @@
         // trailing bands: only tighten unless the previous close broke the band
         fUp = (bUp < pUp || prevClose > pUp) ? bUp : pUp;
         fLo = (bLo > pLo || prevClose < pLo) ? bLo : pLo;
+        // TradingView flips when the close crosses the current, updated band.
         let d = prevDir;
-        if (prevDir === -1 && cs[i].close > pUp) d = 1;
-        else if (prevDir === 1 && cs[i].close < pLo) d = -1;
+        if (prevDir === -1 && cs[i].close > fUp) d = 1;
+        else if (prevDir === 1 && cs[i].close < fLo) d = -1;
         prevDir = d;
       }
       dir[i] = prevDir;
       line[i] = prevDir === 1 ? fLo : fUp;
+      st.atr[i] = atr; st.upper[i] = fUp; st.lower[i] = fLo;
     }
-    return { line, dir };
+    return st;
   }
 
   /* ---------- Market structure (pivots left/right = 5) ---------- */
-  // A swing at bar i is only confirmed once 'right' later bars exist (no look-ahead repaint).
-  // Returns { swings: [{ i, kind: 'high'|'low', price, label }], bos: [{ from, to, price, dir }] }
-  function structureCalc(cs, lr) {
+  // A swing is confirmed only after five later candles have closed. The newest candle is
+  // still open, so it cannot confirm a swing that its own later ticks could remove.
+  function structureCalc(cs, lr, start = 0, previous = null) {
     const n = cs.length;
-    const swings = [];
-    const bosAll = [];
-    let prevHigh = null, prevLow = null;
-    let lastHigh = null, lastLow = null; // most recent confirmed swing, with broken flag
-    for (let j = 0; j < n; j++) {
-      const p = j - lr;
+    const resume = !!previous && !!previous.states && start > 0 && !!previous.states[start - 1];
+    const swings = resume ? previous.swings : [];
+    const bosAll = resume ? previous.allBos : [];
+    const states = resume ? previous.states : [];
+    let lastHigh = null, lastLow = null, highBroken = false, lowBroken = false;
+    let j0 = 0;
+    if (resume) {
+      const s0 = states[start - 1];
+      lastHigh = s0.high; lastLow = s0.low; highBroken = s0.highBroken; lowBroken = s0.lowBroken;
+      swings.length = s0.swings; bosAll.length = s0.bos; states.length = start;
+      j0 = start;
+    }
+    for (let j = j0; j < n; j++) {
+      // Wait one extra bar so the fifth bar to the right is closed.
+      const p = j - lr - 1;
       if (p >= lr) {
         let isHigh = true, isLow = true;
         for (let k = p - lr; k <= p + lr && (isHigh || isLow); k++) {
@@ -167,31 +207,34 @@
           if (k < p ? cs[k].high >= cs[p].high : cs[k].high > cs[p].high) isHigh = false;
           if (k < p ? cs[k].low <= cs[p].low : cs[k].low < cs[p].low) isLow = false;
         }
+        // A perfectly flat plateau (often gap-filled no-trade bars) is not a swing.
+        if (cs[p].high === cs[p].low && isHigh && isLow) { isHigh = false; isLow = false; }
         if (isHigh) {
           let label = null;
-          if (prevHigh) label = cs[p].high > prevHigh.price ? 'HH' : cs[p].high < prevHigh.price ? 'LH' : null;
-          const sw = { i: p, kind: 'high', price: cs[p].high, label, broken: false };
-          swings.push(sw); prevHigh = sw; lastHigh = sw;
+          if (lastHigh) label = cs[p].high > lastHigh.price ? 'HH' : cs[p].high < lastHigh.price ? 'LH' : null;
+          const sw = { i: p, kind: 'high', price: cs[p].high, label };
+          swings.push(sw); lastHigh = sw; highBroken = false;
         }
         if (isLow) {
           let label = null;
-          if (prevLow) label = cs[p].low > prevLow.price ? 'HL' : cs[p].low < prevLow.price ? 'LL' : null;
-          const sw = { i: p, kind: 'low', price: cs[p].low, label, broken: false };
-          swings.push(sw); prevLow = sw; lastLow = sw;
+          if (lastLow) label = cs[p].low > lastLow.price ? 'HL' : cs[p].low < lastLow.price ? 'LL' : null;
+          const sw = { i: p, kind: 'low', price: cs[p].low, label };
+          swings.push(sw); lastLow = sw; lowBroken = false;
         }
       }
       // Break of structure: candle close beyond the most recent confirmed swing (once per swing)
       const c = cs[j].close;
-      if (lastHigh && !lastHigh.broken && j >= lastHigh.i + lr && c > lastHigh.price) {
-        lastHigh.broken = true;
+      if (lastHigh && !highBroken && j > lastHigh.i + lr && c > lastHigh.price) {
+        highBroken = true;
         bosAll.push({ from: lastHigh.i, to: j, price: lastHigh.price, dir: 1 });
       }
-      if (lastLow && !lastLow.broken && j >= lastLow.i + lr && c < lastLow.price) {
-        lastLow.broken = true;
+      if (lastLow && !lowBroken && j > lastLow.i + lr && c < lastLow.price) {
+        lowBroken = true;
         bosAll.push({ from: lastLow.i, to: j, price: lastLow.price, dir: -1 });
       }
+      states[j] = { high: lastHigh, low: lastLow, highBroken, lowBroken, swings: swings.length, bos: bosAll.length };
     }
-    return { swings, bos: bosAll.slice(-MAX_BOS) };
+    return { swings, bos: bosAll.slice(-MAX_BOS), allBos: bosAll, states };
   }
 
   /* ---------- Heatmap Volume ---------- */
@@ -204,7 +247,7 @@
     { label: 'High', color: '#ff7800', rule: '2.5 < z ≤ 4' },
     { label: 'Extra High', color: '#ff0000', rule: '4 < z' },
   ];
-  const HEAT_TIP = 'Heatmap Volume: volume compared with up to 610 bars (adaptive with shorter history). Colors from low to high: ' +
+  const HEAT_TIP = 'Heatmap Volume: volume compared with up to 610 bars (adaptive with shorter history), excluding intervals with no trades. Colors from low to high: ' +
     HEAT_LEVELS.map((l) => l.label + ' (' + l.rule + ')').join(', ');
   const HEAT_KEY = '<span class="heatkey" aria-label="Heatmap Volume colors from low to high">' +
     HEAT_LEVELS.map((l) => '<i style="background:' + l.color + '" title="' + l.label + ': ' + l.rule + '"></i>').join('') + '</span>';
@@ -213,50 +256,92 @@
     return z > 4 ? 4 : z > 2.5 ? 3 : z > 1 ? 2 : z > -0.5 ? 1 : 0;
   }
 
-  function heatCalc(cs) {
-    const out = new Array(cs.length);
+  function heatCalc(cs, start = 0, previous = null) {
     const vol = (i) => { const v = +cs[i].volume; return isFinite(v) && v > 0 ? v : 0; };
-    let sum = 0, sumSq = 0;
-    for (let i = 0; i < cs.length; i++) {
+    const resume = !!previous && !!previous.stats && start > 0 && !!previous.stats[start - 1];
+    const out = resume ? previous : new Array(cs.length);
+    const stats = resume ? previous.stats : new Array(cs.length);
+    out.length = cs.length; stats.length = cs.length;
+    let n = 0, mean = 0, m2 = 0;
+    if (resume) { const q = stats[start - 1]; n = q.n; mean = q.mean; m2 = q.m2; }
+
+    // Compare each bar with the preceding traded bars. Empty, gap-filled intervals do not
+    // lower the baseline, and the bar being judged does not dampen its own spike.
+    for (let i = resume ? start : 0; i < cs.length; i++) {
+      if (i > 0) {
+        const add = vol(i - 1);
+        if (add > 0) {
+          n++;
+          const d = add - mean;
+          mean += d / n;
+          m2 += d * (add - mean);
+        }
+        const removeAt = i - 1 - HEAT_LEN;
+        if (removeAt >= 0) {
+          const rem = vol(removeAt);
+          if (rem > 0) {
+            if (n === 1) { n = 0; mean = 0; m2 = 0; }
+            else {
+              const oldMean = mean;
+              mean = (mean * n - rem) / (n - 1);
+              m2 -= (rem - oldMean) * (rem - mean);
+              n--;
+            }
+          }
+        }
+      }
+      // Periodically use a direct two-pass calculation to prevent accumulated drift.
+      if (i > 0 && (i % 256 === 0 || m2 < 0)) {
+        let count = 0, sum = 0;
+        const a = Math.max(0, i - HEAT_LEN);
+        for (let j = a; j < i; j++) { const x = vol(j); if (x > 0) { count++; sum += x; } }
+        n = count; mean = count ? sum / count : 0; m2 = 0;
+        for (let j = a; j < i; j++) { const x = vol(j); if (x > 0) { const d = x - mean; m2 += d * d; } }
+      }
+      stats[i] = { n, mean, m2 };
+      if (n < HEAT_MIN) { out[i] = null; continue; }
       const v = vol(i);
-      const start = Math.max(0, i - HEAT_LEN + 1);
-      const n = i - start + 1;
-      sum += v; sumSq += v * v;
-      if (i >= HEAT_LEN) { const old = vol(i - HEAT_LEN); sum -= old; sumSq -= old * old; }
-      // Recompute occasionally to limit floating-point drift during long live sessions.
-      if (i > 0 && i % 512 === 0) {
-        sum = 0; sumSq = 0;
-        for (let j = start; j <= i; j++) { const x = vol(j); sum += x; sumSq += x * x; }
-      }
-      const mean = sum / n;
-      let variance = sumSq / n - mean * mean;
-      if (variance <= 1e-12 * Math.max(1, mean * mean)) variance = 0;
+      let variance = Math.max(0, m2 / n);
+      if (variance <= 1e-14 * mean * mean) variance = 0;
       const std = Math.sqrt(variance);
-      const z = std > 0 ? (v - mean) / std : 0;
-      // The first few bars have too little history to classify reliably.
-      if (i + 1 < HEAT_MIN) out[i] = null;
-      else out[i] = { z, level: heatLevel(z), n };
-    }
-    // Very short histories: use all available bars if the whole chart is under the minimum.
-    if (cs.length < HEAT_MIN && cs.length > 0) {
-      const mean = cs.reduce((a, c, i) => a + vol(i), 0) / cs.length;
-      const std = Math.sqrt(cs.reduce((a, c, i) => a + (vol(i) - mean) ** 2, 0) / cs.length);
-      for (let i = 0; i < cs.length; i++) {
-        const z = std > 0 ? (vol(i) - mean) / std : 0;
-        out[i] = { z, level: heatLevel(z), n: cs.length };
+      if (v === 0) {
+        out[i] = { z: std > 0 ? -mean / std : 0, level: 0, n, empty: true };
+      } else {
+        const z = std > 0 ? (v - mean) / std : 0;
+        out[i] = { z, level: std > 0 ? heatLevel(z) : (v > mean ? 2 : v < mean ? 0 : 1), n };
       }
     }
+    out.stats = stats;
     return out;
   }
 
   /* ---------- data ---------- */
   const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+  // Share one request budget across all panes, including retries and 24h stats.
+  let restQueue = Promise.resolve();
+  const restTimes = [];
+  let restPauseUntil = 0;
+  function restSlot() {
+    const slot = restQueue.then(async () => {
+      for (;;) {
+        const now = Date.now();
+        if (now < restPauseUntil) { await sleep(restPauseUntil - now); continue; }
+        while (restTimes.length && now - restTimes[0] >= 1000) restTimes.shift();
+        if (restTimes.length < 8) { restTimes.push(now); return; }
+        await sleep(Math.max(1, 1000 - (now - restTimes[0])));
+      }
+    });
+    restQueue = slot.catch(() => {});
+    return slot;
+  }
   async function fetchJson(url) {
     // Coinbase public REST allows ~10 req/s per IP; rapid coin/timeframe switching can hit 429.
     // Retry those (and transient 5xx) with a short backoff instead of failing the chart.
     for (let attempt = 0; ; attempt++) {
+      await restSlot();
       const r = await fetch(url, { cache: 'no-store' });
       if (r.ok) return r.json();
+      if (r.status === 429 && attempt < 3) restPauseUntil = Math.max(restPauseUntil, Date.now() + 500 * Math.pow(2, attempt));
       if ((r.status === 429 || r.status >= 500) && attempt < 3) { await sleep(500 * Math.pow(2, attempt) + Math.random() * 300); continue; }
       throw new Error('HTTP ' + r.status);
     }
@@ -285,23 +370,35 @@
   }
   async function fetchCandles(coin, tfKey) {
     const tf = TFS[tfKey];
-    const pages = tf.agg ? 4 : 2;
+    // Extra history lets EMA 200 settle: about 600 bars on 4h and 900 on other timeframes.
+    const pages = tf.agg ? 8 : 3;
     const now = Math.floor(Date.now() / 1000);
     const span = tf.gran * 299;
     const reqs = [];
     for (let p = 0; p < pages; p++) {
       const end = now - p * span;
-      reqs.push(fetchRange(coin, tf.gran, end - span, end).catch((e) => { if (p === 0) throw e; return []; }));
+      reqs.push(fetchRange(coin, tf.gran, end - span, end).catch((e) => { if (p === 0) throw e; return null; }));
     }
     const parts = await Promise.all(reqs);
     const map = new Map();
-    for (const rows of parts) for (const r of rows) {
-      const t = +r[0];
-      if (!isFinite(t)) continue;
-      map.set(t, { time: t, open: +r[3], high: +r[2], low: +r[1], close: +r[4], volume: +r[5] || 0 });
+    let used = 0;
+    for (const rows of parts) {
+      // Never bridge a failed older page with hundreds of artificial flat candles.
+      if (rows === null) break;
+      used++;
+      for (const r of rows) {
+        const t = +r[0];
+        if (!isFinite(t)) continue;
+        map.set(t, { time: t, open: +r[3], high: +r[2], low: +r[1], close: +r[4], volume: +r[5] || 0 });
+      }
     }
     let arr = [...map.values()].sort((a, b) => a.time - b.time);
-    if (tf.agg) arr = aggregate(arr, tf.sec);
+    if (tf.agg) {
+      arr = aggregate(arr, tf.sec);
+      const requestedStart = now - used * span;
+      // The oldest 4h bucket may begin partway through the bucket.
+      if (arr.length > 1 && arr[0].time < requestedStart) arr = arr.slice(1);
+    }
     return continuous(arr, tf.sec);
   }
   function aggregate(arr, sec) {
@@ -319,9 +416,14 @@
     }
     return out;
   }
-  async function loadStats(coin) {
-    const s = await fetchJson(REST + '/products/' + coin + '-USD/stats');
-    return { open: +s.open, last: +s.last };
+  const statsCache = new Map();
+  function loadStats(coin) {
+    const hit = statsCache.get(coin);
+    if (hit && Date.now() - hit.at < CANDLE_TTL) return hit.promise;
+    const promise = fetchJson(REST + '/products/' + coin + '-USD/stats').then((s) => ({ open: +s.open, last: +s.last }));
+    statsCache.set(coin, { at: Date.now(), promise });
+    promise.catch(() => { if (statsCache.get(coin) && statsCache.get(coin).promise === promise) statsCache.delete(coin); });
+    return promise;
   }
 
   // Coinbase omits buckets with no trades (ZRO 1m: ~40% of minutes missing, ~half of the
@@ -362,11 +464,15 @@
   let savedPanes = store.get(LS.panes, null);
   if (!Array.isArray(savedPanes)) savedPanes = [];
   const paneCfg = DEFAULT_PANES.map((d, i) => {
-    const s = savedPanes[i] || {};
+    const s = savedPanes[i] && typeof savedPanes[i] === 'object' ? savedPanes[i] : {};
+    const ind = Object.assign({}, DEFAULT_IND);
+    if (s.ind && typeof s.ind === 'object') {
+      for (const k of Object.keys(DEFAULT_IND)) if (typeof s.ind[k] === 'boolean') ind[k] = s.ind[k];
+    }
     return {
       coin: COINS.includes(s.coin) ? s.coin : d.coin,
       tf: TF_KEYS.includes(s.tf) ? s.tf : d.tf,
-      ind: Object.assign({}, DEFAULT_IND, s.ind && typeof s.ind === 'object' ? s.ind : {}),
+      ind,
     };
   });
   function savePanes() { store.set(LS.panes, paneCfg); }
@@ -475,9 +581,10 @@
       ro.rightPriceScale = { borderColor: '#242424', scaleMargins: { top: 0.12, bottom: 0.12 } };
       ro.timeScale = Object.assign({}, ro.timeScale, { visible: true });
       this.rsiChart = LightweightCharts.createChart(this.rsiEl, ro);
-      this.rsiSeries = this.rsiChart.addLineSeries({ color: '#e879f9', lineWidth: 1, priceLineVisible: false, lastValueVisible: true });
-      this.rsiSeries.createPriceLine({ price: 70, color: 'rgba(248,81,73,.6)', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: '' });
-      this.rsiSeries.createPriceLine({ price: 30, color: 'rgba(63,185,80,.6)', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: '' });
+      this.rsiSeries = this.rsiChart.addLineSeries({ color: '#e879f9', lineWidth: 2, priceLineVisible: false, lastValueVisible: true, priceFormat: { type: 'price', precision: 1, minMove: 0.1 } });
+      this.rsiSeries.createPriceLine({ price: 70, color: 'rgba(248,81,73,.85)', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: '' });
+      this.rsiSeries.createPriceLine({ price: 50, color: 'rgba(163,163,163,.25)', lineWidth: 1, lineStyle: 3, axisLabelVisible: false, title: '' });
+      this.rsiSeries.createPriceLine({ price: 30, color: 'rgba(63,185,80,.85)', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: '' });
       this.rsiSeries.applyOptions({ autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }) });
 
       this.syncScales();
@@ -500,32 +607,73 @@
         src.timeScale().subscribeVisibleLogicalRangeChange((r) => {
           if (lock || !r) return;
           lock = true;
-          try { dst.timeScale().setVisibleLogicalRange(r); } catch (e) { /* ignore */ }
+          try {
+            const other = dst.timeScale().getVisibleLogicalRange();
+            if (!other || Math.abs(other.from - r.from) > 0.001 || Math.abs(other.to - r.to) > 0.001) dst.timeScale().setVisibleLogicalRange(r);
+          } catch (e) { /* ignore */ }
           lock = false;
+          this.scheduleAlign();
           this.scheduleStructureRefresh();
           this.scheduleDraw();
         });
       };
       link(this.chart, this.rsiChart);
       link(this.rsiChart, this.chart);
-      // crosshair sync
+      // Crosshair and legend follow the pointer in either the price chart or RSI pane.
       let chLock = false;
-      this.chart.subscribeCrosshairMove((p) => {
-        this.updateLegend(p && p.time != null ? p.time : null);
-        if (chLock) return;
-        chLock = true;
-        try {
-          if (p && p.time != null && this.cfg.ind.rsi) {
-            const v = this.rsiAt(p.time);
-            if (v != null) this.rsiChart.setCrosshairPosition(v, p.time, this.rsiSeries);
-          } else this.rsiChart.clearCrosshairPosition();
-        } catch (e) { /* ignore */ }
-        chLock = false;
+      const cross = (src, dst, fromRsi) => {
+        src.subscribeCrosshairMove((ev) => {
+          if (chLock) return;
+          const time = ev && ev.time != null ? ev.time : null;
+          this.crossTime = time;
+          this.updateLegend(time);
+          chLock = true;
+          try {
+            const idx = time == null ? -1 : this.indexAt(time);
+            const value = idx < 0 ? null : fromRsi ? this.candles[idx].close : (this.rsiVals ? this.rsiVals[idx] : null);
+            if (idx >= 0 && value != null && this.cfg.ind.rsi) dst.setCrosshairPosition(value, time, fromRsi ? this.candleSeries : this.rsiSeries);
+            else dst.clearCrosshairPosition();
+          } catch (e) { /* ignore */ }
+          chLock = false;
+        });
+      };
+      cross(this.chart, this.rsiChart, false);
+      cross(this.rsiChart, this.chart, true);
+    }
+
+    // Axis widths settle after the chart paints; align both panes once that happens.
+    scheduleAlign() {
+      if (this.alignRaf) return;
+      this.alignRaf = requestAnimationFrame(() => {
+        this.alignRaf = 0;
+        this.alignScales();
+        this.syncRsiTime();
       });
     }
 
+    syncRsiTime() {
+      if (!this.candles.length || !this.cfg.ind.rsi) return;
+      try {
+        const a = this.chart.timeScale().getVisibleLogicalRange();
+        const b = this.rsiChart.timeScale().getVisibleLogicalRange();
+        if (a && (!b || Math.abs(a.from - b.from) > 0.001 || Math.abs(a.to - b.to) > 0.001)) this.rsiChart.timeScale().setVisibleLogicalRange(a);
+      } catch (e) { /* ignore */ }
+    }
+
+    indexAt(time) {
+      const cs = this.candles;
+      let lo = 0, hi = cs.length - 1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        if (cs[mid].time === time) return mid;
+        if (cs[mid].time < time) lo = mid + 1;
+        else hi = mid - 1;
+      }
+      return -1;
+    }
+
     rsiAt(time) {
-      const idx = this.candles.findIndex((c) => c.time === time);
+      const idx = this.indexAt(time);
       return idx >= 0 && this.rsiVals ? this.rsiVals[idx] : null;
     }
 
@@ -535,20 +683,47 @@
       const rw = this.rsiEl.clientWidth, rh = this.rsiEl.clientHeight;
       if (rw > 0 && rh > 0) this.rsiChart.resize(rw, rh);
       this.alignScales();
+      this.syncRsiTime();
+      this.updateMargins();
+      this.scheduleStructureRefresh();
       this.scheduleDraw();
     }
 
     alignScales() {
-      try { this.legend.style.right = ((this.chart.priceScale('right').width() || 68) + 8) + 'px'; } catch (e) { /* ignore */ }
+      try {
+        const right = ((this.chart.priceScale('right').width() || 68) + 8) + 'px';
+        if (this.legend.style.right !== right) this.legend.style.right = right;
+      } catch (e) { /* ignore */ }
       try {
         const a = this.chart.priceScale('right').width();
         const b = this.rsiChart.priceScale('right').width();
         const m = Math.max(a, b);
-        if (m > 0) {
+        if (m > 0 && a !== b) {
+          this.chart.applyOptions({ rightPriceScale: { minimumWidth: m } });
+          this.rsiChart.applyOptions({ rightPriceScale: { minimumWidth: m } });
+        } else if (m > 0 && !this.axisAligned) {
           this.chart.applyOptions({ rightPriceScale: { minimumWidth: m } });
           this.rsiChart.applyOptions({ rightPriceScale: { minimumWidth: m } });
         }
+        this.axisAligned = true;
       } catch (e) { /* ignore */ }
+    }
+
+    // Reserve room for the legend above and the volume histogram below the price candles.
+    updateMargins() {
+      const h = this.plotArea().plotH;
+      if (!h) return;
+      const lh = this.legend.offsetHeight || 0;
+      const top = Math.round(Math.max(0.08, Math.min(0.32, (lh + 8) / h)) * 100) / 100;
+      const showVol = !!(this.cfg.ind.vol || this.cfg.ind.heat);
+      const bottom = showVol ? (h < 300 ? 0.24 : 0.22) : 0.06;
+      const key = top + ':' + bottom;
+      if (this.marginKey === key) return;
+      this.marginKey = key;
+      this.chart.priceScale('right').applyOptions({ scaleMargins: { top, bottom } });
+      this.chart.priceScale('vol').applyOptions({ scaleMargins: { top: h < 300 ? 0.82 : 0.84, bottom: 0 } });
+      this.scheduleStructureRefresh();
+      this.scheduleDraw();
     }
 
     bindEvents() {
@@ -562,12 +737,18 @@
         this.el.querySelectorAll('.tfs button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.tf === this.tf)));
         this.queueLoad();
       }));
-      this.el.querySelectorAll('.inds button').forEach((b) => b.addEventListener('click', () => {
+      this.el.querySelectorAll('.inds button[data-ind]').forEach((b) => b.addEventListener('click', () => {
         const k = b.dataset.ind;
         this.cfg.ind[k] = !this.cfg.ind[k];
         savePanes();
         this.applyIndicatorVisibility();
-        this.renderIndicators();
+        if (this.candles.length) {
+          if (k === 'heat') {
+            this.heatVals = this.cfg.ind.heat ? heatCalc(this.candles) : null;
+            this.renderVolume();
+          }
+          if (k === 'trend' || k === 'structure') this.renderMarkers();
+        }
         this.updateLegend(null);
         this.scheduleDraw();
         requestAnimationFrame(() => this.resize());
@@ -599,7 +780,7 @@
       this.chart.applyOptions({ timeScale: { visible: !ind.rsi } });
       this.stBull.applyOptions({ visible: !!ind.trend });
       this.stBear.applyOptions({ visible: !!ind.trend });
-      this.el.querySelectorAll('.inds button').forEach((b) => b.setAttribute('aria-pressed', String(!!ind[b.dataset.ind])));
+      this.el.querySelectorAll('.inds button[data-ind]').forEach((b) => b.setAttribute('aria-pressed', String(!!ind[b.dataset.ind])));
       this.el.querySelectorAll('.tfs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tf === this.tf)));
       this.el.querySelector('.coinpick').value = this.coin;
     }
@@ -620,7 +801,7 @@
     // Structure labels are decluttered by pixel spacing, so re-space them after zoom/pan.
     scheduleStructureRefresh() {
       if (!this.cfg.ind.structure || this.structRaf) return;
-      this.structRaf = requestAnimationFrame(() => { this.structRaf = 0; if (this.candles.length) this.renderTrendStructure(); });
+      this.structRaf = requestAnimationFrame(() => { this.structRaf = 0; if (this.candles.length) { this.renderMarkers(); this.scheduleDraw(); } });
     }
 
     defaultVisibleRange() {
@@ -633,6 +814,7 @@
       if (!this.candles.length) return;
       try {
         this.chart.priceScale('right').applyOptions({ autoScale: true });
+        this.rsiChart.priceScale('right').applyOptions({ autoScale: true });
         this.chart.timeScale().setVisibleLogicalRange(this.defaultVisibleRange());
         this.rsiChart.timeScale().setVisibleLogicalRange(this.defaultVisibleRange());
       } catch (e) { /* ignore */ }
@@ -666,12 +848,25 @@
         const pf = { type: 'price', precision: d, minMove: Math.pow(10, -d) };
         this.candleSeries.applyOptions({ priceFormat: pf });
         for (const k of Object.keys(this.ema)) this.ema[k].applyOptions({ priceFormat: pf });
+        this.stBull.applyOptions({ priceFormat: pf });
+        this.stBear.applyOptions({ priceFormat: pf });
+        if (!this.loaded || this.loaded.coin !== coin) {
+          this.chart.applyOptions({ rightPriceScale: { minimumWidth: 0 } });
+          this.rsiChart.applyOptions({ rightPriceScale: { minimumWidth: 0 } });
+          this.axisAligned = false;
+        }
+        this.crossTime = null;
         this.candleSeries.setData(candles.map((c) => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
         this.renderIndicators();
-        if (resetView) this.chart.timeScale().setVisibleLogicalRange(this.defaultVisibleRange());
+        if (resetView) {
+          this.chart.timeScale().setVisibleLogicalRange(this.defaultVisibleRange());
+          this.rsiChart.timeScale().setVisibleLogicalRange(this.defaultVisibleRange());
+        }
+        this.syncRsiTime();
         this.setStatus(null);
         this.updateQuote();
         this.updateLegend(null);
+        this.scheduleStructureRefresh();
         this.applyIndicatorVisibility();
         requestAnimationFrame(() => { this.resize(); this.scheduleDraw(); });
         this.loaded = { coin, tf };
@@ -681,114 +876,179 @@
       }
     }
 
-    renderIndicators() {
-      const cs = this.candles;
-      if (!cs.length) return;
-      const closes = cs.map((c) => c.close);
-      const heat = !!this.cfg.ind.heat;
-      this.heatVals = heat ? heatCalc(cs) : null;
-      this.volSeries.setData(cs.map((c, i) => {
-        if (heat) {
-          const hv = this.heatVals[i];
-          return { time: c.time, value: c.volume, color: hv ? HEAT_LEVELS[hv.level].color : 'rgba(160,160,160,.4)' };
-        }
-        return { time: c.time, value: c.volume, color: c.close >= c.open ? 'rgba(38,166,154,.5)' : 'rgba(239,83,80,.5)' };
-      }));
-      this.emaVals = {};
-      for (const [k, n] of [['ema20', 20], ['ema50', 50], ['ema200', 200]]) {
-        const v = emaCalc(closes, n);
-        this.emaVals[k] = v;
-        const data = [];
-        for (let i = 0; i < cs.length; i++) data.push(v[i] == null ? { time: cs[i].time } : { time: cs[i].time, value: v[i] });
-        this.ema[k].setData(data);
+    volumePoint(i) {
+      const c = this.candles[i];
+      if (this.cfg.ind.heat) {
+        const hv = this.heatVals && this.heatVals[i];
+        return { time: c.time, value: c.volume, color: hv ? HEAT_LEVELS[hv.level].color : 'rgba(160,160,160,.4)' };
       }
-      const r = rsiCalc(closes, 14);
-      this.rsiVals = r;
-      this.rsiSeries.setData(cs.map((c, i) => (r[i] == null ? { time: c.time } : { time: c.time, value: r[i] })));
-      const lastR = [...r].reverse().find((x) => x != null);
-      this.el.querySelector('.rsilabel b').textContent = lastR != null ? lastR.toFixed(2) : '—';
-      this.renderTrendStructure();
-      this.alignScales();
+      return { time: c.time, value: c.volume, color: c.close >= c.open ? 'rgba(38,166,154,.5)' : 'rgba(239,83,80,.5)' };
     }
 
-    /* Supertrend line + merged Bullish/Bearish and HH/HL/LH/LL markers */
-    renderTrendStructure() {
+    renderVolume() {
+      this.volSeries.setData(this.candles.map((c, i) => this.volumePoint(i)));
+    }
+
+    // Full render on load/refresh; live ticks recalculate and redraw only the changed tail.
+    renderIndicators(from) {
       const cs = this.candles;
       if (!cs.length) return;
-      const ind = this.cfg.ind;
-      this.st = supertrendCalc(cs, ST_PERIOD, ST_MULT);
-      this.ms = structureCalc(cs, PIVOT_LR);
-      const bull = [], bear = [];
-      const markers = [];
+      const inc = from != null && from > 0 && from < cs.length && this.indicatorCs === cs && !!this.closeVals;
+      const start = inc ? from : 0;
+      if (!inc) this.closeVals = cs.map((c) => c.close);
+      else {
+        this.closeVals.length = cs.length;
+        for (let i = start; i < cs.length; i++) this.closeVals[i] = cs[i].close;
+      }
+      const closes = this.closeVals;
+      const heat = !!this.cfg.ind.heat;
+      this.heatVals = heat ? heatCalc(cs, start, inc ? this.heatVals : null) : null;
+      if (!inc) this.renderVolume();
+      else for (let i = start; i < cs.length; i++) this.volSeries.update(this.volumePoint(i));
+
+      const point = (i, v) => v == null ? { time: cs[i].time } : { time: cs[i].time, value: v };
+      const put = (series, values, valueAt) => {
+        const get = valueAt || ((i) => values[i]);
+        if (inc) {
+          for (let i = start; i < cs.length; i++) series.update(point(i, get(i)));
+        } else {
+          const data = new Array(cs.length);
+          for (let i = 0; i < cs.length; i++) data[i] = point(i, get(i));
+          series.setData(data);
+        }
+      };
+      if (!inc) this.emaVals = {};
+      for (const [k, n] of [['ema20', 20], ['ema50', 50], ['ema200', 200]]) {
+        this.emaVals[k] = emaCalc(closes, n, start, inc ? this.emaVals[k] : null);
+        put(this.ema[k], this.emaVals[k]);
+      }
+      this.rsiVals = rsiCalc(closes, 14, start, inc ? this.rsiVals : null);
+      put(this.rsiSeries, this.rsiVals);
+
+      this.st = supertrendCalc(cs, ST_PERIOD, ST_MULT, start, inc ? this.st : null);
+      this.ms = structureCalc(cs, PIVOT_LR, start, inc ? this.ms : null);
       const st = this.st;
-      for (let i = 0; i < cs.length; i++) {
-        const t = cs[i].time;
-        if (st.line[i] == null) { bull.push({ time: t }); bear.push({ time: t }); continue; }
-        if (st.dir[i] === 1) { bull.push({ time: t, value: st.line[i] }); bear.push({ time: t }); }
-        else { bear.push({ time: t, value: st.line[i] }); bull.push({ time: t }); }
-        if (ind.trend && i > 0 && st.dir[i - 1] !== 0 && st.dir[i] !== st.dir[i - 1]) {
-          markers.push(st.dir[i] === 1
-            ? { time: t, position: 'belowBar', color: BULL, shape: 'arrowUp', text: 'Bullish', _o: 0 }
-            : { time: t, position: 'aboveBar', color: BEAR, shape: 'arrowDown', text: 'Bearish', _o: 0 });
+      put(this.stBull, null, (i) => st.dir[i] === 1 ? st.line[i] : null);
+      put(this.stBear, null, (i) => st.dir[i] === -1 ? st.line[i] : null);
+      if (!inc) this.flipMarkers = [];
+      else {
+        const changed = cs[start].time;
+        while (this.flipMarkers.length && this.flipMarkers[this.flipMarkers.length - 1].time >= changed) this.flipMarkers.pop();
+      }
+      for (let i = Math.max(1, start); i < cs.length; i++) {
+        if (st.line[i] != null && st.dir[i - 1] !== 0 && st.dir[i] !== st.dir[i - 1]) {
+          this.flipMarkers.push(st.dir[i] === 1
+            ? { time: cs[i].time, position: 'belowBar', color: BULL, shape: 'arrowUp', text: 'Bullish', _o: 0, i }
+            : { time: cs[i].time, position: 'aboveBar', color: BEAR, shape: 'arrowDown', text: 'Bearish', _o: 0, i });
         }
       }
-      this.stBull.setData(bull);
-      this.stBear.setData(bear);
-      if (ind.structure) {
-        // Declutter: on narrow panes (mobile, 4-chart) skip labels that would overlap a newer one.
+      this.indicatorCs = cs;
+      this.liveDirty = false;
+      this.liveFrom = null;
+      this.renderMarkers();
+      if (!inc) {
+        this.alignScales();
+        this.syncRsiTime();
+        this.updateMargins();
+      }
+    }
+
+    /* Merged Bullish/Bearish and HH/HL/LH/LL markers */
+    renderMarkers() {
+      const cs = this.candles;
+      if (!cs.length || !this.st || !this.ms) return;
+      const ind = this.cfg.ind;
+      const trendMarkers = ind.trend ? (this.flipMarkers || []) : [];
+      const markers = trendMarkers.slice();
+      const boxes = [];
+      const area = this.plotArea();
+      const range = this.chart.timeScale().getVisibleLogicalRange();
+      const inside = (i) => !range || (i >= Math.floor(range.from) - 1 && i <= Math.ceil(range.to) + 1);
+      if (ind.structure && this.ms) {
         const narrow = (this.mainEl.clientWidth || 1000) < 560;
-        const minGap = narrow ? 34 : 22;
-        const kept = { high: [], low: [] };
+        const legendH = (this.legend.offsetTop || 0) + (this.legend.offsetHeight || 0);
+        const legendRight = this.legend ? Math.max(0, ...[...this.legend.children].map((el) => el.offsetLeft + el.offsetWidth)) : 0;
+        for (const m of trendMarkers) {
+          if (!inside(m.i)) continue;
+          const x = this.timeToX(m.time);
+          const c = cs[m.i];
+          const y = this.priceToY(m.position === 'aboveBar' ? c.high : c.low);
+          if (x == null || y == null) continue;
+          boxes.push({ x, y: y + (m.position === 'aboveBar' ? -22 : 22), w: 42 });
+        }
+        // Newest visible swings win. Avoid overlap between highs, lows and trend arrows.
         for (let k = this.ms.swings.length - 1; k >= 0; k--) {
           const sw = this.ms.swings[k];
-          if (!sw.label) continue;
+          if (!sw.label || !inside(sw.i)) continue;
           const x = this.timeToX(cs[sw.i].time);
-          if (x != null && kept[sw.kind].some((kx) => Math.abs(kx - x) < minGap)) continue;
-          if (x != null) kept[sw.kind].push(x);
+          const baseY = this.priceToY(sw.price);
+          const y = baseY == null ? null : baseY + (sw.kind === 'high' ? -21 : 21);
+          if (x != null) {
+            if (x < 8 || x > area.plotW - 8) continue;
+            if (y != null) {
+              if (y < 6 || y > area.plotH - 6) continue;
+              if (y < legendH && x < legendRight + 10) continue;
+            }
+            const gap = narrow ? 34 : 28;
+            if (boxes.some((b) => Math.abs(b.x - x) < Math.max(gap, (b.w + 20) / 2) &&
+                (y == null || Math.abs(b.y - y) < 27))) continue;
+            boxes.push({ x, y: y == null ? -1000 : y, w: 20 });
+          }
           const up = sw.label === 'HH' || sw.label === 'HL';
           markers.push({ time: cs[sw.i].time, position: sw.kind === 'high' ? 'aboveBar' : 'belowBar', color: up ? BULL : BEAR, shape: 'circle', text: sw.label, _o: 1 });
         }
       }
-      // Lightweight Charts requires markers strictly ascending by time
+      this.markerBoxes = boxes;
       markers.sort((a, b) => (a.time - b.time) || (a._o - b._o));
-      this.candleSeries.setMarkers(markers.map((m) => ({ time: m.time, position: m.position, color: m.color, shape: m.shape, text: m.text })));
+      const clean = markers.map((m) => ({ time: m.time, position: m.position, color: m.color, shape: m.shape, text: m.text }));
+      const old = this.lastMarkers;
+      let same = !!old && old.length === clean.length;
+      if (same) for (let i = 0; i < clean.length; i++) {
+        const a = old[i], b = clean[i];
+        if (a.time !== b.time || a.position !== b.position || a.color !== b.color || a.shape !== b.shape || a.text !== b.text) { same = false; break; }
+      }
+      if (!same) {
+        this.candleSeries.setMarkers(clean);
+        this.lastMarkers = clean;
+      }
     }
 
     trendRegime() {
-      if (!this.st) return 0;
-      for (let i = this.st.dir.length - 1; i >= 0; i--) if (this.st.dir[i] !== 0) return this.st.dir[i];
-      return 0;
+      if (!this.st || !this.st.dir.length) return 0;
+      return this.st.dir[this.st.dir.length - 1] || 0;
     }
 
     /* live trade from websocket */
     onTrade(price, size, tsMs) {
-      if (!this.candles.length || !this.loaded || this.loaded.coin !== this.coin) return;
+      if (!this.candles.length || !this.loaded || this.loaded.coin !== this.coin || this.loaded.tf !== this.tf) return;
       const sec = TFS[this.tf].sec;
       const t = Math.floor((tsMs || Date.now()) / 1000);
       const bucket = Math.floor(t / sec) * sec;
       const cs = this.candles;
       const last = cs[cs.length - 1];
+      const changed = cs.length - 1;
       let c;
       if (bucket > last.time) {
         let t = last.time + sec, guard = 0;
         while (t < bucket && guard < 3000) {
           const pc = cs[cs.length - 1].close;
           cs.push({ time: t, open: pc, high: pc, low: pc, close: pc, volume: 0, filled: true });
+          this.candleSeries.update({ time: t, open: pc, high: pc, low: pc, close: pc });
           t += sec; guard++;
         }
         const pc = cs[cs.length - 1].close;
         c = { time: bucket, open: pc, high: Math.max(pc, price), low: Math.min(pc, price), close: price, volume: size || 0 };
         cs.push(c);
-        this.candleSeries.setData(cs.map((k) => ({ time: k.time, open: k.open, high: k.high, low: k.low, close: k.close })));
       } else if (bucket === last.time) {
         c = last;
         c.close = price; c.high = Math.max(c.high, price); c.low = Math.min(c.low, price); c.volume += size || 0;
       } else {
-        // late trade inside an older bucket: only update price readout
-        this.lastPrice = price; this.updateQuote(); return;
+        // Ignore late trades so an older price cannot overwrite the latest quote.
+        return;
       }
       this.lastPrice = price;
       this.candleSeries.update({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close });
+      this.liveFrom = this.liveDirty && this.liveFrom != null ? Math.min(this.liveFrom, changed) : changed;
       this.liveDirty = true;
       this.scheduleLive();
       this.updateQuote();
@@ -799,9 +1059,13 @@
       this.liveRaf = requestAnimationFrame(() => {
         this.liveRaf = 0;
         if (!this.liveDirty) return;
+        const from = this.liveFrom;
         this.liveDirty = false;
-        this.renderIndicators();
-        this.updateLegend(null);
+        this.liveFrom = null;
+        this.renderIndicators(from == null ? undefined : from);
+        this.refreshLegend();
+        this.alignScales();
+        this.syncRsiTime();
         this.scheduleDraw();
       });
     }
@@ -809,6 +1073,7 @@
     /* polling fallback / gap repair: merge latest REST candles */
     async refreshTail() {
       if (!this.candles.length) return this.load(true);
+      if (this.loaded && (this.loaded.coin !== this.coin || this.loaded.tf !== this.tf)) return;
       const seq = this.loadSeq;
       const tf = TFS[this.tf];
       try {
@@ -816,7 +1081,13 @@
         const rows = await fetchRange(this.coin, tf.gran, now - tf.gran * 299, now);
         if (seq !== this.loadSeq) return;
         let fresh = rows.map((r) => ({ time: +r[0], open: +r[3], high: +r[2], low: +r[1], close: +r[4], volume: +r[5] || 0 })).sort((a, b) => a.time - b.time);
-        if (tf.agg) fresh = aggregate(fresh, tf.sec);
+        if (tf.agg) {
+          fresh = aggregate(fresh, tf.sec);
+          // The refresh window can start in the middle of a 4h candle. Keep the complete
+          // candle already loaded instead of replacing it with a partial one.
+          const requestStart = now - tf.gran * 299;
+          if (fresh.length && fresh[0].time < requestStart && this.indexAt(fresh[0].time) >= 0) fresh.shift();
+        }
         if (!fresh.length) return;
         const map = new Map(this.candles.map((c) => [c.time, c]));
         for (const c of fresh) map.set(c.time, c);
@@ -825,12 +1096,20 @@
         // drop filled buckets inside the refreshed window (continuous() rebuilds them); keep older history
         const freshStart = fresh[0].time;
         const merged = [...map.values()].sort((a, b) => a.time - b.time).filter((c) => !(c.filled && c.time >= freshStart));
-        this.candles = continuous(merged, tf.sec);
+        const next = continuous(merged, tf.sec);
+        const prev = this.candles;
+        let unchanged = next.length === prev.length;
+        if (unchanged) for (let i = 0; i < next.length; i++) {
+          const a = next[i], b = prev[i];
+          if (a.time !== b.time || a.open !== b.open || a.high !== b.high || a.low !== b.low || a.close !== b.close || a.volume !== b.volume || !!a.filled !== !!b.filled) { unchanged = false; break; }
+        }
+        if (unchanged && !this.liveDirty) { this.updateQuote(); return; }
+        this.candles = next;
         this.lastPrice = this.candles[this.candles.length - 1].close;
         this.candleSeries.setData(this.candles.map((c) => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
         this.renderIndicators();
         this.updateQuote();
-        this.updateLegend(null);
+        this.refreshLegend();
         this.scheduleDraw();
       } catch (e) { /* keep current data */ }
     }
@@ -847,12 +1126,16 @@
       } else { chg.textContent = ''; chg.className = 'chg'; }
     }
 
+    refreshLegend() {
+      this.updateLegend(this.crossTime != null && this.indexAt(this.crossTime) >= 0 ? this.crossTime : null);
+    }
+
     updateLegend(time) {
       fmtCoin = this.coin;
       const cs = this.candles;
-      if (!cs.length) { this.legend.innerHTML = ''; return; }
+      if (!cs.length) { this.legend.innerHTML = ''; this.legendHtml = ''; return; }
       let idx = cs.length - 1;
-      if (time != null) { const j = cs.findIndex((c) => c.time === time); if (j >= 0) idx = j; }
+      if (time != null) { const j = this.indexAt(time); if (j >= 0) idx = j; }
       const c = cs[idx];
       const up = c.close >= c.open;
       const ref = c.close;
@@ -876,15 +1159,28 @@
       if (this.cfg.ind.heat && this.heatVals) {
         const hv = this.heatVals[idx];
         const lv = hv ? HEAT_LEVELS[hv.level] : null;
-        const tip = HEAT_TIP + (hv ? '. This bar: ' + hv.n + ' bars.' : '');
+        const tip = HEAT_TIP + (hv ? '. Compared with the previous ' + hv.n + ' traded bars.' : '');
         h += '<span class="heatlegend" title="' + tip + '"><span style="color:' + (lv ? lv.color : '#a3a3a3') + '">Heat: ' +
           (hv ? lv.label + ' (z ' + (Math.abs(hv.z) < 0.05 ? '0.0' : hv.z.toFixed(1)) + ')' : 'n/a') + '</span>' + HEAT_KEY + '</span>';
       }
       h += '</div>';
-      this.legend.innerHTML = h;
+      if (this.legendHtml !== h) {
+        this.legend.innerHTML = h;
+        this.legendHtml = h;
+        const lh = this.legend.offsetHeight;
+        if (lh !== this.legendHeight) { this.legendHeight = lh; this.updateMargins(); }
+      }
       if (this.cfg.ind.rsi && this.rsiVals) {
         const rv = this.rsiVals[idx];
-        this.el.querySelector('.rsilabel b').textContent = rv != null ? rv.toFixed(2) : '—';
+        const label = this.el.querySelector('.rsilabel');
+        const value = rv != null ? rv.toFixed(2) : '—';
+        const zone = rv == null ? '' : rv >= 70 ? 'Overbought' : rv <= 30 ? 'Oversold' : '';
+        const b = label.querySelector('b');
+        if (b.textContent !== value) b.textContent = value;
+        let z = label.querySelector('.rsizone');
+        if (!z) { z = document.createElement('span'); z.className = 'rsizone'; label.appendChild(z); }
+        if (z.textContent !== zone) z.textContent = zone;
+        z.style.color = zone === 'Overbought' ? '#ff8a84' : '#7ee08c';
       }
     }
 
@@ -974,10 +1270,12 @@
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'center';
       const bosLabels = [];
-      const narrowBos = (this.mainEl.clientWidth || 1000) < 560;
-      for (const b of this.ms.bos) {
+      // Newest breaks get label priority.
+      for (let k = this.ms.bos.length - 1; k >= 0; k--) {
+        const b = this.ms.bos[k];
         const x1 = this.timeToX(cs[b.from].time), x2 = this.timeToX(cs[b.to].time), y = this.priceToY(b.price);
         if (x1 == null || x2 == null || y == null) continue;
+        if (x2 < 0 || x1 > area.plotW || y < 0 || y > area.plotH) continue;
         const col = b.dir === 1 ? BULL : BEAR;
         ctx.save();
         ctx.setLineDash([4, 3]);
@@ -987,15 +1285,23 @@
         ctx.restore();
         const txt = 'BOS';
         const tw = ctx.measureText(txt).width + 8;
-        const lx = Math.max(tw / 2, Math.min((x1 + x2) / 2, area.plotW - tw / 2));
-        const ly = b.dir === 1 ? y - 8 : y + 8;
-        if (ly < 6 || ly > area.plotH - 6) continue;
-        if (narrowBos && bosLabels.some((q) => Math.abs(q[0] - lx) < 30 && Math.abs(q[1] - ly) < 13)) continue;
-        bosLabels.push([lx, ly]);
+        const left = Math.max(0, x1), right = Math.min(area.plotW, x2);
+        const lx = Math.max(tw / 2, Math.min((left + right) / 2, area.plotW - tw / 2));
+        const candidates = b.dir === 1 ? [y - 8, y + 8] : [y + 8, y - 8];
+        let placed = null;
+        for (const ly of candidates) {
+          if (ly < 6 || ly > area.plotH - 6) continue;
+          if (bosLabels.some((q) => Math.abs(q[0] - lx) < tw + 2 && Math.abs(q[1] - ly) < 14)) continue;
+          if ((this.markerBoxes || []).some((q) => Math.abs(q.x - lx) < (q.w + tw) / 2 && Math.abs(q.y - ly) < 14)) continue;
+          placed = ly;
+          break;
+        }
+        if (placed == null) continue;
+        bosLabels.push([lx, placed]);
         ctx.fillStyle = 'rgba(0,0,0,.7)';
-        ctx.fillRect(lx - tw / 2, ly - 6, tw, 12);
+        ctx.fillRect(lx - tw / 2, placed - 6, tw, 12);
         ctx.fillStyle = col;
-        ctx.fillText(txt, lx, ly + 0.5);
+        ctx.fillText(txt, lx, placed + 0.5);
       }
       ctx.restore();
     }

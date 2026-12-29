@@ -172,3 +172,28 @@ body::after{background-image:
 .heatlegend{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-weight:600;pointer-events:auto}
 .heatkey{display:inline-flex;align-items:center;gap:2px}
 .heatkey i{display:inline-block;width:8px;height:8px;border-radius:2px;flex:0 0 auto}
+
+/* Clear on/off states for all indicator toggles */
+.inds button[data-ind][aria-pressed=false]{color:#8a8a8a;background:transparent;border-color:transparent}
+.inds button[data-ind][aria-pressed=true]{box-shadow:inset 0 -2px 0 currentColor}
+.inds button[data-ind=vol][aria-pressed=true]{color:#5eead4;border-color:rgba(94,234,212,.5);background:rgba(94,234,212,.1)}
+.inds button[data-ind=ema20][aria-pressed=true],
+.inds button[data-ind=ema50][aria-pressed=true],
+.inds button[data-ind=ema200][aria-pressed=true],
+.inds button[data-ind=rsi][aria-pressed=true]{border-color:currentColor;background:rgba(255,255,255,.07)}
+.rsilabel{line-height:1.4;background:rgba(0,0,0,.65);padding:0 4px;border-radius:4px}
+.rsizone{margin-left:6px;font-weight:600}
+.rsizone:empty{display:none}
+@media (min-width:761px){
+  .layout-4 .rsiwrap{flex-basis:30%}
+}
+
+@media (max-width:760px){
+  .legend{top:3px;font-size:.65rem;line-height:1.25}
+  .legend .ohlc,.legend .iv{gap:0 5px;margin-bottom:1px;padding:1px 4px}
+  .trendpill{line-height:1.3;padding:0 5px}
+}
+@media (min-width:761px){
+  .layout-4 .legend{font-size:.68rem;line-height:1.3}
+  .layout-4 .legend .ohlc,.layout-4 .legend .iv{gap:1px 6px}
+}
