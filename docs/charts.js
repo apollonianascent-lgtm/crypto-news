@@ -640,6 +640,12 @@
     return el;
   }
 
+  // On mobile, vertical swipes over empty chart space scroll the page.
+  // Horizontal swipes still pan, and the price axis remains adjustable.
+  const defaultHandleScroll = () => window.innerWidth < 760
+    ? { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: false }
+    : true;
+
   const baseChartOpts = () => ({
     layout: { background: { type: 'solid', color: 'rgba(0,0,0,0)' }, textColor: '#a3a3a3', fontSize: 11 },
     grid: { vertLines: { color: 'rgba(255,255,255,0.045)' }, horzLines: { color: 'rgba(255,255,255,0.045)' } },
@@ -647,7 +653,7 @@
     timeScale: { borderColor: '#242424', timeVisible: true, secondsVisible: false, rightOffset: 6, barSpacing: 7, tickMarkFormatter },
     crosshair: { mode: 0, vertLine: { color: 'rgba(255,255,255,0.3)', labelBackgroundColor: '#2a2a2a' }, horzLine: { color: 'rgba(255,255,255,0.3)', labelBackgroundColor: '#2a2a2a' } },
     localization: { timeFormatter },
-    handleScroll: true,
+    handleScroll: defaultHandleScroll(),
     handleScale: true,
   });
 
@@ -699,6 +705,10 @@
       ro.rightPriceScale = { borderColor: '#242424', scaleMargins: { top: 0.12, bottom: 0.12 } };
       ro.timeScale = Object.assign({}, ro.timeScale, { visible: true });
       this.rsiChart = LightweightCharts.createChart(this.rsiEl, ro);
+      window.matchMedia('(max-width: 759px)').addEventListener('change', () => {
+        if (!this.drag) this.chart.applyOptions({ handleScroll: defaultHandleScroll() });
+        this.rsiChart.applyOptions({ handleScroll: defaultHandleScroll() });
+      });
       this.rsiSeries = this.rsiChart.addLineSeries({ color: '#e879f9', lineWidth: 2, priceLineVisible: false, lastValueVisible: true, priceFormat: { type: 'price', precision: 1, minMove: 0.1 } });
       this.rsiSeries.createPriceLine({ price: 70, color: 'rgba(248,81,73,.85)', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: '' });
       this.rsiSeries.createPriceLine({ price: 50, color: 'rgba(163,163,163,.25)', lineWidth: 1, lineStyle: 3, axisLabelVisible: false, title: '' });
@@ -890,15 +900,40 @@
       wrap.addEventListener('pointermove', (e) => this.onEditMove(e), true);
       wrap.addEventListener('pointerup', (e) => this.onEditUp(e), true);
       wrap.addEventListener('pointercancel', (e) => this.onEditUp(e), true);
-      // Keep the browser from taking over a touch gesture that is moving a volume profile anchor.
-      const holdAVPTouch = (e) => {
-        if (!this.drag || !this.drag.orig) return;
-        const position = isPosition(this.drag.orig);
-        if (!position && (this.drag.part !== 'a' || this.drag.orig.type !== 'avp')) return;
+      // A movable drawing owns the whole touch gesture, through the final touchend.
+      const holdDrawingTouch = (e) => {
+        if (e.type === 'touchstart' && e.touches.length === 1) {
+          const d = this.drag;
+          this.touchDrawing = !!(d && d.touch && !(d.orig.type === 'avp' && d.part !== 'a'));
+        }
+        if (!this.touchDrawing) return;
         if (e.cancelable) e.preventDefault();
+        e.stopPropagation();
+        if (e.type === 'touchcancel') {
+          const drag = this.drag;
+          if (drag && drag.touch) this.onEditUp({ type: 'pointercancel', pointerId: drag.pointerId, clientX: 0, clientY: 0, stopPropagation() {} });
+        } else if (e.type === 'touchend' && e.touches.length === 0) {
+          // Pointer events normally finish first; this also releases a drag if one was missed.
+          const drag = this.drag;
+          if (drag && drag.touch) {
+            const t = e.changedTouches && e.changedTouches[0];
+            this.onEditUp({ type: 'pointerup', pointerId: drag.pointerId, clientX: t ? t.clientX : 0, clientY: t ? t.clientY : 0, stopPropagation() {} });
+          }
+        }
+        if (e.type === 'touchcancel' || (e.type === 'touchend' && e.touches.length === 0)) this.touchDrawing = false;
       };
-      wrap.addEventListener('touchstart', holdAVPTouch, { capture: true, passive: false });
-      wrap.addEventListener('touchmove', holdAVPTouch, { capture: true, passive: false });
+      ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach((ev) => wrap.addEventListener(ev, holdDrawingTouch, { capture: true, passive: false }));
+      window.addEventListener('pointermove', (e) => {
+        if (this.drag && !wrap.contains(e.target)) this.onEditMove(e);
+      }, true);
+      const finishOutside = (e) => {
+        if (this.drag && !wrap.contains(e.target)) this.onEditUp(e);
+      };
+      window.addEventListener('pointerup', finishOutside, true);
+      window.addEventListener('pointercancel', finishOutside, true);
+      window.addEventListener('blur', () => {
+        if (this.drag) this.onEditUp({ type: 'pointercancel', pointerId: this.drag.pointerId, clientX: 0, clientY: 0, stopPropagation() {} });
+      });
       wrap.addEventListener('pointerleave', () => { if (this.hoverHit && !this.drag) { this.hoverHit = null; wrap.style.cursor = ''; this.scheduleDraw(); } });
     }
 
@@ -2340,7 +2375,7 @@
       const area = this.plotArea();
       if (x > area.plotW || y > area.plotH) return null;
       const coarse = this.pointerType === 'touch' || this.pointerType === 'pen' || window.innerWidth < 760;
-      const R = coarse ? 20 : 13, L = coarse ? 16 : 11;
+      const R = coarse ? 24 : 13, L = coarse ? 20 : 11;
       // Selected positions get first chance at their handles when positions overlap.
       const handleOrder = list.map((d, i) => i).reverse();
       if (this.selected >= 0 && isPosition(list[this.selected])) {
@@ -2350,7 +2385,7 @@
       for (const i of handleOrder) {
         const d = list[i];
         if (isPosition(d)) {
-          const part = this.hitPositionHandle(d, x, y, coarse ? 22 : R);
+          const part = this.hitPositionHandle(d, x, y, coarse ? 24 : R);
           if (part) return { idx: i, part };
         }
       }
@@ -2408,7 +2443,7 @@
           const g = this.avpGeometry(d, area);
           if (g && !g.hidden) {
             const ax = g.p.partial ? g.handleX : g.sx;
-            if (Math.abs(x - ax) <= Math.min(L, 6) &&
+            if (Math.abs(x - ax) <= (coarse ? 12 : 6) &&
                 y >= Math.min(g.top, g.handleY) && y <= Math.max(g.bottom, g.handleY)) return { idx: i, part: 'a' };
           }
         }
@@ -2430,11 +2465,34 @@
     }
 
     lockPan(lock) {
-      this.chart.applyOptions(lock ? { handleScroll: false, handleScale: false } : { handleScroll: true, handleScale: true });
+      this.chart.applyOptions(lock ? { handleScroll: false, handleScale: false } : { handleScroll: defaultHandleScroll(), handleScale: true });
+      if (!lock && this.frozenScale) {
+        this.frozenScale = false;
+        this.chart.priceScale('right').applyOptions({ autoScale: true });
+      }
+    }
+
+    freezeDragScale() {
+      if (!this.drag || this.drag.scaleFrozen) return;
+      this.drag.scaleFrozen = true;
+      const scale = this.chart.priceScale('right');
+      if (scale.options().autoScale) {
+        this.frozenScale = true;
+        scale.applyOptions({ autoScale: false });
+      }
     }
 
     onEditDown(e) {
+      if (this.drag) {
+        if (this.drag.touch && e.pointerId !== this.drag.pointerId) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        if (this.drag.touch) return;
+      }
       if (e.pointerType) this.pointerType = e.pointerType;
+      // A second finger belongs to a multi-touch chart gesture, such as pinch zoom.
+      if (e.pointerType === 'touch' && e.isPrimary === false) return;
       if (e.target && e.target.closest && e.target.closest('.dstool')) return;
       if (tool !== 'cursor' || e.button > 0 || !this.candles.length) return;
       if (!this.loaded || this.loaded.coin !== this.coin || this.loaded.tf !== this.tf) return;
@@ -2453,7 +2511,7 @@
       this.selected = hit.idx;
       this.drag = {
         idx: hit.idx, part: hit.part, startX: x, startY: y, startPt: pt, moved: false,
-        orig: JSON.parse(JSON.stringify(d)), pointerId: e.pointerId,
+        orig: JSON.parse(JSON.stringify(d)), pointerId: e.pointerId, touch: e.pointerType === 'touch' || e.pointerType === 'pen',
       };
       this.lockPan(true);
       this.wrap.classList.add('dragging');
@@ -2463,6 +2521,10 @@
     }
 
     onEditMove(e) {
+      if (this.drag && this.drag.touch && e.pointerId != null && e.pointerId !== this.drag.pointerId) {
+        e.stopPropagation();
+        return;
+      }
       if (e.pointerType && !this.drag) this.pointerType = e.pointerType;
       if (e.target && e.target.closest && e.target.closest('.dstool') && !this.drag) return;
       if (tool !== 'cursor') return;
@@ -2475,6 +2537,7 @@
         if (!d) return;
         const o = this.drag.orig;
         if (Math.abs(x - this.drag.startX) + Math.abs(y - this.drag.startY) > 2) this.drag.moved = true;
+        if (this.drag.moved && !(d.type === 'avp' && this.drag.part !== 'a')) this.freezeDragScale();
         if (isPosition(d)) {
           if (!this.dragPosition(d, x, y)) return;
         } else if (d.type === 'avp') {
@@ -2493,11 +2556,28 @@
           if (d.a.t === time) return;
           d.a = { t: time, p: o.a.p };
         } else if (d.type === 'hline') {
-          const p = this.yToPrice(y);
-          if (p != null) d.price = +p;
+          if (this.drag.touch) {
+            // Keep the offset between the finger and the line, including when grabbing nearby.
+            if (!this.drag.moved) return;
+            const oy = this.priceToY(o.price);
+            const p = this.yToPrice(oy == null ? y : oy + y - this.drag.startY);
+            if (p != null) d.price = +p;
+          } else {
+            const p = this.yToPrice(y);
+            if (p != null) d.price = +p;
+          }
         } else if (this.drag.part === 'a' || this.drag.part === 'b') {
-          const pt = this.pointFromEvent(e);
-          if (pt) d[this.drag.part] = { t: pt.t, p: pt.p };
+          if (this.drag.touch) {
+            if (!this.drag.moved) return;
+            const k = this.drag.part;
+            const ox = this.timeToX(o[k].t), oy = this.priceToY(o[k].p);
+            const t = this.xToTime(ox == null ? x : ox + x - this.drag.startX);
+            const p = this.yToPrice(oy == null ? y : oy + y - this.drag.startY);
+            if (t != null && p != null) d[k] = { t, p: +p };
+          } else {
+            const pt = this.pointFromEvent(e);
+            if (pt) d[this.drag.part] = { t: pt.t, p: pt.p };
+          }
         } else {
           const pt = this.pointFromEvent(e);
           if (pt && this.drag.startPt) {
@@ -2527,16 +2607,28 @@
 
     onEditUp(e) {
       if (!this.drag) return;
+      if (this.drag.touch && e.pointerId != null && e.pointerId !== this.drag.pointerId) {
+        e.stopPropagation();
+        return;
+      }
       e.stopPropagation();
       const moved = this.drag.moved;
+      const pointerId = this.drag.pointerId;
       this.drag = null;
       this.lockPan(false);
       this.wrap.classList.remove('dragging');
-      try { this.wrap.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      try {
+        if (this.wrap.hasPointerCapture(pointerId)) this.wrap.releasePointerCapture(pointerId);
+      } catch (err) { /* ignore */ }
       setDrawings(this.coin, this.tf, getDrawings(this.coin, this.tf));
-      const { x, y } = this.localXY(e);
-      const hit = this.hitTest(x, y);
-      this.wrap.style.cursor = hit ? 'grab' : '';
+      if (e.type === 'pointercancel') {
+        this.hoverHit = null;
+        this.wrap.style.cursor = '';
+      } else {
+        const { x, y } = this.localXY(e);
+        const hit = this.hitTest(x, y);
+        this.wrap.style.cursor = hit ? 'grab' : '';
+      }
       if (moved) setHint('Drawing moved and saved.');
       redrawCoin(this.coin, this.tf);
     }

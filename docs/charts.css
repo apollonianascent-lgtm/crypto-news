@@ -83,7 +83,7 @@ body::after{background-image:
 
 .charts{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
 .mainwrap{flex:1 1 auto;min-height:0;position:relative}
-.mainwrap.dragging{touch-action:none}
+.mainwrap.dragging,.mainwrap.dragging *{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .fitbtn{border:1px solid #3a3a3a;background:transparent;color:var(--mut);padding:3px 7px;border-radius:6px;cursor:pointer;font:inherit;font-size:.78rem;font-weight:600;white-space:nowrap}
 .fitbtn:hover,.fitbtn:focus-visible{color:var(--ac);border-color:rgba(247,183,49,.55);background:rgba(247,183,49,.1)}
 .fitbtn:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
