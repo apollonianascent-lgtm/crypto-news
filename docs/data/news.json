@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T12:55:04Z",
+ "updated": "2026-12-29T13:58:57Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -12,7 +12,7 @@
  },
  "counts": {
   "ZEC": 153,
-  "BTC": 183,
+  "BTC": 182,
   "MON": 67,
   "ALGO": 150,
   "SOL": 154,
@@ -21,6 +21,66 @@
   "ZRO": 135
  },
  "items": [
+  {
+   "id": "2e468073ceb7",
+   "title": "Solana supera USD $6 billones en transferencias de stablecoins y reporta un año sin interrupciones",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQeW9qM1pXeFlEcUVnVDZNd1FEMF9QZnl2c29XUXU3SUpobHZUS1dNWDFGdUZ6SG9CX2Q5bl9xRWNWZVZjNC1UMXhUc1IyS2hvbVdIWkhxcDBjdkU1c0Z0TE4wOFRQVnFGXzF0di1SRzJyVEdzc0phZXRSamJsTFJSMmE3ZjVMRmNBY3NIYVlKeFdQSHBnXzhqRU5Odm41Y2hJVEZ2QlVlczB4MklSQ1dHdEpRYmI0d2Z4dEwtNDJYLVBlZlpWYUlnQ1VUUWVLRWxsUVF3UEJR?oc=5",
+   "source": "DiarioBitcoin",
+   "published": "2026-12-29T13:50:11Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "es",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "e80a598161cc",
+   "title": "Metaplanet invests in Japanese fintech Nudge, plans Bitcoin rewards card",
+   "url": "https://cointelegraph.com/news/metaplanet-invests-fintech-nudge-bitcoin-rewards-card?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-29T13:46:45Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "b657c1cf58ce",
+   "title": "Bitcoin Price Rebound Looks Strong, but History Puts the Real Rally Months Away",
+   "url": "https://beincrypto.com/bitcoin-rebound-history-rally-months-away/",
+   "source": "BeInCrypto",
+   "published": "2026-12-29T13:27:18Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "4e84d1ab420c",
+   "title": "Death Cross Looms, But Is Bitcoin Ready For A Comeback?",
+   "url": "https://cryptopotato.com/death-cross-looms-but-is-bitcoin-ready-for-a-comeback/",
+   "source": "CryptoPotato",
+   "published": "2026-12-29T13:01:21Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "d92f1d6c9767",
+   "title": "Crypto Apps Dominate Revenue as Ethereum and Solana Base Chains Capture Less",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQNnlFQ216R0JfTVpVOFo2NjlTYWZ6ZFdhR3V0NndiTDZ5YmdxMjJxaEtUaTVMSFQyY0VhZTJvelRlZGxvYkVCQ1h2UTIwYi1ENGt4cm5RUWd1T3FNQnJ3NmVoVXppMXBOS3EtcTcxcHllcC1ndDRkeHMyaWdtS01NQy10dWlhYUk?oc=5",
+   "source": "CCN.com",
+   "published": "2026-12-29T12:47:16Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "063ed19ad5b0",
    "title": "7 Billion SHIB and $300,000 in XRP Drained in Suspected $4 Million Brasil Bitcoin Hack: Main Crypto News This Morning",
@@ -498,6 +558,18 @@
    "id": "d123eeddeead",
    "title": "Ethena Lets USAT Back USDe as Review Urges $100M Cap",
    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNOFM1bDVMTkc1Q0tUWVI2enNyMTVxWDl6Q2VTajRDY3VZckJkZ3lDbHhEUkl6bnBRZmVtWmxSa1UyMjFsMW9yMEJCN0JZSUE0eHR1MWpVclZsZnRBeFlNY1VCNjhwZHd2alEwYWcwdHAxa0pmRVVpOE1nYkwxNEU5LQ?oc=5",
+   "source": "CoinMarketCap",
+   "published": "2026-12-29T00:00:00Z",
+   "coins": [
+    "ENA"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "cb0d72a24613",
+   "title": "Az Ethena engedélyezi az USAT használatát az USDe fedezeteként, miközben egy vizsgálat 100 millió dolláros korlátot javasol",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOU1JKaUlQX0QzLXFTYXRHRGRhcGJMakF0MlJrNUhYMTdmZXZjbHhvQU1FMDJvRmkyS1F6aFROMW13X05qRUUtc1RuS0FnbUZNMzZmRG5nbjRTaVAxV0Mxa0JaX3QtZTNBSGk0Ym9uaXhTZDlRcVBPUWNsNkE5X0p3WG9nam0?oc=5",
    "source": "CoinMarketCap",
    "published": "2026-12-29T00:00:00Z",
    "coins": [
@@ -1096,10 +1168,10 @@
    "sentiment": "neutral"
   },
   {
-   "id": "ed26fa73f871",
-   "title": "Ethena Adds USA₮ as Mint, Redeem & Backing Asset for USDe",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTXJqdTBMajhnZUZkWmlDODBrUEtqX3FpMXQyRWpYaFhjMjN5V2FnRzI4NzF4WmVULWlNRGdCaUtBcHpuNng5N2RaN0xMTGpSOFl0aTEyeTFiNDluRkVHU0dhaVJiaWhtb1JmdFluek5mbzFOdUw0OW9nZlFidTc4R0E5SVl5Z3BZSnNidVJKNXBCU1QxQTJUcm9vdmxmandnS1Bj?oc=5",
-   "source": "The Crypto Times",
+   "id": "f9df77360244",
+   "title": "Ethena adds USA₮ as mint, redeem and backing asset for USDe",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE0wUGNMeUV4SWFSNlRySzNOMm1LRjdYN1pKVGVnaTI5ejE5alB0XzBGY3pLOVdpcUpBMk5aa0EzMXN0Ul9fOF9teEtlZkZMRk9FelpuQnZfZEYwV2drTVJ2N09XNXR0MUJ6bTExLU1OVk44cHRy?oc=5",
+   "source": "Crypto Briefing",
    "published": "2026-12-28T15:44:31Z",
    "coins": [
     "ENA"
@@ -1144,15 +1216,15 @@
    "sentiment": "neutral"
   },
   {
-   "id": "a72177510552",
-   "title": "Ethena Adds USAT as a Minting, Redemption, and Backing Asset for USDe",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOenJRU25FTzQyWWdCa2VLZ2pRR1ctRHNFTmJMSTZPUUh3MFFBbjhGWGNKU3pld1VVTmw2UDZoZFREa3pGdXJyN1Z1SzNyRlVMUllDTm5JRzRLaGQyb3J0ei14Qmd5QWJBY254UmlRTzRmUDMxWWZyZmM1WlhsWUdpUzZkemtINHRrTGRpNE1aczMwb2J2NnVTbGJ4c0Qza2tfbG5iMnZXZG0xS1JUczJtTjRWQ2xEUjcwbm9zNDlJUmlfLWZyV280RQ?oc=5",
-   "source": "TradingView",
+   "id": "797404307d61",
+   "title": "Ethena Adds USAT as a USDe Backing and Redemption Asset",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOS2p4RGo4MUp0aU9XUjNVSFJYbnRBZHktYjJ2T29yVGx1cGRoeUM3QlAwUHRyTWxRMmhSZTE2WC1mcU9WVVg1d3liQVpVeENGeHJyUFlQbVViR1NJZWtyRHVhRjJNX3hRV2dNN3FUdjUtRG0xV2IwajFUN0RQTEJrQkFTRURSTEV1eXQtMkpUWTQ?oc=5",
+   "source": "The Defiant",
    "published": "2026-12-28T14:48:45Z",
    "coins": [
     "ENA"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -3518,18 +3590,6 @@
    "sentiment": "neutral"
   },
   {
-   "id": "04e73da23c5a",
-   "title": "Massive BTC-to-ETH Rotation Continues as Mystery Whale Stakes 121,892 ETH",
-   "url": "https://cryptopotato.com/massive-btc-to-eth-rotation-continues-as-mystery-whale-stakes-121892-eth/",
-   "source": "CryptoPotato",
-   "published": "2026-12-26T14:33:05Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "750f38f8bd9b",
    "title": "LayerZero’s ZRO Buyback Plan Requires $3.14B in Daily Volume to Offset Investor Unlocks",
    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPbVd1d0NySkdPRjB1TFlLbnRoMjYwOXZLRFNxWUJLTVEyQU9BeFlXRzJ2SXdlMjdhOVhEeTU5QWRpREdYWGFuR1hlQlk0QmZRN0tHc0toSkdlVFZCeHlNbHUtanpfQlFfNkV5Zjk5SmtZZXBkbFl3M0lvbzVMOG1OcW0xV01COGU5M2ZMNWNYSGxfbnhDdkhzYV9lWHdSVzRCdko5aWNuRjJYeU53TXgwOGY0LUNkcVRQSDBxbHVEbGtYeXBMa2NZQWxwWWJrekxYdDNrWTM1VW56Nm9pM2FwSU1SSQ?oc=5",
@@ -3552,30 +3612,6 @@
    ],
    "lang": "en",
    "sentiment": "neutral"
-  },
-  {
-   "id": "3876c30f6b1b",
-   "title": "Firms clearing CME Bitcoin futures must fund weekend trades by New Year’s Eve",
-   "url": "https://cryptoslate.com/firms-clearing-cme-bitcoin-futures-must-fund-weekend-trades-by-new-years-eve/",
-   "source": "CryptoSlate",
-   "published": "2026-12-26T14:06:51Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "41d1d87f103b",
-   "title": "McGlone: bitcoin caerá a menos de 10 veces el precio del oro en 2027",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOckZnNG85TERyR1ZjeTFCdVRwVEEzWmU4M1Z5SXhhaENlWHhLdDFDOUJmbGhhTXpESVdhRy1kajJyR2RjUThZb2dUbndPNmc2N1pUNVltUk0wZW1EamsxRVduQWg5OUNPSVFjS0NkM3N2aTMwNkQzMExTNkl3cktERnpYY0xiWllnaHo3dUdtblhNRU9HUldHMEVVZ3VpZlVPekpMVzFzaTh1QmVhUE1KcDJEeTA?oc=5",
-   "source": "Bitcoin News",
-   "published": "2026-12-26T13:49:03Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "es",
-   "sentiment": "bearish"
   },
   {
    "id": "9c2018e91cb5",
@@ -4437,16 +4473,16 @@
    "sentiment": "bullish"
   },
   {
-   "id": "d828203d8b45",
-   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization\" Research Series Covering Canton, Cardano, Casper, Monad and Solana",
-   "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPWVR0Nkg2Vi1Pd2V1bVhhM0VRWEFxcHFlQTBZVzlHZ2xvQ1FTc1U0WE05S3MtTmZDcHdiWlRRUVNWbGJGeWdCUFVwSFF2b0ltUlMxQ0FjeDRjYzNhTkNxNlczNld3QUs4QTFBZFZWajNHRzQyakZFelBrQnFPVnY4RjVUUkxyeDZoajlFRXd6U09NRTBtQkZEWUsxdG5sb2Q0MWRFOGo4bE5WYllOLUpFSzB6bXZ2SkxFX1RMZmc2YzVrR3FrQjNRT2VhSGkyMzJqR0dENExCUVpQaHNMU0xzOWY0RGN4SWRSMFRFNEZyc1U4RWlSZWhJd1pBS1JhT1ZwbEUwZGxtVExsRmhHbjc3MUF5bmhPN1VlWU9GOXhidEFVdw?oc=5",
-   "source": "TradingView",
+   "id": "0c96c3fe9019",
+   "title": "Infiniti Markets Releases 2026 End-of-Year \"InTokenization” Research Series Covering Canton, Cardano, Casper, Monad and Solana.",
+   "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOMnBQa25EaTctQzFubXRhbnZYeWZiUjB0bndzZXBEcDcyWG00SVBGMmVpTEg1ZVhVMmI2N3BuaUcybnFPbFhrQVZfeVN0QWFRS0J6bmN5WkdRUmxPWm14X0MwQkNHd0ZTVE1EdUdMdG1TM1Q5dXNWN01WOVV5YVpQOUNpalFWR2RGcUhWRFMtT0N3MEExTG5wUTA1dHE1VWNSWmFKcDB0QjF4U0QxUmpSTUtBbTdqcHdsSlI4ZUJqdkt6SGJRSTZRanE4RWo3TkNIZVBhMVZiUW5wX1FZS29WTzM0NVBZWmJneDMwV2REcW1IeG9pYWxlb1huRlNQX3lKNEZIY1E3UmRCcDdUbUtCRHhTOS1DX3J2Rnhob9IBogJBVV95cUxNUXZZVFE0eGYxZmtfdlN3ZGNfMm1RODB3UVZ1VDFjeF9fSlZBMXpuWkREWHFyYjBZb1lfOTZaQ0JSOEp0cmxzUW9JdnUwY0h3bDhhbjROaFFmY0lXOExUbzhHYVZ6UnZBN3o1SnNuQjNnOXAxSnY5SmN5RDJDdF9wTm9tSnZmME1FSDc1VFl3THl3c3gzbUc4NXY2amYxY21XcWowLTh4LUg2SUthdkFJNV9hOHZWVUp0TmJEczNpdnJidlhyMm1yWmdLVU1aNFVaRFkxT0p2SWpWZWFUdUhDN2k2UlBRS0dDeWNTQl9mSWxRSXRFY1h4THdESXY5aUdNSGs0UzlRb2VyYTZnNWdwaVRONTJ2VXRKaWlvenRNbXV1Zw?oc=5",
+   "source": "The Manila Times",
    "published": "2026-12-25T05:01:23Z",
    "coins": [
     "MON",
     "SOL"
    ],
-   "lang": "es",
+   "lang": "en",
    "sentiment": "neutral"
   },
   {
@@ -4583,10 +4619,10 @@
    "sentiment": "bullish"
   },
   {
-   "id": "4444518afd28",
+   "id": "39fcc665e2b4",
    "title": "Crypto Market Today, Dec. 24: Bitcoin, Ethereum, and Solana Climb as Wall Street's Holiday Optimism Spills Into Crypto",
-   "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNYUtzQmVkZ2JURTlpMHo1NVM3aUo1UFFfelNweUVkbVNaWkdwTGpaT3pMMTdRYjF3dEo3UDBuNmtDS09kSUhEOG1mOFJOaGxjR0VqMlVxUUJoTjEtRDZtZWlIYUVtMGFHX0ZuZzg1a0lmNXU0VkNnYjQyOGFVQ2VpcVFHWnFkekdla2ZUZE1HZlNZU21nZW5UVktmdEdGNFdLWUN3RXJwNE1HTmRXR3N5NVJsbGRrZXFzTTB6dEdUajdkTmhyNkhYZC1FdFpoejBKYldfVWlvbUVybk52bGJlT2hUWjVSVjZEMXYtU1Vac1RLRXBBRUxJMlc3NXFDQVBiNW1vOA?oc=5",
-   "source": "The Motley Fool",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPb1pWak52OXFBUFZvU2dYN2VtelVkVTZoNnYyVmRwczBmbktoanlPdy15N3NBMUVuYXVNakk4RDRqR21ORGpkWDVoV1ZYc3RiSktTdnV1bmtSR0xwU1BxQ1RIMHdzNXlGUk9GbkhSdzJMVmUyNzUxSTVJVENaem9BWEdvUTVVMmRpeUc3TFE4ZzkySmtLSXByZjcweEhVTkRocDFPQURwejB3dTZUSlJERFpBdUkxanVOVm5sOEgxMA?oc=5",
+   "source": "Nasdaq",
    "published": "2026-12-24T22:41:22Z",
    "coins": [
     "BTC",
@@ -6856,31 +6892,6 @@
    "source": "TradingNEWS",
    "published": "2026-12-22T21:24:35Z",
    "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "86501db6fda9",
-   "title": "Nuevo listado de WEEX: Solana Classic (SOLC) ya disponible para trading al contado",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBsdXVmRzhPZldBSjR4bV9FbHpjNFdsNnFYN3F3cVVTUVA1QVJjdms5OW1sNGkzdVhWeW1Qd2oxYlhqeVBoUlVYcGJQV2l2OVlrc29aV2JrZUhGRDF6NzVrV0MzZHN0aWhtMVRNclVFWUhqZVk?oc=5",
-   "source": "WEEX",
-   "published": "2026-12-22T20:50:00Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "b3693ecc5334",
-   "title": "Coinbase Accelerates Quantum Defense Plans for Bitcoin, Ethereum and Solana",
-   "url": "https://u.today/coinbase-accelerates-quantum-defense-plans-for-bitcoin-ethereum-and-solana",
-   "source": "U.Today",
-   "published": "2026-12-22T20:46:43Z",
-   "coins": [
-    "BTC",
     "SOL"
    ],
    "lang": "en",
@@ -10161,18 +10172,6 @@
    ],
    "lang": "en",
    "sentiment": "bearish"
-  },
-  {
-   "id": "b3afd62b4190",
-   "title": "Ethena USDe price: Ethena Pay announces ENA locks for Pro and VIP tiers",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOMS1abDRxNjBiQWFTWFhDdkoycXdGRTJwcHI4NEd0Y3lJNkZEWmtSWWFnWFdVc2o4NGpEQzNTSGxsSnNqMmN0dDE0Rzc1anVFQTY5S1ZoRXhoby1MWkhudThqTk5oVXhsSWlwOF80N0NlaEwwT2JvcTVXbjBlODFIVWh6QndOaGNwcXBHejBneGVOcTViaUxwTHpDNEIzUjNMdlJ2ekVWTGdsb3hfTUVwdnJEbWh6TGtMZ1NFMlFWenJTZkJ0cGd6bWRHd28?oc=5",
-   "source": "ad-hoc-news.de",
-   "published": "2026-12-13T06:03:40Z",
-   "coins": [
-    "ENA"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
   },
   {
    "id": "c689bbdfd70c",
