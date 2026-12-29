@@ -453,6 +453,14 @@
 
   /* ---------- Anchored Volume Profile ---------- */
   const AVP_ROWS = [12, 24, 48, 72];
+  const AVP_UP = '#26a69a', AVP_DOWN = '#ef5350', AVP_EVEN = '#a1a1aa';
+  // Treat rows within 45–55% as balanced.
+  function avpSide(up, down) {
+    const total = up + down;
+    if (!(total > 0)) return 0;
+    const diff = (up - down) / total;
+    return Math.abs(diff) < 0.10 ? 0 : diff > 0 ? 1 : -1;
+  }
   function avpRows(d) { return AVP_ROWS.includes(d.rows) ? d.rows : 24; }
   function lowerBoundTime(cs, t) {
     let lo = 0, hi = cs.length;
@@ -507,7 +515,9 @@
       if (rows[j].total > rows[poc].total ||
           (rows[j].total === rows[poc].total && Math.abs(j - center) < Math.abs(poc - center))) poc = j;
     }
-    const base = { start, partial: anchorTime < cs[0].time, low, high, rows, total, max: rows[poc].total, pocIndex: poc };
+    let up = 0, down = 0;
+    for (const r of rows) { up += r.up; down += r.down; }
+    const base = { start, up, down, partial: anchorTime < cs[0].time, low, high, rows, total, max: rows[poc].total, pocIndex: poc };
     if (!(total > 0)) return Object.assign(base, { empty: true });
 
     // Expand outward from the POC, adding the larger neighboring row while it fits within 70%.
@@ -1404,6 +1414,7 @@
       const list = getDrawings(this.coin, this.tf);
       // Profiles sit behind the user's lines so those lines stay easy to read.
       this.avpLabelBoxes = [];
+      this.avpBadgeBoxes = [];
       list.forEach((d, idx) => { if (d.type === 'avp' && idx !== this.selected) this.paintDrawing(d, area, false, idx); });
       list.forEach((d, idx) => { if (d.type === 'avp' && idx === this.selected) this.paintDrawing(d, area, false, idx); });
       list.forEach((d, idx) => { if (d.type !== 'avp') this.paintDrawing(d, area, false, idx); });
@@ -1558,18 +1569,27 @@
         const y = Math.min(b.y1, b.y2), h = Math.abs(b.y2 - b.y1);
         if (y + h < 0 || y > area.plotH) return;
         const gap = h >= 5 ? 1 : 0;
+        const bh = Math.max(1, h - gap);
         const inVA = j >= p.vaLow && j <= p.vaHigh;
-        const alpha = (inVA ? 0.38 : 0.20) + (selected || hovered ? 0.07 : 0);
+        const side = avpSide(b.r.up, b.r.down);
+        const balanced = inVA ? 0.42 : 0.30;
+        const strong = inVA ? 0.76 : 0.58;
+        const weak = inVA ? 0.17 : 0.12;
+        const boost = selected || hovered ? 0.05 : 0;
+        const alphaFor = (s) => (side === 0 ? balanced : side === s ? strong + boost : weak);
         const upW = b.r.total > 0 ? b.width * b.r.up / b.r.total : 0;
-        const upColor = custom ? custom : '#26a69a';
-        const downColor = custom ? custom : '#ef5350';
         // Up volume starts at the right edge; down volume continues outward to the left.
-        ctx.fillStyle = hexA(upColor, alpha);
-        ctx.fillRect(g.right - upW, y, upW, Math.max(1, h - gap));
-        ctx.fillStyle = hexA(downColor, custom ? alpha * 0.55 : alpha);
-        ctx.fillRect(g.right - b.width, y, b.width - upW, Math.max(1, h - gap));
-      });
+        // Directional colors stay consistent when a custom color tints the profile's lines.
+        ctx.fillStyle = hexA(AVP_UP, alphaFor(1));
+        ctx.fillRect(g.right - upW, y, upW, bh);
+        ctx.fillStyle = hexA(AVP_DOWN, alphaFor(-1));
+        ctx.fillRect(g.right - b.width, y, b.width - upW, bh);
 
+        // Aligned dominance marker along the right edge of the histogram.
+        const markW = area.plotW < 220 ? 2 : b.width < 6 ? Math.max(1.5, b.width) : 3;
+        ctx.fillStyle = side === 0 ? AVP_EVEN : side > 0 ? AVP_UP : AVP_DOWN;
+        ctx.fillRect(g.right - markW, y, markW, bh);
+      });
       // Subtle anchor at the starting candle, with a handle that is always visible for dragging.
       const ax = p.partial ? g.handleX : g.sx;
       if (ax >= -1 && ax <= area.plotW + 1) {
@@ -1660,6 +1680,131 @@
         const y = Math.max(8, Math.min(area.plotH - 8, Math.min(g.top, g.handleY) - 10));
         label('AVP: partial history', y, accent, lx);
       }
+      this.paintAVPSummary(d, g, area, selected, hovered);
+      ctx.restore();
+    }
+
+    paintAVPSummary(d, g, area, selected, hovered) {
+      const p = g.p;
+      if (p.empty) return;
+      const ctx = this.ctx;
+      const narrow = area.plotW < 260;
+      const size = area.plotW < 500 ? 10 : 11;
+      const regular = size + 'px system-ui, sans-serif';
+      const bold = '700 ' + size + 'px system-ui, sans-serif';
+      let up = p.up, down = p.down;
+      const side = avpSide(up, down);
+      const upPct = Math.round(up / p.total * 100), downPct = 100 - upPct;
+      const colorFor = (s) => s > 0 ? '#4fd1c0' : s < 0 ? '#ff7b74' : '#c4c4c4';
+
+      let parts = [
+        { text: '▲ ' + upPct + '%' + (narrow ? '' : ' Up'), color: side === -1 ? '#b8b8b8' : colorFor(1), bold: side === 1 },
+        { text: ' · ', color: '#777777', bold: false },
+        { text: '▼ ' + downPct + '%' + (narrow ? '' : ' Down'), color: side === 1 ? '#b8b8b8' : colorFor(-1), bold: side === -1 },
+      ];
+      const widthOf = (list) => list.reduce((sum, part) => {
+        ctx.font = part.bold ? bold : regular;
+        return sum + ctx.measureText(part.text).width;
+      }, 0);
+      let textW = widthOf(parts);
+      if (textW + 14 > area.plotW - 4) {
+        parts[0].text = '▲' + upPct + '%';
+        parts[2].text = '▼' + downPct + '%';
+        textW = widthOf(parts);
+      }
+
+      let pocText = '';
+      let pocColor = '#c4c4c4';
+      if (selected || hovered) {
+        const r = p.rows[p.pocIndex];
+        const ps = avpSide(r.up, r.down);
+        pocColor = colorFor(ps);
+        const pct = Math.round(Math.max(r.up, r.down) / r.total * 100);
+        pocText = ps === 0 ? 'POC: balanced 50/50'
+          : 'POC: ' + (ps > 0 ? '▲ ' : '▼ ') + pct + '% ' + (ps > 0 ? 'Up' : 'Down');
+        if (ps === 0) {
+          const pu = Math.round(r.up / r.total * 100);
+          pocText = 'POC: balanced ' + pu + '/' + (100 - pu);
+        }
+      }
+      ctx.font = regular;
+      const pocW = pocText ? ctx.measureText(pocText).width : 0;
+      const w = Math.min(area.plotW - 4, Math.ceil(Math.max(textW, pocW)) + 12);
+      const h = pocText ? 34 : 20;
+      const x = Math.max(2, area.plotW - w - 2);
+
+      if (!this.avpBadgeBoxes) this.avpBadgeBoxes = [];
+      const overlaps = (a, b) => a.x < b.x + b.w + 2 && a.x + a.w + 2 > b.x && a.y < b.y + b.h + 2 && a.y + a.h + 2 > b.y;
+      const obstacles = this.avpBadgeBoxes.slice();
+      try {
+        const wr = this.wrap.getBoundingClientRect();
+        for (const el of [this.legend, this.styleBar]) {
+          if (!el || el.hidden) continue;
+          // On smaller layouts the legend can extend across the whole pane.
+          for (const child of (el === this.legend ? Array.from(el.children) : [el])) {
+            const r = child.getBoundingClientRect();
+            if (r.width && r.height) obstacles.push({ x: r.left - wr.left, y: r.top - wr.top, w: r.width, h: r.height });
+          }
+        }
+      } catch (e) { /* ignore */ }
+
+      const volumeTop = (this.cfg.ind.vol || this.cfg.ind.heat)
+        ? area.plotH * (area.plotH < 300 ? 0.82 : 0.84) : area.plotH;
+      const below = g.bottom + 5, above = g.top - h - 5;
+      const candidates = [below, above];
+      for (let k = 1; k <= 8; k++) {
+        candidates.push(below + k * (h + 3), above - k * (h + 3));
+      }
+      // If the profile fills the pane, keep the summary flush right near its upper or lower edge.
+      candidates.push(Math.max(2, Math.min(area.plotH - h - 2, g.top + 2)),
+        Math.max(2, Math.min(area.plotH - h - 2, g.bottom - h - 2)));
+
+      let chosen = null, best = Infinity;
+      for (let i = 0; i < candidates.length; i++) {
+        const y0 = candidates[i];
+        const y = Math.max(2, Math.min(area.plotH - h - 2, y0));
+        const box = { x, y, w, h };
+        let score = i * 0.1;
+        if (Math.abs(y - y0) > 0.5) score += 20;
+        if (this.avpBadgeBoxes.some((b) => overlaps(box, b))) score += 1000;
+        if (obstacles.some((b) => overlaps(box, b))) score += 100;
+        if (y + h > volumeTop) score += 30;
+        if (y < g.bottom && y + h > g.top) score += 15;
+        if (score < best) { best = score; chosen = box; }
+        if (score === 0) break;
+      }
+      if (!chosen) return;
+      const y = chosen.y;
+      this.avpBadgeBoxes.push(chosen);
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(8,8,8,.90)';
+      ctx.fillRect(x, y, w, h);
+      const custom = normColor(d.color);
+      ctx.strokeStyle = custom ? hexA(custom, 0.85) : selected ? 'rgba(247,183,49,.75)' : 'rgba(255,255,255,.18)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      let tx = x + (w - textW) / 2;
+      for (const part of parts) {
+        ctx.font = part.bold ? bold : regular;
+        ctx.fillStyle = part.color;
+        ctx.fillText(part.text, tx, y + 9);
+        tx += ctx.measureText(part.text).width;
+      }
+      if (pocText) {
+        ctx.font = regular;
+        ctx.fillStyle = pocColor;
+        ctx.textAlign = 'center';
+        ctx.fillText(pocText, x + w / 2, y + 23);
+      }
+      const barX = x + 1, barW = w - 2, upW = barW * up / p.total;
+      ctx.fillStyle = hexA(AVP_UP, side === -1 ? 0.35 : 1);
+      ctx.fillRect(barX, y + h - 3, upW, 2);
+      ctx.fillStyle = hexA(AVP_DOWN, side === 1 ? 0.35 : 1);
+      ctx.fillRect(barX + upW, y + h - 3, barW - upW, 2);
       ctx.restore();
     }
 
