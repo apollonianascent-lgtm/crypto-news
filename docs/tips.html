@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Saturn">
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="tips.css?v=tips2">
+<link rel="stylesheet" href="tips.css?v=tips3">
 <link rel="stylesheet" href="pwa.css?v=pwa1">
 </head>
 <body class="tips-page">
@@ -283,7 +283,8 @@
   <!-- 5. Patterns -->
   <section class="sec" id="anchored-volume-profile" aria-labelledby="avp-h">
     <div class="sechead"><span class="kicker">Section 5</span><h2 id="avp-h">Anchored Volume Profile</h2></div>
-    <p class="secintro">Anchored Volume Profile (AVP) shows how much volume traded at different prices, starting from a candle you choose and continuing to the latest candle. It updates as new trades arrive.</p>
+    <p class="secintro">Anchored Volume Profile (AVP) shows how much volume traded at different prices, starting from a candle you choose and continuing to the latest candle. Longer horizontal bars mean more volume at that price. The three key levels update as new trades arrive.</p>
+
     <div class="cards c2">
       <div class="card gold">
         <h3>How to place it</h3>
@@ -295,14 +296,115 @@
         <p>In Cursor mode, drag the anchor handle to move the start to another candle. Select the profile to change its color, line style or number of rows (24 by default). Use the trash button, Delete, Undo or Clear to remove profiles. Each coin and timeframe saves its own profiles in this browser.</p>
       </div>
       <div class="card">
-        <h3>How to read it</h3>
-        <p><b>POC (Point of Control):</b> the price row with the most volume since the anchor. It often acts as a reference level where price may find support or resistance.</p>
-        <p><b>Value area:</b> the range around the POC that contains about 70% of the volume. It expands outward from the POC, adding the neighboring row with more volume.</p>
-        <p><b>VAH and VAL:</b> Value Area High and Value Area Low are the upper and lower edges of that range. Price moving outside them can signal a breakout or a move away from the area where most trading occurred.</p>
+        <h3>Where to anchor it</h3>
+        <ul>
+          <li><b>Swing high or swing low:</b> see where trading concentrated after a reversal.</li>
+          <li><b>Breakout candle:</b> check whether the market accepted the new prices.</li>
+          <li><b>News event:</b> compare trading before and after a major announcement.</li>
+          <li><b>Start of a trend or a range:</b> find the main levels of that move or sideways market.</li>
+        </ul>
       </div>
     </div>
-    <p class="secintro" style="margin-top:16px">This profile is an <b>estimate based on candle volume</b>. Each candle's volume is spread across its high-to-low range. The entire volume of a candle counts as <b>up</b> if that candle closed at or above its open, and as <b>down</b> if it closed below its open. Up and down are therefore inferred from candle direction; they are <b>not real buy/sell order flow</b>, and the levels may differ slightly from TradingView.</p>
-    <p class="secintro" style="margin-top:10px"><b>Reading dominance:</b> In each row, the side with more volume is drawn more strongly and marked with a colored strip on the right edge of the histogram; the smaller side is dimmed. A gray strip means the row is roughly balanced (45–55%). The summary badge on the right edge of the chart shows the up and down shares of the whole profile and highlights the larger side. When you select or hover over a profile, the badge also shows the split at the POC. A custom color changes the profile's lines and badge border, while the volume bars keep their teal and red directional colors. If the anchor is older than the loaded history, the profile uses the available candles and shows "partial history".</p>
+
+    <h3 class="hv-sub">The three key levels</h3>
+    <figure class="diagram">
+      <div class="avp-illus" role="img" aria-label="Illustration of a volume profile. Horizontal bars show volume at each price. VAH marks the top of the shaded value area, POC marks the longest bar in the middle, and VAL marks the bottom of the value area.">
+        <div class="avp-head" aria-hidden="true"><span>Price level</span><span>Volume by price</span></div>
+        <div class="avp-rows">
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:10.5%"><i class="dn" style="width:38%"></i><i class="up" style="width:62%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"><span class="avp-side">Higher price</span></div><div class="avp-track"><div class="avp-bar" style="width:15.8%"><i class="dn" style="width:55%"></i><i class="up" style="width:45%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:21.1%"><i class="dn" style="width:30%"></i><i class="up" style="width:70%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:21.1%"><i class="dn" style="width:45%"></i><i class="up" style="width:55%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:31.6%"><i class="dn" style="width:35%"></i><i class="up" style="width:65%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:36.8%"><i class="dn" style="width:25%"></i><i class="up" style="width:75%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:42.1%"><i class="dn" style="width:52%"></i><i class="up" style="width:48%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:47.4%"><i class="dn" style="width:32%"></i><i class="up" style="width:68%"></i></div></div></div>
+          <div class="avp-row in top" aria-hidden="true"><div class="avp-label"><span class="avp-tag vah">VAH</span></div><div class="avp-track"><div class="avp-bar" style="width:57.9%"><i class="dn" style="width:28%"></i><i class="up" style="width:72%"></i></div></div></div>
+          <div class="avp-row in" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:68.4%"><i class="dn" style="width:40%"></i><i class="up" style="width:60%"></i></div></div></div>
+          <div class="avp-row in" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:78.9%"><i class="dn" style="width:42%"></i><i class="up" style="width:58%"></i></div></div></div>
+          <div class="avp-row in" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:89.5%"><i class="dn" style="width:35%"></i><i class="up" style="width:65%"></i></div></div></div>
+          <div class="avp-row in poc" aria-hidden="true"><div class="avp-label"><span class="avp-tag pc">POC</span></div><div class="avp-track"><div class="avp-bar" style="width:100.0%"><i class="dn" style="width:30%"></i><i class="up" style="width:70%"></i></div></div></div>
+          <div class="avp-row in" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:89.5%"><i class="dn" style="width:48%"></i><i class="up" style="width:52%"></i></div></div></div>
+          <div class="avp-row in" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:73.7%"><i class="dn" style="width:55%"></i><i class="up" style="width:45%"></i></div></div></div>
+          <div class="avp-row in" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:63.2%"><i class="dn" style="width:60%"></i><i class="up" style="width:40%"></i></div></div></div>
+          <div class="avp-row in bottom" aria-hidden="true"><div class="avp-label"><span class="avp-tag val">VAL</span></div><div class="avp-track"><div class="avp-bar" style="width:52.6%"><i class="dn" style="width:45%"></i><i class="up" style="width:55%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:42.1%"><i class="dn" style="width:38%"></i><i class="up" style="width:62%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:31.6%"><i class="dn" style="width:52%"></i><i class="up" style="width:48%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:21.1%"><i class="dn" style="width:60%"></i><i class="up" style="width:40%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"><span class="avp-side">Lower price</span></div><div class="avp-track"><div class="avp-bar" style="width:15.8%"><i class="dn" style="width:45%"></i><i class="up" style="width:55%"></i></div></div></div>
+          <div class="avp-row" aria-hidden="true"><div class="avp-label"></div><div class="avp-track"><div class="avp-bar" style="width:10.5%"><i class="dn" style="width:55%"></i><i class="up" style="width:45%"></i></div></div></div>
+          <div class="avp-va-label" aria-hidden="true" style="top:40.91%">Value area</div>
+        </div>
+      </div>
+      <div class="legendrow avp-legend"><span><i class="avp-key up"></i>Up-candle volume</span><span><i class="avp-key dn"></i>Down-candle volume</span><span><i class="avp-key va"></i>Shaded value area (about 70%)</span></div>
+      <figcaption>Illustration only. The shaded band marks the value area, whose bars are brighter, just as on your chart.</figcaption>
+    </figure>
+
+    <div class="cards c3">
+      <div class="card gold avp-poc-order">
+        <h3><span class="goldtx">POC</span> · Point of Control</h3>
+        <p><b>What it is:</b> the price range where the most volume traded since your anchor.</p>
+        <p><b>How it's calculated:</b> the chart divides the range from the lowest to the highest price into equal price rows (24 by default) and spreads each candle's volume across the rows it touched. The row with the largest total of up and down volume is the POC; the line (gold by default) sits at the middle of that row.</p>
+        <p><b>How to use it:</b> as a reference for support, resistance or a possible target when price moves away and returns.</p>
+      </div>
+      <div class="card avp-level">
+        <h3><span class="avp-blue">VAH</span> · Value Area High</h3>
+        <p><b>What it is:</b> the upper edge of the value area.</p>
+        <p><b>How it's calculated:</b> start at the POC and add the neighboring row above or below, whichever has more volume. Stop before the total would exceed 70% of all volume. VAH is the top of the highest row included.</p>
+        <p><b>How to use it:</b> in a range, watch for price to stall or turn down here. Above VAH, watch whether a breakout holds.</p>
+      </div>
+      <div class="card avp-level">
+        <h3><span class="avp-blue">VAL</span> · Value Area Low</h3>
+        <p><b>What it is:</b> the lower edge of the value area.</p>
+        <p><b>How it's calculated:</b> it comes from the same outward expansion from the POC. VAL is the bottom of the lowest row included in the approximately 70% value area.</p>
+        <p><b>How to use it:</b> in a range, watch for price to hold or bounce here. Below VAL, watch whether a downward move continues.</p>
+      </div>
+    </div>
+
+    <h3 class="hv-sub">How to read price around them</h3>
+    <div class="cards c3">
+      <div class="card">
+        <h3>Balance inside the value area</h3>
+        <p>When price keeps trading between VAL and VAH, buyers and sellers are roughly in agreement. The market has accepted those prices, and range trading is common.</p>
+      </div>
+      <div class="card">
+        <h3>Support and resistance</h3>
+        <p>VAH often acts as resistance from below and as support after price breaks above it. VAL often acts as support from above and as resistance after price breaks below it. Wait for the candle reaction to confirm.</p>
+      </div>
+      <div class="card bull">
+        <h3>Breakout that holds</h3>
+        <p>If several candles close and stay above VAH or below VAL, especially with rising volume, the market is out of balance. This can signal a new trend. A successful retest of the broken edge adds confidence.</p>
+      </div>
+      <div class="card warn">
+        <h3>Failed breakout</h3>
+        <p>If price pokes above VAH or below VAL and quickly closes back inside, the breakout may have failed. Traders often watch for a return toward the POC, and sometimes toward the opposite edge.</p>
+      </div>
+      <div class="card gold">
+        <h3>POC as a magnet</h3>
+        <p>In a balanced market, price that moves away from the POC often drifts back toward it. In a strong trend, price can stay far from the POC, so don't assume it must return.</p>
+      </div>
+      <div class="card">
+        <h3>High- and low-volume nodes</h3>
+        <p><b>High-volume nodes</b> are long bars: price spent time there and may slow down again. <b>Low-volume nodes</b> are short bars between busier areas: price often moves quickly through them because little trading was accepted there.</p>
+      </div>
+    </div>
+
+    <div class="card mt">
+      <h3>Reading up and down volume</h3>
+      <p><b>Reading dominance:</b> In each row, the side with more volume is drawn more strongly and marked with a colored strip on the right edge of the histogram; the smaller side is dimmed. A gray strip means the row is roughly balanced (45–55%). The summary badge on the right edge of the chart shows the up and down shares of the whole profile and highlights the larger side. When you select or hover over a profile, the badge also shows the split at the POC. A custom color changes the profile's lines and badge border, while the volume bars keep their teal and red directional colors. If the anchor is older than the loaded history, the profile uses the available candles and shows "partial history".</p>
+    </div>
+
+    <div class="card warn mt">
+      <h3>Common mistakes</h3>
+      <ul>
+        <li><b>Treating levels as exact:</b> think of each level as a small zone and wait for confirmation.</li>
+        <li><b>Anchoring at random or changing the anchor</b> just to make a trade look good. Pick a meaningful starting point.</li>
+        <li><b>Forgetting that levels move:</b> adding new candles, dragging the anchor or changing the number of rows can shift the POC, VAH and VAL.</li>
+        <li><b>Reading teal and red as actual buying and selling:</b> they only reflect candle direction.</li>
+      </ul>
+      <p class="avp-estimate">This profile is an <b>estimate based on candle volume</b>. Each candle's volume is spread across its high-to-low range. The entire volume of a candle counts as <b>up</b> if that candle closed at or above its open, and as <b>down</b> if it closed below its open. Up and down are therefore inferred from candle direction; they are <b>not real buy/sell order flow</b>, and the levels may differ slightly from TradingView.</p>
+    </div>
+    <p class="hv-disc">Educational reference only — not financial advice.</p>
   </section>
 
   <section class="sec" id="long-short-positions" aria-labelledby="positions-h">
