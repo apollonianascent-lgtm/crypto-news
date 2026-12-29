@@ -182,6 +182,7 @@ body::after{background-image:
 .inds button[data-ind=ema200][aria-pressed=true],
 .inds button[data-ind=rsi][aria-pressed=true]{border-color:currentColor;background:rgba(255,255,255,.07)}
 .rsilabel{line-height:1.4;background:rgba(0,0,0,.65);padding:0 4px;border-radius:4px}
+.rsima{white-space:nowrap}
 .rsizone{margin-left:6px;font-weight:600}
 .rsizone:empty{display:none}
 @media (min-width:761px){

@@ -127,6 +127,24 @@
     return al === 0 ? (ag === 0 ? 50 : 100) : 100 - 100 / (1 + ag / al);
   }
 
+  // TradingView's default RSI smoothing: a 14-period simple moving average of RSI.
+  function rsiMaCalc(vals, start = 0, previous = null) {
+    const n = 14, resume = !!previous && start > 0;
+    const out = resume ? previous : new Array(vals.length).fill(null);
+    out.length = vals.length;
+    for (let i = resume ? start : 0; i < vals.length; i++) {
+      let sum = 0, valid = i >= n - 1;
+      if (valid) {
+        for (let j = i - n + 1; j <= i; j++) {
+          if (vals[j] == null || !Number.isFinite(vals[j])) { valid = false; break; }
+          sum += vals[j];
+        }
+      }
+      out[i] = valid ? sum / n : null;
+    }
+    return out;
+  }
+
   /* ---------- Supertrend (ATR 10, multiplier 3, Wilder/RMA ATR) ---------- */
   // Returns { line: number|null[], dir: 1 (bullish) | -1 (bearish) | 0 (not ready)[] }
   function supertrendCalc(cs, period, mult, start = 0, previous = null) {
@@ -714,6 +732,24 @@
       this.rsiSeries.createPriceLine({ price: 50, color: 'rgba(163,163,163,.25)', lineWidth: 1, lineStyle: 3, axisLabelVisible: false, title: '' });
       this.rsiSeries.createPriceLine({ price: 30, color: 'rgba(63,185,80,.85)', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: '' });
       this.rsiSeries.applyOptions({ autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }) });
+      this.rsiMaSeries = this.rsiChart.addLineSeries({
+        color: '#f7d02c', lineWidth: 1, priceLineVisible: false, lastValueVisible: true,
+        priceFormat: { type: 'price', precision: 1, minMove: 0.1 },
+        autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }),
+      });
+
+      this.heatBands = { bounds: null, bands: [] };
+      const heatView = {
+        zOrder: () => 'bottom',
+        renderer: () => ({ draw: (target) => target.useMediaCoordinateSpace((scope) => this.paintHeatBands(scope.context, scope.mediaSize)) }),
+      };
+      const heatViews = [heatView];
+      this.volSeries.attachPrimitive({
+        attached: ({ requestUpdate }) => { this.requestHeatUpdate = requestUpdate; },
+        detached: () => { this.requestHeatUpdate = null; },
+        paneViews: () => heatViews,
+        autoscaleInfo: () => null,
+      });
 
       this.syncScales();
       this.bindEvents();
@@ -1087,6 +1123,46 @@
 
     renderVolume() {
       this.volSeries.setData(this.candles.map((c, i) => this.volumePoint(i)));
+      if (this.requestHeatUpdate) this.requestHeatUpdate();
+    }
+
+    // HMV [xdecow] background zones. This primitive is visual only and never changes the volume scale.
+    paintHeatBands(ctx, size) {
+      this.heatBands = { bounds: null, bands: [] };
+      if (!this.cfg.ind.heat || !this.heatVals || !this.candles.length) return;
+      const stats = this.heatVals.stats && this.heatVals.stats[this.candles.length - 1];
+      if (!stats || stats.n < HEAT_MIN) return;
+      const mean = stats.mean;
+      const variance = Math.max(0, stats.m2 / stats.n);
+      const std = variance <= 1e-14 * mean * mean ? 0 : Math.sqrt(variance);
+      if (!(mean > 0) || !Number.isFinite(mean) || !Number.isFinite(std)) return;
+
+      const margins = this.chart.priceScale('vol').options().scaleMargins;
+      const top = Math.max(0, size.height * margins.top);
+      const bottom = Math.min(size.height, size.height * (1 - margins.bottom));
+      if (bottom <= top) return;
+      const levels = [0, ...[-0.5, 1, 2.5, 4, 5.5].map((k) => Math.max(0, mean + k * std))];
+      const clamp = (y) => Math.max(top, Math.min(bottom, y));
+      this.heatBands.bounds = { top, bottom, width: size.width };
+      this.heatBands.mean = mean;
+      this.heatBands.std = std;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, top, size.width, bottom - top);
+      ctx.clip();
+      for (let i = 0; i < HEAT_LEVELS.length; i++) {
+        const low = levels[i], high = levels[i + 1];
+        if (high <= low) continue;
+        const yLow = this.volSeries.priceToCoordinate(low), yHigh = this.volSeries.priceToCoordinate(high);
+        if (yLow == null || yHigh == null || !Number.isFinite(yLow) || !Number.isFinite(yHigh)) continue;
+        const y1 = clamp(yHigh), y2 = clamp(yLow);
+        if (y2 <= y1) continue;
+        const color = hexA(HEAT_LEVELS[i].color, 0.15);
+        ctx.fillStyle = color;
+        ctx.fillRect(0, y1, size.width, y2 - y1);
+        this.heatBands.bands.push({ level: i, low, high, top: y1, bottom: y2, color });
+      }
+      ctx.restore();
     }
 
     // Full render on load/refresh; live ticks recalculate and redraw only the changed tail.
@@ -1124,6 +1200,8 @@
       }
       this.rsiVals = rsiCalc(closes, 14, start, inc ? this.rsiVals : null);
       put(this.rsiSeries, this.rsiVals);
+      this.rsiMaVals = rsiMaCalc(this.rsiVals, start, inc ? this.rsiMaVals : null);
+      put(this.rsiMaSeries, this.rsiMaVals);
 
       this.st = supertrendCalc(cs, ST_PERIOD, ST_MULT, start, inc ? this.st : null);
       this.ms = structureCalc(cs, PIVOT_LR, start, inc ? this.ms : null);
@@ -1379,6 +1457,18 @@
         const zone = rv == null ? '' : rv >= 70 ? 'Overbought' : rv <= 30 ? 'Oversold' : '';
         const b = label.querySelector('b');
         if (b.textContent !== value) b.textContent = value;
+        let ma = label.querySelector('.rsima');
+        if (!ma) {
+          ma = document.createElement('span');
+          ma.className = 'rsima';
+          ma.style.color = '#f7d02c';
+          ma.style.marginLeft = '6px';
+          ma.title = 'RSI-based moving average: SMA 14 of RSI';
+          label.appendChild(ma);
+        }
+        const mv = this.rsiMaVals ? this.rsiMaVals[idx] : null;
+        const maText = 'SMA 14 ' + (mv != null ? mv.toFixed(2) : '—');
+        if (ma.textContent !== maText) ma.textContent = maText;
         let z = label.querySelector('.rsizone');
         if (!z) { z = document.createElement('span'); z.className = 'rsizone'; label.appendChild(z); }
         if (z.textContent !== zone) z.textContent = zone;
