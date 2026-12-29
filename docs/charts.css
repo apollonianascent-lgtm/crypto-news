@@ -206,3 +206,24 @@ body::after{background-image:
 .dsdefault:hover{background:#262626;color:#fff}
 @media (max-width:760px){.draws{flex-wrap:wrap;max-width:100%}}
 @media (min-width:1101px){.toolhint{flex:1 1 0;min-width:0;text-align:right}}
+
+/* Long / Short position tools */
+.dstool.position .dsswatches,.dstool.position .dscustom,.dstool.position .dssep,.dstool.position .dsstyle{display:none}
+.dsposition{font-size:.75rem;font-weight:600;color:#e5e5e5;padding:0 4px;white-space:nowrap}
+.dsposition[hidden]{display:none}
+.tool.pos-long[aria-pressed=true]{color:#4fd1c0;border-color:rgba(38,166,154,.7);background:rgba(38,166,154,.15)}
+.tool.pos-short[aria-pressed=true]{color:#ff7b74;border-color:rgba(239,83,80,.7);background:rgba(239,83,80,.15)}
+@media (min-width:1101px) and (max-width:1799px){.toolhint{display:none}}
+@media (min-width:761px) and (max-width:1599px){.draws{gap:1px}.draws .tbtn{padding-left:6px;padding-right:6px;gap:4px}}
+@media (max-width:760px){
+ .draws{display:flex;flex-wrap:nowrap;width:100%;gap:2px}
+ .draws .sep{display:none}
+ .draws .tbtn{flex:1 1 0;justify-content:center;min-width:0;padding:6px 0}
+ .draws .pos-long,.draws .pos-short{flex-grow:1.25}
+ .draws .pos-long svg,.draws .pos-short svg{display:none}
+ .draws .pos-long span,.draws .pos-short span{display:inline;font-size:.72rem}
+}
+@media (max-width:350px){
+ .draws{flex-wrap:wrap}
+ .draws .tbtn{flex:1 1 18%}
+}

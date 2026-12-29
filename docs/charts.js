@@ -892,7 +892,9 @@
       wrap.addEventListener('pointercancel', (e) => this.onEditUp(e), true);
       // Keep the browser from taking over a touch gesture that is moving a volume profile anchor.
       const holdAVPTouch = (e) => {
-        if (!this.drag || this.drag.part !== 'a' || !this.drag.orig || this.drag.orig.type !== 'avp') return;
+        if (!this.drag || !this.drag.orig) return;
+        const position = isPosition(this.drag.orig);
+        if (!position && (this.drag.part !== 'a' || this.drag.orig.type !== 'avp')) return;
         if (e.cancelable) e.preventDefault();
       };
       wrap.addEventListener('touchstart', holdAVPTouch, { capture: true, passive: false });
@@ -1415,6 +1417,7 @@
       // Profiles sit behind the user's lines so those lines stay easy to read.
       this.avpLabelBoxes = [];
       this.avpBadgeBoxes = [];
+      this.positionLabelBoxes = [];
       list.forEach((d, idx) => { if (d.type === 'avp' && idx !== this.selected) this.paintDrawing(d, area, false, idx); });
       list.forEach((d, idx) => { if (d.type === 'avp' && idx === this.selected) this.paintDrawing(d, area, false, idx); });
       list.forEach((d, idx) => { if (d.type !== 'avp') this.paintDrawing(d, area, false, idx); });
@@ -1842,6 +1845,250 @@
       this.ctx.beginPath(); this.ctx.arc(x, y, 4, 0, Math.PI * 2); this.ctx.fill();
     }
 
+    /* ---------- long / short position drawing ---------- */
+    makePosition(type, pt) {
+      const cs = this.candles, area = this.plotArea();
+      const entry = pt.p;
+      let atr = 0, count = 0;
+      for (let i = Math.max(1, cs.length - 14); i < cs.length; i++) {
+        const c = cs[i], prev = cs[i - 1].close;
+        atr += Math.max(c.high - c.low, Math.abs(c.high - prev), Math.abs(c.low - prev));
+        count++;
+      }
+      if (count) atr /= count;
+      const ey = this.priceToY(entry), ex = this.timeToX(pt.t);
+      if (ey == null || ex == null) return null;
+      const below = this.yToPrice(ey + 20);
+      const perPx = below == null ? 0 : Math.abs(entry - below) / 20;
+      const minPx = Math.max(24, Math.min(38, area.plotH * 0.07));
+      const maxPx = Math.max(minPx, Math.min(64, area.plotH * 0.12));
+      let risk = atr;
+      if (perPx > 0) risk = Math.max(minPx * perPx, Math.min(maxPx * perPx, atr || minPx * perPx));
+      if (!(risk > 0)) risk = Math.abs(entry) * 0.01;
+
+      const dir = type === 'long' ? 1 : -1;
+      // Keep every level positive.
+      risk = Math.min(risk, entry / (dir > 0 ? 2 : 4));
+      let width = area.plotW < 500 ? Math.max(120, area.plotW * 0.48) : Math.max(150, Math.min(250, area.plotW * 0.23));
+      width = Math.min(width, area.plotW * 0.65);
+      const available = area.plotW - ex - 10;
+      if (available < width) width = Math.max(60, available);
+      const end = this.xToTime(ex + width);
+      if (end == null) return null;
+      return { type, a: { t: pt.t, p: entry }, end, stop: entry - dir * risk, target: entry + dir * risk * 2 };
+    }
+
+    positionGeometry(d) {
+      if (!isPosition(d) || !d.a) return null;
+      if (![d.a.t, d.a.p, d.end, d.stop, d.target].every(Number.isFinite)) return null;
+      const x1 = this.timeToX(d.a.t), x2 = this.timeToX(d.end);
+      const ye = this.priceToY(d.a.p), yt = this.priceToY(d.target), ys = this.priceToY(d.stop);
+      if ([x1, x2, ye, yt, ys].some((v) => v == null || !isFinite(v))) return null;
+      const mid = (x1 + x2) / 2;
+      return {
+        x1, x2, ye, yt, ys, mid,
+        handles: {
+          entry: [x1, ye],
+          target: [mid, yt],
+          stop: [mid, ys],
+          width: [x2, ye],
+        },
+      };
+    }
+
+    paintPosition(d, area, selected, hovered) {
+      const g = this.positionGeometry(d);
+      if (!g) return;
+      const top = Math.min(g.yt, g.ys), bottom = Math.max(g.yt, g.ys);
+      if (g.x2 < 0 || g.x1 > area.plotW || bottom < 0 || top > area.plotH) return;
+      const ctx = this.ctx;
+      const active = selected || hovered;
+      const profit = '#26a69a', loss = '#ef5350';
+      const w = g.x2 - g.x1;
+      ctx.save();
+      ctx.shadowBlur = 0;
+      ctx.shadowColor = 'transparent';
+      ctx.setLineDash(d.dashed ? [5, 4] : []);
+
+      const zone = (y, color) => {
+        ctx.fillStyle = hexA(color, active ? 0.25 : 0.19);
+        ctx.fillRect(g.x1, Math.min(y, g.ye), w, Math.abs(y - g.ye));
+        ctx.strokeStyle = hexA(color, active ? 0.95 : 0.72);
+        ctx.lineWidth = active ? 1.3 : 1;
+        ctx.strokeRect(g.x1, Math.min(y, g.ye), w, Math.abs(y - g.ye));
+      };
+      zone(g.yt, profit);
+      zone(g.ys, loss);
+      ctx.strokeStyle = active ? '#f3f4f6' : 'rgba(220,220,220,.8)';
+      ctx.lineWidth = active ? 1.4 : 1;
+      ctx.setLineDash(d.dashed ? [5, 4] : []);
+      ctx.beginPath(); ctx.moveTo(g.x1, g.ye); ctx.lineTo(g.x2, g.ye); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const stats = positionStats(d, this.lastPrice != null ? this.lastPrice : this.candles[this.candles.length - 1].close);
+      const compact = area.plotW < 500;
+      const fontSize = compact ? 10 : 11;
+      const lh = compact ? 14 : 16;
+      ctx.font = '600 ' + fontSize + 'px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const left = Math.max(2, g.x1), right = Math.min(area.plotW - 2, g.x2);
+      const cx = (left + right) / 2;
+      const visibleW = Math.max(0, right - left);
+      this.positionLabelBoxes = this.positionLabelBoxes || [];
+      const boxes = this.positionLabelBoxes;
+
+      const label = (variants, y, fill, zoneBorder, zoneCenter) => {
+        if (y < -lh || y > area.plotH + lh) return;
+        let text = variants[variants.length - 1];
+        for (const v of variants) {
+          if (ctx.measureText(v).width + 12 <= Math.max(visibleW - 8, 0)) { text = v; break; }
+        }
+        const tw = Math.min(area.plotW - 4, ctx.measureText(text).width + 12);
+        let x = Math.max(2, Math.min(cx - tw / 2, area.plotW - tw - 2));
+        if (tw <= visibleW) x = Math.max(left, Math.min(x, right - tw));
+        const clampY = (cy) => Math.max(lh / 2 + 1, Math.min(area.plotH - lh / 2 - 1, cy));
+        const score = (cy) => {
+          let n = 0;
+          for (const b of boxes) {
+            if (x < b.x + b.w + 1 && x + tw + 1 > b.x && Math.abs(cy - b.y) < (lh + b.h) / 2 + 1) n += 10;
+          }
+          if (active) {
+            for (const [hx, hy] of Object.values(g.handles)) {
+              if (hx > x - 7 && hx < x + tw + 7 && Math.abs(hy - cy) < lh / 2 + 7) n += 10;
+            }
+          }
+          return n;
+        };
+        let candidates = [y];
+        if (y === zoneBorder) {
+          const inside = zoneCenter > y ? 1 : -1;
+          const offset = active ? lh / 2 + 8 : lh / 2 + 3;
+          candidates = [
+            y + inside * offset, y - inside * offset,
+            y + inside * (offset + lh + 2), y - inside * (offset + lh + 2),
+            y - inside * (offset + 2 * (lh + 2))
+          ];
+        } else {
+          candidates.push(y - lh - 2, y + lh + 2, y - 2 * (lh + 2), y + 2 * (lh + 2));
+        }
+        candidates = candidates.map(clampY);
+        let cy = candidates[0], best = Infinity;
+        for (let i = 0; i < candidates.length; i++) {
+          const n = score(candidates[i]) + i * 0.1;
+          if (n < best) { best = n; cy = candidates[i]; }
+        }
+        cy = Math.max(lh / 2 + 1, Math.min(area.plotH - lh / 2 - 1, cy));
+        boxes.push({ x, y: cy, w: tw, h: lh });
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(x, cy - lh / 2, tw, lh, 3);
+        else ctx.rect(x, cy - lh / 2, tw, lh);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(text, x + tw / 2, cy + 0.5);
+      };
+
+      const name = d.type === 'long' ? 'Long' : 'Short';
+      const rr = Number.isFinite(stats.rr) ? stats.rr.toFixed(2) : '—';
+      const gain = signedPct(stats.gain), lost = signedPct(stats.loss);
+      const entryVariants = [];
+      const targetVariants = [], stopVariants = [];
+      if (active) {
+        if (stats.open != null) {
+          entryVariants.push(name + ' ' + fmtPrice(d.a.p) + ' · R:R 1:' + rr + ' · Open ' + signedPct(stats.open));
+          entryVariants.push('R:R 1:' + rr + ' · Open ' + signedPct(stats.open));
+        }
+        targetVariants.push('Target ' + fmtPrice(d.target) + '  ' + gain, fmtPrice(d.target) + '  ' + gain);
+        stopVariants.push('Stop ' + fmtPrice(d.stop) + '  ' + lost, fmtPrice(d.stop) + '  ' + lost);
+      }
+      entryVariants.push((active ? name + ' · ' : '') + 'R:R 1:' + rr, '1:' + rr);
+      targetVariants.push(gain);
+      stopVariants.push(lost);
+
+      // Prefer an entry label that fits between the side handles.
+      const entryOptions = active
+        ? entryVariants.filter(v => ctx.measureText(v).width + 12 <= visibleW - 28)
+        : entryVariants.slice();
+      if (active && !entryOptions.length) {
+        entryOptions.push(...entryVariants.filter(v => v.includes('R:R')).concat(entryVariants));
+      }
+      label(entryOptions.length ? entryOptions : entryVariants, g.ye, 'rgba(28,28,30,.94)');
+      label(targetVariants, g.yt, 'rgba(13,105,96,.94)', g.yt, g.ye);
+      label(stopVariants, g.ys, 'rgba(157,45,45,.94)', g.ys, g.ye);
+
+      if (active) {
+        for (const [part, [x, y]] of Object.entries(g.handles)) {
+          if (x < -8 || x > area.plotW + 8 || y < -8 || y > area.plotH + 8) continue;
+          const color = part === 'target' ? profit : part === 'stop' ? loss : '#d4d4d4';
+          ctx.beginPath();
+          ctx.arc(x, y, compact ? 6 : 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff'; ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = color; ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    hitPositionHandle(d, x, y, radius) {
+      const g = this.positionGeometry(d);
+      if (!g) return null;
+      let best = null, distance = Infinity;
+      for (const [part, [hx, hy]] of Object.entries(g.handles)) {
+        const dist = Math.hypot(hx - x, hy - y);
+        if (dist <= radius && dist < distance) { best = part; distance = dist; }
+      }
+      return best;
+    }
+
+    dragPosition(d, x, y) {
+      const drag = this.drag, o = drag.orig;
+      if (!drag.moved) return false;
+      const sx = this.timeToX(o.a.t), ex = this.timeToX(o.end);
+      const ey = this.priceToY(o.a.p);
+      if (sx == null || ex == null || ey == null) return false;
+      const dx = x - drag.startX, dy = y - drag.startY;
+      const dir = d.type === 'long' ? 1 : -1;
+      const eps = Math.max(Math.abs(o.a.p) * 1e-7, 1e-9);
+      const minWidth = 12;
+
+      if (drag.part === 'target' || drag.part === 'stop') {
+        const startY = drag.part === 'target' ? this.priceToY(o.target) : this.priceToY(o.stop);
+        if (startY == null) return false;
+        const p = this.yToPrice(startY + dy);
+        if (p == null || !isFinite(p)) return false;
+        const side = drag.part === 'target' ? dir : -dir;
+        let value = +p;
+        if (side > 0) value = Math.max(o.a.p + eps, value);
+        else value = Math.min(o.a.p - eps, value);
+        value = Math.max(eps, value);
+        d[drag.part] = value;
+      } else if (drag.part === 'width') {
+        const end = this.xToTime(Math.max(sx + minWidth, ex + dx));
+        if (end == null) return false;
+        d.end = Math.max(o.a.t + 1, end);
+      } else if (drag.part === 'entry') {
+        const t = this.xToTime(Math.min(ex - minWidth, sx + dx));
+        const p = this.yToPrice(ey + dy);
+        if (t == null || p == null || !isFinite(p)) return false;
+        const low = Math.min(o.stop, o.target), high = Math.max(o.stop, o.target);
+        d.a = { t: Math.min(o.end - 1, t), p: Math.max(low + eps * 0.1, Math.min(high - eps * 0.1, +p)) };
+      } else if (drag.part === 'body') {
+        const t = this.xToTime(sx + dx);
+        const p = this.yToPrice(ey + dy);
+        if (t == null || p == null || !isFinite(p)) return false;
+        const dt = t - o.a.t;
+        const minPrice = Math.min(o.a.p, o.stop, o.target);
+        const dp = Math.max(eps - minPrice, +p - o.a.p);
+        d.a = { t: o.a.t + dt, p: o.a.p + dp };
+        d.end = o.end + dt;
+        d.stop = o.stop + dp;
+        d.target = o.target + dp;
+      } else return false;
+      return true;
+    }
+
     paintDrawing(d, area, preview, idx) {
       fmtCoin = this.coin;
       const ctx = this.ctx;
@@ -1850,7 +2097,9 @@
       const selected = idx != null && idx === this.selected && tool === 'cursor';
       const hovered = idx != null && this.hoverHit && this.hoverHit.idx === idx && !selected && tool === 'cursor';
       if (selected || hovered) { ctx.shadowColor = 'rgba(255,255,255,.85)'; ctx.shadowBlur = selected ? 8 : 5; }
-      if (d.type === 'avp') {
+      if (isPosition(d)) {
+        this.paintPosition(d, area, selected, hovered);
+      } else if (d.type === 'avp') {
         this.paintAVP(d, area, selected, hovered);
       } else if (d.type === 'hline') {
         const y = this.priceToY(d.price);
@@ -1952,6 +2201,7 @@
         '</div>' +
         '<label class="dscustom" title="Custom color"><input type="color" value="#f7b731" aria-label="Custom color" title="Custom color"><span class="dscustom-ring" aria-hidden="true"></span></label>' +
         '<span class="dssep" aria-hidden="true"></span>' +
+        '<span class="dsposition" hidden></span>' +
         '<span class="dsavp" hidden>' +
           '<select class="dsrows" title="Volume profile rows" aria-label="Volume profile rows">' +
             AVP_ROWS.map((n) => '<option value="' + n + '">' + n + ' rows</option>').join('') +
@@ -2030,6 +2280,14 @@
       const d = this.isVisible() ? this.selectedDrawing() : null;
       if (!d) { if (!bar.hidden) bar.hidden = true; return; }
       bar.hidden = false;
+      const isPos = isPosition(d);
+      bar.classList.toggle('position', isPos);
+      const posLabel = bar.querySelector('.dsposition');
+      posLabel.hidden = !isPos;
+      if (isPos) {
+        const text = d.type === 'long' ? 'Long position' : 'Short position';
+        if (posLabel.textContent !== text) posLabel.textContent = text;
+      }
       const isAVP = d.type === 'avp';
       bar.querySelector('.dsavp').hidden = !isAVP;
       if (isAVP) {
@@ -2083,6 +2341,19 @@
       if (x > area.plotW || y > area.plotH) return null;
       const coarse = this.pointerType === 'touch' || this.pointerType === 'pen' || window.innerWidth < 760;
       const R = coarse ? 20 : 13, L = coarse ? 16 : 11;
+      // Selected positions get first chance at their handles when positions overlap.
+      const handleOrder = list.map((d, i) => i).reverse();
+      if (this.selected >= 0 && isPosition(list[this.selected])) {
+        handleOrder.splice(handleOrder.indexOf(this.selected), 1);
+        handleOrder.unshift(this.selected);
+      }
+      for (const i of handleOrder) {
+        const d = list[i];
+        if (isPosition(d)) {
+          const part = this.hitPositionHandle(d, x, y, coarse ? 22 : R);
+          if (part) return { idx: i, part };
+        }
+      }
       for (let i = list.length - 1; i >= 0; i--) {
         const d = list[i];
         if (d.type === 'avp') {
@@ -2120,6 +2391,15 @@
             }
           }
         }
+      }
+      const posOrder = list.map((d, i) => i).reverse();
+      if (this.selected >= 0 && isPosition(list[this.selected])) {
+        posOrder.splice(posOrder.indexOf(this.selected), 1);
+        posOrder.unshift(this.selected);
+      }
+      for (const i of posOrder) {
+        const g = this.positionGeometry(list[i]);
+        if (g && x >= g.x1 && x <= g.x2 && y >= Math.min(g.yt, g.ys) && y <= Math.max(g.yt, g.ys)) return { idx: i, part: 'body' };
       }
       // Lines the user drew take priority over the broader profile area.
       for (let i = list.length - 1; i >= 0; i--) {
@@ -2195,7 +2475,9 @@
         if (!d) return;
         const o = this.drag.orig;
         if (Math.abs(x - this.drag.startX) + Math.abs(y - this.drag.startY) > 2) this.drag.moved = true;
-        if (d.type === 'avp') {
+        if (isPosition(d)) {
+          if (!this.dragPosition(d, x, y)) return;
+        } else if (d.type === 'avp') {
           // Dragging the anchor changes the start; clicking the histogram only selects the profile.
           if (this.drag.part !== 'a' || !this.drag.moved || !this.avpReady()) return;
           const start = lowerBoundTime(this.candles, o.a.t);
@@ -2234,7 +2516,8 @@
       this.hoverHit = hit;
       if (hit) {
         const d = getDrawings(this.coin, this.tf)[hit.idx];
-        this.wrap.style.cursor = d && d.type === 'avp' ? (hit.part === 'a' ? 'ew-resize' : 'pointer') :
+        this.wrap.style.cursor = isPosition(d) ? (hit.part === 'target' || hit.part === 'stop' ? 'ns-resize' : hit.part === 'width' ? 'ew-resize' : hit.part === 'entry' ? 'move' : 'grab') :
+          d && d.type === 'avp' ? (hit.part === 'a' ? 'ew-resize' : 'pointer') :
           d && d.type === 'hline' ? 'ns-resize' : (hit.part === 'body' ? 'grab' : 'pointer');
       } else if (prev) {
         this.wrap.style.cursor = '';
@@ -2293,7 +2576,18 @@
       const pt = this.pointFromEvent(e);
       if (!pt) return;
       const list = getDrawings(this.coin, this.tf);
-      if (tool === 'avp') {
+      if (tool === 'long' || tool === 'short') {
+        const { x, y } = this.localXY(e);
+        const area = this.plotArea();
+        if (x < 0 || y < 0 || x > area.plotW || y > area.plotH || !(pt.p > 0)) return;
+        const pos = this.makePosition(tool, pt);
+        if (!pos) return;
+        list.push(pos);
+        setDrawings(this.coin, this.tf, list);
+        this.finishDrawing(list.length - 1);
+        setHint('Position selected: drag a handle to adjust it, or drag inside the box to move it.');
+        return;
+      } else if (tool === 'avp') {
         const { x, y } = this.localXY(e);
         const area = this.plotArea();
         if (x < 0 || y < 0 || x > area.plotW || y > area.plotH) return;
@@ -2343,6 +2637,23 @@
       this.hover = pt;
       this.scheduleDraw();
     }
+  }
+
+  function isPosition(d) { return !!d && (d.type === 'long' || d.type === 'short'); }
+  function signedPct(v) {
+    const n = Math.abs(v) < 0.005 ? 0 : v;
+    return (n >= 0 ? '+' : '') + n.toFixed(2) + '%';
+  }
+  function positionStats(d, current) {
+    const dir = d.type === 'long' ? 1 : -1;
+    const entry = d.a.p;
+    const risk = Math.abs(entry - d.stop), reward = Math.abs(d.target - entry);
+    return {
+      gain: dir * (d.target - entry) / entry * 100,
+      loss: dir * (d.stop - entry) / entry * 100,
+      rr: risk > 0 ? reward / risk : NaN,
+      open: current != null && isFinite(current) ? dir * (current - entry) / entry * 100 : null,
+    };
   }
 
   function distToSeg(px, py, x1, y1, x2, y2) {
@@ -2413,7 +2724,8 @@
       p.drawHint.hidden = !armed;
       if (armed) {
         const second = p.pending && (tool === 'trend' || tool === 'fib');
-        p.drawHint.textContent = tool === 'avp' ? 'Click a candle to anchor Volume Profile · Esc to cancel'
+        p.drawHint.textContent = tool === 'long' || tool === 'short' ? 'Click on chart to set ' + (tool === 'long' ? 'Long' : 'Short') + ' entry · Esc to cancel'
+          : tool === 'avp' ? 'Click a candle to anchor Volume Profile · Esc to cancel'
           : tool === 'hline' ? 'Click on chart to place H-Line · Esc to cancel'
           : second ? 'Click the second point · Esc to cancel'
           : tool === 'trend' ? 'Click 2 points to draw Trendline · Esc to cancel'
@@ -2432,6 +2744,8 @@
       hline: 'Horizontal line: click once on the highlighted chart.',
       fib: 'Fibonacci: click the start point, then the end point.',
       avp: 'Anchored Volume Profile: click a candle to start the profile from that bar to the latest bar.',
+      long: 'Long Position: click the chart to set the entry.',
+      short: 'Short Position: click the chart to set the entry.',
     };
     setHint(hints[t]);
     redrawAll();

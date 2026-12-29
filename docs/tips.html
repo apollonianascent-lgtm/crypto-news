@@ -35,6 +35,7 @@
     <a href="#rsi">RSI &amp; Volume</a>
     <a href="#heatmap-volume">Heat Volume</a>
     <a href="#anchored-volume-profile">Anchored Volume Profile</a>
+    <a href="#long-short-positions">Long &amp; Short</a>
     <a href="#patterns">Patterns</a>
     <a href="#candlesticks">Candlesticks</a>
     <a href="#checklist">Checklist</a>
@@ -304,8 +305,27 @@
     <p class="secintro" style="margin-top:10px"><b>Reading dominance:</b> In each row, the side with more volume is drawn more strongly and marked with a colored strip on the right edge of the histogram; the smaller side is dimmed. A gray strip means the row is roughly balanced (45–55%). The summary badge on the right edge of the chart shows the up and down shares of the whole profile and highlights the larger side. When you select or hover over a profile, the badge also shows the split at the POC. A custom color changes the profile's lines and badge border, while the volume bars keep their teal and red directional colors. If the anchor is older than the loaded history, the profile uses the available candles and shows "partial history".</p>
   </section>
 
+  <section class="sec" id="long-short-positions" aria-labelledby="positions-h">
+    <div class="sechead"><span class="kicker">Section 6</span><h2 id="positions-h">Long and Short Positions</h2></div>
+    <p class="secintro">Plan a trade on the chart and compare its potential gain with its potential loss.</p>
+    <div class="cards c2">
+      <div class="card gold">
+        <h3>Place and adjust</h3>
+        <p>In <a href="charts.html">Charts</a>, select <b>Long</b> or <b>Short</b>, then click or tap the chart to set the entry. A Long starts with its target above the entry and its stop below; a Short starts with the reverse. The initial target is twice as far from the entry as the stop.</p>
+        <p>In Cursor mode, drag the left handle to change the entry price and start time. Drag the handle on the green edge to change the target, the handle on the red edge to change the stop, and the right handle to change the width. Drag inside the box to move the whole position. Undo, Clear, Delete, or the trash button removes positions. Positions are saved separately for each coin and timeframe.</p>
+      </div>
+      <div class="card">
+        <h3>Read the labels</h3>
+        <p><b>Green:</b> the profit zone. The target label shows the target price and the percentage gain from entry.</p>
+        <p><b>Red:</b> the loss zone. The stop label shows the stop price and the percentage loss from entry.</p>
+        <p><b>R:R (risk/reward):</b> 1:2.00 means the potential gain is twice the potential loss. <b>Open</b> shows the percentage gain or loss from the entry to the current price, without leverage or fees.</p>
+        <p>Select or hover over a position to see full labels. These are planning drawings only; they do not place orders.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="patterns" aria-labelledby="pat-h">
-    <div class="sechead"><span class="kicker">Section 6</span><h2 id="pat-h">Chart Patterns</h2></div>
+    <div class="sechead"><span class="kicker">Section 7</span><h2 id="pat-h">Chart Patterns</h2></div>
     <p class="secintro">Patterns show the battle between buyers and sellers. A pattern is only confirmed when price <b>closes</b> beyond its breakout line; the invalidation tells you where the idea is wrong.</p>
     <div class="filters" role="group" aria-label="Filter patterns by type">
       <button type="button" data-filter="all" aria-pressed="true">All <small>13</small></button>
@@ -437,7 +457,7 @@
 
   <!-- 6. Candlesticks -->
   <section class="sec" id="candlesticks" aria-labelledby="cs-h">
-    <div class="sechead"><span class="kicker">Section 7</span><h2 id="cs-h">Key Candlestick Signals</h2></div>
+    <div class="sechead"><span class="kicker">Section 8</span><h2 id="cs-h">Key Candlestick Signals</h2></div>
     <p class="secintro">Single candles and pairs show who won that period. They matter most <b>at support, resistance or Fib levels</b>, not in the middle of a range.</p>
     <div class="cgrid">
       <article class="ccard">
@@ -470,7 +490,7 @@
 
   <!-- 7. Checklist -->
   <section class="sec" id="checklist" aria-labelledby="ck-h">
-    <div class="sechead"><span class="kicker">Section 8</span><h2 id="ck-h">Pre-Trade Checklist &amp; Risk Basics</h2></div>
+    <div class="sechead"><span class="kicker">Section 9</span><h2 id="ck-h">Pre-Trade Checklist &amp; Risk Basics</h2></div>
     <p class="secintro">Run through these five checks before every trade.</p>
     <ol class="checklist">
       <li><div><b>Check the higher timeframe trend first.</b><span>Look at the 4h or 1D and the EMA 200 before trading a lower timeframe setup.</span></div></li>
