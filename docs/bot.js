@@ -34,6 +34,8 @@
       candlestick: 1,
       pattern: 1,
     },
+    // Stop distance for the dedicated 1m entries: EMA crossover and RSI/SMA continuation.
+    oneMinStopAtr: 2.5,
     // Independent crossover scalp. Only closed candles on this timeframe trigger it.
     emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: false, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, useTp: true } },
     emaCrossLookback: 20,
@@ -589,7 +591,9 @@
   // Dedicated 1m entries share the scalp plan and its minimum reward/risk fallback.
   function dedicatedScalpPlan(ctx, side) {
     const { cs, i, atr, swings } = ctx;
-    const profile = BOT_CONFIG.tradeProfiles.scalp;
+    const multiple = BOT_CONFIG.oneMinStopAtr;
+    if (!(multiple > 0) || !isFinite(multiple)) return null;
+    const profile = Object.assign({}, BOT_CONFIG.tradeProfiles.scalp, { stopAtr: multiple });
     let plan = profilePlan(cs, i, side, ctx.atr, ctx.swings, ctx.vp, ctx.patterns, profile);
     if (!plan) {
       // A nearby level or reward check must not prevent a crossover scalp.
