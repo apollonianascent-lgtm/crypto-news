@@ -38,10 +38,10 @@
     oneMinStopAtr: 2.0,
     oneMinMaxLeverage: 1,           // Maximum notional per 1m trade, as a multiple of balance.
     // Independent crossover scalp. Only closed candles on this timeframe trigger it.
-    emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: false, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, useTp: true } },
+    emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: true, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, useTp: true } },
     emaCrossLookback: 20,
-    // The only RSI-based entry allowed on 1m: RSI crossing above its moving average in an uptrend.
-    rsiSmaCrossEntry: { enabled: true, tf: '1m' },
+    // The only RSI-based entries allowed on 1m: RSI crossing its moving average with stacked EMAs.
+    rsiSmaCrossEntry: { enabled: true, tf: '1m', long: true, short: true },
     rsiEntryDisabledTimeframes: ['1m'], // No general RSI votes here; other timeframes keep them.
     rsiMid: 50,
     heatHighLevel: 3,         // High or Extra High
@@ -608,19 +608,24 @@
     return plan;
   }
 
-  // Trend continuation on closed 1m candles only. RSI must newly cross above its
-  // SMA 14 while all three EMAs are stacked upward. Absolute RSI levels do not gate it.
+  // Trend continuation on closed 1m candles only. RSI must newly cross its SMA 14
+  // in the direction of a fully stacked uptrend or downtrend. Absolute RSI levels do not gate it.
   function ruleRsiSmaCrossEntry(ctx) {
     const cfg = BOT_CONFIG.rsiSmaCrossEntry;
     const { prep, i, cs, e20, e50, e200 } = ctx;
     if (!cfg || !cfg.enabled || prep.tf !== '1m' || prep.tf !== cfg.tf || i < 1 || !cs[i]) return null;
     if (e20 == null || e50 == null || e200 == null) return null;
-    if (!(e20 > e50 && e20 > e200 && e50 > e200)) return null;
     const ma = rsiMaOf(prep), rsi = prep.rsi;
     if ([rsi[i - 1], rsi[i], ma[i - 1], ma[i]].some((v) => v == null || !isFinite(v))) return null;
-    if (!(rsi[i - 1] <= ma[i - 1] && rsi[i] > ma[i])) return null;
-    const plan = dedicatedScalpPlan(ctx, 1);
-    return plan ? { side: 1, plan, label: 'RSI×SMA in uptrend (1m)', rule: 'rsiSmaCrossEntry', rsi: rsi[i] } : null;
+    let side = 0;
+    if (cfg.long !== false && e20 > e50 && e20 > e200 && e50 > e200 &&
+        rsi[i - 1] <= ma[i - 1] && rsi[i] > ma[i]) side = 1;
+    else if (cfg.short && e20 < e50 && e50 < e200 && e20 < e200 &&
+        rsi[i - 1] >= ma[i - 1] && rsi[i] < ma[i]) side = -1;
+    if (!side) return null;
+    const plan = dedicatedScalpPlan(ctx, side);
+    const label = side === 1 ? 'RSI×SMA in uptrend (1m)' : 'RSI×SMA in downtrend (1m)';
+    return plan ? { side, plan, label, rule: 'rsiSmaCrossEntry', rsi: rsi[i] } : null;
   }
 
   // EMA crossover scalp: compare only the current closed candle with the previous one.
@@ -660,7 +665,8 @@
 
     const plan = dedicatedScalpPlan(ctx, side);
     if (!plan) return null;
-    const direction = cfg.requireSlowAboveTrend ? (side === 1 ? ' above ' : ' below ') + cfg.trend : '';
+    if (side === -1) return { side, plan, label: 'EMA ' + cfg.fast + '/' + cfg.slow + ' cross down (' + cfg.tf + ')', rsi: prep.rsi[i] };
+    const direction = cfg.requireSlowAboveTrend ? ' above ' + cfg.trend : '';
     return { side, plan, label: 'EMA ' + cfg.fast + '/' + cfg.slow + ' cross' + direction + ' (' + cfg.tf + ')', rsi: prep.rsi[i] };
   }
 
