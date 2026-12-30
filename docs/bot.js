@@ -42,7 +42,7 @@
     emaCrossLookback: 20,
     // Dedicated RSI entries on 1m: long continuation with stacked EMAs, and short reversals after an RSI top.
     rsiSmaCrossEntry: { enabled: true, tf: '1m', long: true, short: false },
-    rsiTopShort: { level: 69, dropPts: 2 },
+    rsiTopShort: { level: 69, dropPts: 2, pullbackExit: false },
     // When enabled, 1m shorts can only come from rsiTopShort.
     oneMinShortsOnlyAfterRsiTop: true,
     rsiEntryDisabledTimeframes: ['1m'], // No general RSI votes here; other timeframes keep them.
@@ -856,7 +856,10 @@
         return null;
       }
       const pts = cfg.pullbackPts;
-      if (pts != null && pts > 0 && pos.side * (peak - rsi) >= pts - 1e-9) {
+      // RSI-top shorts skip only the pullback exit; oversold recovery, time, SL and TP remain.
+      const skipPullback = pos.tf === '1m' && pos.side === -1 && pos.trigger === 'RSI top short (1m)' &&
+        BOT_CONFIG.rsiTopShort && BOT_CONFIG.rsiTopShort.pullbackExit === false;
+      if (!skipPullback && pts != null && pts > 0 && pos.side * (peak - rsi) >= pts - 1e-9) {
         return { price: bar.close, reason: 'RSI pullback' };
       }
       if (pos.side * (rsi - peak) > 0) pos.rsiPeak = rsi;
