@@ -317,3 +317,32 @@ body::after{background-image:
 #paperbot .pb-scan>table td:nth-child(-n+3){white-space:nowrap}
 #paperbot .pb-scan>table td:nth-child(4),#paperbot .pb-scan>table th:nth-child(4){padding-left:7px;overflow-wrap:anywhere}
 #paperbot .pb-grid th:first-child,#paperbot .pb-grid td:first-child{width:47px;padding-left:2px}
+
+/* Bot coin selector */
+.botcoins-btn{border-color:rgba(247,183,49,.55);color:var(--ac);white-space:nowrap;font-weight:650}
+.botcoins-btn[aria-expanded="true"]{background:var(--ac);color:#111;border-color:var(--ac)}
+#botcoins{position:fixed;z-index:80;width:300px;box-sizing:border-box;padding:12px;border:1px solid rgba(247,183,49,.6);border-radius:12px;background:#0b0b0b;color:var(--tx);box-shadow:0 12px 36px rgba(0,0,0,.75);font-size:.82rem}
+#botcoins[hidden]{display:none}
+#botcoins .botcoins-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+#botcoins .botcoins-head strong{color:var(--ac);margin-right:auto;font-size:.9rem}
+#botcoins .botcoins-bulk{display:flex;gap:5px}
+#botcoins button{border:1px solid #333;background:#171717;color:var(--tx);border-radius:7px;padding:5px 9px;font:inherit;font-size:.75rem;cursor:pointer}
+#botcoins button:hover{border-color:var(--ac)}
+#botcoins .botcoins-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#botcoins .botcoins-item{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-height:38px;box-sizing:border-box;padding:6px 9px;border:1px solid #2c2c2c;border-radius:8px;background:#121212;color:var(--mut);cursor:pointer;user-select:none}
+#botcoins .botcoins-item.on{border-color:rgba(247,183,49,.65);background:rgba(247,183,49,.12);color:var(--ac)}
+#botcoins input{accent-color:var(--ac);width:16px;height:16px;margin:0;cursor:pointer}
+#botcoins .botcoins-item span{font-weight:650}
+#botcoins .botcoins-item small{width:100%;font-size:.65rem;line-height:1}
+#botcoins .botcoins-item small:empty{display:none}
+#botcoins .botcoins-note{margin:10px 0 0;color:var(--mut);font-size:.72rem;line-height:1.4}
+#botcoins :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#paperbot .pb-scan tr.pb-off{opacity:.48;background:transparent}
+#paperbot .pb-manage{margin-top:4px;color:var(--ac);font-size:.72rem}
+#paperbot button.pb.pb-close-trade{display:block;margin-top:5px;padding:3px 8px;font-size:.7rem}
+#paperbot button.pb.pb-close-trade:disabled{opacity:.5;cursor:default}
+@media (max-width:760px){
+ #botcoins{left:0!important;right:0;top:auto!important;bottom:0;width:100%;max-height:80dvh;overflow:auto;border-radius:14px 14px 0 0;border-bottom:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+ #botcoins button{min-height:36px;padding:6px 12px;font-size:.82rem}
+ #botcoins .botcoins-item{min-height:46px;font-size:.9rem}
+}

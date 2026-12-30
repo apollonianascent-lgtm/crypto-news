@@ -344,6 +344,8 @@
       for (;;) {
         const now = Date.now();
         if (now < restPauseUntil) { await sleep(restPauseUntil - now); continue; }
+        const last = restTimes[restTimes.length - 1];
+        if (last != null && now - last < 130) { await sleep(130 - (now - last)); continue; }
         while (restTimes.length && now - restTimes[0] >= 1000) restTimes.shift();
         if (restTimes.length < 8) { restTimes.push(now); return; }
         await sleep(Math.max(1, 1000 - (now - restTimes[0])));
@@ -352,11 +354,31 @@
     restQueue = slot.catch(() => {});
     return slot;
   }
-  async function fetchJson(url) {
+  // A queued candle request is cancelled if only the bot wanted it and the bot
+  // no longer needs that market. A chart that shares the request keeps it alive.
+  function makeRequestOwner(need) {
+    return typeof need === 'function' ? { chart: false, needs: [need] } : { chart: true, needs: [] };
+  }
+  function joinRequest(entry, need) {
+    if (!entry || !entry.owner) return;
+    if (typeof need !== 'function') entry.owner.chart = true;
+    else if (!entry.owner.chart && !entry.owner.needs.includes(need)) entry.owner.needs.push(need);
+  }
+  function checkRequest(owner) {
+    if (!owner || owner.chart || owner.needs.some((need) => need())) return;
+    const e = new Error('Unused bot request cancelled');
+    e.name = 'BotCancelled';
+    throw e;
+  }
+  function botNeed(need) { return typeof need === 'function' ? () => checkRequest(makeRequestOwner(need)) : () => {}; }
+
+  async function fetchJson(url, owner) {
     // Coinbase public REST allows ~10 req/s per IP; rapid coin/timeframe switching can hit 429.
     // Retry those (and transient 5xx) with a short backoff instead of failing the chart.
     for (let attempt = 0; ; attempt++) {
+      checkRequest(owner);
       await restSlot();
+      checkRequest(owner);
       const r = await fetch(url, { cache: 'no-store' });
       if (r.ok) return r.json();
       if (r.status === 429 && attempt < 3) restPauseUntil = Math.max(restPauseUntil, Date.now() + 500 * Math.pow(2, attempt));
@@ -365,10 +387,10 @@
     }
   }
   // Coinbase rows: [time, low, high, open, close, volume], newest first, max 300 per request.
-  async function fetchRange(coin, gran, start, end) {
+  async function fetchRange(coin, gran, start, end, owner) {
     const u = REST + '/products/' + coin + '-USD/candles?granularity=' + gran +
       '&start=' + new Date(start * 1000).toISOString() + '&end=' + new Date(end * 1000).toISOString();
-    const rows = await fetchJson(u);
+    const rows = await fetchJson(u, owner);
     if (!Array.isArray(rows)) throw new Error('Bad candle response');
     return rows;
   }
@@ -376,17 +398,21 @@
   // coin in several panes) reuses recent candles instead of re-requesting every page.
   const candleCache = new Map();
   const CANDLE_TTL = 20000;
-  function loadCandles(coin, tfKey) {
+  function loadCandles(coin, tfKey, need) {
     const key = coin + '|' + tfKey;
     const hit = candleCache.get(key);
-    if (hit && Date.now() - hit.at < CANDLE_TTL) return hit.promise.then((a) => a.map((c) => ({ ...c })));
-    const promise = fetchCandles(coin, tfKey);
-    candleCache.set(key, { at: Date.now(), promise });
+    if (hit && Date.now() - hit.at < CANDLE_TTL) {
+      joinRequest(hit, need);
+      return hit.promise.then((a) => a.map((c) => ({ ...c })));
+    }
+    const owner = makeRequestOwner(need);
+    const promise = fetchCandles(coin, tfKey, owner);
+    candleCache.set(key, { at: Date.now(), promise, owner });
     promise.catch(() => { if (candleCache.get(key) && candleCache.get(key).promise === promise) candleCache.delete(key); });
     if (candleCache.size > 64) { const oldest = candleCache.keys().next().value; candleCache.delete(oldest); }
     return promise.then((a) => a.map((c) => ({ ...c })));
   }
-  async function fetchCandles(coin, tfKey) {
+  async function fetchCandles(coin, tfKey, owner) {
     const tf = TFS[tfKey];
     // Extra history lets EMA 200 settle: about 600 bars on 4h and 900 on other timeframes.
     const pages = tf.agg ? 8 : 3;
@@ -395,7 +421,7 @@
     const reqs = [];
     for (let p = 0; p < pages; p++) {
       const end = now - p * span;
-      reqs.push(fetchRange(coin, tf.gran, end - span, end).catch((e) => { if (p === 0) throw e; return null; }));
+      reqs.push(fetchRange(coin, tf.gran, end - span, end, owner).catch((e) => { if (p === 0 || e.name === 'BotCancelled') throw e; return null; }));
     }
     const parts = await Promise.all(reqs);
     const map = new Map();
@@ -472,17 +498,21 @@
   // Shared recent candle pages for chart panes and the Paper Bot.
   // 1h and 4h share the same hourly source.
   const tailCache = new Map();
-  function sharedTail(coin, tfKey, closedAt) {
+  function sharedTail(coin, tfKey, closedAt, need) {
     const tf = TFS[tfKey];
     const key = coin + '|' + tf.gran;
     const nowMs = Date.now();
     const end = Math.floor(nowMs / 1000);
     const boundary = closedAt || Math.floor(end / tf.sec) * tf.sec;
     const hit = tailCache.get(key);
-    if (hit && nowMs - hit.at < CANDLE_TTL && hit.at >= boundary * 1000) return hit.promise;
+    if (hit && nowMs - hit.at < CANDLE_TTL && hit.at >= boundary * 1000) {
+      joinRequest(hit, need);
+      return hit.promise;
+    }
     const requestStart = end - tf.gran * 299;
-    const promise = fetchRange(coin, tf.gran, requestStart, end).then((rows) => ({ rows, requestStart }));
-    const entry = { at: nowMs, promise };
+    const owner = makeRequestOwner(need);
+    const promise = fetchRange(coin, tf.gran, requestStart, end, owner).then((rows) => ({ rows, requestStart }));
+    const entry = { at: nowMs, promise, owner };
     tailCache.set(key, entry);
     promise.catch(() => { if (tailCache.get(key) === entry) tailCache.delete(key); });
     if (tailCache.size > 64) tailCache.delete(tailCache.keys().next().value);
@@ -500,7 +530,9 @@
 
   // Background data for the Paper Bot. Initial load shares the chart cache;
   // later candle closes need only the most recent page.
-  async function loadBotCandles(coin, tfKey, previous, closedAt, hourly) {
+  async function loadBotCandles(coin, tfKey, previous, closedAt, hourly, need) {
+    const check = botNeed(need);
+    check();
     const tf = TFS[tfKey];
     if (!tf || !COINS.includes(coin)) throw new Error('Unknown market');
     const now = Math.floor(Date.now() / 1000);
@@ -524,7 +556,8 @@
     } else if (!needsTail) {
       const hit = candleCache.get(key);
       const cachedAt = hit && Date.now() - hit.at < CANDLE_TTL ? hit.at : Date.now();
-      cs = await loadCandles(coin, tfKey);
+      check();
+      cs = await loadCandles(coin, tfKey, need);
       fetchedAt = cachedAt;
       needsTail = !!closedAt && cachedAt < closedAt * 1000;
     }
@@ -544,7 +577,8 @@
     }
 
     if (needsTail && !derived) {
-      const { rows, requestStart } = await sharedTail(coin, tfKey, closedAt);
+      check();
+      const { rows, requestStart } = await sharedTail(coin, tfKey, closedAt, need);
       let fresh = rows.map((r) => ({ time: +r[0], open: +r[3], high: +r[2], low: +r[1], close: +r[4], volume: +r[5] || 0 })).sort((a, b) => a.time - b.time);
       if (tf.agg) {
         fresh = aggregate(fresh, tf.sec);
@@ -553,6 +587,7 @@
       cs = mergeBotCandles(cs, fresh, tf.sec);
       fetchedAt = Date.now();
     }
+    check();
     // Thin markets can omit the newest intervals. Treat missing intervals as flat,
     // no-trade candles, as the chart does for gaps inside its history.
     if (cs.length) {

@@ -1101,7 +1101,7 @@
     '<button type="button" class="pb" id="pb-collapse" aria-expanded="true" title="Collapse or expand the panel">Hide</button>' +
     '<button type="button" class="pb" id="pb-close" title="Close the panel">Close</button></div>' +
     '<div class="pb-body">' +
-    '<p class="pb-note">Simulation only. No exchange account, keys or real orders. The bot only runs while this page is open, and it scans all 8 coins on every timeframe: 1m, 5m, 15m, 1h, 4h and 1D.</p>' +
+    '<p class="pb-note">Simulation only. No exchange account, keys or real orders. The bot only runs while this page is open, and it scans your selected coins on every timeframe: 1m, 5m, 15m, 1h, 4h and 1D.</p>' +
     '<div id="pb-status" class="pb-status" aria-live="polite" hidden></div>' +
     '<div class="pb-actions">' +
     '<button type="button" class="pb primary" id="pb-start">Start</button>' +
@@ -1122,6 +1122,7 @@
   let collapsed = false;
   let signalCache = { key: '', sig: null };
   let confirmReset = false;
+  let updateCoinsView = null;
 
   function load() {
     try {
@@ -1205,9 +1206,30 @@
  
   const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  function scanCoins() {
+  // User preference, separate from the paper account so resetting the account keeps it.
+  const COINS_KEY = 'cn_charts_paperbot_coins_v1';
+  function savedCoinSelection() {
+    try {
+      const raw = localStorage.getItem(COINS_KEY);
+      if (raw != null) {
+        const value = JSON.parse(raw);
+        if (Array.isArray(value)) return new Set(scanCfg.coins.filter((coin) => value.includes(coin)));
+      }
+    } catch (e) { /* use the default selection */ }
+    return new Set(scanCfg.coins);
+  }
+  let selectedCoins = savedCoinSelection();
+  const coinRevisions = new Map();
+  function availableCoins() {
     const c = charts();
     return scanCfg.coins.filter((coin) => !c || !c.coins || c.coins.includes(coin));
+  }
+  function coinEnabled(coin) { return selectedCoins.has(coin); }
+  function scanCoins() {
+    return availableCoins().filter(coinEnabled);
+  }
+  function openPositionsFor(coin) {
+    return Object.values(account.positions).filter((pos) => pos.coin === coin);
   }
   function closedBucket(tf) {
     const sec = tfSeconds[tf] || 3600;
@@ -1284,13 +1306,15 @@
   // A cached feed must be revisited when scanning restarts on the same timeframe.
   let scanGeneration = 0;
   function processingStamp(key) {
-    return (baselines.has(key) ? 'run:' + scanGeneration + ':' + baselines.get(key) : 'watch') ;
+    const coin = splitKey(key).coin;
+    const rev = coinRevisions.has(coin) ? ':coin' + coinRevisions.get(coin) : '';
+    return (baselines.has(key) ? 'run:' + scanGeneration + ':' + baselines.get(key) : 'watch') + rev;
   }
 
   function applyFeed(key) {
     const feed = feeds.get(key);
     if (!feed || !indicators()) return;
-    const allow = account.running && scanTf === 'all' && baselines.has(key);
+    const allow = account.running && scanTf === 'all' && baselines.has(key) && coinEnabled(feed.coin);
     if (!allow && !account.positions[key]) {
       feed.processedKey = processingStamp(key);
       return;
@@ -1358,11 +1382,14 @@
               job.coin, job.tf,
               previous ? previous.candles : null,
               job.bucket + sec,
-              hourlyCandles
+              hourlyCandles,
+              () => wantedKeys().includes(job.key)
             );
+            if (!wantedKeys().includes(job.key)) continue;
             if (!candles || !candles.length) throw new Error('No candles');
             feeds.set(job.key, { coin: job.coin, tf: job.tf, candles, loadedClose: job.bucket, retryAt: 0, error: null, processedKey: null });
           } catch (e) {
+            if (!wantedKeys().includes(job.key)) continue;
             const feed = previous || { coin: job.coin, tf: job.tf, candles: null, loadedClose: null, processedKey: null };
             feed.retryAt = nowSec() + scanCfg.retrySec;
             feed.error = 'Data unavailable; retrying';
@@ -1400,6 +1427,7 @@
   }
 
   function signalFor(p) {
+    if (!p || !coinEnabled(p.coin)) return null;
     if (!ready(p) || !indicators()) return null;
     const key = keyOf(p);
     const scanned = evaluations.get(key);
@@ -1499,6 +1527,46 @@
       '<br>Qty ' + (pos.qty < 1 ? pos.qty.toFixed(4) : pos.qty.toFixed(3)) + ' · R:R 1:' + (pos.rr || 2).toFixed(2) + open + '</div>';
   }
 
+  function livePositionHtml(pos, mark) {
+    let extra = '';
+    if (!coinEnabled(pos.coin)) {
+      extra += '<div class="pb-manage">Coin off · managing open trade only until stop loss, take profit' +
+        (pos.maxHoldBars > 0 || (pos.maxHoldBars === undefined && E.profileFor(pos.tf) && E.profileFor(pos.tf).maxHoldBars > 0) ? ', or time exit' : '') + '.</div>';
+    }
+    const key = pos.coin + '|' + pos.tf;
+    extra += '<button type="button" class="pb pb-close-trade" data-close-market="' + esc(key) + '" data-entry-time="' + esc(pos.entryTime) + '"' +
+      (closingTrades.has(key) ? ' disabled' : '') + '>Close now at market</button>';
+    return positionHtml(pos, mark).replace(/<\/div>$/, extra + '</div>');
+  }
+  const closingTrades = new Set();
+
+  async function closeAtMarket(key, entryTime) {
+    const pos = account.positions[key];
+    if (!pos || closingTrades.has(key) || String(pos.entryTime) !== String(entryTime)) return;
+    const current = account;
+    closingTrades.add(key);
+    try {
+      let price = null;
+      const q = quotes.get(pos.coin);
+      if (q && q.price > 0 && Date.now() - q.received < scanCfg.stalePriceSec * 1000) price = q.price;
+      if (!(price > 0) && charts() && charts().loadBotTicker) {
+        const t = await charts().loadBotTicker(pos.coin);
+        price = t && t.price;
+      }
+      if (account !== current || account.positions[key] !== pos) return;
+      if (!(price > 0)) throw new Error('No market price');
+      const trade = E.closePosition(account, key, pos, price, nowSec(), 'Manual close');
+      trade.exitTime = nowSec();
+      save(); redraw();
+    } catch (e) {
+      closeMessage = 'Could not get a current price for ' + pos.coin + '. The position is still open; try again.';
+    } finally {
+      closingTrades.delete(key);
+      render();
+    }
+  }
+  let closeMessage = '';
+
   function reasonsHtml(sig, title) {
     if (!sig) return '<h3>' + title + '</h3><div class="pb-box">Waiting for enough closed candles.</div>';
     const side = sig.side === 1 ? 'Long' : sig.side === -1 ? 'Short' : 'No entry';
@@ -1534,7 +1602,9 @@
       const n = Object.keys(account.positions).length;
       return 'Stopped' + (n ? ' · tracking ' + n + ' open position' + (n === 1 ? '' : 's') : '');
     }
-    return 'Scanning ' + scanCoins().length + ' coins · all timeframes';
+    const n = scanCoins().length;
+    if (!n) return 'Running · no coins selected';
+    return 'Scanning ' + n + (n === 1 ? ' coin' : ' coins') + ' · all timeframes';
   }
 
   let allSignalsOpen = false;
@@ -1548,11 +1618,18 @@
 
   function scanSummaryHtml(p) {
     if (!p) return '';
-    const coins = scanCoins();
+    const coins = availableCoins();
+    const enabledCount = scanCoins().length;
     const tfs = scanTimeframes();
-    if (!evaluations.size && !feeds.size) return '';
+    if (!evaluations.size && !feeds.size && !account.running && enabledCount === coins.length) return '';
     let loaded = 0;
     const rows = coins.map((coin) => {
+      if (!coinEnabled(coin)) {
+        const open = openPositionsFor(coin);
+        return '<tr class="pb-off" data-coin="' + esc(coin) + '" data-tf="">' +
+          '<td><b>' + esc(coin) + '</b></td><td>' + (open.length ? esc(open.map((x) => x.tf).join(', ')) : '—') + '</td><td>—</td>' +
+          '<td>Off' + (open.length ? ' · managing open trade only' : '') + '</td></tr>';
+      }
       let best = null;
       for (const tf of tfs) {
         const key = coin + '|' + tf;
@@ -1581,7 +1658,15 @@
     }).join('');
 
     const grid = '<table class="pb-grid"><thead><tr><th>Coin</th>' + tfs.map((tf) => '<th>' + esc(tf) + '</th>').join('') + '</tr></thead><tbody>' +
-      coins.map((coin) => '<tr><td><b>' + esc(coin) + '</b></td>' + tfs.map((tf) => {
+      coins.map((coin) => {
+       if (!coinEnabled(coin)) {
+         return '<tr class="pb-off" data-coin="' + esc(coin) + '"><td><b>' + esc(coin) + '</b></td>' +
+           tfs.map((tf) => {
+             const managing = !!account.positions[coin + '|' + tf];
+             return '<td title="' + esc(coin + ' · ' + tf + ' chart · Off' + (managing ? ' · managing open trade only' : '')) + '">Off' + (managing ? '*' : '') + '</td>';
+           }).join('') + '</tr>';
+       }
+       return '<tr><td><b>' + esc(coin) + '</b></td>' + tfs.map((tf) => {
         const key = coin + '|' + tf, sig = evaluations.get(key), feed = feeds.get(key);
         let value = '—', cls = '', title = coin + ' · ' + tf + ' chart';
         if (sig) {
@@ -1593,15 +1678,17 @@
         }
         if (feed && feed.error) title += ' · ' + feed.error;
         return '<td class="' + cls + '" title="' + esc(title) + '">' + value + '</td>';
-      }).join('') + '</tr>').join('') + '</tbody></table>';
+      }).join('') + '</tr>';
+      }).join('') + '</tbody></table>';
 
-    return '<h3>Latest signals · best per coin · ' + loaded + '/' + (coins.length * tfs.length) + ' markets</h3><div class="pb-box pb-scan">' +
+    return '<h3>Latest signals · best per coin · ' + loaded + '/' + (enabledCount * tfs.length) + ' markets</h3><div class="pb-box pb-scan">' +
       '<table><thead><tr><th>Coin</th><th>TF</th><th title="Long / short groups">L / S</th><th>Signal / blocker</th></tr></thead><tbody>' +
       rows + '</tbody></table>' +
       '<details id="pb-all-signals"' + (allSignalsOpen ? ' open' : '') + '><summary>All coins and timeframes (long / short)</summary>' + grid + '</details></div>';
   }
 
   function render(soft) {
+    if (updateCoinsView) updateCoinsView();
     const p = activePane();
     $('pb-mkt').textContent = p ? p.coin + ' · ' + p.tf : '';
     btn.classList.toggle('running', !!account.running);
@@ -1653,9 +1740,12 @@
       statsHtml(sum) +
       '<h3>Open positions (' + positions.length + '/' + E.BOT_CONFIG.maxOpenTotal + ')</h3>' +
       '<div class="pb-exposure">Exposure ' + money(E.portfolioUsage(account, marks).notional) + ' / ' + money(E.portfolioUsage(account, marks).limit) + ' max · up to ' + E.BOT_CONFIG.maxOpenPerCoin + ' per coin</div>' +
-      (positions.length ? positions.map((pos) => positionHtml(pos, marks[pos.coin + '|' + pos.tf] ?? null)).join('') : '<div class="pb-box">No open positions.</div>') +
+      (closeMessage ? '<div class="pb-box" role="alert">' + esc(closeMessage) + '</div>' : '') +
+      (positions.length ? positions.map((pos) => livePositionHtml(pos, marks[pos.coin + '|' + pos.tf] ?? null)).join('') : '<div class="pb-box">No open positions.</div>') +
       scanSummaryHtml(p) +
-      reasonsHtml(sig, p ? 'Latest signal · ' + esc(p.coin) + ' · ' + esc(p.tf) + ' chart' : 'Latest signal') +
+      (p && !coinEnabled(p.coin)
+          ? '<h3>Latest signal · ' + esc(p.coin) + ' · ' + esc(p.tf) + ' chart</h3><div class="pb-box">' + esc(p.coin) + ' is off for live paper trading.' + (openPositionsFor(p.coin).length ? ' Managing open trade only.' : '') + ' Backtest is still available.</div>'
+          : reasonsHtml(sig, p ? 'Latest signal · ' + esc(p.coin) + ' · ' + esc(p.tf) + ' chart' : 'Latest signal')) +
       '<h3>Trade history · New York time</h3>' + historyHtml(account.trades));
   }
 
@@ -1766,7 +1856,143 @@
     ctx.restore();
   };
 
+  // Toolbar selector for the coins used by live paper trading.
+  const coinBtn = document.createElement('button');
+  coinBtn.type = 'button';
+  coinBtn.id = 'botcoins-btn';
+  coinBtn.className = 'tbtn botcoins-btn';
+  coinBtn.setAttribute('aria-expanded', 'false');
+  coinBtn.setAttribute('aria-controls', 'botcoins');
+  coinBtn.setAttribute('aria-haspopup', 'dialog');
+  coinBtn.title = 'Bot coins: choose which coins live paper trading scans';
+  btn.insertAdjacentElement('afterend', coinBtn);
+
+  const coinPop = document.createElement('section');
+  coinPop.id = 'botcoins';
+  coinPop.hidden = true;
+  coinPop.setAttribute('role', 'dialog');
+  coinPop.setAttribute('aria-labelledby', 'botcoins-title');
+  coinPop.innerHTML =
+    '<div class="botcoins-head"><strong id="botcoins-title">Bot coins</strong>' +
+    '<div class="botcoins-bulk"><button type="button" id="botcoins-all">All</button><button type="button" id="botcoins-none">None</button></div>' +
+    '<button type="button" id="botcoins-close" aria-label="Close bot coins">Done</button></div>' +
+    '<div class="botcoins-list">' + scanCfg.coins.map((coin) =>
+      '<label class="botcoins-item"><input type="checkbox" value="' + esc(coin) + '"><span>' + esc(coin) + '</span><small></small></label>'
+    ).join('') + '</div>' +
+    '<p class="botcoins-note">Changes apply immediately. Open trades on disabled coins are managed until they exit. Backtest is not affected.</p>';
+  document.body.appendChild(coinPop);
+
+  function positionCoinPopup() {
+    if (coinPop.hidden) return;
+    if (window.innerWidth <= 760) {
+      coinPop.style.left = '';
+      coinPop.style.top = '';
+      return;
+    }
+    const r = coinBtn.getBoundingClientRect();
+    const width = coinPop.offsetWidth;
+    coinPop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - width - 8)) + 'px';
+    coinPop.style.top = Math.max(8, Math.min(r.bottom + 6, window.innerHeight - coinPop.offsetHeight - 8)) + 'px';
+  }
+  function updateCoinSelector() {
+    const available = availableCoins();
+    const count = available.filter(coinEnabled).length;
+    const text = 'Coins ' + count + '/' + available.length;
+    if (coinBtn.textContent !== text) coinBtn.textContent = text;
+    coinBtn.setAttribute('aria-label', 'Bot coins: ' + count + ' of ' + available.length + ' selected');
+    for (const input of coinPop.querySelectorAll('input[type="checkbox"]')) {
+      const on = coinEnabled(input.value);
+      input.checked = on;
+      const label = input.closest('label');
+      label.classList.toggle('on', on);
+      const managing = !on && openPositionsFor(input.value).length > 0;
+      const note = managing ? 'Managing trade' : '';
+      const small = label.querySelector('small');
+      if (small.textContent !== note) small.textContent = note;
+      label.title = managing ? input.value + ': off · managing open trade only' : input.value;
+    }
+  }
+  function setCoinPopup(open, restoreFocus) {
+    coinPop.hidden = !open;
+    coinBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      updateCoinSelector();
+      positionCoinPopup();
+      const first = coinPop.querySelector('input') || coinPop.querySelector('button');
+      if (first) first.focus({ preventScroll: true });
+    } else if (restoreFocus) coinBtn.focus({ preventScroll: true });
+  }
+  function setSelectedCoins(list) {
+    const next = new Set(scanCfg.coins.filter((coin) => list.includes(coin)));
+    let changed = false;
+    onScanChange();
+    for (const coin of scanCfg.coins) {
+      const was = selectedCoins.has(coin), now = next.has(coin);
+      if (was === now) continue;
+      changed = true;
+      coinRevisions.set(coin, (coinRevisions.get(coin) || 0) + 1);
+      for (const tf of scanTimeframes()) {
+        const key = coin + '|' + tf;
+        evaluations.delete(key);
+        baselines.delete(key);
+        if (now && account.running && scanTf === 'all') {
+          // Only candles that close after re-enabling can open a trade.
+          const base = closedBucket(tf);
+          baselines.set(key, base);
+          account.seen[key] = base;
+          const feed = feeds.get(key);
+          if (feed) feed.retryAt = 0;
+        }
+      }
+      if (!now && account.lastSignal && account.lastSignal.coin === coin) account.lastSignal = null;
+    }
+    if (!changed) { updateCoinSelector(); return; }
+    selectedCoins = next;
+    signalCache = { key: '', sig: null };
+    try { localStorage.setItem(COINS_KEY, JSON.stringify(scanCfg.coins.filter((coin) => next.has(coin)))); } catch (e) { /* keep for this session */ }
+    save();
+    updateCoinSelector();
+    render();
+    redraw();
+    runScan().catch((e) => console.error(e));
+  }
+
+  coinBtn.addEventListener('click', () => setCoinPopup(coinPop.hidden, false));
+  $('botcoins-close').addEventListener('click', () => setCoinPopup(false, true));
+  $('botcoins-all').addEventListener('click', () => setSelectedCoins(availableCoins()));
+  $('botcoins-none').addEventListener('click', () => setSelectedCoins([]));
+  coinPop.addEventListener('change', (e) => {
+    if (!e.target.matches('input[type="checkbox"]')) return;
+    setSelectedCoins([...coinPop.querySelectorAll('input[type="checkbox"]:checked')].map((input) => input.value));
+  });
+  document.addEventListener('click', (e) => {
+    if (!coinPop.hidden && !coinPop.contains(e.target) && !coinBtn.contains(e.target)) setCoinPopup(false, false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !coinPop.hidden) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setCoinPopup(false, true);
+    }
+  }, true);
+  window.addEventListener('resize', positionCoinPopup);
+  window.addEventListener('scroll', positionCoinPopup, true);
+  window.addEventListener('storage', (e) => {
+    if (e.key === COINS_KEY) setSelectedCoins([...savedCoinSelection()]);
+  });
+
+  $('pb-content').addEventListener('click', (e) => {
+    const close = e.target.closest('[data-close-market]');
+    if (!close || tab !== 'live') return;
+    closeMessage = '';
+    closeAtMarket(close.getAttribute('data-close-market'), close.getAttribute('data-entry-time'));
+  });
+
+  updateCoinsView = updateCoinSelector;
+  updateCoinSelector();
+
   window.__paperBot = {
+    selectedCoins: () => scanCoins(),
     account: () => account,
     backtest: () => backtest,
     tick,
