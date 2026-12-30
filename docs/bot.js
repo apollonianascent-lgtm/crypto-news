@@ -1129,7 +1129,8 @@
       blockers.push('Doji candle: wait for confirmation');
       side = 0;
     }
-    if (side && ctx.htf.dir && ctx.htf.dir !== side) {
+    // 15m can enter against the higher timeframe; other timeframes keep this veto.
+    if (side && prep.tf !== '15m' && ctx.htf.dir && ctx.htf.dir !== side) {
       blockers.push('Higher timeframe disagrees: ' + ctx.htf.label);
       side = 0;
     }
@@ -1384,7 +1385,13 @@
     } else if (recent.length) {
       // Scalp: nearest level that meets the minimum; skip if the nearest level is too close.
       const nearest = recent[0];
-      if (Math.abs(nearest - entry) / risk + 1e-9 < profile.minRewardRisk) return null;
+      const nearestRR = Math.abs(nearest - entry) / risk;
+      if (nearestRR + 1e-9 < profile.minRewardRisk) {
+        if (profile.nearbyTargetMinRR && nearestRR + 1e-9 >= profile.nearbyTargetMinRR) {
+          return { entry, stop, target: nearest, rr: nearestRR, risk, profile: profile.id, maxHoldBars: profile.maxHoldBars };
+        }
+        return null;
+      }
       target = nearest;
     }
     let minRR = profile.minRewardRisk;
@@ -1412,6 +1419,7 @@
     if (profile && (tf === '4h' || tf === '1D') && BOT_CONFIG.swingExits && BOT_CONFIG.swingExits.enabled) {
       profile.swingExits = BOT_CONFIG.swingExits;
     }
+    if (profile && tf === '15m') profile.nearbyTargetMinRR = 1.35;
     if (profile) return profilePlan(cs, i, side, atr, swings, vp, patterns, profile);
     const entry = cs[i].close;
     const buf = atr * BOT_CONFIG.stopBufferAtr;
