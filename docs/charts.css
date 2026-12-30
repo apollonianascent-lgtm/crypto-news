@@ -292,6 +292,8 @@ body::after{background-image:
 #paperbot .pb-trade{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-bottom:5px;background:#0d0d0d;font-size:.73rem}
 #paperbot .pb-trade-head{display:flex;align-items:center;gap:7px;margin-bottom:3px}
 #paperbot .pb-trade-head>span,#paperbot .pb-trade-reason{color:var(--mut)}
+#paperbot .pb-entry-reason{display:inline-block;max-width:100%;overflow-wrap:anywhere;color:var(--mut);font-size:.73rem;line-height:1.35}
+#paperbot div.pb-entry-reason{display:block}
 #paperbot .pb-trade-pnl{margin-left:auto}
 #paperbot .pb-trade-line{display:grid;grid-template-columns:36px 1fr auto;gap:6px}
 #paperbot .pb-trade-line>span:first-child{color:var(--mut)}

@@ -9,7 +9,7 @@
     riskFraction: 0.01,       // share of balance risked if the stop is hit, including fees
     feeRate: 0.001,           // 0.10% of notional per side
     maxOpenPerCoin: 1,        // maximum live positions on one coin across all timeframes
-    maxOpenTotal: 6,          // maximum live positions across the whole account
+    maxOpenTotal: 10,         // maximum live positions across the whole account
     minRewardRisk: 2,         // minimum target distance / stop distance
     cooldownBars: 8,          // closed candles to wait after an exit before a new entry
     minConfirmingGroups: 3,   // independent groups that must agree: trend, momentum, volume, location, trigger
@@ -112,6 +112,8 @@
         maxHoldBars: null,       // swings have no fixed time exit
       },
     },
+    // Realistic exits for new 4h and 1D swing trades only.
+    swingExits: { enabled: true, maxStopPct: 0.08, stopMode: 'tighten', maxTargetPct: 0.08, minRewardRisk: 1.5, partial: 'half', levelMode: 'minimum' },
     scan: {
       timeframes: ['1m', '5m', '15m', '1h', '4h', '1D'], // live paper scans every configured timeframe
       renderMs: 1000,          // throttle panel updates while scanning many markets
@@ -1035,6 +1037,36 @@
     return null;
   }
 
+  function describeEntry(ctx, side, cross) {
+    const { prep, i, c, e20, e50, e200 } = ctx;
+    let head;
+    if (cross) {
+      if (cross.label === 'EMA ' + BOT_CONFIG.emaCrossScalp.fast + '/' + BOT_CONFIG.emaCrossScalp.slow + ' cross' +
+          (BOT_CONFIG.emaCrossScalp.requireSlowAboveTrend ? ' above ' + BOT_CONFIG.emaCrossScalp.trend : '') + ' (' + prep.tf + ')' && side === 1) {
+        head = 'EMA20 crossed above EMA50';
+      } else {
+        head = cross.label;
+      }
+      if (cross.rsiTopPeak != null && isFinite(cross.rsiTopPeak)) head += ' (peak RSI ' + Number(cross.rsiTopPeak).toFixed(1) + ')';
+    } else {
+      const own = ctx.reasons.filter((r) => r.side === side);
+      const trigger = own.find((r) => r.group === 'trigger');
+      const location = own.find((r) => r.group === 'location' && r.rule !== 'heatZones');
+      const picked = [trigger, location].filter(Boolean);
+      if (!picked.length && own.length) picked.push(own[0]);
+      head = 'Combined ' + (side === 1 ? 'long' : 'short') +
+        (picked.length ? ': ' + picked.map((r) => r.text).join(' + ') : '');
+    }
+    const parts = [head];
+    const rsi = prep.rsi[i];
+    if (rsi != null && isFinite(rsi)) parts.push('RSI ' + Math.round(rsi));
+    if (e200 != null && isFinite(e200)) parts.push((c.close > e200 ? 'above' : c.close < e200 ? 'below' : 'at') + ' EMA200');
+    if (e20 != null && e50 != null && isFinite(e20) && isFinite(e50)) {
+      parts.push('EMA20 ' + (e20 > e50 ? '>' : e20 < e50 ? '<' : '=') + ' EMA50');
+    }
+    return parts.join(', ');
+  }
+
   function scoreAt(prep, i, ind) {
     const cs = prep.cs;
     const c = cs[i];
@@ -1131,7 +1163,9 @@
     } else if (side) {
       plan = planTrade(cs, i, side, atr, swings, ctx.vp, ctx.patterns, prep.tf);
       if (!plan) { const profile = profileFor(prep.tf);
-        blockers.push('No stop or the next key level blocks a 1:' + (profile ? profile.minRewardRisk : MIN_RR) + ' target'); side = 0; }
+        blockers.push((prep.tf === '4h' || prep.tf === '1D') && BOT_CONFIG.swingExits && BOT_CONFIG.swingExits.enabled
+          ? 'No structural stop within ' + (BOT_CONFIG.swingExits.maxTargetPct / BOT_CONFIG.swingExits.minRewardRisk * 100).toFixed(2) + '% that allows a 1:' + BOT_CONFIG.swingExits.minRewardRisk + ' target within ' + (BOT_CONFIG.swingExits.maxTargetPct * 100) + '%'
+          : 'No stop or the next key level blocks a 1:' + (profile ? profile.minRewardRisk : MIN_RR) + ' target'); side = 0; }
     }
 
     let heatZoneStop = null;
@@ -1167,6 +1201,7 @@
     }
 
     return {
+      ...(side && plan ? { entryReason: describeEntry(ctx, side, cross) } : {}),
       ...(ctx.rejectionNotes && ctx.rejectionNotes.length ? { rejections: ctx.rejectionNotes } : {}),
       ...(cross ? { trigger: cross.label, entryRsi: cross.rsi } : {}),
       ...(heatZoneStop ? { heatZoneStop } : {}),
@@ -1290,6 +1325,40 @@
       if (Math.abs(entry - stop) > profile.stopMaxAtr * atr) return null;
     }
     if (!(stop > 0)) return null;
+    const swingCfg = profile.swingExits;
+    if (swingCfg) {
+      let allowed = swingCfg.maxStopPct > 0 ? entry * swingCfg.maxStopPct : Infinity;
+      if (swingCfg.maxTargetPct > 0 && swingCfg.fitTarget !== false) {
+        allowed = Math.min(allowed, entry * swingCfg.maxTargetPct / swingCfg.minRewardRisk);
+      }
+      if (Math.abs(entry - stop) > allowed + 1e-12) {
+        if (swingCfg.stopMode === 'skip') return null;
+        if (swingCfg.stopMode === 'hard') {
+          stop = entry - side * allowed;
+        } else {
+          // Use the widest closer structure: another confirmed swing or a recent candle extreme.
+          const candidates = swings.filter((sw) => sw.kind === (side === 1 ? 'low' : 'high') &&
+            sw.i >= i - profile.stopSwingLookback).map((sw) => sw.price - side * profile.stopBufferAtr * atr);
+          for (const n of [2, 3, 5, 10, 20]) {
+            const bars = cs.slice(Math.max(0, i - n + 1), i + 1);
+            const extreme = side === 1 ? Math.min(...bars.map((b) => b.low)) : Math.max(...bars.map((b) => b.high));
+            candidates.push(extreme - side * profile.stopBufferAtr * atr);
+          }
+          stop = null;
+          for (const candidate of candidates) {
+            const dist = side * (entry - candidate);
+            if (!(candidate > 0) || dist < profile.stopMinAtr * atr - 1e-12 || dist > allowed + 1e-12) continue;
+            if (stop == null || dist > side * (entry - stop)) stop = candidate;
+          }
+          if (stop == null && swingCfg.capFallback) stop = entry - side * allowed;
+          if (stop == null) {
+            if (!swingCfg.atrFallback || atr > allowed + 1e-12 || !(entry - side * atr > 0)) return null;
+            stop = entry - side * atr;
+          }
+        }
+      }
+    }
+    if (!(stop > 0)) return null;
     const risk = Math.abs(entry - stop);
     if (!(risk > 0)) return null;
 
@@ -1318,13 +1387,31 @@
       if (Math.abs(nearest - entry) / risk + 1e-9 < profile.minRewardRisk) return null;
       target = nearest;
     }
+    let minRR = profile.minRewardRisk;
+    if (swingCfg && swingCfg.maxTargetPct > 0) {
+      minRR = swingCfg.minRewardRisk;
+      const cap = entry + side * entry * swingCfg.maxTargetPct;
+      const nearest = swingCfg.levelMode === 'minimum'
+        ? recent.find((lv) => side * (lv - entry) / risk + 1e-9 >= minRR)
+        : recent[0];
+      target = nearest != null && side * (cap - nearest) > 0 ? nearest : cap;
+    }
+    if (swingCfg && !(target > 0)) return null;
     const rr = Math.abs(target - entry) / risk;
-    if (rr + 1e-9 < profile.minRewardRisk) return null;
-    return { entry, stop, target, rr, risk, profile: profile.id, maxHoldBars: profile.maxHoldBars };
+    if (rr + 1e-9 < minRR) return null;
+    const result = { entry, stop, target, rr, risk, profile: profile.id, maxHoldBars: profile.maxHoldBars };
+    if (swingCfg && swingCfg.partial) {
+      const reward = Math.abs(target - entry);
+      result.partialTarget = entry + side * (swingCfg.partial === '1r' ? Math.min(risk, reward / 2) : reward / 2);
+    }
+    return result;
   }
 
   function planTrade(cs, i, side, atr, swings, vp, patterns, tf) {
     const profile = tf ? profileFor(tf) : null;
+    if (profile && (tf === '4h' || tf === '1D') && BOT_CONFIG.swingExits && BOT_CONFIG.swingExits.enabled) {
+      profile.swingExits = BOT_CONFIG.swingExits;
+    }
     if (profile) return profilePlan(cs, i, side, atr, swings, vp, patterns, profile);
     const entry = cs[i].close;
     const buf = atr * BOT_CONFIG.stopBufferAtr;
@@ -1390,6 +1477,42 @@
     return { gross, fees, net: gross - fees };
   }
 
+  // Close half of a swing position once and move the remaining stop to breakeven.
+  function takePartial(account, pos, bar) {
+    if (!pos.partialTarget || pos.partialTaken || (pos.tf !== '4h' && pos.tf !== '1D')) return false;
+    const side = pos.side;
+    const reached = side === 1 ? bar.high >= pos.partialTarget : bar.low <= pos.partialTarget;
+    if (!reached) return false;
+    const stopHit = side === 1 ? bar.low <= pos.stop : bar.high >= pos.stop;
+    const gapPartial = side === 1 ? bar.open >= pos.partialTarget : bar.open <= pos.partialTarget;
+    if (stopHit && !gapPartial) return false;
+    // A target gap means the whole position already filled at the open.
+    const gapTarget = side === 1 ? bar.open >= pos.target : bar.open <= pos.target;
+    if (gapTarget) return false;
+    const price = gapPartial ? bar.open : pos.partialTarget;
+    const qty = pos.qty / 2;
+    const pnl = tradePnl(side, pos.entry, price, qty);
+    account.balance += pnl.net;
+    pos.partialTaken = { price, qty, initialQty: pos.qty, initialStop: pos.stop, time: bar.time,
+      pnl: pnl.net, fees: pnl.fees, gross: pnl.gross };
+    pos.qty -= qty;
+    pos.stop = pos.entry;
+    return true;
+  }
+
+  function partialRemainder(pos, bar) {
+    const p = pos.partialTaken.price;
+    const side = pos.side;
+    // On the partial candle, a close through breakeven stops the remainder;
+    // otherwise the intrabar extremes before the partial are not reused.
+    if (side * (bar.close - pos.stop) <= 0) {
+      return { time: bar.time, open: p, high: Math.max(p, pos.stop), low: Math.min(p, pos.stop), close: bar.close };
+    }
+    const targetHit = side === 1 ? bar.high >= pos.target : bar.low <= pos.target;
+    const end = targetHit ? pos.target : p;
+    return { time: bar.time, open: p, high: Math.max(p, end), low: Math.min(p, end), close: bar.close };
+  }
+
   function manageBar(pos, bar) {
     // Keep the planned target stored, but ignore it when disabled for crossover scalps.
     if (targetDisabled(pos)) pos = Object.assign({}, pos, { target: pos.side === 1 ? Infinity : -Infinity });
@@ -1411,17 +1534,24 @@
 
   function closePosition(account, key, pos, price, time, reason) {
     const pnl = tradePnl(pos.side, pos.entry, price, pos.qty);
+    if (pos.partialTaken) {
+      pnl.net += pos.partialTaken.pnl;
+      pnl.fees += pos.partialTaken.fees;
+      pnl.gross += pos.partialTaken.gross;
+      account.balance -= pos.partialTaken.pnl; // already credited; the full trade net is added below
+    }
     account.balance += pnl.net;
     const trade = {
       coin: pos.coin, tf: pos.tf, side: pos.side,
       entry: pos.entry, exit: price, sl: pos.stop, tp: pos.target,
-      qty: pos.qty, entryTime: pos.entryTime, exitTime: time,
+      qty: pos.partialTaken ? pos.partialTaken.initialQty : pos.qty, entryTime: pos.entryTime, exitTime: time,
       pnl: pnl.net, fees: pnl.fees, gross: pnl.gross,
-      reason: pos.reason, exitReason: reason,
+      reason: pos.reason, exitReason: pos.partialTaken && /^Stop/.test(reason) ? 'Breakeven after partial' : reason,
     };
     if (pos.profile || profileFor(pos.tf)) trade.profile = pos.profile || profileFor(pos.tf).id;
     if (targetDisabled(pos)) trade.tp = null;
     if (pos.trigger) trade.trigger = pos.trigger;
+    if (pos.partialTaken) trade.partialTaken = pos.partialTaken;
     account.trades.push(trade);
     delete account.positions[key];
     account.cooldown[key] = time;
@@ -1461,14 +1591,16 @@
       coin, tf, side: signal.side,
       entry: signal.plan.entry, stop: signal.plan.stop, target: signal.plan.target,
       qty: sized.qty, entryTime: signal.time, entryIndex: signal.i,
-      reason: signal.reasons.filter((r) => r.side === signal.side).map((r) => r.text).slice(0, 6),
+      reason: signal.entryReason || signal.trigger ||
+        (signal.reasons || []).filter((r) => r.side === signal.side).map((r) => r.text).slice(0, 6).join(', '),
       rr: signal.plan.rr,
     };
+    if ((tf === '4h' || tf === '1D') && signal.plan.partialTarget > 0) pos.partialTarget = signal.plan.partialTarget;
     const profile = profileFor(tf);
     if (profile) { pos.profile = profile.id; pos.maxHoldBars = profile.maxHoldBars; }
     if (signal.trigger) {
       pos.trigger = signal.trigger;
-      pos.reason = [signal.trigger];
+      pos.reason = signal.entryReason || signal.trigger;
       pos.profile = 'scalp';
       pos.maxHoldBars = signal.plan.maxHoldBars;
       pos.rsiExit = tf === '1m';
@@ -1476,8 +1608,7 @@
       if (pos.rsiExit && signal.entryRsi != null && isFinite(signal.entryRsi)) pos.rsiPeak = signal.entryRsi;
     }
     if (tf === '1m' && signal.heatZoneStop) {
-      if (signal.trigger) pos.reason = [signal.trigger, signal.heatZoneStop];
-      else pos.reason = pos.reason.filter((r) => r !== signal.heatZoneStop).slice(0, 5).concat(signal.heatZoneStop);
+      pos.reason = [pos.reason, signal.heatZoneStop].filter(Boolean).join(', ');
     }
     account.positions[key] = pos;
     return pos;
@@ -1498,11 +1629,17 @@
     return { count: positions.length, notional: Math.max(committed, current), limit: equity * LEVERAGE };
   }
 
+  function openPositionLimit(account) {
+    const saved = account && account.maxOpenTotal;
+    if (Number.isInteger(saved) && saved > 0 && saved !== 6) return saved;
+    return BOT_CONFIG.maxOpenTotal;
+  }
+
   function portfolioBlock(account, coin, tf, signal, marks) {
     if (account.positions[coin + '|' + tf]) return 'Position already open';
     const positions = Object.values(account.positions || {});
     if (positions.filter((p) => p.coin === coin).length >= BOT_CONFIG.maxOpenPerCoin) return 'Coin position limit reached';
-    if (positions.length >= BOT_CONFIG.maxOpenTotal) return 'Maximum open positions reached';
+    if (positions.length >= openPositionLimit(account)) return 'Maximum open positions reached';
     if (signal && signal.plan) {
       const sized = sizePosition(account.balance, signal.plan.entry, signal.plan.stop, tf);
       const usage = portfolioUsage(account, marks);
@@ -1538,7 +1675,8 @@
     for (let i = BOT_CONFIG.warmupBars; i < closed.length; i++) {
       const pos = account.positions[key];
       if (pos && i > pos.entryIndex) {
-        const hit = managePositionBar(pos, closed[i], true, prep.rsi[i]);
+        const managedBar = takePartial(account, pos, closed[i]) ? partialRemainder(pos, closed[i]) : closed[i];
+        const hit = managePositionBar(pos, managedBar, true, prep.rsi[i]);
         if (hit) {
           closePosition(account, key, pos, hit.price, closed[i].time, hit.reason);
           lastExit = i;
@@ -1621,7 +1759,9 @@
             if (pos.rsiPeak == null || pos.side * (liveRsi[j] - pos.rsiPeak) > 0) pos.rsiPeak = liveRsi[j];
           }
         }
-        const hit = managePositionBar(pos, bar, i < n, liveRsi && i < n ? liveRsi[i] : null);
+        if (takePartial(account, pos, bar)) changed = true;
+        const managedBar = pos.partialTaken && pos.partialTaken.time === bar.time ? partialRemainder(pos, bar) : bar;
+        const hit = managePositionBar(pos, managedBar, i < n, liveRsi && i < n ? liveRsi[i] : null);
         if (pos.rsiArmed !== armedBefore || pos.rsiPeak !== peakBefore) changed = true;
         if (hit) {
           closePosition(account, key, pos, hit.price, bar.time, hit.reason);
@@ -1681,6 +1821,7 @@
       if (pos.coin !== coin) continue;
       const sec = TF_SEC[pos.tf] || 3600;
       if (timeSec < pos.entryTime + sec) continue;
+      if (takePartial(account, pos, { time: Math.floor(timeSec / sec) * sec, open: price, high: price, low: price, close: price })) changed = true;
       const hit = manageBar(pos, { open: price, high: price, low: price, close: price });
       if (!hit) continue;
       const isStop = pos.side === 1 ? price <= pos.stop : price >= pos.stop;
@@ -1717,13 +1858,16 @@
       }
     }
     a.seen = s.seen && typeof s.seen === 'object' && !Array.isArray(s.seen) ? s.seen : {};
+    const savedLimit = s.maxOpenTotal != null ? +s.maxOpenTotal : null;
+    a.maxOpenTotal = savedLimit != null && Number.isInteger(savedLimit) && savedLimit > 0 && savedLimit !== 6
+      ? savedLimit : BOT_CONFIG.maxOpenTotal;
     a.lastSignal = s.lastSignal || null;
     if (s.version !== 2) a.migratedFrom = s.version || 1;
     else if (s.migratedFrom) a.migratedFrom = s.migratedFrom;
     return a;
   }
 
-  const Engine = { ruleRecoveryLong, recoveryCooldownBlock, recordRecoveryResult, emaRejectionName, ruleEmaContShort,
+  const Engine = { openPositionLimit, ruleRecoveryLong, recoveryCooldownBlock, recordRecoveryResult, emaRejectionName, ruleEmaContShort,
     BOT_CONFIG, START_BALANCE, LEVERAGE, RISK_FRAC, FEE_RATE, MIN_RR, COOLDOWN_BARS, STORE_KEY,
     atrSeries, closedCount, aggregateHigher, candleSignals, detectPatterns,
     prepare, scoreAt, heatZonesAt, planTrade, sizePosition, tradePnl, manageBar,
@@ -1779,7 +1923,7 @@
       if (!raw) return E.emptyAccount();
       const s = JSON.parse(raw);
       const a = E.migrateAccount(s);
-      if (s && typeof s === 'object' && s.version !== 2) {
+      if (s && typeof s === 'object' && (s.version !== 2 || s.maxOpenTotal !== a.maxOpenTotal)) {
         try { localStorage.setItem(E.STORE_KEY, JSON.stringify(a)); } catch (e) { /* ignore quota */ }
       }
       return a;
@@ -2174,6 +2318,14 @@
       '</div>';
   }
 
+  function entryReasonDisplay(item) {
+    const r = item.reason;
+    if (typeof r === 'string' && r.trim()) return r;
+    const legacy = Array.isArray(r) ? r.filter((x) => typeof x === 'string' && x.trim()) : [];
+    if (item.trigger && !legacy.includes(item.trigger)) legacy.unshift(item.trigger);
+    return legacy.length ? legacy.join(', ') : 'not recorded';
+  }
+
   function positionHtml(pos, mark) {
     if (!pos) return '<div class="pb-box">No open position on this chart.</div>';
     const side = pos.side === 1 ? 'Long' : 'Short';
@@ -2185,7 +2337,8 @@
     return '<div class="pb-box pb-position" data-market="' + esc(pos.coin + '|' + pos.tf) + '"><b class="' + (pos.side === 1 ? 'up' : 'down') + '">' + side + '</b> ' + esc(pos.coin) + ' · ' + esc(pos.tf) + ' chart · ' + esc(E.profileLabel(pos)) +
       '<br>Entry ' + fmt(pos.entry) + ' · SL ' + fmt(pos.stop) + ' · TP ' + (E.targetDisabled(pos) ? 'off' : fmt(pos.target)) +
       '<br>Qty ' + (pos.qty < 1 ? pos.qty.toFixed(4) : pos.qty.toFixed(3)) + ' · R:R 1:' + (pos.rr || 2).toFixed(2) + open +
-      (pos.trigger ? '<br>Reason: ' + esc(pos.trigger) + (pos.reason || []).filter((r) => typeof r === 'string' && r.startsWith('SL at heat zone ')).map((r) => ' · ' + esc(r)).join('') : (pos.reason || []).filter((r) => typeof r === 'string' && r.startsWith('SL at heat zone ')).map((r) => '<br>' + esc(r)).join('')) + '</div>';
+      (pos.partialTarget ? '<br>' + (pos.partialTaken ? 'Partial profit taken at ' + fmt(pos.partialTaken.price) + ' · SL at breakeven' : 'Take 50% at ' + fmt(pos.partialTarget) + ', then SL to breakeven') : '') +
+      '<br><span class="pb-entry-reason">Reason: ' + esc(entryReasonDisplay(pos)) + '</span></div>';
   }
 
   function livePositionHtml(pos, mark) {
@@ -2250,7 +2403,8 @@
         '<b class="pb-trade-pnl ' + (t.pnl >= 0 ? 'up' : 'down') + '">' + signed(t.pnl) + '</b></div>' +
         '<div class="pb-trade-line"><span>Entry</span><time>' + esc(when(t.entryTime)) + ' ET</time><span>' + fmt(t.entry) + '</span></div>' +
         '<div class="pb-trade-line"><span>Exit</span><time>' + esc(when(t.exitTime)) + ' ET</time><span>' + fmt(t.exit) + '</span></div>' +
-        (t.trigger ? '<div class="pb-trade-reason">Entry reason: ' + esc(t.trigger) + (t.reason || []).filter((r) => typeof r === 'string' && r.startsWith('SL at heat zone ')).map((r) => ' · ' + esc(r)).join('') + '</div>' : (t.reason || []).filter((r) => typeof r === 'string' && r.startsWith('SL at heat zone ')).map((r) => '<div class="pb-trade-reason">' + esc(r) + '</div>').join('')) +
+        '<div class="pb-trade-reason pb-entry-reason">Entry reason: ' + esc(entryReasonDisplay(t)) + '</div>' +
+        (t.partialTaken ? '<div class="pb-trade-reason">Partial profit: 50% closed at ' + fmt(t.partialTaken.price) + '</div>' : '') +
         '<div class="pb-trade-reason">' + (t.sl != null ? 'SL ' + fmt(t.sl) + ' · ' : '') + (t.tp != null ? 'TP ' + fmt(t.tp) + ' · ' : '') + esc(t.exitReason || '') + '</div>' +
         '</div>';
     }).join('');
@@ -2454,7 +2608,7 @@
     const sig = p ? signalFor(p) : null;
     setHtml('<div class="pb-box">' + (account.running ? 'Running' : 'Stopped') + ' · start 1000 · max leverage ' + esc(E.BOT_CONFIG.oneMinMaxLeverage) + 'x on 1m, ' + esc(E.BOT_CONFIG.leverage) + 'x on other timeframes · 1% risk · 0.10% fee per side</div>' +
       statsHtml(sum) +
-      '<h3>Open positions (' + positions.length + '/' + E.BOT_CONFIG.maxOpenTotal + ')</h3>' +
+      '<h3>Open positions (' + positions.length + '/' + E.openPositionLimit(account) + ')</h3>' +
       '<div class="pb-exposure">Exposure ' + money(E.portfolioUsage(account, marks).notional) + ' / ' + money(E.portfolioUsage(account, marks).limit) + ' max · up to ' + E.BOT_CONFIG.maxOpenPerCoin + ' per coin</div>' +
       (closeMessage ? '<div class="pb-box" role="alert">' + esc(closeMessage) + '</div>' : '') +
       (positions.length ? positions.map((pos) => livePositionHtml(pos, marks[pos.coin + '|' + pos.tf] ?? null)).join('') : '<div class="pb-box">No open positions.</div>') +
