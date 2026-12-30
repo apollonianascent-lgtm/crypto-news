@@ -37,6 +37,7 @@
     // Independent crossover scalp. Only closed candles on this timeframe trigger it.
     emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: false, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, useTp: true } },
     emaCrossLookback: 20,
+    rsiEntryDisabledTimeframes: ['1m'], // RSI is exit-only here; other timeframes keep RSI entry votes.
     rsiMid: 50,
     heatHighLevel: 3,         // High or Extra High
     heatClimaxLevel: 4,       // Extra High
@@ -657,8 +658,11 @@
     ruleSupertrend(ctx);
     ruleStructure(ctx);
     ruleBos(ctx);
-    ruleRsiMomentum(ctx);
-    ruleRsiDivergence(ctx);
+    // On 1m, no RSI value may confirm, contribute to, or block any entry.
+    if (!BOT_CONFIG.rsiEntryDisabledTimeframes.includes(prep.tf)) {
+      ruleRsiMomentum(ctx);
+      ruleRsiDivergence(ctx);
+    }
     ruleHeatBreakout(ctx);
     ruleLowVolumePullback(ctx);
     ruleClimax(ctx);
