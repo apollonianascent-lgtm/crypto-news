@@ -65,6 +65,15 @@
     stopSwingLookback: 40,
     patternLevelToleranceAtr: 0.6,
     patternLevelTolerancePct: 0.004,
+    scan: {
+      coins: ['BTC', 'SOL', 'ZEC', 'ALGO', 'MON', 'GRASS', 'ENA', 'ZRO'],
+      staggerMs: 750,          // pause between coins in the background scanner
+      closeDelaySec: 2,        // wait after a candle closes before fetching it
+      retrySec: 20,            // retry a failed coin load after this delay
+      fallbackPriceSec: 30,    // fallback ticker polling for open positions
+      stalePriceSec: 60,       // use fallback if WebSocket price is older than this
+      tickMs: 2000,
+    },
   };
 
   const START_BALANCE = BOT_CONFIG.startBalance;
@@ -815,11 +824,76 @@
     };
   }
 
+  // Apply closed candles to one market. Existing positions are always managed;
+  // new entries are allowed only for candles that closed after scanning began.
+  function processLiveFeed(account, coin, tf, cs, ind, opts) {
+    const key = coin + '|' + tf;
+    const sec = TF_SEC[tf] || 3600;
+    const n = closedCount(cs, tf, opts.now);
+    let changed = false, signal = null, prep = null;
+    const seen = account.seen[key];
+    const evaluate = (i) => {
+      if (!prep) prep = prepare(cs.slice(0, n), tf, ind);
+      return scoreAt(prep, i, ind);
+    };
+    for (let i = 0; i < cs.length; i++) {
+      const bar = cs[i];
+      const pos = account.positions[key];
+      if (pos && bar.time > pos.entryTime && (pos.checkedThrough == null || bar.time > pos.checkedThrough)) {
+        const hit = manageBar(pos, bar);
+        if (hit) {
+          closePosition(account, key, pos, hit.price, bar.time, hit.reason);
+          changed = true;
+        } else if (i < n) {
+          pos.checkedThrough = bar.time;
+        }
+      }
+      if (i >= n) break;
+      if (!opts.allowEntries || !account.running || opts.baseline == null) continue;
+      if (bar.time <= opts.baseline || (seen != null && bar.time <= seen)) continue;
+      if (i >= BOT_CONFIG.warmupBars) {
+        const last = account.cooldown[key];
+        const cooling = !!last && bar.time - last < COOLDOWN_BARS * sec;
+        const occupied = !!account.positions[key];
+        if (!occupied && !cooling || i === n - 1) {
+          signal = evaluate(i);
+          if (occupied) signal.blockers.push('Position already open');
+          else if (cooling) signal.blockers.push('Cooldown after an exit');
+          else if (signal.side && signal.plan) openPosition(account, coin, tf, signal);
+        }
+      }
+      account.seen[key] = bar.time;
+      changed = true;
+    }
+    if (!signal && opts.display && n - 1 >= BOT_CONFIG.warmupBars) signal = evaluate(n - 1);
+    return { changed, signal };
+  }
+
+  // Check every timeframe of this coin against one live price.
+  function processLivePrice(account, coin, price, timeSec) {
+    let changed = false;
+    for (const key of Object.keys(account.positions)) {
+      const pos = account.positions[key];
+      if (pos.coin !== coin) continue;
+      const sec = TF_SEC[pos.tf] || 3600;
+      if (timeSec < pos.entryTime + sec) continue;
+      const hit = manageBar(pos, { open: price, high: price, low: price, close: price });
+      if (!hit) continue;
+      const isStop = pos.side === 1 ? price <= pos.stop : price >= pos.stop;
+      const exit = price;
+      const reason = isStop ? 'Stop' : 'Target';
+      const trade = closePosition(account, key, pos, exit, Math.floor(timeSec / sec) * sec, reason);
+      trade.exitTime = Math.floor(timeSec);
+      changed = true;
+    }
+    return changed;
+  }
+
   const Engine = {
     BOT_CONFIG, START_BALANCE, LEVERAGE, RISK_FRAC, FEE_RATE, MIN_RR, COOLDOWN_BARS, STORE_KEY,
     atrSeries, closedCount, aggregateHigher, candleSignals, detectPatterns,
     prepare, scoreAt, planTrade, sizePosition, tradePnl, manageBar,
-    closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings,
+    closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings, processLiveFeed, processLivePrice,
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
@@ -842,7 +916,8 @@
     '<button type="button" class="pb" id="pb-collapse" aria-expanded="true" title="Collapse or expand the panel">Hide</button>' +
     '<button type="button" class="pb" id="pb-close" title="Close the panel">Close</button></div>' +
     '<div class="pb-body">' +
-    '<p class="pb-note">Simulation only. No exchange account, keys or real orders. The bot only runs while this page is open, and it trades the coin and timeframe of the highlighted chart.</p>' +
+    '<p class="pb-note">Simulation only. No exchange account, keys or real orders. The bot only runs while this page is open, and it scans all 8 coins on the timeframe of the highlighted chart.</p>' +
+    '<div id="pb-status" class="pb-status" aria-live="polite" hidden></div>' +
     '<div class="pb-actions">' +
     '<button type="button" class="pb primary" id="pb-start">Start</button>' +
     '<button type="button" class="pb" id="pb-stop">Stop</button>' +
@@ -918,9 +993,16 @@
     const marks = {};
     const c = charts();
     if (!c) return marks;
+    for (const [key, feed] of feeds) {
+      if (feed.candles && feed.candles.length) marks[key] = feed.candles[feed.candles.length - 1].close;
+    }
     for (const p of c.panes) {
       if (!ready(p)) continue;
       marks[keyOf(p)] = p.candles[p.candles.length - 1].close;
+    }
+    for (const [key, pos] of Object.entries(account.positions)) {
+      const q = quotes.get(pos.coin);
+      if (q) marks[key] = q.price;
     }
     return marks;
   }
@@ -930,96 +1012,230 @@
     return n - 1;
   }
 
+  const scanCfg = E.BOT_CONFIG.scan;
+  const tfSeconds = { '1m': 60, '5m': 300, '15m': 900, '1h': 3600, '4h': 14400, '1D': 86400 };
+  const feeds = new Map();
+  const evaluations = new Map();
+  const quotes = new Map();
+  const baselines = new Map();
+  const fallbackAt = new Map();
+  let scanTf = null;
+  let scanning = false;
+  let fallbackBusy = false;
+ 
+  const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  function scanCoins() {
+    const c = charts();
+    return scanCfg.coins.filter((coin) => !c || !c.coins || c.coins.includes(coin));
+  }
+  function closedBucket(tf) {
+    const sec = tfSeconds[tf] || 3600;
+    return Math.floor(nowSec() / sec) * sec - sec;
+  }
+  function splitKey(key) {
+    const at = key.lastIndexOf('|');
+    return { coin: key.slice(0, at), tf: key.slice(at + 1) };
+  }
+
+  // Starting, restarting, or changing the active timeframe arms only future closes.
+  function syncScan(force) {
+    const p = activePane();
+    const desired = account.running && p ? p.tf : null;
+    if (!force && desired === scanTf) return false;
+    scanTf = desired;
+    baselines.clear();
+    if (desired) {
+      const base = closedBucket(desired);
+      for (const coin of scanCoins()) {
+        const key = coin + '|' + desired;
+        baselines.set(key, base);
+        account.seen[key] = base;
+      }
+    }
+    save();
+    return true;
+  }
+
+  function wantedKeys() {
+    const keys = new Set();
+    const p = activePane();
+    if (account.running && scanTf) {
+      if (p && p.tf === scanTf && scanCoins().includes(p.coin)) keys.add(p.coin + '|' + scanTf);
+      for (const coin of scanCoins()) keys.add(coin + '|' + scanTf);
+    }
+    for (const pos of Object.values(account.positions)) keys.add(pos.coin + '|' + pos.tf);
+    return [...keys];
+  }
+
+  function nextJob() {
+    const now = nowSec();
+    for (const key of wantedKeys()) {
+      const m = splitKey(key);
+      const sec = tfSeconds[m.tf] || 3600;
+      const bucket = closedBucket(m.tf);
+      const feed = feeds.get(key);
+      if (feed && feed.retryAt > now) continue;
+      if (!feed || feed.loadedClose !== bucket) {
+        // Give the exchange a moment to publish the completed candle.
+        if (feed && now < bucket + sec + scanCfg.closeDelaySec) continue;
+        return { key, coin: m.coin, tf: m.tf, bucket, load: true };
+      }
+      if (feed.processedKey !== processingStamp(key)) {
+        return { key, coin: m.coin, tf: m.tf, bucket, load: false };
+      }
+    }
+    return null;
+  }
+
+  // A cached feed must be revisited when scanning restarts on the same timeframe.
+  let scanGeneration = 0;
+  function processingStamp(key) {
+    return (baselines.has(key) ? 'run:' + scanGeneration + ':' + baselines.get(key) : 'watch') ;
+  }
+
+  function applyFeed(key) {
+    const feed = feeds.get(key);
+    if (!feed || !indicators()) return;
+    const allow = account.running && scanTf === feed.tf && baselines.has(key);
+    if (!allow && !account.positions[key]) {
+      feed.processedKey = processingStamp(key);
+      return;
+    }
+    const n = E.closedCount(feed.candles, feed.tf, nowSec());
+    const lastTime = n > 0 ? feed.candles[n - 1].time : null;
+    const cached = evaluations.get(key);
+    const result = E.processLiveFeed(account, feed.coin, feed.tf, feed.candles, indicators(), {
+      now: nowSec(),
+      allowEntries: allow,
+      baseline: allow ? baselines.get(key) : null,
+      display: allow && (!cached || cached.time !== lastTime),
+    });
+    if (result.signal) {
+      evaluations.set(key, result.signal);
+      account.lastSignal = {
+        coin: feed.coin, tf: feed.tf, time: result.signal.time, side: result.signal.side,
+        longGroups: result.signal.longGroups, shortGroups: result.signal.shortGroups,
+        reasons: result.signal.reasons, blockers: result.signal.blockers,
+      };
+    }
+    feed.processedKey = processingStamp(key);
+    if (result.changed) { save(); redraw(); }
+  }
+
+  async function runScan() {
+    if (scanning || !charts() || !charts().loadBotCandles) return;
+    scanning = true;
+    try {
+      let worked = false;
+      for (;;) {
+        onScanChange();
+        const job = nextJob();
+        if (!job) break;
+        if (job.load && worked) await pause(scanCfg.staggerMs);
+        onScanChange();
+        if (!wantedKeys().includes(job.key)) continue;
+        if (job.load) {
+          worked = true;
+          const previous = feeds.get(job.key);
+          const sec = tfSeconds[job.tf] || 3600;
+          try {
+            const candles = await charts().loadBotCandles(
+              job.coin, job.tf,
+              previous ? previous.candles : null,
+              job.bucket + sec
+            );
+            if (!candles || !candles.length) throw new Error('No candles');
+            feeds.set(job.key, { coin: job.coin, tf: job.tf, candles, loadedClose: job.bucket, retryAt: 0, error: null, processedKey: null });
+          } catch (e) {
+            const feed = previous || { coin: job.coin, tf: job.tf, candles: null, loadedClose: null, processedKey: null };
+            feed.retryAt = nowSec() + scanCfg.retrySec;
+            feed.error = 'Data unavailable; retrying';
+            feeds.set(job.key, feed);
+            if (!panel.hidden) render();
+            continue;
+          }
+        }
+        onScanChange();
+        applyFeed(job.key);
+        if (!panel.hidden && !collapsed) render();
+        await pause(0);
+      }
+    } finally {
+      scanning = false;
+    }
+  }
+
+  function onScanChange() {
+    if (syncScan()) {
+      scanGeneration++;
+      // The stamp changes with generation; remember that this switch happened.
+    }
+  }
+
   function signalFor(p) {
     if (!ready(p) || !indicators()) return null;
+    const key = keyOf(p);
+    const scanned = evaluations.get(key);
     const i = latestClosedIndex(p);
-    if (i < E.BOT_CONFIG.warmupBars) return null;
-    const key = keyOf(p) + '|' + p.candles[i].time + '|' + p.candles.length;
-    if (signalCache.key === key) return signalCache.sig;
+    if (i < E.BOT_CONFIG.warmupBars) return scanned || null;
+    const time = p.candles[i].time;
+    if (scanned && scanned.time >= time) return scanned;
+    if (account.running && baselines.has(key)) return scanned || null;
+    const cacheKey = key + '|' + time;
+    if (signalCache.key === cacheKey) return signalCache.sig;
     const closed = p.candles.slice(0, i + 1);
     const prep = E.prepare(closed, p.tf, indicators());
     const sig = E.scoreAt(prep, i, indicators());
-    signalCache = { key, sig };
+    signalCache = { key: cacheKey, sig };
     return sig;
   }
 
-  function cooldownOk(key, time, tf) {
-    const last = account.cooldown[key];
-    if (!last) return true;
-    const sec = ({ '1m': 60, '5m': 300, '15m': 900, '1h': 3600, '4h': 14400, '1D': 86400 })[tf] || 3600;
-    return time - last >= E.COOLDOWN_BARS * sec;
-  }
-
-  function managePane(p) {
-    if (!ready(p)) return false;
-    const key = keyOf(p);
-    const pos = account.positions[key];
-    if (!pos) return false;
-    let changed = false;
-    const closedN = E.closedCount(p.candles, p.tf, nowSec());
-    for (let i = 0; i < p.candles.length; i++) {
-      const bar = p.candles[i];
-      if (bar.time <= pos.entryTime) continue;
-      const isClosed = i < closedN;
-      // Closed candles after entry, plus the live candle while the page is open.
-      if (!isClosed && i !== p.candles.length - 1) continue;
-      const hit = E.manageBar(pos, bar);
-      if (hit) {
-        E.closePosition(account, key, pos, hit.price, bar.time, hit.reason);
-        changed = true;
-        break;
-      }
-      if (!isClosed) break;
+  window.__paperBotPrice = function (coin, price, tsMs) {
+    if (!(price > 0)) return;
+    const time = isFinite(tsMs) ? tsMs / 1000 : nowSec();
+    const prev = quotes.get(coin);
+    if (prev && time < prev.time) return;
+    quotes.set(coin, { price, time, received: Date.now() });
+    if (E.processLivePrice(account, coin, price, Math.floor(time))) {
+      save();
+      redraw();
+      if (!panel.hidden) render();
     }
-    return changed;
-  }
+  };
 
-  function processActive() {
-    const p = activePane();
-    if (!account.running || !ready(p) || !indicators()) return false;
-    const key = keyOf(p);
-    const i = latestClosedIndex(p);
-    if (i < 0) return false;
-    const t = p.candles[i].time;
-    const seen = account.seen[key];
-    if (seen == null) { account.seen[key] = t; return true; }
-    if (t <= seen) return false;
-    let changed = false;
-    const closed = p.candles.slice(0, i + 1);
-    // Walk newly closed candles in order.
-    let start = 0;
-    for (let k = 0; k < closed.length; k++) if (closed[k].time > seen) { start = k; break; }
-    const prep = E.prepare(closed, p.tf, indicators());
-    for (let k = start; k < closed.length; k++) {
-      if (closed[k].time <= seen) continue;
-      if (account.positions[key] && k > (account.positions[key].entryIndex || -1)) {
-        const hit = E.manageBar(account.positions[key], closed[k]);
-        if (hit) { E.closePosition(account, key, account.positions[key], hit.price, closed[k].time, hit.reason); changed = true; }
+  async function pollOpenPrices() {
+    if (fallbackBusy || !charts() || !charts().loadBotTicker) return;
+    const coins = [...new Set(Object.values(account.positions).map((p) => p.coin))];
+    if (!coins.length) return;
+    fallbackBusy = true;
+    try {
+      for (const coin of coins) {
+        if (!Object.values(account.positions).some((p) => p.coin === coin)) continue;
+        const q = quotes.get(coin);
+        const now = Date.now();
+        const stale = !q || now - q.received >= scanCfg.stalePriceSec * 1000;
+        if (charts().state().live === 'live' && !stale) continue;
+        if (now - (fallbackAt.get(coin) || 0) < scanCfg.fallbackPriceSec * 1000) continue;
+        fallbackAt.set(coin, now);
+        try {
+          const t = await charts().loadBotTicker(coin);
+          window.__paperBotPrice(coin, t.price, t.time);
+        } catch (e) { /* retry on a later poll */ }
+        await pause(scanCfg.staggerMs);
       }
-      if (!account.positions[key] && k >= E.BOT_CONFIG.warmupBars && cooldownOk(key, closed[k].time, p.tf)) {
-        const sig = E.scoreAt(prep, k, indicators());
-        account.lastSignal = { coin: p.coin, tf: p.tf, time: sig.time, side: sig.side, longGroups: sig.longGroups, shortGroups: sig.shortGroups, reasons: sig.reasons, blockers: sig.blockers };
-        if (sig.side && sig.plan) {
-          const pos = E.openPosition(account, p.coin, p.tf, sig);
-          if (pos) { pos.entryIndex = k; changed = true; }
-        }
-      }
-      account.seen[key] = closed[k].time;
-      changed = true;
+    } finally {
+      fallbackBusy = false;
     }
-    return changed;
   }
 
   function tick() {
     if (!charts()) return;
-    let changed = false;
-    for (const p of charts().panes) {
-      if (p.isVisible && !p.isVisible()) continue;
-      if (managePane(p)) changed = true;
-    }
-    if (processActive()) changed = true;
-    if (changed) { save(); render(); redraw(); }
-    else if (!panel.hidden) render(true);
+    const switched = syncScan();
+    if (switched) scanGeneration++;
+    runScan().catch((e) => console.error(e));
+    pollOpenPrices().catch((e) => console.error(e));
+    if (!panel.hidden) render(true);
   }
 
   function redraw() {
@@ -1052,7 +1268,7 @@
       const u = E.tradePnl(pos.side, pos.entry, mark, pos.qty).net;
       open = ' · Open P/L <b class="' + (u >= 0 ? 'up' : 'down') + '">' + signed(u) + '</b>';
     }
-    return '<div class="pb-box"><b class="' + (pos.side === 1 ? 'up' : 'down') + '">' + side + '</b> ' + esc(pos.coin) + ' ' + esc(pos.tf) +
+    return '<div class="pb-box pb-position" data-market="' + esc(pos.coin + '|' + pos.tf) + '"><b class="' + (pos.side === 1 ? 'up' : 'down') + '">' + side + '</b> ' + esc(pos.coin) + ' · ' + esc(pos.tf) + ' chart' +
       '<br>Entry ' + fmt(pos.entry) + ' · SL ' + fmt(pos.stop) + ' · TP ' + fmt(pos.target) +
       '<br>Qty ' + (pos.qty < 1 ? pos.qty.toFixed(4) : pos.qty.toFixed(3)) + ' · R:R 1:' + (pos.rr || 2).toFixed(2) + open + '</div>';
   }
@@ -1066,13 +1282,56 @@
       '<ul>' + items + '</ul>' + (blocks ? '<div>Blocked:</div><ul>' + blocks + '</ul>' : '') + '</div>';
   }
 
-  function historyHtml(trades) {
+  function historyHtml(trades, displayCoin) {
     if (!trades.length) return '<div class="pb-box">No closed trades yet.</div>';
-    const rows = trades.slice().reverse().slice(0, 40).map((t) =>
-      '<tr><td>' + esc(t.coin) + ' ' + esc(t.tf) + '</td><td class="' + (t.side === 1 ? 'up' : 'down') + '">' + (t.side === 1 ? 'Long' : 'Short') +
-      '</td><td>' + fmt(t.entry) + '</td><td>' + fmt(t.exit) + '</td><td class="' + (t.pnl >= 0 ? 'up' : 'down') + '">' + signed(t.pnl) +
-      '</td><td>' + esc(t.exitReason || '') + '</td></tr>').join('');
-    return '<div class="pb-hist"><table><thead><tr><th>Market</th><th>Side</th><th>Entry</th><th>Exit</th><th>P/L</th><th>Exit</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    const rows = trades.slice().reverse().slice(0, 40).map((t) => {
+      const coin = t.coin === 'BT' && displayCoin ? displayCoin : t.coin;
+      return '<div class="pb-trade">' +
+        '<div class="pb-trade-head"><b>' + esc(coin) + '</b><span>' + esc(t.tf) + ' chart</span>' +
+        '<b class="' + (t.side === 1 ? 'up' : 'down') + '">' + (t.side === 1 ? 'Long' : 'Short') + '</b>' +
+        '<b class="pb-trade-pnl ' + (t.pnl >= 0 ? 'up' : 'down') + '">' + signed(t.pnl) + '</b></div>' +
+        '<div class="pb-trade-line"><span>Entry</span><time>' + esc(when(t.entryTime)) + ' ET</time><span>' + fmt(t.entry) + '</span></div>' +
+        '<div class="pb-trade-line"><span>Exit</span><time>' + esc(when(t.exitTime)) + ' ET</time><span>' + fmt(t.exit) + '</span></div>' +
+        '<div class="pb-trade-reason">' + esc(t.exitReason || '') + '</div>' +
+        '</div>';
+    }).join('');
+    return '<div class="pb-hist">' + rows + '</div>';
+  }
+
+  function scanStatus() {
+    const p = activePane();
+    if (!account.running) {
+      const n = Object.keys(account.positions).length;
+      return 'Stopped' + (n ? ' · tracking ' + n + ' open position' + (n === 1 ? '' : 's') : '');
+    }
+    return 'Scanning ' + scanCoins().length + ' coins · ' + (scanTf || (p ? p.tf : ''));
+  }
+
+  function scanSummaryHtml(p) {
+    if (!p) return '';
+    const tf = account.running && scanTf ? scanTf : p.tf;
+    const coins = scanCoins();
+    if (!coins.some((coin) => evaluations.has(coin + '|' + tf) || feeds.has(coin + '|' + tf))) return '';
+    const rows = coins.map((coin) => {
+      const key = coin + '|' + tf;
+      const sig = evaluations.get(key);
+      const feed = feeds.get(key);
+      let status = '';
+      let cls = '';
+      if (feed && feed.error) status = feed.error;
+      else if (!sig) status = account.running ? 'Loading…' : 'Not evaluated';
+      else if (account.positions[key]) { status = account.positions[key].side === 1 ? 'Long position open' : 'Short position open'; cls = account.positions[key].side === 1 ? 'up' : 'down'; }
+      else if (sig.side) { status = sig.side === 1 ? 'Long signal' : 'Short signal'; cls = sig.side === 1 ? 'up' : 'down'; }
+      else if (sig.blockers && sig.blockers.length) status = sig.blockers[0];
+      else status = 'Fewer than ' + E.BOT_CONFIG.minConfirmingGroups + ' groups agree';
+      const active = coin === p.coin && tf === p.tf ? ' class="pb-active"' : '';
+      return '<tr data-coin="' + esc(coin) + '"' + active + '><td><b>' + esc(coin) + '</b></td>' +
+        '<td class="up">' + (sig ? sig.longGroups : '—') + '</td><td class="down">' + (sig ? sig.shortGroups : '—') + '</td>' +
+        '<td class="' + cls + '" title="' + esc(sig ? when(sig.time) + ' ET · ' + status : status) + '">' + esc(status) + '</td></tr>';
+    }).join('');
+    return '<h3>Latest signals · ' + esc(tf) + ' chart</h3><div class="pb-box pb-scan">' +
+      '<table><thead><tr><th>Coin</th><th title="Long groups">Long</th><th title="Short groups">Short</th><th>Signal / blocker</th></tr></thead><tbody>' +
+      rows + '</tbody></table></div>';
   }
 
   function render(soft) {
@@ -1088,31 +1347,48 @@
     panel.classList.toggle('collapsed', collapsed);
     $('pb-tab-live').setAttribute('aria-pressed', String(tab === 'live'));
     $('pb-tab-bt').setAttribute('aria-pressed', String(tab === 'backtest'));
+    const status = $('pb-status');
+    if (status) {
+      status.textContent = scanStatus();
+      status.classList.toggle('on', !!account.running);
+      status.hidden = !account.running && !Object.keys(account.positions).length;
+    }
     if (panel.hidden || collapsed) return;
     const box = $('pb-content');
+    const setHtml = (html) => {
+      if (box.__html === html) return;
+      const hist = box.querySelector('.pb-hist');
+      const top = hist ? hist.scrollTop : 0;
+      box.innerHTML = html;
+      box.__html = html;
+      const next = box.querySelector('.pb-hist');
+      if (next) next.scrollTop = top;
+    };
     if (tab === 'backtest') {
       if (!backtest) {
-        box.innerHTML = '<div class="pb-box">Run Backtest to replay the same rules on the loaded history of the highlighted chart. Results stay separate from the live paper account.</div>';
+        setHtml('<div class="pb-box">Run Backtest to replay the same rules on the loaded history of the highlighted chart. Results stay separate from the live paper account.</div>');
         return;
       }
       const sum = E.summarize(backtest.account, backtest.open ? { [backtest.open.coin + '|' + backtest.open.tf]: backtest.mark } : {});
-      box.innerHTML = '<div class="pb-box">Backtest · ' + esc(backtest.coin) + ' ' + esc(backtest.tf) + ' · ' + backtest.bars + ' closed candles. Separate from the live paper account.</div>' +
+      const btOpen = backtest.open ? Object.assign({}, backtest.open, { coin: backtest.coin }) : null;
+      setHtml('<div class="pb-box">Backtest · ' + esc(backtest.coin) + ' · ' + esc(backtest.tf) + ' chart · ' + backtest.bars + ' closed candles. Separate from the live paper account.</div>' +
         statsHtml(sum) +
-        '<h3>Open at the end</h3>' + positionHtml(backtest.open, backtest.mark) +
+        '<h3>Open at the end</h3>' + positionHtml(btOpen, backtest.mark) +
         reasonsHtml(backtest.lastSignal, 'Latest closed-candle signal') +
-        '<h3>Trade history</h3>' + historyHtml(backtest.account.trades);
+        '<h3>Trade history · New York time</h3>' + historyHtml(backtest.account.trades, backtest.coin));
       return;
     }
-    const sum = E.summarize(account, marksFor());
-    const key = p ? keyOf(p) : '';
-    const pos = p ? account.positions[key] : null;
-    const mark = p && ready(p) ? p.candles[p.candles.length - 1].close : null;
+    const marks = marksFor();
+    const sum = E.summarize(account, marks);
+    const positions = Object.values(account.positions);
     const sig = p ? signalFor(p) : null;
-    box.innerHTML = '<div class="pb-box">' + (account.running ? 'Running' : 'Stopped') + ' · start 1000 · 2x leverage · 1% risk · 0.10% fee per side</div>' +
+    setHtml('<div class="pb-box">' + (account.running ? 'Running' : 'Stopped') + ' · start 1000 · 2x leverage · 1% risk · 0.10% fee per side</div>' +
       statsHtml(sum) +
-      '<h3>Open position</h3>' + positionHtml(pos, mark) +
-      reasonsHtml(sig, 'Latest signal') +
-      '<h3>Trade history</h3>' + historyHtml(account.trades);
+      '<h3>Open positions (' + positions.length + ')</h3>' +
+      (positions.length ? positions.map((pos) => positionHtml(pos, marks[pos.coin + '|' + pos.tf] ?? null)).join('') : '<div class="pb-box">No open positions.</div>') +
+      scanSummaryHtml(p) +
+      reasonsHtml(sig, p ? 'Latest signal · ' + esc(p.coin) + ' · ' + esc(p.tf) + ' chart' : 'Latest signal') +
+      '<h3>Trade history · New York time</h3>' + historyHtml(account.trades));
   }
 
   function openPanel() {
@@ -1128,18 +1404,25 @@
   $('pb-collapse').addEventListener('click', () => { collapsed = !collapsed; render(); });
   $('pb-start').addEventListener('click', () => {
     account.running = true;
-    const p = activePane();
-    if (ready(p)) {
-      const i = latestClosedIndex(p);
-      if (i >= 0) account.seen[keyOf(p)] = p.candles[i].time;
-    }
+    syncScan(true);
+    scanGeneration++;
+    tab = 'live';
     save(); render(); redraw();
+    runScan().catch((e) => console.error(e));
   });
-  $('pb-stop').addEventListener('click', () => { account.running = false; save(); render(); });
+  $('pb-stop').addEventListener('click', () => {
+    account.running = false;
+    syncScan();
+    scanGeneration++;
+    save(); render();
+  });
   $('pb-reset').addEventListener('click', () => { confirmReset = true; collapsed = false; render(); });
   $('pb-reset-no').addEventListener('click', () => { confirmReset = false; render(); });
   $('pb-reset-yes').addEventListener('click', () => {
     account = E.emptyAccount();
+    syncScan(true);
+    scanGeneration++;
+    evaluations.clear();
     confirmReset = false;
     save(); render(); redraw();
   });
@@ -1220,18 +1503,26 @@
     backtest: () => backtest,
     tick,
     render,
+    scanState: () => ({
+      tf: scanTf,
+      scanning,
+      feeds: [...feeds.entries()].map(([key, f]) => ({ key, loadedClose: f.loadedClose, candles: f.candles ? f.candles.length : 0, error: f.error || null })),
+      signals: Object.fromEntries([...evaluations.entries()].map(([key, sig]) => [key, { time: sig.time, side: sig.side, longGroups: sig.longGroups, shortGroups: sig.shortGroups, blockers: sig.blockers }])),
+      quotes: Object.fromEntries(quotes),
+    }),
   };
 
-  // If the bot was left running, do not trade candles that closed while the page was closed.
-  if (account.running) {
-    const p = activePane();
-    if (ready(p)) {
-      const i = latestClosedIndex(p);
-      if (i >= 0) account.seen[keyOf(p)] = Math.max(account.seen[keyOf(p)] || 0, p.candles[i].time);
-    }
-  }
-  setInterval(tick, 2000);
+  // React promptly when the user switches the highlighted chart or its timeframe.
+  document.addEventListener('click', () => {
+    setTimeout(() => {
+      if (!charts()) return;
+      const p = activePane();
+      const desired = account.running && p ? p.tf : null;
+      if (desired !== scanTf) tick();
+    }, 0);
+  });
+
+  setInterval(tick, E.BOT_CONFIG.scan.tickMs);
   setTimeout(tick, 800);
   render();
 })();
-

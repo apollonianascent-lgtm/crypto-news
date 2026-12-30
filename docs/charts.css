@@ -278,3 +278,21 @@ body::after{background-image:
   #paperbot{right:8px;left:8px;bottom:8px;width:auto;max-height:46vh}
   .botbtn span{display:inline}
 }
+
+/* Multi-coin Paper Bot */
+#paperbot{width:min(430px,calc(100vw - 16px))}
+#paperbot .pb-status{margin:0 0 8px;color:var(--ac);font-weight:700;font-size:.8rem}
+#paperbot .pb-status[hidden]{display:none}
+#paperbot .pb-status.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bull);margin-right:6px}
+#paperbot .pb-scan{padding:2px 4px}
+#paperbot .pb-scan td{white-space:normal;vertical-align:top}
+#paperbot .pb-scan td:nth-child(2),#paperbot .pb-scan td:nth-child(3){text-align:center}
+#paperbot .pb-scan tr.pb-active{background:rgba(247,183,49,.10)}
+#paperbot .pb-hist{max-height:240px;overflow:auto}
+#paperbot .pb-trade{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-bottom:5px;background:#0d0d0d;font-size:.73rem}
+#paperbot .pb-trade-head{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+#paperbot .pb-trade-head>span,#paperbot .pb-trade-reason{color:var(--mut)}
+#paperbot .pb-trade-pnl{margin-left:auto}
+#paperbot .pb-trade-line{display:grid;grid-template-columns:36px 1fr auto;gap:6px}
+#paperbot .pb-trade-line>span:first-child{color:var(--mut)}
+@media (max-width:760px){#paperbot{width:auto}}

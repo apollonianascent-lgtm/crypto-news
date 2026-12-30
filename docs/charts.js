@@ -469,6 +469,60 @@
     return out;
   }
 
+  // Background data for the Paper Bot. Initial load shares the chart cache;
+  // later candle closes need only the most recent page.
+  async function loadBotCandles(coin, tfKey, previous, closedAt) {
+    const tf = TFS[tfKey];
+    if (!tf || !COINS.includes(coin)) throw new Error('Unknown market');
+    const now = Math.floor(Date.now() / 1000);
+    let cs = previous && previous.length ? previous.map((c) => ({ ...c })) : null;
+    let needsTail = !!cs && now - cs[cs.length - 1].time < tf.gran * 290;
+    if (!needsTail) {
+      const key = coin + '|' + tfKey;
+      const hit = candleCache.get(key);
+      const cachedAt = hit && Date.now() - hit.at < CANDLE_TTL ? hit.at : Date.now();
+      cs = await loadCandles(coin, tfKey);
+      needsTail = !!closedAt && cachedAt < closedAt * 1000;
+    }
+    if (needsTail) {
+      const end = Math.floor(Date.now() / 1000);
+      const requestStart = end - tf.gran * 299;
+      const rows = await fetchRange(coin, tf.gran, requestStart, end);
+      let fresh = rows.map((r) => ({ time: +r[0], open: +r[3], high: +r[2], low: +r[1], close: +r[4], volume: +r[5] || 0 })).sort((a, b) => a.time - b.time);
+      if (tf.agg) {
+        fresh = aggregate(fresh, tf.sec);
+        if (fresh.length && fresh[0].time < requestStart && cs.some((c) => c.time === fresh[0].time)) fresh.shift();
+      }
+      if (fresh.length) {
+        const map = new Map(cs.map((c) => [c.time, c]));
+        for (const c of fresh) map.set(c.time, c);
+        const freshStart = fresh[0].time;
+        const merged = [...map.values()].sort((a, b) => a.time - b.time).filter((c) => !(c.filled && c.time >= freshStart));
+        cs = continuous(merged, tf.sec);
+      }
+    }
+    // Thin markets can omit the newest intervals. Treat missing intervals as flat,
+    // no-trade candles, as the chart does for gaps inside its history.
+    if (cs.length) {
+      const current = Math.floor(Date.now() / 1000 / tf.sec) * tf.sec;
+      let guard = 0;
+      while (cs[cs.length - 1].time < current && guard++ < 3000) {
+        const prev = cs[cs.length - 1];
+        cs.push({ time: prev.time + tf.sec, open: prev.close, high: prev.close, low: prev.close, close: prev.close, volume: 0, filled: true });
+      }
+      if (cs.length > 1000) cs = cs.slice(-1000);
+    }
+    return cs;
+  }
+
+  async function loadBotTicker(coin) {
+    const t = await fetchJson(REST + '/products/' + coin + '-USD/ticker');
+    const price = +t.price;
+    if (!(price > 0)) throw new Error('Bad ticker response');
+    const ts = Date.parse(t.time);
+    return { price, time: isFinite(ts) ? ts : Date.now() };
+  }
+
   /* ---------- Anchored Volume Profile ---------- */
   const AVP_ROWS = [12, 24, 48, 72];
   const AVP_UP = '#26a69a', AVP_DOWN = '#ef5350', AVP_EVEN = '#a1a1aa';
@@ -3235,6 +3289,10 @@
 
   /* ---------- websocket ---------- */
   const live = { ws: null, state: 'off', retry: 0, lastMsg: 0, timer: 0 };
+  function quoteForBot(coin, price, ts) {
+    if (!window.__paperBotPrice || !COINS.includes(coin) || !(price > 0)) return;
+    try { window.__paperBotPrice(coin, price, ts); } catch (e) { /* keep chart updates running */ }
+  }
   function setLiveState(s) {
     live.state = s;
     panes.forEach((p) => {
@@ -3266,10 +3324,12 @@
         const ts = Date.parse(m.time);
         if (!isFinite(price)) return;
         panes.forEach((p) => { if (p.coin === coin) p.onTrade(price, isFinite(size) ? size : 0, isFinite(ts) ? ts : Date.now()); });
+        quoteForBot(coin, price, isFinite(ts) ? ts : Date.now());
       } else if (m.type === 'ticker') {
         const coin = String(m.product_id || '').replace('-USD', '');
         const price = +m.price;
         if (!isFinite(price)) return;
+        quoteForBot(coin, price, Date.parse(m.time) || Date.now());
         panes.forEach((p) => {
           if (p.coin !== coin) return;
           if (isFinite(+m.open_24h) && +m.open_24h > 0) p.dayOpen = +m.open_24h;
@@ -3404,6 +3464,10 @@
       panesCfg: () => paneCfg,
       indicators: { emaCalc, rsiCalc, rsiMaCalc, supertrendCalc, structureCalc, heatCalc, calcVolumeProfile },
       redraw: redrawAll,
+      coins: COINS,
+      loadCandles,
+      loadBotCandles,
+      loadBotTicker,
     };
   }
   init();
