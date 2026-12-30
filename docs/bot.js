@@ -1172,6 +1172,7 @@
       let x1 = xOf(t1), x2 = xOf(t2);
       if (y == null || x1 == null || x2 == null) return;
       if (x2 < x1) { const tmp = x1; x1 = x2; x2 = tmp; }
+      if (x2 < 0 || x1 > area.plotW || y < 0 || y > area.plotH) return;
       ctx.strokeStyle = color;
       ctx.lineWidth = 1;
       ctx.setLineDash([5, 4]);
