@@ -37,7 +37,9 @@
     // Independent crossover scalp. Only closed candles on this timeframe trigger it.
     emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: false, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, useTp: true } },
     emaCrossLookback: 20,
-    rsiEntryDisabledTimeframes: ['1m'], // RSI is exit-only here; other timeframes keep RSI entry votes.
+    // The only RSI-based entry allowed on 1m: RSI crossing above its moving average in an uptrend.
+    rsiSmaCrossEntry: { enabled: true, tf: '1m' },
+    rsiEntryDisabledTimeframes: ['1m'], // No general RSI votes here; other timeframes keep them.
     rsiMid: 50,
     heatHighLevel: 3,         // High or Extra High
     heatClimaxLevel: 4,       // Extra High
@@ -584,6 +586,38 @@
     return Math.abs(ctx.e20 - ctx.e50) < BOT_CONFIG.sidewaysGapAtr * ctx.atr && slope < BOT_CONFIG.sidewaysSlopeAtr * ctx.atr;
   }
 
+  // Dedicated 1m entries share the scalp plan and its minimum reward/risk fallback.
+  function dedicatedScalpPlan(ctx, side) {
+    const { cs, i, atr, swings } = ctx;
+    const profile = BOT_CONFIG.tradeProfiles.scalp;
+    let plan = profilePlan(cs, i, side, ctx.atr, ctx.swings, ctx.vp, ctx.patterns, profile);
+    if (!plan) {
+      // A nearby level or reward check must not prevent a crossover scalp.
+      const entry = cs[i].close;
+      const risk = profile.stopAtr * ctx.atr;
+      const stop = entry - side * risk;
+      const target = entry + side * profile.minRewardRisk * risk;
+      if (!(risk > 0) || !(entry > 0) || !(stop > 0) || !(target > 0)) return null;
+      plan = { entry, stop, target, rr: profile.minRewardRisk, risk, profile: 'scalp', maxHoldBars: profile.maxHoldBars };
+    }
+    return plan;
+  }
+
+  // Trend continuation on closed 1m candles only. RSI must newly cross above its
+  // SMA 14 while all three EMAs are stacked upward. Absolute RSI levels do not gate it.
+  function ruleRsiSmaCrossEntry(ctx) {
+    const cfg = BOT_CONFIG.rsiSmaCrossEntry;
+    const { prep, i, cs, e20, e50, e200 } = ctx;
+    if (!cfg || !cfg.enabled || prep.tf !== '1m' || prep.tf !== cfg.tf || i < 1 || !cs[i]) return null;
+    if (e20 == null || e50 == null || e200 == null) return null;
+    if (!(e20 > e50 && e20 > e200 && e50 > e200)) return null;
+    const ma = rsiMaOf(prep), rsi = prep.rsi;
+    if ([rsi[i - 1], rsi[i], ma[i - 1], ma[i]].some((v) => v == null || !isFinite(v))) return null;
+    if (!(rsi[i - 1] <= ma[i - 1] && rsi[i] > ma[i])) return null;
+    const plan = dedicatedScalpPlan(ctx, 1);
+    return plan ? { side: 1, plan, label: 'RSI×SMA in uptrend (1m)', rule: 'rsiSmaCrossEntry', rsi: rsi[i] } : null;
+  }
+
   // EMA crossover scalp: compare only the current closed candle with the previous one.
   // Live feeds and backtests pass closed candles. This bypasses entry confirmations
   // and soft filters; portfolio limits, cooldown and position management still apply.
@@ -619,17 +653,8 @@
       if (side === -1 && !(slow[i] < trend)) return null;
     }
 
-    const profile = BOT_CONFIG.tradeProfiles.scalp;
-    let plan = profilePlan(cs, i, side, ctx.atr, ctx.swings, ctx.vp, ctx.patterns, profile);
-    if (!plan) {
-      // A nearby level or reward check must not prevent a crossover scalp.
-      const entry = cs[i].close;
-      const risk = profile.stopAtr * ctx.atr;
-      const stop = entry - side * risk;
-      const target = entry + side * profile.minRewardRisk * risk;
-      if (!(risk > 0) || !(entry > 0) || !(stop > 0) || !(target > 0)) return null;
-      plan = { entry, stop, target, rr: profile.minRewardRisk, risk, profile: 'scalp', maxHoldBars: profile.maxHoldBars };
-    }
+    const plan = dedicatedScalpPlan(ctx, side);
+    if (!plan) return null;
     const direction = cfg.requireSlowAboveTrend ? (side === 1 ? ' above ' : ' below ') + cfg.trend : '';
     return { side, plan, label: 'EMA ' + cfg.fast + '/' + cfg.slow + ' cross' + direction + ' (' + cfg.tf + ')', rsi: prep.rsi[i] };
   }
@@ -658,7 +683,7 @@
     ruleSupertrend(ctx);
     ruleStructure(ctx);
     ruleBos(ctx);
-    // On 1m, no RSI value may confirm, contribute to, or block any entry.
+    // On 1m, general RSI votes are disabled; only the dedicated continuation rule may use RSI.
     if (!BOT_CONFIG.rsiEntryDisabledTimeframes.includes(prep.tf)) {
       ruleRsiMomentum(ctx);
       ruleRsiDivergence(ctx);
@@ -710,12 +735,13 @@
     }
 
     let plan = null;
-    const cross = ruleEmaCrossScalp(ctx, ind);
+    // If both dedicated entries occur on the same bar, the EMA crossover takes priority.
+    const cross = ruleEmaCrossScalp(ctx, ind) || ruleRsiSmaCrossEntry(ctx);
     if (cross) {
       side = cross.side;
       plan = cross.plan;
       blockers.length = 0;
-      ctx.reasons.unshift({ side, group: 'trigger', text: cross.label, rule: 'emaCrossScalp' });
+      ctx.reasons.unshift({ side, group: 'trigger', text: cross.label, rule: cross.rule || 'emaCrossScalp' });
     } else if (side) {
       plan = planTrade(cs, i, side, atr, swings, ctx.vp, ctx.patterns, prep.tf);
       if (!plan) { const profile = profileFor(prep.tf);
@@ -1211,7 +1237,7 @@
     BOT_CONFIG, START_BALANCE, LEVERAGE, RISK_FRAC, FEE_RATE, MIN_RR, COOLDOWN_BARS, STORE_KEY,
     atrSeries, closedCount, aggregateHigher, candleSignals, detectPatterns,
     prepare, scoreAt, planTrade, sizePosition, tradePnl, manageBar,
-    closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings, processLiveFeed, processLivePrice, portfolioBlock, portfolioUsage, migrateAccount, profileFor, profileLabel, managePositionBar, ruleEmaCrossScalp, targetDisabled,
+    closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings, processLiveFeed, processLivePrice, portfolioBlock, portfolioUsage, migrateAccount, profileFor, profileLabel, managePositionBar, ruleEmaCrossScalp, ruleRsiSmaCrossEntry, targetDisabled,
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
