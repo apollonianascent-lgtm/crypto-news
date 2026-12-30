@@ -347,3 +347,51 @@ body::after{background-image:
  #botcoins .botcoins-item{min-height:46px;font-size:.9rem}
 }
 #paperbot .pb-cross-note{display:block;margin-top:2px;font-size:.68rem;color:var(--ac)}
+
+
+/* Saturn mascot: decorative overlay; animation uses transforms only. */
+#paperbot .sm-toggle{display:flex;align-items:center;gap:7px;margin:8px 0;color:var(--tx);font-size:.78rem;cursor:pointer;width:max-content;max-width:100%}
+#paperbot .sm-toggle input{accent-color:#2a92fe;margin:0;width:15px;height:15px}
+#paperbot .sm-toggle-icon{display:inline-block;width:10px;height:10px;background:#2a92fe;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);transform:rotate(-15deg)}
+#saturn-mascot{position:fixed;left:0;top:0;width:68px;height:65px;z-index:10;pointer-events:none;user-select:none;will-change:transform}
+#saturn-mascot[hidden],#saturn-mascot [hidden]{display:none!important}
+#saturn-mascot *{pointer-events:none}
+#saturn-mascot .sm-react,#saturn-mascot .sm-float{width:100%;height:100%}
+#saturn-mascot svg{display:block;width:100%;height:100%;overflow:visible}
+#saturn-mascot .sm-bubble{position:absolute;bottom:calc(100% + 19px);left:0;white-space:nowrap;padding:3px 7px;border-radius:8px;background:#111;border:1px solid #3b3b3b;color:#fff;font:600 11px/1.3 system-ui,sans-serif}
+#saturn-mascot .sm-bubble.sm-below{bottom:auto;top:calc(100% + 5px)}
+#saturn-mascot .sm-bubble[data-kind=profit]{color:#3fb950}
+#saturn-mascot .sm-bubble[data-kind=loss]{color:#f85149}
+#saturn-mascot .sm-eyes{transform-box:view-box}
+#saturn-mascot .sm-eye-lids{transform-box:view-box;transform-origin:55px 41px}
+#saturn-mascot .sm-tentacle{transform-box:view-box;transform-origin:47px 65px}
+#saturn-mascot .sm-lens{transform-box:view-box;transform-origin:98px 46px}
+#saturn-mascot .sm-sleep{display:none}
+#saturn-mascot[data-state=running] .sm-float{animation:sm-bob 2.4s ease-in-out infinite}
+#saturn-mascot[data-state=running] .sm-eyes{animation:sm-scan 3.6s ease-in-out infinite}
+#saturn-mascot[data-state=running] .sm-tentacle{animation:sm-wiggle 1.1s ease-in-out infinite alternate}
+#saturn-mascot .sm-tentacle:nth-child(2){animation-delay:-.3s}
+#saturn-mascot .sm-tentacle:nth-child(3){animation-delay:-.6s}
+#saturn-mascot .sm-tentacle:nth-child(4){animation-delay:-.9s}
+#saturn-mascot .sm-tentacle:nth-child(5){animation-delay:-.15s}
+#saturn-mascot[data-state=running] .sm-lens{animation:sm-lens 2.8s ease-in-out infinite}
+#saturn-mascot[data-state=sleeping] .sm-float{animation:sm-sleep 4.8s ease-in-out infinite}
+#saturn-mascot[data-state=sleeping] .sm-eye-lids{transform:scaleY(.28)}
+#saturn-mascot[data-state=sleeping] .sm-lens{display:none}
+#saturn-mascot[data-state=sleeping] .sm-sleep{display:inline}
+#saturn-mascot .sm-open{animation:sm-excite .8s ease-in-out 2}
+#saturn-mascot .sm-profit{animation:sm-excite .7s ease-in-out 2}
+#saturn-mascot .sm-loss{animation:sm-droop 2.6s ease-in-out}
+#saturn-mascot.sm-paused *{animation-play-state:paused!important}
+@keyframes sm-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes sm-sleep{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(2px) rotate(-5deg)}}
+@keyframes sm-scan{0%,100%{transform:translateX(0)}20%,35%{transform:translateX(-8px)}65%,80%{transform:translateX(3px)}}
+@keyframes sm-wiggle{from{transform:rotate(-5deg) scaleY(.96)}to{transform:rotate(5deg) scaleY(1.05)}}
+@keyframes sm-lens{0%,100%{transform:translate(0,0) rotate(-12deg)}50%{transform:translate(3px,4px) rotate(14deg)}}
+@keyframes sm-excite{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-12px) scale(1.08)}60%{transform:translateY(0) scale(.97)}80%{transform:translateY(-5px) scale(1.02)}}
+@keyframes sm-droop{0%,100%{transform:translateY(0) rotate(0)}20%,80%{transform:translateY(7px) rotate(10deg) scale(.94)}}
+@media(max-width:760px){#saturn-mascot{width:58px;height:55px}#saturn-mascot .sm-bubble{font-size:10px}}
+@media(prefers-reduced-motion:reduce){
+ #saturn-mascot{transition:none!important}
+ #saturn-mascot *,#saturn-mascot{animation:none!important}
+}

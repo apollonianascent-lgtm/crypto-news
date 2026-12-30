@@ -1343,8 +1343,11 @@
       return a;
     } catch (e) { return E.emptyAccount(); }
   }
+  let mascotListener = null;
+  let mascotScan = null;
   function save() {
     try { localStorage.setItem(E.STORE_KEY, JSON.stringify(account)); } catch (e) { /* ignore quota */ }
+    if (mascotListener) mascotListener();
   }
 
   function charts() { return window.__charts; }
@@ -1522,6 +1525,7 @@
     const feed = feeds.get(key);
     if (!feed || !indicators()) return;
     const allow = account.running && scanTf === 'all' && baselines.has(key) && coinEnabled(feed.coin);
+    if (allow) mascotScan = { coin: feed.coin, tf: feed.tf };
     if (!allow && !account.positions[key]) {
       feed.processedKey = processingStamp(key);
       return;
@@ -2216,6 +2220,8 @@
   updateCoinSelector();
 
   window.__paperBot = {
+    connectMascot: (listener) => { mascotListener = listener; },
+    mascotScan: () => mascotScan && account.running && coinEnabled(mascotScan.coin) ? Object.assign({}, mascotScan) : null,
     selectedCoins: () => scanCoins(),
     account: () => account,
     backtest: () => backtest,
