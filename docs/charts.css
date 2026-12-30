@@ -410,8 +410,12 @@ body::after{background-image:
 #saturn-mascot[data-expression=open] .sm-eyes,#saturn-mascot[data-expression=profit] .sm-eyes,#saturn-mascot[data-expression=loss] .sm-eyes{animation:none}
 @keyframes sm-ring-flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
 @keyframes sm-blink{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.08)}}
-@media(max-width:760px){#saturn-mascot{width:58px;height:55px}#saturn-mascot .sm-bubble{font-size:10px}}
+@media(max-width:760px){#saturn-mascot{width:48px;height:43px}#saturn-mascot .sm-bubble{font-size:10px}}
 @media(prefers-reduced-motion:reduce){
  #saturn-mascot{transition:none!important}
  #saturn-mascot *,#saturn-mascot{animation:none!important;transition:none!important}
 }
+
+#saturn-reach{position:fixed;inset:0;width:100vw;height:100vh;z-index:9;pointer-events:none;overflow:hidden;user-select:none}
+#saturn-reach *{pointer-events:none}
+#saturn-reach .sm-reach-arm{opacity:.6}

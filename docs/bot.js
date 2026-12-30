@@ -1526,6 +1526,7 @@
   }
   let mascotListener = null;
   let mascotScan = null;
+  let mascotScanListener = null;
   function save() {
     try { localStorage.setItem(E.STORE_KEY, JSON.stringify(account)); } catch (e) { /* ignore quota */ }
     if (mascotListener) mascotListener();
@@ -1706,7 +1707,11 @@
     const feed = feeds.get(key);
     if (!feed || !indicators()) return;
     const allow = account.running && scanTf === 'all' && baselines.has(key) && coinEnabled(feed.coin);
-    if (allow) mascotScan = { coin: feed.coin, tf: feed.tf };
+    if (allow) {
+      const scanChanged = !mascotScan || mascotScan.coin !== feed.coin;
+      mascotScan = { coin: feed.coin, tf: feed.tf };
+      if (scanChanged && mascotScanListener) mascotScanListener();
+    }
     if (!allow && !account.positions[key]) {
       feed.processedKey = processingStamp(key);
       return;
@@ -2402,6 +2407,7 @@
 
   window.__paperBot = {
     connectMascot: (listener) => { mascotListener = listener; },
+    connectMascotScan: (listener) => { mascotScanListener = listener; },
     mascotScan: () => mascotScan && account.running && coinEnabled(mascotScan.coin) ? Object.assign({}, mascotScan) : null,
     selectedCoins: () => scanCoins(),
     account: () => account,

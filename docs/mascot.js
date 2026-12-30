@@ -22,7 +22,7 @@
 
     // Eight evenly spaced tentacles behind the body. SVG morphs each whole
     // curved path so the tentacle bends smoothly instead of moving as a rigid leg.
-    const tentacleFrames = ["M0 -28Q4.8 -27.7 4.7 -29.3Q4.7 -31 4.8 -32.7Q5 -34.4 5 -36.4Q5.1 -38.5 4.8 -40.6Q4.4 -42.8 3.6 -44.8Q2.7 -46.8 1.7 -48.4Q0.8 -50 0.3 -51.3Q-0.2 -52.5 -0.1 -53.6Q0.1 -54.8 1.3 -56.3Q2.6 -57.9 4.8 -59.6Q7 -61.4 8 -62Q9.1 -62.7 9.6 -62Q10.2 -61.4 11 -61.1Q11.9 -60.8 12 -61.9Q12 -63 10.8 -64.4Q9.6 -65.7 7.4 -65.2Q5.2 -64.6 2.5 -62.9Q-0.2 -61.1 -2.2 -59.2Q-4.1 -57.2 -4.9 -54.9Q-5.7 -52.5 -5.3 -50.2Q-4.9 -48 -4.2 -46.1Q-3.4 -44.2 -3 -42.7Q-2.7 -41.2 -2.7 -39.9Q-2.7 -38.5 -3 -37.1Q-3.4 -35.6 -3.8 -33.8Q-4.3 -32 -4.5 -30.2Q-4.8 -28.3 0 -28Z", "M0 -28Q4.8 -28.2 4.6 -29.8Q4.4 -31.4 4.4 -32.8Q4.4 -34.3 4.6 -36Q4.9 -37.6 5.1 -39.6Q5.4 -41.6 5.3 -43.8Q5.1 -46 4.3 -48.1Q3.5 -50.1 2.6 -51.8Q1.6 -53.5 0.9 -54.9Q0.2 -56.3 0.2 -57.5Q0.1 -58.6 1.1 -60.1Q2.2 -61.5 3.1 -62.1Q4 -62.7 4.5 -62Q5.1 -61.4 6 -61.1Q6.8 -60.8 6.9 -61.9Q6.9 -63 5.7 -64.4Q4.5 -65.7 2.2 -65.1Q-0.1 -64.5 -1.9 -62.4Q-3.8 -60.4 -4.2 -58Q-4.6 -55.7 -4 -53.6Q-3.5 -51.5 -2.8 -49.7Q-2.1 -47.9 -1.8 -46.4Q-1.5 -45 -1.6 -43.7Q-1.8 -42.4 -2.3 -40.9Q-2.8 -39.4 -3.3 -37.5Q-3.9 -35.7 -4.3 -33.7Q-4.6 -31.6 -4.7 -29.7Q-4.8 -27.8 0 -28Z", "M0 -28Q4.8 -28.5 4.4 -30.2Q4.1 -31.9 3.9 -33.4Q3.6 -34.9 3.7 -36.3Q3.7 -37.7 4 -39.3Q4.4 -40.9 4.9 -42.7Q5.4 -44.6 5.6 -46.8Q5.8 -48.9 5.5 -51Q5.2 -53.1 4.3 -55Q3.5 -56.9 2.7 -58.5Q1.8 -60 1.4 -61Q1 -62 1.7 -62.4Q2.4 -62.7 2.9 -62Q3.5 -61.4 4.3 -61.1Q5.2 -60.8 5.3 -61.9Q5.3 -63 4.1 -64.4Q2.9 -65.7 0.3 -64.8Q-2.2 -64 -2.2 -61.5Q-2.3 -59 -1.7 -57Q-1 -55.1 -0.6 -53.5Q-0.2 -51.9 -0.2 -50.5Q-0.2 -49.1 -0.6 -47.7Q-1 -46.4 -1.8 -44.8Q-2.5 -43.1 -3.2 -41.2Q-4 -39.3 -4.4 -37.2Q-4.8 -35.1 -4.8 -33.1Q-4.9 -31.1 -4.8 -29.3Q-4.8 -27.5 0 -28Z", "M0 -28Q4.8 -28.3 4.5 -30.2Q4.3 -32 3.8 -33.8Q3.4 -35.6 3 -37.1Q2.7 -38.5 2.7 -39.9Q2.7 -41.2 3 -42.7Q3.4 -44.2 4.1 -45.9Q4.9 -47.6 5.7 -49.6Q6.5 -51.5 6.9 -53.7Q7.2 -55.9 6.8 -58Q6.3 -60.1 5.5 -61.2Q4.6 -62.3 5.2 -62.5Q5.8 -62.7 6.4 -62Q7 -61.4 7.8 -61.1Q8.7 -60.8 8.8 -61.9Q8.8 -63 7.6 -64.4Q6.3 -65.7 3.8 -64.7Q1.2 -63.7 1.7 -61.3Q2.2 -58.9 2.3 -57.5Q2.4 -56.1 1.9 -54.8Q1.4 -53.5 0.4 -51.9Q-0.5 -50.4 -1.6 -48.6Q-2.7 -46.8 -3.5 -44.8Q-4.4 -42.8 -4.8 -40.6Q-5.1 -38.5 -5 -36.4Q-5 -34.4 -4.8 -32.7Q-4.7 -31 -4.7 -29.3Q-4.8 -27.7 0 -28Z", "M0 -28Q4.8 -27.8 4.7 -29.7Q4.6 -31.6 4.3 -33.7Q3.9 -35.7 3.3 -37.5Q2.8 -39.4 2.3 -40.9Q1.8 -42.4 1.6 -43.7Q1.5 -44.9 1.8 -46.3Q2.1 -47.6 3.1 -49.2Q4.1 -50.8 5.5 -52.7Q6.9 -54.5 8.1 -56.6Q9.2 -58.7 9.3 -60.2Q9.4 -61.8 10.2 -62.2Q10.9 -62.7 11.5 -62Q12.1 -61.4 12.9 -61.1Q13.8 -60.8 13.8 -61.9Q13.9 -63 12.7 -64.4Q11.4 -65.7 9 -65Q6.6 -64.2 5.9 -62.3Q5.3 -60.3 4.2 -58.9Q3 -57.5 1.4 -55.8Q-0.2 -54.2 -1.7 -52.3Q-3.3 -50.4 -4.2 -48.2Q-5.1 -46.1 -5.3 -43.8Q-5.4 -41.6 -5.1 -39.6Q-4.9 -37.6 -4.6 -36Q-4.4 -34.3 -4.4 -32.8Q-4.4 -31.4 -4.6 -29.8Q-4.8 -28.2 0 -28Z", "M0 -28Q4.8 -27.5 4.8 -29.3Q4.9 -31.1 4.8 -33.1Q4.8 -35.1 4.4 -37.2Q4 -39.3 3.2 -41.2Q2.5 -43.1 1.8 -44.7Q1 -46.3 0.7 -47.5Q0.3 -48.7 0.6 -49.9Q0.8 -51.1 2 -52.7Q3.3 -54.3 5.2 -56.1Q7.1 -57.9 8.9 -59.7Q10.6 -61.5 11.6 -62.1Q12.5 -62.7 13.1 -62Q13.7 -61.4 14.5 -61.1Q15.4 -60.8 15.5 -61.9Q15.5 -63 14.3 -64.4Q13 -65.7 10.8 -65.1Q8.6 -64.5 6.4 -62.8Q4.3 -61.1 2.1 -59.4Q-0.1 -57.7 -2 -55.8Q-3.8 -53.9 -4.8 -51.6Q-5.7 -49.3 -5.6 -47Q-5.4 -44.7 -4.9 -42.8Q-4.4 -40.9 -4 -39.3Q-3.7 -37.7 -3.7 -36.3Q-3.6 -34.9 -3.9 -33.4Q-4.1 -31.9 -4.4 -30.2Q-4.8 -28.5 0 -28Z"];
+    const tentacleFrames = ["M0 -28Q8.4 -27.5 8.2 -29Q8.1 -30.6 8.1 -32.3Q8.1 -34 8.1 -36.2Q8 -38.4 7.5 -40.9Q7.1 -43.4 6 -45.6Q5 -47.7 4 -49.3Q2.9 -50.8 2.4 -51.6Q1.8 -52.5 1.8 -53.2Q1.7 -53.8 2.6 -55.3Q3.6 -56.7 5.7 -58.4Q7.7 -60.2 8.3 -60.9Q8.9 -61.5 9.2 -61.1Q9.5 -60.7 10.7 -60.8Q11.9 -60.8 12.3 -62.2Q12.7 -63.7 11.2 -65.3Q9.7 -66.9 7.1 -66.3Q4.5 -65.8 1.6 -64.1Q-1.3 -62.3 -3.5 -60.2Q-5.7 -58.2 -6.7 -55.3Q-7.7 -52.5 -7.4 -49.9Q-7 -47.2 -6.4 -45.2Q-5.7 -43.3 -5.5 -41.9Q-5.3 -40.6 -5.5 -39.6Q-5.7 -38.6 -6.1 -37.3Q-6.5 -36 -7.1 -34.2Q-7.6 -32.4 -8 -30.5Q-8.4 -28.5 0 -28Z", "M0 -28Q8.4 -28.3 8.1 -29.8Q7.7 -31.3 7.6 -32.5Q7.5 -33.8 7.6 -35.4Q7.7 -37 7.9 -39.1Q8.1 -41.3 7.8 -43.9Q7.6 -46.4 6.6 -48.7Q5.6 -50.9 4.6 -52.6Q3.5 -54.3 2.8 -55.4Q2.1 -56.5 1.8 -57.2Q1.6 -57.9 2.3 -59.2Q3 -60.4 3.4 -61Q3.8 -61.5 4.1 -61.1Q4.4 -60.7 5.6 -60.8Q6.8 -60.8 7.2 -62.2Q7.7 -63.7 6.2 -65.3Q4.6 -66.9 1.8 -66.2Q-1 -65.6 -3.1 -63.3Q-5.2 -61.1 -5.8 -58.3Q-6.4 -55.5 -5.9 -53.1Q-5.4 -50.7 -4.8 -48.9Q-4.2 -47.1 -4.1 -45.8Q-3.9 -44.6 -4.2 -43.6Q-4.5 -42.7 -5.1 -41.4Q-5.6 -40 -6.3 -38.1Q-7 -36.2 -7.5 -34Q-8 -31.7 -8.2 -29.7Q-8.4 -27.7 0 -28Z", "M0 -28Q8.4 -28.9 7.9 -30.5Q7.5 -32.1 7.1 -33.5Q6.8 -34.8 6.7 -35.9Q6.5 -37.1 6.7 -38.5Q6.9 -40 7.4 -42Q7.8 -44 8 -46.4Q8.1 -48.8 7.6 -51.2Q7.2 -53.6 6.2 -55.6Q5.2 -57.6 4.3 -59Q3.4 -60.4 2.8 -60.9Q2.2 -61.3 2.2 -61.4Q2.2 -61.5 2.5 -61.1Q2.8 -60.7 4 -60.8Q5.2 -60.8 5.6 -62.2Q6 -63.7 4.5 -65.3Q3 -66.9 -0.2 -65.8Q-3.3 -64.7 -3.6 -61.6Q-3.9 -58.6 -3.3 -56.5Q-2.8 -54.4 -2.5 -52.9Q-2.2 -51.4 -2.3 -50.3Q-2.5 -49.2 -3 -48.1Q-3.4 -47 -4.2 -45.5Q-5.1 -44 -6 -42Q-6.8 -39.9 -7.4 -37.6Q-7.9 -35.2 -8.1 -33Q-8.2 -30.9 -8.3 -29Q-8.4 -27.1 0 -28Z", "M0 -28Q8.4 -28.5 8 -30.5Q7.6 -32.4 7.1 -34.2Q6.5 -36 6.1 -37.3Q5.7 -38.6 5.5 -39.6Q5.3 -40.6 5.5 -41.9Q5.7 -43.2 6.3 -44.9Q6.9 -46.6 7.6 -48.7Q8.4 -50.8 8.7 -53.3Q9 -55.8 8.5 -58.1Q7.9 -60.5 6.9 -61.2Q5.9 -61.8 5.8 -61.7Q5.7 -61.5 6 -61.1Q6.3 -60.7 7.5 -60.8Q8.7 -60.8 9.1 -62.2Q9.5 -63.7 8 -65.3Q6.5 -66.9 3.2 -65.5Q-0.1 -64.2 0.3 -61.3Q0.7 -58.5 0.6 -57.4Q0.5 -56.2 -0 -55.2Q-0.5 -54.2 -1.6 -52.8Q-2.6 -51.4 -3.8 -49.6Q-5 -47.8 -6 -45.6Q-7.1 -43.4 -7.5 -40.9Q-8 -38.4 -8.1 -36.2Q-8.1 -34 -8.1 -32.3Q-8.1 -30.6 -8.2 -29Q-8.4 -27.5 0 -28Z", "M0 -28Q8.4 -27.7 8.2 -29.7Q8 -31.7 7.5 -34Q7 -36.2 6.3 -38.1Q5.6 -40 5.1 -41.4Q4.5 -42.7 4.2 -43.6Q3.9 -44.5 4 -45.5Q4.1 -46.5 4.9 -48Q5.7 -49.5 7 -51.5Q8.4 -53.4 9.5 -55.7Q10.7 -58 10.6 -59.5Q10.5 -60.9 10.6 -61.2Q10.8 -61.5 11 -61.1Q11.3 -60.7 12.6 -60.8Q13.8 -60.8 14.2 -62.2Q14.6 -63.7 13.1 -65.3Q11.6 -66.9 8.6 -66Q5.5 -65.1 4.7 -63Q3.8 -61 2.7 -59.8Q1.6 -58.6 -0.1 -57Q-1.8 -55.5 -3.5 -53.5Q-5.3 -51.5 -6.4 -49Q-7.6 -46.5 -7.8 -43.9Q-8.1 -41.3 -7.9 -39.1Q-7.7 -37 -7.6 -35.4Q-7.5 -33.8 -7.6 -32.5Q-7.7 -31.3 -8.1 -29.8Q-8.4 -28.3 0 -28Z", "M0 -28Q8.4 -27.1 8.3 -29Q8.2 -30.9 8.1 -33Q7.9 -35.2 7.4 -37.6Q6.8 -39.9 6 -42Q5.1 -44 4.3 -45.5Q3.5 -46.9 3 -47.7Q2.6 -48.5 2.6 -49.2Q2.6 -50 3.6 -51.5Q4.5 -52.9 6.3 -54.8Q8.2 -56.7 9.8 -58.5Q11.4 -60.3 11.9 -60.9Q12.4 -61.5 12.7 -61.1Q13 -60.7 14.2 -60.8Q15.4 -60.8 15.8 -62.2Q16.2 -63.7 14.7 -65.3Q13.2 -66.9 10.5 -66.3Q7.8 -65.7 5.5 -64Q3.2 -62.3 0.9 -60.7Q-1.4 -59.1 -3.5 -57Q-5.6 -55 -6.8 -52.3Q-8 -49.5 -7.9 -46.8Q-7.8 -44.1 -7.4 -42Q-6.9 -40 -6.7 -38.5Q-6.5 -37.1 -6.7 -35.9Q-6.8 -34.8 -7.1 -33.5Q-7.5 -32.1 -7.9 -30.5Q-8.4 -28.9 0 -28Z"];
     const tentacleDelays = [0, .65, 1.3, 1.95, .3, 1.6, .95, 2.25];
     let tentacles = '';
     for (let n = 0; n < 8; n++) {
@@ -205,11 +205,486 @@
       if (!isRunning && el.dataset.expression) setExpression(null);
       if (running !== isRunning) {
         const initial = running === null;
+        resetClimbing();
         running = isRunning;
         el.dataset.state = running ? 'running' : 'sleeping';
         updateTentacleMotion();
         if (!running && current && current.kind === 'scan') nextBubble();
-        move(!placed, initial);
+        if (running && placed && visible) freezeBody();
+        else move(!placed, initial);
+      }
+      observeScan();
+    }
+
+
+    // Decorative climbing between charts. Only the real Paper Bot scan state drives it.
+    const NS = 'http://www.w3.org/2000/svg';
+    const REACH_INTERVAL = 3600;
+    const overlay = document.createElementNS(NS, 'svg');
+    overlay.id = 'saturn-reach';
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.setAttribute('focusable', 'false');
+    overlay.style.display = 'none';
+    document.body.insertBefore(overlay, el);
+    const nativeTentacles = [...el.querySelectorAll('.sm-tentacle')];
+    const arms = [0, 1].map(() => {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'sm-reach-arm');
+      g.innerHTML = '<path class="sm-reach-path" fill="#2a92fe"/>' +
+        '<circle class="sm-reach-halo" r="10" fill="#a9cfff" opacity=".3"/>' +
+        '<circle class="sm-reach-tip" r="3.5" fill="#e6f3ff"/>';
+      g.style.display = 'none';
+      overlay.appendChild(g);
+      return { g, path: g.querySelector('path'), halo: g.children[1], tip: g.children[2], active: false, index: -1 };
+    });
+
+    let climbQueue = [];
+    let observedCoin = null;
+    let climb = null;
+    let oldArm = null;
+    let climbRaf = 0;
+    let climbTimer = 0;
+    let retractTimer = 0;
+    let lastClimbAt = -Infinity;
+    let lastClimbCoin = null;
+    let lastTentacle = -1;
+    let climbCount = 0;
+
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const ease = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+    const mobileView = () => window.innerWidth <= 760;
+
+    function bodyOffset() {
+      const w = el.offsetWidth || 72, h = el.offsetHeight || 64;
+      const scale = Math.min(w / 140, h / 124);
+      return {
+        x: (w - 140 * scale) / 2 + (48 + 14) * scale,
+        y: (h - 124 * scale) / 2 + (43.6 + 18) * scale,
+        scale, w, h
+      };
+    }
+    function bodyCenter() {
+      const o = bodyOffset();
+      return { x: x + o.x, y: y + o.y };
+    }
+    function paneCoin(a) {
+      const c = window.__charts;
+      const p = c && c.panes && c.panes.find((q) => q.el === a.pane);
+      if (p && p.isVisible && !p.isVisible()) return null;
+      return p ? p.coin : null;
+    }
+    function distanceToArea(a, p) {
+      return Math.hypot(Math.max(a.left - p.x, 0, p.x - a.right), Math.max(a.top - p.y, 0, p.y - a.bottom));
+    }
+    function visibleAreas() {
+      return areas().filter((a) => {
+        const c = window.__charts;
+        const p = c && c.panes && c.panes.find((q) => q.el === a.pane);
+        return !p || !p.isVisible || p.isVisible();
+      });
+    }
+    function nearest(list, p) {
+      return list.slice().sort((a, b) => distanceToArea(a, p) - distanceToArea(b, p))[0];
+    }
+
+    function releaseArm(arm) {
+      if (!arm || !arm.active) return;
+      arm.active = false;
+      arm.g.style.display = 'none';
+      const native = nativeTentacles[arm.index];
+      if (native) native.style.visibility = '';
+      arm.index = -1;
+    }
+    function hideOverlayIfIdle() {
+      if (!arms.some((a) => a.active)) overlay.style.display = 'none';
+    }
+    function setBody(nx, ny) {
+      const w = el.offsetWidth || 72, h = el.offsetHeight || 64;
+      x = clamp(nx, 0, Math.max(0, window.innerWidth - w));
+      y = clamp(ny, 0, Math.max(0, window.innerHeight - h));
+      el.style.transition = 'none';
+      el.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+      placed = true;
+      updateBubbleSide();
+    }
+
+    // Freeze a previous CSS glide at its current visual position.
+    function freezeBody() {
+      if (!placed) return;
+      const transition = el.style.transition;
+      if (transition && transition !== 'none') {
+        const r = el.getBoundingClientRect();
+        x = r.left; y = r.top;
+      }
+      setBody(x, y);
+    }
+
+    function cancelClimb(finish) {
+      if (climbRaf) cancelAnimationFrame(climbRaf);
+      clearTimeout(retractTimer);
+      climbRaf = 0; retractTimer = 0;
+      if (finish && climb && climb.pull && visible && running) setBody(climb.dest.x, climb.dest.y);
+      climb = null; oldArm = null;
+      arms.forEach(releaseArm);
+      overlay.style.display = 'none';
+      delete el.dataset.climb;
+    }
+    function resetClimbing() {
+      cancelClimb(false);
+      clearTimeout(climbTimer);
+      climbTimer = 0;
+      climbQueue = [];
+      observedCoin = null;
+      lastClimbCoin = null;
+      climbCount = 0;
+    }
+
+    function observeScan() {
+      if (!visible || !running || document.hidden) return;
+      const scan = bot.mascotScan ? bot.mascotScan() : null;
+      if (!scan || !scan.coin) return;
+      if (scan.coin === observedCoin) return;
+      observedCoin = scan.coin;
+      const existing = climbQueue.findIndex((s) => s.coin === scan.coin);
+      if (existing < 0) {
+        climbQueue.push({ coin: scan.coin, tf: scan.tf });
+      }
+      if (climbQueue.length > 8) climbQueue.shift();
+      scheduleClimb();
+    }
+
+    function scheduleClimb() {
+      if (climbTimer || !climbQueue.length || !visible || !running || document.hidden) return;
+      const wait = Math.max(0, REACH_INTERVAL - (performance.now() - lastClimbAt));
+      climbTimer = setTimeout(() => {
+        climbTimer = 0;
+        try { startClimb(); } catch (e) {
+          cancelClimb(false);
+          console.warn('Saturn mascot update failed', e);
+        }
+      }, wait);
+    }
+
+    function chooseScan(list) {
+      if (!climbQueue.length) return null;
+      let index = climbQueue.findIndex((s) => s.coin !== lastClimbCoin);
+      if (index < 0) {
+        climbQueue = [];
+        return null;
+      }
+      // Mix scans of displayed charts with fallback scans, using only coins actually scanned.
+      if (climbCount % 3 !== 2) {
+        const shown = climbQueue.findIndex((s) => s.coin !== lastClimbCoin &&
+          list.some((a) => paneCoin(a) === s.coin && (!climb || a.pane !== climb.area.pane)));
+        if (shown >= 0) index = shown;
+      }
+      return climbQueue.splice(index, 1)[0];
+    }
+
+    function showClimbBubble(scan) {
+      if (current && current.kind !== 'scan') return;
+      current = { kind: 'scan' };
+      bubble.textContent = 'Scanning ' + market(scan) + '…';
+      bubble.dataset.kind = 'scan';
+      bubble.hidden = false;
+      const now = performance.now();
+      until = now + 3400;
+      lastScanBubble = now;
+      updateBubbleSide();
+    }
+
+    function tentacleFor(center, target, excluded) {
+      let best = -1, bestScore = Infinity;
+      for (let n = 0; n < 8; n++) {
+        if (excluded.includes(n)) continue;
+        const angle = (22.5 + n * 45) * Math.PI / 180;
+        const dx = target.x - center.x, dy = target.y - center.y;
+        const d = Math.hypot(dx, dy) || 1;
+        const score = 1 - (Math.sin(angle) * dx - Math.cos(angle) * dy) / d;
+        if (score < bestScore) { best = n; bestScore = score; }
+      }
+      return best;
+    }
+
+    function startClimb() {
+      if (!visible || !running || document.hidden) return;
+      const now = performance.now();
+      if (now - lastClimbAt < REACH_INTERVAL) { scheduleClimb(); return; }
+      const list = visibleAreas();
+      if (!list.length || !placed) {
+        climbQueue = [];
+        return;
+      }
+      const scan = chooseScan(list);
+      if (!scan) return;
+
+      const previous = climb;
+      freezeBody();
+      const centerBefore = bodyCenter();
+      const matches = list.filter((a) => paneCoin(a) === scan.coin);
+      const matched = matches.length > 0;
+      const area = nearest(matches.length ? matches : list, centerBefore);
+      const mobile = mobileView();
+      const o = bodyOffset();
+      const pulling = climbCount > 0 && lastClimbCoin !== scan.coin;
+      const botRect = !panel.hidden ? panel.getBoundingClientRect() : null;
+      const covered = (px, py) => botRect && botRect.width && botRect.height &&
+        px < botRect.right && px + o.w > botRect.left &&
+        py - 30 < botRect.bottom && py + o.h > botRect.top;
+
+      const aw = area.right - area.left, ah = area.bottom - area.top;
+      const fractions = [[.50, .42], [.28, .42], [.72, .42], [.30, .68], [.70, .68], [.50, .70], [.18, .58], [.82, .30]];
+      let points = fractions.map(([fx, fy]) => ({ x: area.left + aw * fx, y: area.top + ah * fy }));
+      const rotate = climbCount % points.length;
+      points = points.slice(rotate).concat(points.slice(0, rotate));
+
+      function limit(p, center, max) {
+        const dx = p.x - center.x, dy = p.y - center.y, d = Math.hypot(dx, dy);
+        return d > max ? { x: center.x + dx * max / d, y: center.y + dy * max / d } : { x: p.x, y: p.y };
+      }
+      function destination(p, center) {
+        const dx = p.x - center.x, dy = p.y - center.y, d = Math.hypot(dx, dy) || 1;
+        const back = mobile ? 38 : 62;
+        let bx = p.x - dx / d * back - o.x;
+        let by = p.y - dy / d * back - o.y;
+        const minX = area.left + 5, maxX = Math.max(minX, area.right - o.w - 5);
+        const minY = area.top + 30, maxY = Math.max(minY, area.bottom - o.h - 5);
+        bx = clamp(bx, minX, maxX);
+        by = clamp(by, minY, maxY);
+        if (mobile) {
+          const limited = limit({ x: bx, y: by }, { x, y }, 95);
+          bx = limited.x; by = limited.y;
+        }
+        return { x: clamp(bx, 0, Math.max(0, window.innerWidth - o.w)), y: clamp(by, 0, Math.max(0, window.innerHeight - o.h)) };
+      }
+
+      let selected = null;
+      let bestScore = -Infinity;
+      points.forEach((raw, n) => {
+        const p = mobile ? limit(raw, centerBefore, 125) : raw;
+        const dest = destination(p, centerBefore);
+        const sweep = mobile ? 14 : 42;
+        const dir = p.x + sweep < area.right - 12 && p.x + sweep < window.innerWidth - 15 ? 1 : -1;
+        let end = { x: clamp(p.x + dir * sweep, area.left + 10, area.right - 10), y: p.y };
+        if (mobile) end = limit(end, centerBefore, 125);
+        let score = -n;
+        if (covered(dest.x, dest.y) || covered(p.x - o.w / 2, p.y - o.h / 2)) score -= 100;
+        if (Math.hypot(p.x - centerBefore.x, p.y - centerBefore.y) < (mobile ? 65 : 150)) score -= 40;
+        if (mobile && (p.x < area.left || p.x > area.right || p.y < area.top || p.y > area.bottom)) {
+          // On mobile, a distant panel may be beyond the shorter reach.
+          score -= 5;
+        }
+        if (score > bestScore) { bestScore = score; selected = { p, dest, end }; }
+      });
+
+      lastClimbAt = now;
+      const pull = pulling;
+      lastClimbCoin = scan.coin;
+      climbCount++;
+      lastMove = now;
+
+      clearTimeout(retractTimer);
+      retractTimer = 0;
+      if (climbRaf) cancelAnimationFrame(climbRaf);
+      climbRaf = 0;
+
+      el.dataset.scanCoin = scan.coin;
+      el.dataset.scanPane = String([...document.querySelectorAll('#grid .pane')].indexOf(area.pane));
+      el.dataset.scanMatch = String(matched);
+      showClimbBubble(scan);
+
+      if (reduced.matches) {
+        cancelClimb(false);
+        setBody(selected.dest.x, selected.dest.y);
+        scheduleClimb();
+        return;
+      }
+
+      if (oldArm) releaseArm(oldArm);
+      oldArm = null;
+      const previousArm = previous && previous.arm.active ? previous.arm : null;
+      if (!previousArm) arms.forEach(releaseArm);
+      const arm = arms.find((a) => a !== previousArm);
+      releaseArm(arm);
+      const excluded = [lastTentacle];
+      if (previousArm) excluded.push(previousArm.index);
+      const index = tentacleFor(centerBefore, selected.p, excluded);
+      lastTentacle = index;
+      arm.active = true;
+      arm.index = index;
+      arm.extension = 0;
+      arm.target = selected.p;
+      arm.tipPoint = selected.p;
+      arm.wave = 0;
+      arm.g.style.display = '';
+      nativeTentacles[index].style.visibility = 'hidden';
+      if (previousArm) {
+        oldArm = previousArm;
+        oldArm.retractFrom = oldArm.extension;
+      }
+
+      overlay.setAttribute('viewBox', '0 0 ' + window.innerWidth + ' ' + window.innerHeight);
+      overlay.style.display = '';
+      climb = {
+        scan, area, arm, pull, mobile,
+        start: now,
+        from: { x, y },
+        dest: pull ? selected.dest : { x, y },
+        target: selected.p,
+        sweep: selected.end,
+        bend: climbCount % 2 ? 1 : -1
+      };
+      el.dataset.climb = 'reach';
+      arm.bend = climb.bend;
+      drawArm(arm, 0);
+      climbRaf = requestAnimationFrame(climbFrame);
+      scheduleClimb();
+    }
+
+    function drawArm(arm, extension) {
+      if (!arm || !arm.active) return;
+      const c = bodyCenter();
+      const mobile = mobileView();
+      const angle = (22.5 + arm.index * 45) * Math.PI / 180;
+      const restLength = mobile ? 15 : 23;
+      const rest = { x: c.x + Math.sin(angle) * restLength, y: c.y - Math.cos(angle) * restLength };
+      const e = clamp(extension, 0, 1);
+      arm.extension = e;
+      const tip = { x: lerp(rest.x, arm.tipPoint ? arm.tipPoint.x : arm.target.x, e),
+                    y: lerp(rest.y, arm.tipPoint ? arm.tipPoint.y : arm.target.y, e) };
+      const dx = tip.x - c.x, dy = tip.y - c.y;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;
+      const wave = arm.wave || 0;
+      const bend = Math.min(mobile ? 16 : 62, len * .17) * (arm.bend || 1);
+      const safe = (p) => ({
+        x: clamp(p.x, 12, Math.max(12, window.innerWidth - 12)),
+        y: clamp(p.y, 12, Math.max(12, window.innerHeight - 12))
+      });
+
+      const restC1 = { x: c.x + Math.sin(angle) * restLength * .35, y: c.y - Math.cos(angle) * restLength * .35 };
+      const restC2 = { x: c.x + Math.sin(angle) * restLength * .7, y: c.y - Math.cos(angle) * restLength * .7 };
+      const target = arm.tipPoint || arm.target;
+      const fullC1 = { x: lerp(c.x, target.x, .32) + nx * bend, y: lerp(c.y, target.y, .32) + ny * bend };
+      const fullC2 = { x: lerp(c.x, target.x, .70) - nx * bend * .45 + nx * wave,
+                       y: lerp(c.y, target.y, .70) - ny * bend * .45 + ny * wave };
+      const p0 = safe(c);
+      const p1 = safe({ x: lerp(restC1.x, fullC1.x, e), y: lerp(restC1.y, fullC1.y, e) });
+      const p2 = safe({ x: lerp(restC2.x, fullC2.x, e), y: lerp(restC2.y, fullC2.y, e) });
+      const p3 = safe(tip);
+
+      const left = [], right = [];
+      const n = 18;
+      const scale = bodyOffset().scale;
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, u = 1 - t;
+        const px = u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x;
+        const py = u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y;
+        const tx = 3 * u * u * (p1.x - p0.x) + 6 * u * t * (p2.x - p1.x) + 3 * t * t * (p3.x - p2.x);
+        const ty = 3 * u * u * (p1.y - p0.y) + 6 * u * t * (p2.y - p1.y) + 3 * t * t * (p3.y - p2.y);
+        const d = Math.hypot(tx, ty) || 1;
+        const half = (8.4 * (1 - t) + 2.2 * t) * scale;
+        left.push([px - ty / d * half, py + tx / d * half]);
+        right.push([px + ty / d * half, py - tx / d * half]);
+      }
+      const f = (p) => clamp(p[0], 1, window.innerWidth - 1).toFixed(1) + ' ' + clamp(p[1], 1, window.innerHeight - 1).toFixed(1);
+      const poly = left.concat(right.reverse());
+      // Smooth the tapered outline with quadratic curves.
+      let outline = 'M' + f(poly[0]);
+      for (let i = 1; i < poly.length - 1; i++) {
+        const a = poly[i], b = poly[i + 1];
+        outline += 'Q' + f(a) + ' ' + f([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
+      }
+      arm.path.setAttribute('d', outline + 'L' + f(poly[poly.length - 1]) + 'Z');
+      arm.path.setAttribute('data-curve', 'M' + f([p0.x,p0.y]) + 'C' + f([p1.x,p1.y]) + ' ' + f([p2.x,p2.y]) + ' ' + f([p3.x,p3.y]));
+      for (const circle of [arm.halo, arm.tip]) {
+        circle.setAttribute('cx', p3.x.toFixed(1));
+        circle.setAttribute('cy', p3.y.toFixed(1));
+      }
+      const glowing = e > .85;
+      arm.halo.style.display = glowing ? '' : 'none';
+      arm.tip.style.display = glowing ? '' : 'none';
+      arm.tip.setAttribute('r', mobile ? '2.5' : '3.5');
+      arm.halo.setAttribute('r', mobile ? '7' : '10');
+    }
+
+    function climbFrame(time) {
+      climbRaf = 0;
+      if (!climb) return;
+      try {
+        const c = climb;
+        const t = Math.max(0, time - c.start);
+        c.arm.bend = c.bend;
+        if (c.retractAt != null) {
+          const r = ease((time - c.retractAt) / 450);
+          drawArm(c.arm, c.retractFrom * (1 - r));
+          if (r >= 1) {
+            releaseArm(c.arm);
+            hideOverlayIfIdle();
+            el.dataset.climb = 'idle';
+            return;
+          }
+          climbRaf = requestAnimationFrame(climbFrame);
+          return;
+        }
+
+        if (oldArm) {
+          const r = ease(t / 750);
+          drawArm(oldArm, oldArm.retractFrom * (1 - r));
+          if (r >= 1) { releaseArm(oldArm); oldArm = null; }
+        }
+
+        let phase;
+        if (t < 850) {
+          phase = 'reach';
+          c.arm.tipPoint = c.target;
+          c.arm.wave = 0;
+          drawArm(c.arm, ease(t / 850));
+        } else {
+          const sweepT = c.pull ? (t - 2200) / 1000 : (t - 850) / 1800;
+          let tip;
+          if (c.pull && t < 2200) {
+            tip = c.target;
+          } else {
+            const s = Math.sin(Math.PI * clamp(sweepT, 0, 1));
+            tip = { x: lerp(c.target.x, c.sweep.x, s), y: c.target.y };
+          }
+          if (c.pull && t >= 1050 && t < 2200) {
+            phase = 'pull';
+            const p = ease((t - 1050) / 1150);
+            setBody(lerp(c.from.x, c.dest.x, p), lerp(c.from.y, c.dest.y, p));
+          } else {
+            if (c.pull && t >= 2200 && !c.arrived) {
+              setBody(c.dest.x, c.dest.y);
+              c.arrived = true;
+            }
+            phase = t < 1050 && c.pull ? 'latch' : 'scan';
+          }
+          c.arm.tipPoint = tip;
+          c.arm.wave = Math.sin((t - 850) / 1800 * Math.PI * 2) * (c.mobile ? 2 : 5);
+          drawArm(c.arm, 1);
+        }
+        if (el.dataset.climb !== phase) el.dataset.climb = phase;
+
+        if (t >= 3200) {
+          // Hold briefly without animation frames; the tip retracts after scanning.
+          if (!retractTimer) {
+            retractTimer = setTimeout(() => {
+              retractTimer = 0;
+              if (climb !== c) return;
+              c.retractAt = performance.now();
+              c.retractFrom = c.arm.extension;
+              el.dataset.climb = 'retract';
+              if (!climbRaf) climbRaf = requestAnimationFrame(climbFrame);
+            }, Math.max(0, 3650 - (performance.now() - c.start)));
+          }
+          return;
+        }
+        climbRaf = requestAnimationFrame(climbFrame);
+      } catch (e) {
+        cancelClimb(false);
+        console.warn('Saturn mascot update failed', e);
       }
     }
 
@@ -292,6 +767,23 @@
       updateBubbleSide();
     }
 
+    function keepInPlace() {
+      if (!visible) return;
+      if (!running || !placed) { move(true); return; }
+      const list = visibleAreas();
+      if (!list.length) return;
+      const retained = climb && climb.area && list.find((a) => a.pane === climb.area.pane);
+      freezeBody();
+      cancelClimb(false);
+      const center = bodyCenter();
+      const a = retained || nearest(list, center);
+      const minX = a.left + 5, maxX = Math.max(minX, a.right - (el.offsetWidth || 72) - 5);
+      const minY = a.top + 30, maxY = Math.max(minY, a.bottom - (el.offsetHeight || 64) - 5);
+      setBody(clamp(x, minX, maxX), clamp(y, minY, maxY));
+      lastMove = performance.now();
+      scheduleClimb();
+    }
+
     function periodic() {
       if (document.hidden) return;
       const now = performance.now();
@@ -299,8 +791,12 @@
       if (!visible) return;
       if (current && now >= until) nextBubble();
       if (now - lastMove >= (running ? 6000 : 2000)) {
-        if (running) move(false);
-        else move(true);
+        if (!running) move(true);
+        else if (!climb) {
+          const w = el.offsetWidth, h = el.offsetHeight;
+          if (x < 0 || y < 0 || x + w > window.innerWidth || y + h > window.innerHeight) keepInPlace();
+          lastMove = now;
+        }
       }
       if (running && !current && now - lastScanBubble >= 10000) {
         const scan = bot.mascotScan();
@@ -323,6 +819,7 @@
       try { localStorage.setItem(KEY, visible ? '1' : '0'); } catch (e) { /* keep for this page */ }
       queue = [];
       hideBubble();
+      resetClimbing();
       if (!visible) {
         setExpression(null);
         el.classList.remove('sm-blinking');
@@ -338,7 +835,7 @@
     // Coalesce layout changes; all continuous animation is done in CSS.
     function relayout() {
       if (timer) return;
-      timer = setTimeout(() => { timer = 0; move(true); }, 250);
+      timer = setTimeout(() => { timer = 0; keepInPlace(); }, 250);
     }
     window.addEventListener('resize', relayout);
     window.addEventListener('scroll', relayout, { passive: true });
@@ -349,7 +846,15 @@
     document.addEventListener('visibilitychange', () => {
       el.classList.toggle('sm-paused', document.hidden);
       updateTentacleMotion();
-      if (!document.hidden) periodic();
+      if (document.hidden) {
+        cancelClimb(true);
+        clearTimeout(climbTimer);
+        climbTimer = 0;
+        climbQueue = [];
+      } else {
+        observedCoin = null;
+        periodic();
+      }
     });
 
     // SVG path animation is not controlled by CSS media queries.
@@ -368,14 +873,27 @@
         svg.unpauseAnimations();
       }
     }
-    if (reduced.addEventListener) reduced.addEventListener('change', updateTentacleMotion);
-    else if (reduced.addListener) reduced.addListener(updateTentacleMotion);
+    function motionPreferenceChanged() {
+      updateTentacleMotion();
+      if (reduced.matches && climb) {
+        cancelClimb(true);
+      }
+    }
+    if (reduced.addEventListener) reduced.addEventListener('change', motionPreferenceChanged);
+    else if (reduced.addListener) reduced.addListener(motionPreferenceChanged);
 
     el.hidden = !visible;
     prev = snapshot();
     bot.connectMascot(() => {
       // A decorative error must never interrupt the paper bot.
       try { sync(); } catch (e) { console.warn('Saturn mascot update failed', e); }
+    });
+    if (bot.connectMascotScan) bot.connectMascotScan(() => {
+      try {
+        if (!visible) return;
+        if (running !== !!bot.account().running) sync();
+        else observeScan();
+      } catch (e) { console.warn('Saturn mascot update failed', e); }
     });
     sync();
     updateTentacleMotion();
