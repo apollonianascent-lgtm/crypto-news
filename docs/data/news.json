@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T07:03:44Z",
+ "updated": "2026-12-30T08:11:00Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -18,9 +18,21 @@
   "SOL": 154,
   "GRASS": 3,
   "ENA": 150,
-  "ZRO": 138
+  "ZRO": 124
  },
  "items": [
+  {
+   "id": "937cf5ad9ba8",
+   "title": "Fake Solana Deposits Cost Coinbase $87.5M, More Than Its Q3 Operating Profit",
+   "url": "https://www.newsbtc.com/news/fake-solana-deposits-coinbase-loss/",
+   "source": "NewsBTC",
+   "published": "2026-12-30T07:16:01Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
   {
    "id": "d93e2aebf5a2",
    "title": "Altcoin ETFs in 2026: How Zcash and Hyperliquid Emerged as Wall Street Winners",
@@ -6468,18 +6480,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "9cae52483fa3",
-   "title": "Solana transactions hit 100 million a day 86 times in 2026, up from zero",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE95bzlNc0wyUU4xdjVtY3ZOa05qZ08xMjZsNWgzRVRycDVkS1NQaE9WRmdwc00wMFNDWGhzMThRTU11RE5nS2M4aDdnZDY1WEctQWFVZkFQb2ZER3JlSGF6Ynlod18tNEMyX0dXZTdUVXpZb2c?oc=5",
-   "source": "Crypto News",
-   "published": "2026-12-24T08:24:45Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "4b3899002caa",
    "title": "Una ballena acumula 150 millones en Zcash; ZEC sube más del 40%",
    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOTThqMk0yTkpRUWJQLTBWak9wWUJwUlptQUZreUlyaWJWY01IeFliQ0NiaExVQ3h3UDhlZjlmYzFoVmp6VmkyRG02MDA1X1ZTRGtpM3JKMkphOWJtaGNsMjdRZlh0dF84dDh6QU1GMjJoSWJsVkQ2c2lVX3dBQ01zemVqMXJpcnhvbmxmandrU0l3djhZRno0OTZ1VzBYSnRMX2JIZUhuM3BxS3M1bUw0?oc=5",
@@ -11109,174 +11109,6 @@
    ],
    "lang": "es",
    "sentiment": "neutral"
-  },
-  {
-   "id": "6b624b8fff07",
-   "title": "LayerZero desarrolla un probador basado en hash para una segunda vía cuántica",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNTBwUnF0c2d4X21xODh6dXZxUzNESi1BMFpBSTBmWHVfcmtVdXExZFFrSk13ZXVTdkJtUzd2R3I1d1d1RzNZX1l0SUVEOEhyZUFmX0NIX3E0ZmlncVJKbEthMXBETGVTWXpiempqYmVyQ2pIVDd6Z0hKdjh4UVl0UzJNSGxSSWJ0ZnNvaV9scDJpYjB0SWRn?oc=5",
-   "source": "CoinMarketCap",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "7a2f2ee78100",
-   "title": "LayerZero developing hash-based prover to add second post-quantum path",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxORnZmd0F0MWlTcHZ6MndqeFZkdWxlUWgxcTFHWXh0Z1lnMS1NM2hQOG81SFpETnQzRFlZSlpOZVJyWE5EalhZSTJHaTE5b1ZmU0tJY2Y0T056QnpHbXo3eTBJUmdBSk9lRGY1TXJTWGpsZEtWek9HTUhtX002QzhHZjJydkhQXzltTjRNYndnVmQxY3U0RUtB?oc=5",
-   "source": "The Block",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "2848ba88daad",
-   "title": "LayerZero lines up more than 10 trading venues for Zero’s November 30 debut",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9xTTI3NGdRVTVydXA3NzVuel9JQW51NlZKLXVESWVDakVNQWxWSnR3S2VHaVdDWmw5NmpobHJNTl9UNm9OVV9vajF4WjFIMldTYUZWRnNkUFZfNUtRc2FoX1B5amd3a1ZwZ2VKbXQ0RlpRQVNDTTQyRktlYw?oc=5",
-   "source": "Crypto Briefing",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "75c4fa1f6aed",
-   "title": "Nearly 210 Million ZRO Staked on Zero, LayerZero CEO Says",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVjA0YWhma2V1ZjBFR2cyell2MEhBOTVkbjU4MjNUYXlEeFJDNzNjQVZmX0tmTzVLb3ZYTVhZZEpXTjhXWmUxa2Q5THJ6blROczRVQ2Z0YXFkTGlUSjZUVTNMNFAydWJzUTRrQWFMdFdCQ1ZCYllnRDJneU8wM2M3Tk8wZmJhblRSRkpKc3JiQTB5cDZD?oc=5",
-   "source": "The Defiant",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "2722133090ec",
-   "title": "LayerZero Delays ATLAS Launch by 48 Hours to December 2 at 3 p.m. PT",
-   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPQnNybGJEWnpfald4SG9zYVY3cWRjWEk3VjR2QnNaTWcxZ1N5ZkQ0T0NCeDl1MUtCVFlDUURJc3RZdnE0R2VDN3oxeE9lYW5Yb093R0hFZi1scmVCSHJWaU9qRWUwWUlra3VnUXRWZmxtNjVXMi1fZkJldDFTVTVqbXVRZnpoVjY2UEdwR1RkYk9jQm5XcVhyMGYyZW45ZS12SFY4ZEItNXVmMjB6MkxNVnM2a2xvNEFydHhoWklNM3Q3RWExQjFKOEdB?oc=5",
-   "source": "TradingView",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "79267db1254c",
-   "title": "LayerZero Sets 10 Trading Venues for Zero’s Debut",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPNVRlbl9UakphaURaVk5wMW5rbG0ydUlCVEE0WVItdlFTQlBIck0yLXF6M0NfbGVjZEx2VUNZT2d4Zm9FT2hVM093WVRCX2NJVFFUM0Nnbm5RcE1UR05Jd0dqdUxLODhoZXpNOGMwMmY3ZXBpR0VuYWNVRmpXbDluck5uMGxMYjNrcVI1MHhXQnl4dw?oc=5",
-   "source": "The Defiant",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "4260bda96959",
-   "title": "LayerZero Builds Hash-Based Prover for Second Quantum Path",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQWEt6X0pjQ3N1R3h3aVpnZjdPMlZ2cWE1ajhJdFJCRVp5QjA2SzNiUWlFVFpIMTEyWmxzdTJsOTVZYmlETVlWWW5CU2pDVnpsY0VJNUZMSTRpTDUzckN4Tjhwc3kwdlhUREpVMnYwa2lSSUtIMUJLM2lDTy1HRHFUVHJYOXZ2eGJQOFZPU0ttanU5Vmc?oc=5",
-   "source": "CoinMarketCap",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "2611306047a1",
-   "title": "Tether Seeds LayerZero's \"Zero\" Blockchain With USDT on Day One to Mend Fragmented Cross-Chain Liquidity",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1JMDVvSEhicHdYbl9vNUp0blpfS1dtMjFQY3pZUWN3Yl9oeXFLVGhUNC1udVd5Smk2SG9YX3RoUzhEdW51ZW15OWpFbU5YLVlpcmpuQUFOeVhISzhraS1SWElkQlRGVDhuM2FqVkxRZS1GYUYwT3c?oc=5",
-   "source": "BigGo Finance",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "f0b4b80720e1",
-   "title": "LayerZero builds a hash-based Jolt Pro prover as a second post-quantum path for Zero",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE4wSkQ0Q0JEMGU1bkZ4MTlkNVNCeWVKS29tZEhKTzJIalA4X1hPX19sLXVxTi16UlQza1YxcWVhdVk1THJ3SUJYWDBxZmw3OUhkellST01ZNmtvdFFyMC1yZ3JIUzlBc0Y2UVdZQVJfLW5QMEhTN0NfWQ?oc=5",
-   "source": "Crypto Briefing",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "d5253916acf5",
-   "title": "LayerZero develops second post-quantum proving system ahead of Zero mainnet launch",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5NaUQxYncyaUhGZ3drWklpUUdaMTFwcVJwbXFRT0UwWVRWdFpka204WEI5Rm01MDdQQkpkemZNQUI0bXNPU1lxUThGUWhMVGdDd3BfQTNPcTdVdEZiY1FyZThLNDMtLWFVdmJsa25oWTdwTmNIOTRpUlFR?oc=5",
-   "source": "Crypto News",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "1c534917bccc",
-   "title": "Tether brings USD₮ to LayerZero’s Zero blockchain with built-in USDT0 tech",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5wTWdZUHY0dWQ0RUVqYWtzMDM2REpyZ29LMXFid19oZ1drdHdxRi1zSVFUNjZLTWhmYW9WYWdDMEExN0YxWmd2S091NThiTzc1UUJPS20xUUUtNU1SNGRkTElvVklMUm1HY2JGZDRCMFRwelJfOFlIY0hIR3NFQQ?oc=5",
-   "source": "Crypto Briefing",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "cbf747ef01b7",
-   "title": "Tether expands USD₮ to Zero blockchain as LayerZero interoperability push deepens",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQ18yWFNXVWQtel9VMjB3R2MtaUJXUy1lNW9vLTVUV1BqLTk4dlkwTkNQQkZkNGxPVkFZUUpUcTd0ME5VSVg4RmhzRmN4TjlNeUt6MnQzMVBtTG5DRDVhelhJUkdGT0l0NzN3ZXlycTdJQkNyNVJqZHQ2ZUFBM0IyMFdyTmE5ZlVHVW1yY1E4NnBtV3JVdTVmb0ZCT1YyazI3cFVZ?oc=5",
-   "source": "Traders Union",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "558badb92f86",
-   "title": "LayerZero: Staking rewards begin on Zero - 30 Nov 2026",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOT1Jta2xsOGcyaHpsS1dBRzVneTJVRVI5d09GNnRUWU84UlV2bklNWkZJOWJsOFVGZEJXamNBU08wTWplbk9SODZ6MllfczF2TEVzZ3ZVNExuVkJhRzdvLXV1WmQ4ckVJYURjemZzNFNOTGd0YU85WFlhb3lzUWlzUGtCbi16RThWTWpqUUQ5RlV0MGdMYlI0N1k0alQ2cGtWZVR1aHZTZWIydW92dzlsWWdaWEVZUQ?oc=5",
-   "source": "TradingView",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "c54e2c7907e9",
-   "title": "LayerZero Names 40-Plus Validators for Zero Blockchain Launch, Including ARK Invest, Tether and T-Mobile",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBleHhWeFdubkRqV2lSZG9nN0p5WWJpNG0tdVVRNjBETlZTWHo5Z0ZuTVlLR3F3d1MtbUhSSDVXRnRteXFuOElWMWdkTl9WUEwwOV8yeXBTMmVyS2FU?oc=5",
-   "source": "Cryptonews.net",
-   "published": "2026-11-30T08:00:00Z",
-   "coins": [
-    "ZRO"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
   }
  ]
 }
