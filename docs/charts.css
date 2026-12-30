@@ -238,3 +238,43 @@ body::after{background-image:
 @media (min-width:761px) and (max-width:1599px) {
  .draws .frvp-tool svg,.draws [data-tool="avp"] svg{display:none}
 }
+
+/* Paper Bot */
+.botbtn{border-color:rgba(247,183,49,.7);color:var(--ac);font-weight:700}
+.botbtn[aria-expanded="true"],.botbtn.running{background:var(--ac);color:#111}
+.botbtn.running::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3fb950;margin-left:6px;box-shadow:0 0 0 2px rgba(63,185,80,.25)}
+.botbtn[aria-expanded="true"].running::after{background:#064e1a}
+#paperbot{position:fixed;right:12px;bottom:28px;z-index:30;width:min(380px,calc(100vw - 16px));max-height:min(72vh,680px);display:flex;flex-direction:column;border:1px solid rgba(247,183,49,.55);border-radius:12px;background:rgba(8,8,8,.96);box-shadow:0 12px 36px rgba(0,0,0,.65);color:var(--tx);font-size:.82rem}
+#paperbot[hidden]{display:none}
+#paperbot .pb-head{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
+#paperbot .pb-head strong{color:var(--ac);font-size:.9rem}
+#paperbot .pb-head .pb-mkt{color:var(--mut);font-size:.76rem}
+#paperbot .pb-head .grow{flex:1}
+#paperbot .pb-body{overflow:auto;padding:8px 10px 10px}
+#paperbot.collapsed .pb-body{display:none}
+#paperbot .pb-note{margin:0 0 8px;color:var(--mut);font-size:.74rem;line-height:1.35}
+#paperbot .pb-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#paperbot button.pb{border:1px solid var(--line);background:#141414;color:var(--tx);border-radius:8px;padding:5px 10px;font:inherit;font-weight:650;cursor:pointer}
+#paperbot button.pb:hover{border-color:var(--ac)}
+#paperbot button.pb.primary{background:var(--ac);color:#111;border-color:var(--ac)}
+#paperbot button.pb.danger{border-color:rgba(248,81,73,.7);color:#ffb4ae}
+#paperbot .pb-tabs{display:flex;gap:4px;margin-bottom:8px}
+#paperbot .pb-tabs button[aria-pressed="true"]{background:#1c1c1c;border-color:var(--ac);color:var(--ac)}
+#paperbot .pb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+#paperbot .pb-stat{border:1px solid var(--line);border-radius:8px;padding:5px 7px;background:#0d0d0d}
+#paperbot .pb-stat span{display:block;color:var(--mut);font-size:.68rem}
+#paperbot .pb-stat b{font-size:.86rem}
+#paperbot .up{color:var(--bull)} #paperbot .down{color:var(--bear)}
+#paperbot h3{margin:8px 0 4px;font-size:.76rem;color:var(--ac);font-weight:700}
+#paperbot .pb-box{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#0d0d0d;margin-bottom:6px}
+#paperbot ul{margin:0;padding-left:16px}
+#paperbot li{margin:2px 0}
+#paperbot table{width:100%;border-collapse:collapse;font-size:.72rem}
+#paperbot th,#paperbot td{text-align:left;padding:3px 4px;border-bottom:1px solid #1c1c1c;white-space:nowrap}
+#paperbot th{color:var(--mut);font-weight:600}
+#paperbot .pb-confirm{border:1px solid rgba(248,81,73,.55);border-radius:8px;padding:6px 8px;margin-bottom:8px}
+#paperbot .pb-hist{max-height:160px;overflow:auto}
+@media (max-width:760px){
+  #paperbot{right:8px;left:8px;bottom:8px;width:auto;max-height:46vh}
+  .botbtn span{display:inline}
+}

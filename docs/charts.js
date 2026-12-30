@@ -1571,6 +1571,9 @@
       if (tool !== 'cursor' && this.hover && this.i === activeIdx && !this.pending) {
         // small crosshair hint
       }
+      if (window.__paperBotPaint) {
+        try { window.__paperBotPaint(this, ctx, area); } catch (e) { /* bot overlay must not break drawings */ }
+      }
       ctx.restore();
       // price labels on the axis (outside clip)
       for (const d of getDrawings(this.coin, this.tf)) this.paintAxisLabels(d, area);
@@ -3399,6 +3402,8 @@
         return getDrawings(coin, tf || (p ? p.tf : '4h'));
       },
       panesCfg: () => paneCfg,
+      indicators: { emaCalc, rsiCalc, rsiMaCalc, supertrendCalc, structureCalc, heatCalc, calcVolumeProfile },
+      redraw: redrawAll,
     };
   }
   init();
