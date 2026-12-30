@@ -38,12 +38,13 @@
     oneMinStopAtr: 2.0,
     oneMinMaxLeverage: 1,           // Maximum notional per 1m trade, as a multiple of balance.
     // Independent crossover scalp. Only closed candles on this timeframe trigger it.
-    emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: false, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, pullbackExit: false, useTp: true } },
+    emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: true, trendFilter: true, crossQuality: { enabled: true, minGapAtr: 0.1, slopeBars: 5, requireRedClose: true }, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, pullbackExit: false, useTp: true } },
     emaCrossLookback: 20,
     // Dedicated RSI entries on 1m: long continuation with stacked EMAs, and short reversals after an RSI top.
     rsiSmaCrossEntry: { enabled: true, tf: '1m', long: true, short: false },
     rsiTopShort: { level: 69, dropPts: 2, pullbackExit: false },
     // Invisible 1m support and resistance zones from high-volume candles.
+    feeFilter: { enabled: true, minMoveFeeMult: 5 },
     heatZones: { enabled: true, minZ: 2.5, maxAge: 240, maxZones: 5, maxStopAtr: 3, bufferAtr: 0.1, blockDistAtr: 0.5, useForStop: true, useAsFilter: true },
     // When enabled, 1m shorts can only come from rsiTopShort.
     oneMinShortsOnlyAfterRsiTop: true,
@@ -669,6 +670,12 @@
   // EMA crossover scalp: compare only the current closed candle with the previous one.
   // Live feeds and backtests pass closed candles. This bypasses entry confirmations
   // and soft filters; portfolio limits, cooldown and position management still apply.
+  function crossGapEnough(prep, i, fast, slow, q) {
+    const atr = prep.atr[i];
+    if (!(atr > 0) || !isFinite(atr)) return false;
+    return slow[i] - fast[i] >= q.minGapAtr * atr - 1e-12;
+  }
+
   function ruleEmaCrossScalp(ctx, ind) {
     const cfg = BOT_CONFIG.emaCrossScalp;
     const { prep, i, cs } = ctx;
@@ -688,19 +695,54 @@
     const values = [fast[i - 1], slow[i - 1], fast[i], slow[i]];
     if (values.some((v) => v == null || !isFinite(v))) return null;
     let side = 0;
+    let delayedShort = false;
     if (cfg.long && fast[i - 1] <= slow[i - 1] && fast[i] > slow[i]) side = 1;
+    else if (cfg.short && fast[i - 1] >= slow[i - 1] && fast[i] < slow[i]) side = -1;
+    else if (cfg.short && cfg.crossQuality && cfg.crossQuality.enabled !== false && i >= 2) {
+      // A small initial gap can be confirmed by a wider gap on the next closed bar.
+      const q = cfg.crossQuality;
+      const prevCross = fast[i - 2] != null && slow[i - 2] != null &&
+        fast[i - 2] >= slow[i - 2] && fast[i - 1] < slow[i - 1];
+      if (prevCross && !crossGapEnough(prep, i - 1, fast, slow, q) &&
+          fast[i] < slow[i] && slow[i] - fast[i] > slow[i - 1] - fast[i - 1]) {
+        delayedShort = true;
+        side = -1;
+      }
+    }
     if (!side) return null;
 
-    // On the same closed candle, longs need the slow EMA above the trend EMA.
+    if (side === -1 && cfg.crossQuality && cfg.crossQuality.enabled !== false) {
+      const q = cfg.crossQuality;
+      const crossIndex = delayedShort ? i - 1 : i;
+      const crossBar = cs[crossIndex];
+      if (!delayedShort && !crossGapEnough(prep, i, fast, slow, q)) return null;
+      const n = q.slopeBars;
+      if (n > 0) {
+        for (const j of new Set([crossIndex, i])) {
+          if (j - n < 0 || slow[j] == null || slow[j - n] == null ||
+              !isFinite(slow[j]) || !isFinite(slow[j - n]) || !(slow[j] < slow[j - n])) return null;
+        }
+      }
+      if (q.requireRedClose && !(crossBar.close < crossBar.open && crossBar.close < fast[crossIndex])) return null;
+      if (delayedShort && cfg.trendFilter) {
+        const trend = series(cfg.trend)[crossIndex];
+        if (trend == null || !isFinite(trend) || !(slow[crossIndex] < trend)) return null;
+      }
+    }
+
+    // On the same closed candle, the slow EMA must be on the matching side of the trend EMA.
     // Equality or an unavailable trend EMA ignores the cross.
-    if (cfg.requireSlowAboveTrend) {
+    if ((side === 1 && cfg.requireSlowAboveTrend) || (side === -1 && cfg.trendFilter)) {
       const trend = series(cfg.trend)[i];
       if (trend == null || !isFinite(trend)) return null;
-      if (!(slow[i] > trend)) return null;
+      if (!(side * (slow[i] - trend) > 0)) return null;
     }
 
     const plan = dedicatedScalpPlan(ctx, side);
     if (!plan) return null;
+    if (side === -1) {
+      return { side, plan, label: 'EMA ' + cfg.fast + '/' + cfg.slow + ' cross down (' + cfg.tf + ')', rsi: prep.rsi[i] };
+    }
     const direction = cfg.requireSlowAboveTrend ? ' above ' + cfg.trend : '';
     return { side, plan, label: 'EMA ' + cfg.fast + '/' + cfg.slow + ' cross' + direction + ' (' + cfg.tf + ')', rsi: prep.rsi[i] };
   }
@@ -885,7 +927,9 @@
       blockers.length = 0;
       ctx.reasons.unshift({ side, group: 'trigger', text: cross.label, rule: cross.rule || 'emaCrossScalp' });
     } else if (side === -1 && prep.tf === '1m' && BOT_CONFIG.oneMinShortsOnlyAfterRsiTop) {
-      blockers.push('1m shorts enter only after an RSI top');
+      blockers.push(BOT_CONFIG.emaCrossScalp.enabled && BOT_CONFIG.emaCrossScalp.short
+        ? '1m shorts enter only after an RSI top or a downward EMA cross'
+        : '1m shorts enter only after an RSI top');
       side = 0;
     } else if (side) {
       plan = planTrade(cs, i, side, atr, swings, ctx.vp, ctx.patterns, prep.tf);
@@ -903,6 +947,20 @@
       plan = heat.plan;
       heatZoneStop = heat.note;
       ctx.reasons.push({ side, group: 'location', text: heat.note, rule: 'heatZones' });
+    }
+
+    // Check the final target, after any heat-zone adjustment to the stop and target.
+    const feeFilter = BOT_CONFIG.feeFilter;
+    if (feeFilter && feeFilter.enabled && prep.tf === '1m' && side && plan) {
+      const move = side * (plan.target - plan.entry) / plan.entry;
+      const required = feeFilter.minMoveFeeMult * 2 * BOT_CONFIG.feeRate;
+      if (!(move + 1e-12 >= required)) {
+        blockers.push('Blocked: target too small vs fees');
+        side = 0;
+        plan = null;
+        heatZoneStop = null;
+        ctx.reasons = ctx.reasons.filter((r) => r.rule !== 'heatZones');
+      }
     }
 
     return {
@@ -968,8 +1026,11 @@
       }
       const pts = cfg.pullbackPts;
       // RSI-top shorts skip only the pullback exit; oversold recovery, time, SL and TP remain.
-      const skipPullback = pos.tf === '1m' && pos.side === -1 && pos.trigger === 'RSI top short (1m)' &&
-        BOT_CONFIG.rsiTopShort && BOT_CONFIG.rsiTopShort.pullbackExit === false;
+      const shortCfg = BOT_CONFIG.emaCrossScalp;
+      const downLabel = 'EMA ' + shortCfg.fast + '/' + shortCfg.slow + ' cross down (' + shortCfg.tf + ')';
+      const skipPullback = pos.tf === '1m' && pos.side === -1 &&
+        ((pos.trigger === 'RSI top short (1m)' && BOT_CONFIG.rsiTopShort && BOT_CONFIG.rsiTopShort.pullbackExit === false) ||
+         (pos.trigger === downLabel && shortCfg.rsiExit.pullbackExit === false));
       // Long 1m trades also skip the plain pullback exit unless it is re-enabled.
       const skipLongPullback = pos.tf === '1m' && pos.side === 1 && cfg.pullbackExit === false;
       if (!skipPullback && !skipLongPullback && pts != null && pts > 0 && pos.side * (peak - rsi) >= pts - 1e-9) {
