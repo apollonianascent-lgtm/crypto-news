@@ -296,3 +296,17 @@ body::after{background-image:
 #paperbot .pb-trade-line{display:grid;grid-template-columns:36px 1fr auto;gap:6px}
 #paperbot .pb-trade-line>span:first-child{color:var(--mut)}
 @media (max-width:760px){#paperbot{width:auto}}
+
+/* All-timeframe Paper Bot */
+#paperbot .pb-scan td small{display:block;color:var(--mut);font-size:.65rem}
+#paperbot .pb-profile{border:1px solid var(--line);border-radius:999px;padding:0 5px;font-size:.66rem;color:var(--ac)}
+#paperbot .pb-profile.swing{color:#c084fc;border-color:rgba(192,132,252,.45)}
+#paperbot .pb-exposure{color:var(--mut);font-size:.7rem;margin:-2px 0 6px}
+#paperbot .pb-trade-head{flex-wrap:wrap;gap:4px 7px}
+#paperbot #pb-all-signals{margin:5px 2px 2px}
+#paperbot #pb-all-signals summary{cursor:pointer;color:var(--ac);font-size:.72rem;padding:3px 0}
+#paperbot .pb-grid{margin-top:4px;table-layout:fixed;font-size:.68rem}
+#paperbot .pb-grid th,#paperbot .pb-grid td{text-align:center;padding:4px 1px;white-space:nowrap}
+#paperbot .pb-grid th:first-child,#paperbot .pb-grid td:first-child{text-align:left;width:44px}
+#paperbot .pb-grid .pb-cell-up{background:rgba(63,185,80,.22);color:var(--bull)}
+#paperbot .pb-grid .pb-cell-down{background:rgba(248,81,73,.22);color:var(--bear)}

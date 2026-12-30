@@ -8,6 +8,8 @@
     leverage: 2,
     riskFraction: 0.01,       // share of balance risked if the stop is hit, including fees
     feeRate: 0.001,           // 0.10% of notional per side
+    maxOpenPerCoin: 1,        // maximum live positions on one coin across all timeframes
+    maxOpenTotal: 6,          // maximum live positions across the whole account
     minRewardRisk: 2,         // minimum target distance / stop distance
     cooldownBars: 8,          // closed candles to wait after an exit before a new entry
     minConfirmingGroups: 3,   // independent groups that must agree: trend, momentum, volume, location, trigger
@@ -65,9 +67,39 @@
     stopSwingLookback: 40,
     patternLevelToleranceAtr: 0.6,
     patternLevelTolerancePct: 0.004,
+    // Trade management by timeframe. Entry confirmation rules are the same for both.
+    tradeProfiles: {
+      scalp: {
+        label: 'Scalp',
+        timeframes: ['1m', '5m', '15m', '1h'],
+        riskFraction: 0.01,
+        stopMode: 'atr',
+        stopAtr: 1.0,            // fixed ATR stop for scalps
+        minRewardRisk: 1.5,
+        cooldownBars: 3,
+        maxHoldBars: 30,         // exit at market after this many closed bars
+      },
+      swing: {
+        label: 'Swing',
+        timeframes: ['4h', '1D'],
+        riskFraction: 0.01,
+        stopMode: 'structure',
+        stopBufferAtr: 0.25,
+        stopSwingLookback: 60,
+        stopMinAtr: 0.5,
+        stopAtr: 2.0,            // fallback only when no usable swing structure exists
+        stopMaxAtr: 6.0,
+        minRewardRisk: 3,
+        cooldownBars: 12,
+        levelLookbackBars: 120,
+        maxHoldBars: null,       // swings have no fixed time exit
+      },
+    },
     scan: {
+      timeframes: ['1m', '5m', '15m', '1h', '4h', '1D'], // live paper scans every configured timeframe
+      renderMs: 1000,          // throttle panel updates while scanning many markets
       coins: ['BTC', 'SOL', 'ZEC', 'ALGO', 'MON', 'GRASS', 'ENA', 'ZRO'],
-      staggerMs: 750,          // pause between coins in the background scanner
+      staggerMs: 300,          // pause between markets; all requests also share the chart rate limiter
       closeDelaySec: 2,        // wait after a candle closes before fetching it
       retrySec: 20,            // retry a failed coin load after this delay
       fallbackPriceSec: 30,    // fallback ticker polling for open positions
@@ -622,8 +654,9 @@
 
     let plan = null;
     if (side) {
-      plan = planTrade(cs, i, side, atr, swings, ctx.vp, ctx.patterns);
-      if (!plan) { blockers.push('No stop or the next key level blocks a 1:2 target'); side = 0; }
+      plan = planTrade(cs, i, side, atr, swings, ctx.vp, ctx.patterns, prep.tf);
+      if (!plan) { const profile = profileFor(prep.tf);
+        blockers.push('No stop or the next key level blocks a 1:' + (profile ? profile.minRewardRisk : MIN_RR) + ' target'); side = 0; }
     }
 
     return {
@@ -634,7 +667,101 @@
     };
   }
 
-  function planTrade(cs, i, side, atr, swings, vp, patterns) {
+  function profileFor(tf) {
+    for (const [id, profile] of Object.entries(BOT_CONFIG.tradeProfiles)) {
+      if (profile.timeframes.includes(tf)) return Object.assign({ id }, profile);
+    }
+    return null;
+  }
+
+  function profileLabel(item) {
+    if (!item) return '';
+    const id = item.profile;
+    const profile = id && BOT_CONFIG.tradeProfiles[id] ? BOT_CONFIG.tradeProfiles[id] : profileFor(item.tf);
+    return profile ? profile.label : '';
+  }
+
+  function cooldownFor(tf) {
+    const profile = profileFor(tf);
+    return profile ? profile.cooldownBars : COOLDOWN_BARS;
+  }
+
+  // SL and TP take precedence within the bar; otherwise exit at the close when
+  // the profile's maximum holding time is reached.
+  function managePositionBar(pos, bar, isClosed) {
+    const hit = manageBar(pos, bar);
+    if (hit) return hit;
+    if (!isClosed) return null;
+    const profile = pos.profile && BOT_CONFIG.tradeProfiles[pos.profile] ? BOT_CONFIG.tradeProfiles[pos.profile] : profileFor(pos.tf);
+    const maxHold = pos.maxHoldBars !== undefined ? pos.maxHoldBars : (profile ? profile.maxHoldBars : null);
+    if (maxHold > 0) {
+      const sec = TF_SEC[pos.tf] || 3600;
+      if (bar.time >= pos.entryTime + maxHold * sec) return { price: bar.close, reason: 'Time exit' };
+    }
+    return null;
+  }
+
+  function profilePlan(cs, i, side, atr, swings, vp, patterns, profile) {
+    const entry = cs[i].close;
+    let stop = null;
+    if (profile.stopMode === 'atr') {
+      stop = entry - side * profile.stopAtr * atr;
+    } else {
+      const kind = side === 1 ? 'low' : 'high';
+      const valid = swings.filter((s) => s.kind === kind && s.i >= i - profile.stopSwingLookback &&
+        (side === 1 ? s.price < entry : s.price > entry));
+      // Use the latest confirmed swing on the protective side of the trade.
+      if (valid.length) stop = valid[valid.length - 1].price + (-side * profile.stopBufferAtr * atr);
+      const pat = patterns.filter((q) => q.side === side && isFinite(q.invalid) &&
+        (side === 1 ? q.invalid < entry : q.invalid > entry));
+      for (const q of pat) {
+        const candidate = q.invalid - side * profile.stopBufferAtr * atr;
+        if (stop == null || (side === 1 ? candidate < stop : candidate > stop)) stop = candidate;
+      }
+      if (stop != null && Math.abs(entry - stop) < profile.stopMinAtr * atr) {
+        stop = entry - side * profile.stopMinAtr * atr;
+      }
+      if (stop == null) stop = entry - side * profile.stopAtr * atr;
+      // Do not move a structural stop inside the structure just to make it smaller.
+      if (Math.abs(entry - stop) > profile.stopMaxAtr * atr) return null;
+    }
+    if (!(stop > 0)) return null;
+    const risk = Math.abs(entry - stop);
+    if (!(risk > 0)) return null;
+
+    const levels = [];
+    const add = (lv) => {
+      if (isFinite(lv) && (side === 1 ? lv > entry : lv < entry)) levels.push(lv);
+    };
+    for (const sw of swings) {
+      if (profile.id === 'swing' && sw.i < i - profile.levelLookbackBars) continue;
+      if ((side === 1 && sw.kind === 'high') || (side === -1 && sw.kind === 'low')) add(sw.price);
+    }
+    if (vp) for (const lv of [vp.poc, vp.vah, vp.val]) add(lv);
+    levels.sort((a, b) => side === 1 ? a - b : b - a);
+
+    let target = entry + side * profile.minRewardRisk * risk;
+    const recent = levels.filter((lv) => Math.abs(lv - entry) > risk * 0.15);
+    if (profile.id === 'swing') {
+      // A swing aims for the first major level that offers the full reward.
+      // Very small nearby fluctuations are ignored, but an opposing volume-profile
+      // edge immediately ahead still blocks the trade only if no larger target exists.
+      const major = recent.find((lv) => Math.abs(lv - entry) / risk + 1e-9 >= profile.minRewardRisk);
+      if (major != null) target = major;
+    } else if (recent.length) {
+      // Scalp: nearest level that meets the minimum; skip if the nearest level is too close.
+      const nearest = recent[0];
+      if (Math.abs(nearest - entry) / risk + 1e-9 < profile.minRewardRisk) return null;
+      target = nearest;
+    }
+    const rr = Math.abs(target - entry) / risk;
+    if (rr + 1e-9 < profile.minRewardRisk) return null;
+    return { entry, stop, target, rr, risk, profile: profile.id, maxHoldBars: profile.maxHoldBars };
+  }
+
+  function planTrade(cs, i, side, atr, swings, vp, patterns, tf) {
+    const profile = tf ? profileFor(tf) : null;
+    if (profile) return profilePlan(cs, i, side, atr, swings, vp, patterns, profile);
     const entry = cs[i].close;
     const buf = atr * BOT_CONFIG.stopBufferAtr;
     let stop = null;
@@ -681,8 +808,9 @@
     return { entry, stop, target, rr, risk };
   }
 
-  function sizePosition(equity, entry, stop) {
-    const riskCash = equity * RISK_FRAC;
+  function sizePosition(equity, entry, stop, tf) {
+    const profile = tf ? profileFor(tf) : null;
+    const riskCash = equity * (profile ? profile.riskFraction : RISK_FRAC);
     const perUnit = Math.abs(entry - stop) + entry * FEE_RATE + stop * FEE_RATE;
     if (!(perUnit > 0) || !(equity > 0)) return { qty: 0, riskCash, notional: 0 };
     let qty = riskCash / perUnit;
@@ -724,6 +852,7 @@
       pnl: pnl.net, fees: pnl.fees, gross: pnl.gross,
       reason: pos.reason, exitReason: reason,
     };
+    if (pos.profile || profileFor(pos.tf)) trade.profile = pos.profile || profileFor(pos.tf).id;
     account.trades.push(trade);
     delete account.positions[key];
     account.cooldown[key] = time;
@@ -733,7 +862,7 @@
   function openPosition(account, coin, tf, signal) {
     const key = coin + '|' + tf;
     if (account.positions[key]) return null;
-    const sized = sizePosition(account.balance, signal.plan.entry, signal.plan.stop);
+    const sized = sizePosition(account.balance, signal.plan.entry, signal.plan.stop, tf);
     if (!(sized.qty > 0)) return null;
     const pos = {
       coin, tf, side: signal.side,
@@ -742,13 +871,43 @@
       reason: signal.reasons.filter((r) => r.side === signal.side).map((r) => r.text).slice(0, 6),
       rr: signal.plan.rr,
     };
+    const profile = profileFor(tf);
+    if (profile) { pos.profile = profile.id; pos.maxHoldBars = profile.maxHoldBars; }
     account.positions[key] = pos;
     return pos;
   }
 
+  // Live portfolio limits. Backtests remain independent and only simulate one market.
+  function portfolioUsage(account, marks) {
+    const positions = Object.values(account.positions || {});
+    let committed = 0, current = 0, unreal = 0;
+    for (const pos of positions) {
+      committed += Math.abs(pos.qty * pos.entry);
+      const mark = marks && marks[pos.coin + '|' + pos.tf];
+      const price = mark > 0 ? mark : pos.entry;
+      current += Math.abs(pos.qty * price);
+      if (mark > 0) unreal += tradePnl(pos.side, pos.entry, price, pos.qty).net;
+    }
+    const equity = Math.max(0, Math.min(account.balance, account.balance + unreal));
+    return { count: positions.length, notional: Math.max(committed, current), limit: equity * LEVERAGE };
+  }
+
+  function portfolioBlock(account, coin, tf, signal, marks) {
+    if (account.positions[coin + '|' + tf]) return 'Position already open';
+    const positions = Object.values(account.positions || {});
+    if (positions.filter((p) => p.coin === coin).length >= BOT_CONFIG.maxOpenPerCoin) return 'Coin position limit reached';
+    if (positions.length >= BOT_CONFIG.maxOpenTotal) return 'Maximum open positions reached';
+    if (signal && signal.plan) {
+      const sized = sizePosition(account.balance, signal.plan.entry, signal.plan.stop, tf);
+      const usage = portfolioUsage(account, marks);
+      if (usage.notional + sized.notional > usage.limit + 1e-8) return 'Total ' + LEVERAGE + 'x leverage limit reached';
+    }
+    return null;
+  }
+
   function emptyAccount() {
     return {
-      version: 1,
+      version: 2,
       running: false,
       balance: START_BALANCE,
       trades: [],
@@ -773,7 +932,7 @@
     for (let i = BOT_CONFIG.warmupBars; i < closed.length; i++) {
       const pos = account.positions[key];
       if (pos && i > pos.entryIndex) {
-        const hit = manageBar(pos, closed[i]);
+        const hit = managePositionBar(pos, closed[i], true);
         if (hit) {
           closePosition(account, key, pos, hit.price, closed[i].time, hit.reason);
           lastExit = i;
@@ -781,10 +940,10 @@
       }
       const sig = scoreAt(prep, i, ind);
       if (i === closed.length - 1 || sig.side) signals.push(sig);
-      if (!account.positions[key] && sig.side && i - lastExit >= COOLDOWN_BARS && i < closed.length - 1) {
+      if (!account.positions[key] && sig.side && i - lastExit >= cooldownFor(tf) && i < closed.length - 1) {
         const opened = openPosition(account, 'BT', tf, sig);
         if (opened) opened.entryIndex = i;
-      } else if (!account.positions[key] && sig.side && i === closed.length - 1 && i - lastExit >= COOLDOWN_BARS) {
+      } else if (!account.positions[key] && sig.side && i === closed.length - 1 && i - lastExit >= cooldownFor(tf)) {
         const opened = openPosition(account, 'BT', tf, sig);
         if (opened) opened.entryIndex = i;
       }
@@ -840,7 +999,7 @@
       const bar = cs[i];
       const pos = account.positions[key];
       if (pos && bar.time > pos.entryTime && (pos.checkedThrough == null || bar.time > pos.checkedThrough)) {
-        const hit = manageBar(pos, bar);
+        const hit = managePositionBar(pos, bar, i < n);
         if (hit) {
           closePosition(account, key, pos, hit.price, bar.time, hit.reason);
           changed = true;
@@ -853,13 +1012,17 @@
       if (bar.time <= opts.baseline || (seen != null && bar.time <= seen)) continue;
       if (i >= BOT_CONFIG.warmupBars) {
         const last = account.cooldown[key];
-        const cooling = !!last && bar.time - last < COOLDOWN_BARS * sec;
+        const cooling = !!last && bar.time - last < cooldownFor(tf) * sec;
         const occupied = !!account.positions[key];
         if (!occupied && !cooling || i === n - 1) {
           signal = evaluate(i);
           if (occupied) signal.blockers.push('Position already open');
           else if (cooling) signal.blockers.push('Cooldown after an exit');
-          else if (signal.side && signal.plan) openPosition(account, coin, tf, signal);
+          else if (signal.side && signal.plan) {
+            const block = portfolioBlock(account, coin, tf, signal, opts.marks && typeof opts.marks === 'function' ? opts.marks() : opts.marks);
+            if (block) signal.blockers.push(block);
+            else openPosition(account, coin, tf, signal);
+          }
         }
       }
       account.seen[key] = bar.time;
@@ -889,11 +1052,33 @@
     return changed;
   }
 
+  // Preserve accounts saved by the single-chart and single-timeframe versions.
+  function migrateAccount(s) {
+    const a = emptyAccount();
+    if (!s || typeof s !== 'object') return a;
+    a.running = !!s.running;
+    a.balance = s.balance != null && isFinite(s.balance) ? +s.balance : START_BALANCE;
+    a.trades = Array.isArray(s.trades) ? s.trades : [];
+    const positions = Array.isArray(s.positions) ? Object.entries(s.positions) :
+      (s.positions && typeof s.positions === 'object' ? Object.entries(s.positions) : []);
+    for (const [key, pos] of positions) {
+      if (!pos || typeof pos !== 'object') continue;
+      const canonical = pos.coin && pos.tf ? pos.coin + '|' + pos.tf : key;
+      a.positions[canonical] = pos;
+    }
+    a.cooldown = s.cooldown && typeof s.cooldown === 'object' && !Array.isArray(s.cooldown) ? s.cooldown : {};
+    a.seen = s.seen && typeof s.seen === 'object' && !Array.isArray(s.seen) ? s.seen : {};
+    a.lastSignal = s.lastSignal || null;
+    if (s.version !== 2) a.migratedFrom = s.version || 1;
+    else if (s.migratedFrom) a.migratedFrom = s.migratedFrom;
+    return a;
+  }
+
   const Engine = {
     BOT_CONFIG, START_BALANCE, LEVERAGE, RISK_FRAC, FEE_RATE, MIN_RR, COOLDOWN_BARS, STORE_KEY,
     atrSeries, closedCount, aggregateHigher, candleSignals, detectPatterns,
     prepare, scoreAt, planTrade, sizePosition, tradePnl, manageBar,
-    closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings, processLiveFeed, processLivePrice,
+    closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings, processLiveFeed, processLivePrice, portfolioBlock, portfolioUsage, migrateAccount, profileFor, profileLabel, managePositionBar,
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
@@ -916,17 +1101,17 @@
     '<button type="button" class="pb" id="pb-collapse" aria-expanded="true" title="Collapse or expand the panel">Hide</button>' +
     '<button type="button" class="pb" id="pb-close" title="Close the panel">Close</button></div>' +
     '<div class="pb-body">' +
-    '<p class="pb-note">Simulation only. No exchange account, keys or real orders. The bot only runs while this page is open, and it scans all 8 coins on the timeframe of the highlighted chart.</p>' +
+    '<p class="pb-note">Simulation only. No exchange account, keys or real orders. The bot only runs while this page is open, and it scans all 8 coins on every timeframe: 1m, 5m, 15m, 1h, 4h and 1D.</p>' +
     '<div id="pb-status" class="pb-status" aria-live="polite" hidden></div>' +
     '<div class="pb-actions">' +
     '<button type="button" class="pb primary" id="pb-start">Start</button>' +
     '<button type="button" class="pb" id="pb-stop">Stop</button>' +
-    '<button type="button" class="pb" id="pb-backtest">Backtest</button>' +
+    '<button type="button" class="pb" id="pb-backtest" title="Backtest only the coin and timeframe of the highlighted chart">Backtest active chart</button>' +
     '<button type="button" class="pb danger" id="pb-reset">Reset</button>' +
     '</div>' +
     '<div class="pb-confirm" id="pb-confirm" hidden>Reset the paper account to 1000 and clear its trade history? Backtest results are not affected.' +
     '<div class="pb-actions" style="margin:6px 0 0"><button type="button" class="pb danger" id="pb-reset-yes">Reset account</button><button type="button" class="pb" id="pb-reset-no">Cancel</button></div></div>' +
-    '<div class="pb-tabs" role="tablist"><button type="button" class="pb" id="pb-tab-live" aria-pressed="true">Live paper</button><button type="button" class="pb" id="pb-tab-bt" aria-pressed="false">Backtest</button></div>' +
+    '<div class="pb-tabs" role="tablist"><button type="button" class="pb" id="pb-tab-live" aria-pressed="true">Live paper</button><button type="button" class="pb" id="pb-tab-bt" aria-pressed="false">Backtest (active chart)</button></div>' +
     '<div id="pb-content"></div></div>';
   document.body.appendChild(panel);
 
@@ -943,15 +1128,10 @@
       const raw = localStorage.getItem(E.STORE_KEY);
       if (!raw) return E.emptyAccount();
       const s = JSON.parse(raw);
-      const a = E.emptyAccount();
-      if (!s || typeof s !== 'object') return a;
-      a.running = !!s.running;
-      a.balance = isFinite(s.balance) ? +s.balance : E.START_BALANCE;
-      a.trades = Array.isArray(s.trades) ? s.trades : [];
-      a.positions = s.positions && typeof s.positions === 'object' ? s.positions : {};
-      a.cooldown = s.cooldown && typeof s.cooldown === 'object' ? s.cooldown : {};
-      a.seen = s.seen && typeof s.seen === 'object' ? s.seen : {};
-      a.lastSignal = s.lastSignal || null;
+      const a = E.migrateAccount(s);
+      if (s && typeof s === 'object' && s.version !== 2) {
+        try { localStorage.setItem(E.STORE_KEY, JSON.stringify(a)); } catch (e) { /* ignore quota */ }
+      }
       return a;
     } catch (e) { return E.emptyAccount(); }
   }
@@ -1038,19 +1218,23 @@
     return { coin: key.slice(0, at), tf: key.slice(at + 1) };
   }
 
-  // Starting, restarting, or changing the active timeframe arms only future closes.
+  function scanTimeframes() { return scanCfg.timeframes.filter((tf) => tfSeconds[tf]); }
+
+  // Starting or restarting arms only future closes, independently for each market.
+  // Changing the displayed chart does not affect the live scan.
   function syncScan(force) {
-    const p = activePane();
-    const desired = account.running && p ? p.tf : null;
+    const desired = account.running && charts() ? 'all' : null;
     if (!force && desired === scanTf) return false;
     scanTf = desired;
     baselines.clear();
     if (desired) {
-      const base = closedBucket(desired);
-      for (const coin of scanCoins()) {
-        const key = coin + '|' + desired;
-        baselines.set(key, base);
-        account.seen[key] = base;
+      for (const tf of scanTimeframes()) {
+        const base = closedBucket(tf);
+        for (const coin of scanCoins()) {
+          const key = coin + '|' + tf;
+          baselines.set(key, base);
+          account.seen[key] = base;
+        }
       }
     }
     save();
@@ -1059,10 +1243,10 @@
 
   function wantedKeys() {
     const keys = new Set();
-    const p = activePane();
     if (account.running && scanTf) {
-      if (p && p.tf === scanTf && scanCoins().includes(p.coin)) keys.add(p.coin + '|' + scanTf);
-      for (const coin of scanCoins()) keys.add(coin + '|' + scanTf);
+      for (const tf of scanTimeframes()) {
+        for (const coin of scanCoins()) keys.add(coin + '|' + tf);
+      }
     }
     for (const pos of Object.values(account.positions)) keys.add(pos.coin + '|' + pos.tf);
     return [...keys];
@@ -1070,22 +1254,31 @@
 
   function nextJob() {
     const now = nowSec();
+    let best = null, bestRank = Infinity;
     for (const key of wantedKeys()) {
       const m = splitKey(key);
       const sec = tfSeconds[m.tf] || 3600;
       const bucket = closedBucket(m.tf);
       const feed = feeds.get(key);
       if (feed && feed.retryAt > now) continue;
+      let job = null, rank = 0;
       if (!feed || feed.loadedClose !== bucket) {
-        // Give the exchange a moment to publish the completed candle.
         if (feed && now < bucket + sec + scanCfg.closeDelaySec) continue;
-        return { key, coin: m.coin, tf: m.tf, bucket, load: true };
+        job = { key, coin: m.coin, tf: m.tf, bucket, load: true };
+        if (feed && feed.candles && feed.candles.length) {
+          // Refresh existing feeds first. Short timeframes stay timely; hourly data
+          // precedes 4h data so 4h can be derived from it.
+          rank = sec;
+        } else {
+          rank = 1000000 + (m.tf === '1h' ? 0 : m.tf === '4h' ? 1 : 2) * 100000;
+        }
+      } else if (feed.processedKey !== processingStamp(key)) {
+        job = { key, coin: m.coin, tf: m.tf, bucket, load: false };
+        rank = -1;
       }
-      if (feed.processedKey !== processingStamp(key)) {
-        return { key, coin: m.coin, tf: m.tf, bucket, load: false };
-      }
+      if (job && rank < bestRank) { best = job; bestRank = rank; }
     }
-    return null;
+    return best;
   }
 
   // A cached feed must be revisited when scanning restarts on the same timeframe.
@@ -1097,7 +1290,7 @@
   function applyFeed(key) {
     const feed = feeds.get(key);
     if (!feed || !indicators()) return;
-    const allow = account.running && scanTf === feed.tf && baselines.has(key);
+    const allow = account.running && scanTf === 'all' && baselines.has(key);
     if (!allow && !account.positions[key]) {
       feed.processedKey = processingStamp(key);
       return;
@@ -1105,12 +1298,30 @@
     const n = E.closedCount(feed.candles, feed.tf, nowSec());
     const lastTime = n > 0 ? feed.candles[n - 1].time : null;
     const cached = evaluations.get(key);
+    const beforeTrades = account.trades.length;
     const result = E.processLiveFeed(account, feed.coin, feed.tf, feed.candles, indicators(), {
       now: nowSec(),
       allowEntries: allow,
       baseline: allow ? baselines.get(key) : null,
       display: allow && (!cached || cached.time !== lastTime),
+      marks: marksFor,
     });
+    // A time exit detected live is filled at the current market price.
+    for (let n = beforeTrades; n < account.trades.length; n++) {
+      const t = account.trades[n];
+      const q = quotes.get(t.coin);
+      const sec = tfSeconds[t.tf] || 3600;
+      if (t.coin === feed.coin && t.tf === feed.tf && t.exitReason === 'Time exit' &&
+          q && q.price > 0 && q.time >= t.exitTime + sec && nowSec() - (t.exitTime + sec) <= 120) {
+        const pnl = E.tradePnl(t.side, t.entry, q.price, t.qty);
+        account.balance += pnl.net - t.pnl;
+        t.exit = q.price;
+        t.pnl = pnl.net;
+        t.fees = pnl.fees;
+        t.gross = pnl.gross;
+        t.exitTime = Math.floor(q.time);
+      }
+    }
     if (result.signal) {
       evaluations.set(key, result.signal);
       account.lastSignal = {
@@ -1140,10 +1351,14 @@
           const previous = feeds.get(job.key);
           const sec = tfSeconds[job.tf] || 3600;
           try {
+            const hourly = job.tf === '4h' ? feeds.get(job.coin + '|1h') : null;
+            const hourlyCandles = hourly && hourly.candles && !hourly.error &&
+              hourly.loadedClose * 1 + 3600 >= job.bucket + sec ? hourly.candles : null;
             const candles = await charts().loadBotCandles(
               job.coin, job.tf,
               previous ? previous.candles : null,
-              job.bucket + sec
+              job.bucket + sec,
+              hourlyCandles
             );
             if (!candles || !candles.length) throw new Error('No candles');
             feeds.set(job.key, { coin: job.coin, tf: job.tf, candles, loadedClose: job.bucket, retryAt: 0, error: null, processedKey: null });
@@ -1158,12 +1373,23 @@
         }
         onScanChange();
         applyFeed(job.key);
-        if (!panel.hidden && !collapsed) render();
+        if (!panel.hidden && !collapsed) scheduleRender();
         await pause(0);
       }
     } finally {
       scanning = false;
+      if (!panel.hidden && !collapsed) render(true);
     }
+  }
+
+  let renderTimer = 0;
+  function scheduleRender() {
+    if (renderTimer) return;
+    renderTimer = setTimeout(() => {
+      renderTimer = 0;
+      if (!charts()) return;
+      render(true);
+    }, scanCfg.renderMs);
   }
 
   function onScanChange() {
@@ -1268,7 +1494,7 @@
       const u = E.tradePnl(pos.side, pos.entry, mark, pos.qty).net;
       open = ' · Open P/L <b class="' + (u >= 0 ? 'up' : 'down') + '">' + signed(u) + '</b>';
     }
-    return '<div class="pb-box pb-position" data-market="' + esc(pos.coin + '|' + pos.tf) + '"><b class="' + (pos.side === 1 ? 'up' : 'down') + '">' + side + '</b> ' + esc(pos.coin) + ' · ' + esc(pos.tf) + ' chart' +
+    return '<div class="pb-box pb-position" data-market="' + esc(pos.coin + '|' + pos.tf) + '"><b class="' + (pos.side === 1 ? 'up' : 'down') + '">' + side + '</b> ' + esc(pos.coin) + ' · ' + esc(pos.tf) + ' chart · ' + esc(E.profileLabel(pos)) +
       '<br>Entry ' + fmt(pos.entry) + ' · SL ' + fmt(pos.stop) + ' · TP ' + fmt(pos.target) +
       '<br>Qty ' + (pos.qty < 1 ? pos.qty.toFixed(4) : pos.qty.toFixed(3)) + ' · R:R 1:' + (pos.rr || 2).toFixed(2) + open + '</div>';
   }
@@ -1288,50 +1514,91 @@
       const coin = t.coin === 'BT' && displayCoin ? displayCoin : t.coin;
       return '<div class="pb-trade">' +
         '<div class="pb-trade-head"><b>' + esc(coin) + '</b><span>' + esc(t.tf) + ' chart</span>' +
-        '<b class="' + (t.side === 1 ? 'up' : 'down') + '">' + (t.side === 1 ? 'Long' : 'Short') + '</b>' +
+        profileBadge(t) + '<b class="' + (t.side === 1 ? 'up' : 'down') + '">' + (t.side === 1 ? 'Long' : 'Short') + '</b>' +
         '<b class="pb-trade-pnl ' + (t.pnl >= 0 ? 'up' : 'down') + '">' + signed(t.pnl) + '</b></div>' +
         '<div class="pb-trade-line"><span>Entry</span><time>' + esc(when(t.entryTime)) + ' ET</time><span>' + fmt(t.entry) + '</span></div>' +
         '<div class="pb-trade-line"><span>Exit</span><time>' + esc(when(t.exitTime)) + ' ET</time><span>' + fmt(t.exit) + '</span></div>' +
-        '<div class="pb-trade-reason">' + esc(t.exitReason || '') + '</div>' +
+        '<div class="pb-trade-reason">' + (t.sl != null ? 'SL ' + fmt(t.sl) + ' · ' : '') + (t.tp != null ? 'TP ' + fmt(t.tp) + ' · ' : '') + esc(t.exitReason || '') + '</div>' +
         '</div>';
     }).join('');
     return '<div class="pb-hist">' + rows + '</div>';
   }
 
+  function profileBadge(t) {
+    const label = E.profileLabel(t);
+    return label ? '<span class="pb-profile ' + label.toLowerCase() + '">' + esc(label) + '</span>' : '';
+  }
+
   function scanStatus() {
-    const p = activePane();
     if (!account.running) {
       const n = Object.keys(account.positions).length;
       return 'Stopped' + (n ? ' · tracking ' + n + ' open position' + (n === 1 ? '' : 's') : '');
     }
-    return 'Scanning ' + scanCoins().length + ' coins · ' + (scanTf || (p ? p.tf : ''));
+    return 'Scanning ' + scanCoins().length + ' coins · all timeframes';
+  }
+
+  let allSignalsOpen = false;
+  function signalRank(coin, tf, sig) {
+    const key = coin + '|' + tf;
+    if (account.positions[key]) return 1000;
+    if (!sig) return -1;
+    const strength = Math.max(sig.longGroups, sig.shortGroups);
+    return (sig.side ? 500 : 0) + strength * 10 - Math.min(sig.longGroups, sig.shortGroups);
   }
 
   function scanSummaryHtml(p) {
     if (!p) return '';
-    const tf = account.running && scanTf ? scanTf : p.tf;
     const coins = scanCoins();
-    if (!coins.some((coin) => evaluations.has(coin + '|' + tf) || feeds.has(coin + '|' + tf))) return '';
+    const tfs = scanTimeframes();
+    if (!evaluations.size && !feeds.size) return '';
+    let loaded = 0;
     const rows = coins.map((coin) => {
-      const key = coin + '|' + tf;
-      const sig = evaluations.get(key);
-      const feed = feeds.get(key);
-      let status = '';
-      let cls = '';
-      if (feed && feed.error) status = feed.error;
-      else if (!sig) status = account.running ? 'Loading…' : 'Not evaluated';
-      else if (account.positions[key]) { status = account.positions[key].side === 1 ? 'Long position open' : 'Short position open'; cls = account.positions[key].side === 1 ? 'up' : 'down'; }
-      else if (sig.side) { status = sig.side === 1 ? 'Long signal' : 'Short signal'; cls = sig.side === 1 ? 'up' : 'down'; }
-      else if (sig.blockers && sig.blockers.length) status = sig.blockers[0];
-      else status = 'Fewer than ' + E.BOT_CONFIG.minConfirmingGroups + ' groups agree';
-      const active = coin === p.coin && tf === p.tf ? ' class="pb-active"' : '';
-      return '<tr data-coin="' + esc(coin) + '"' + active + '><td><b>' + esc(coin) + '</b></td>' +
-        '<td class="up">' + (sig ? sig.longGroups : '—') + '</td><td class="down">' + (sig ? sig.shortGroups : '—') + '</td>' +
-        '<td class="' + cls + '" title="' + esc(sig ? when(sig.time) + ' ET · ' + status : status) + '">' + esc(status) + '</td></tr>';
+      let best = null;
+      for (const tf of tfs) {
+        const key = coin + '|' + tf;
+        const sig = evaluations.get(key);
+        if (sig) loaded++;
+        const rank = signalRank(coin, tf, sig);
+        // Prefer the higher timeframe when two scores are equal.
+        if (sig && (!best || rank >= best.rank)) best = { tf, sig, rank };
+      }
+      let status = '', cls = '';
+      if (!best) {
+        const error = tfs.some((tf) => { const f = feeds.get(coin + '|' + tf); return f && f.error; });
+        status = error ? 'Some data unavailable; retrying' : account.running ? 'Loading…' : 'Not evaluated';
+      } else {
+        const sig = best.sig, key = coin + '|' + best.tf;
+        if (account.positions[key]) { status = account.positions[key].side === 1 ? 'Long position open' : 'Short position open'; cls = account.positions[key].side === 1 ? 'up' : 'down'; }
+        else if (sig.side) { status = sig.side === 1 ? 'Long signal' : 'Short signal'; cls = sig.side === 1 ? 'up' : 'down'; }
+        else if (sig.blockers && sig.blockers.length) status = sig.blockers[0];
+        else status = 'Fewer than ' + E.BOT_CONFIG.minConfirmingGroups + ' groups agree';
+      }
+      return '<tr data-coin="' + esc(coin) + '" data-tf="' + esc(best ? best.tf : '') + '"' + (coin === p.coin ? ' class="pb-active"' : '') + '>' +
+        '<td><b>' + esc(coin) + '</b></td>' +
+        '<td>' + (best ? esc(best.tf) + '<small>' + esc(E.profileLabel({ tf: best.tf })) + '</small>' : '—') + '</td>' +
+        '<td>' + (best ? '<span class="up">' + best.sig.longGroups + '</span> / <span class="down">' + best.sig.shortGroups + '</span>' : '—') + '</td>' +
+        '<td class="' + cls + '" title="' + esc(best ? when(best.sig.time) + ' ET · ' + status : status) + '">' + esc(status) + '</td></tr>';
     }).join('');
-    return '<h3>Latest signals · ' + esc(tf) + ' chart</h3><div class="pb-box pb-scan">' +
-      '<table><thead><tr><th>Coin</th><th title="Long groups">Long</th><th title="Short groups">Short</th><th>Signal / blocker</th></tr></thead><tbody>' +
-      rows + '</tbody></table></div>';
+
+    const grid = '<table class="pb-grid"><thead><tr><th>Coin</th>' + tfs.map((tf) => '<th>' + esc(tf) + '</th>').join('') + '</tr></thead><tbody>' +
+      coins.map((coin) => '<tr><td><b>' + esc(coin) + '</b></td>' + tfs.map((tf) => {
+        const key = coin + '|' + tf, sig = evaluations.get(key), feed = feeds.get(key);
+        let value = '—', cls = '', title = coin + ' · ' + tf + ' chart';
+        if (sig) {
+          value = sig.longGroups + '/' + sig.shortGroups;
+          if (sig.side > 0 || (account.positions[key] && account.positions[key].side > 0)) cls = 'pb-cell-up';
+          if (sig.side < 0 || (account.positions[key] && account.positions[key].side < 0)) cls = 'pb-cell-down';
+          title += ' · long ' + sig.longGroups + ', short ' + sig.shortGroups;
+          if (sig.blockers && sig.blockers.length) title += ' · ' + sig.blockers[0];
+        }
+        if (feed && feed.error) title += ' · ' + feed.error;
+        return '<td class="' + cls + '" title="' + esc(title) + '">' + value + '</td>';
+      }).join('') + '</tr>').join('') + '</tbody></table>';
+
+    return '<h3>Latest signals · best per coin · ' + loaded + '/' + (coins.length * tfs.length) + ' markets</h3><div class="pb-box pb-scan">' +
+      '<table><thead><tr><th>Coin</th><th>TF</th><th title="Long / short groups">L / S</th><th>Signal / blocker</th></tr></thead><tbody>' +
+      rows + '</tbody></table>' +
+      '<details id="pb-all-signals"' + (allSignalsOpen ? ' open' : '') + '><summary>All coins and timeframes (long / short)</summary>' + grid + '</details></div>';
   }
 
   function render(soft) {
@@ -1366,12 +1633,12 @@
     };
     if (tab === 'backtest') {
       if (!backtest) {
-        setHtml('<div class="pb-box">Run Backtest to replay the same rules on the loaded history of the highlighted chart. Results stay separate from the live paper account.</div>');
+        setHtml('<div class="pb-box">Backtest active chart replays the rules and trade profile only for the coin and timeframe of the highlighted chart. Results stay separate from the live paper account.</div>');
         return;
       }
       const sum = E.summarize(backtest.account, backtest.open ? { [backtest.open.coin + '|' + backtest.open.tf]: backtest.mark } : {});
       const btOpen = backtest.open ? Object.assign({}, backtest.open, { coin: backtest.coin }) : null;
-      setHtml('<div class="pb-box">Backtest · ' + esc(backtest.coin) + ' · ' + esc(backtest.tf) + ' chart · ' + backtest.bars + ' closed candles. Separate from the live paper account.</div>' +
+      setHtml('<div class="pb-box">Backtest of the active chart only · ' + esc(backtest.coin) + ' · ' + esc(backtest.tf) + ' chart · ' + esc(E.profileLabel({ tf: backtest.tf })) + ' · ' + backtest.bars + ' closed candles. Separate from the live paper account.</div>' +
         statsHtml(sum) +
         '<h3>Open at the end</h3>' + positionHtml(btOpen, backtest.mark) +
         reasonsHtml(backtest.lastSignal, 'Latest closed-candle signal') +
@@ -1384,7 +1651,8 @@
     const sig = p ? signalFor(p) : null;
     setHtml('<div class="pb-box">' + (account.running ? 'Running' : 'Stopped') + ' · start 1000 · 2x leverage · 1% risk · 0.10% fee per side</div>' +
       statsHtml(sum) +
-      '<h3>Open positions (' + positions.length + ')</h3>' +
+      '<h3>Open positions (' + positions.length + '/' + E.BOT_CONFIG.maxOpenTotal + ')</h3>' +
+      '<div class="pb-exposure">Exposure ' + money(E.portfolioUsage(account, marks).notional) + ' / ' + money(E.portfolioUsage(account, marks).limit) + ' max · up to ' + E.BOT_CONFIG.maxOpenPerCoin + ' per coin</div>' +
       (positions.length ? positions.map((pos) => positionHtml(pos, marks[pos.coin + '|' + pos.tf] ?? null)).join('') : '<div class="pb-box">No open positions.</div>') +
       scanSummaryHtml(p) +
       reasonsHtml(sig, p ? 'Latest signal · ' + esc(p.coin) + ' · ' + esc(p.tf) + ' chart' : 'Latest signal') +
@@ -1513,11 +1781,18 @@
   };
 
   // React promptly when the user switches the highlighted chart or its timeframe.
+  document.addEventListener('toggle', (e) => {
+    if (e.target && e.target.id === 'pb-all-signals') {
+      allSignalsOpen = !!e.target.open;
+      const box = $('pb-content');
+      if (box) box.__html = null;
+    }
+  }, true);
+
   document.addEventListener('click', () => {
     setTimeout(() => {
       if (!charts()) return;
-      const p = activePane();
-      const desired = account.running && p ? p.tf : null;
+      const desired = account.running ? 'all' : null;
       if (desired !== scanTf) tick();
     }, 0);
   });

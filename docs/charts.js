@@ -383,7 +383,7 @@
     const promise = fetchCandles(coin, tfKey);
     candleCache.set(key, { at: Date.now(), promise });
     promise.catch(() => { if (candleCache.get(key) && candleCache.get(key).promise === promise) candleCache.delete(key); });
-    if (candleCache.size > 40) { const oldest = candleCache.keys().next().value; candleCache.delete(oldest); }
+    if (candleCache.size > 64) { const oldest = candleCache.keys().next().value; candleCache.delete(oldest); }
     return promise.then((a) => a.map((c) => ({ ...c })));
   }
   async function fetchCandles(coin, tfKey) {
@@ -469,37 +469,89 @@
     return out;
   }
 
+  // Shared recent candle pages for chart panes and the Paper Bot.
+  // 1h and 4h share the same hourly source.
+  const tailCache = new Map();
+  function sharedTail(coin, tfKey, closedAt) {
+    const tf = TFS[tfKey];
+    const key = coin + '|' + tf.gran;
+    const nowMs = Date.now();
+    const end = Math.floor(nowMs / 1000);
+    const boundary = closedAt || Math.floor(end / tf.sec) * tf.sec;
+    const hit = tailCache.get(key);
+    if (hit && nowMs - hit.at < CANDLE_TTL && hit.at >= boundary * 1000) return hit.promise;
+    const requestStart = end - tf.gran * 299;
+    const promise = fetchRange(coin, tf.gran, requestStart, end).then((rows) => ({ rows, requestStart }));
+    const entry = { at: nowMs, promise };
+    tailCache.set(key, entry);
+    promise.catch(() => { if (tailCache.get(key) === entry) tailCache.delete(key); });
+    if (tailCache.size > 64) tailCache.delete(tailCache.keys().next().value);
+    return promise;
+  }
+
+  function mergeBotCandles(cs, fresh, sec) {
+    if (!fresh.length) return cs;
+    const map = new Map(cs.map((c) => [c.time, c]));
+    for (const c of fresh) map.set(c.time, { ...c });
+    const freshStart = fresh[0].time;
+    const merged = [...map.values()].sort((a, b) => a.time - b.time).filter((c) => !(c.filled && c.time >= freshStart));
+    return continuous(merged, sec);
+  }
+
   // Background data for the Paper Bot. Initial load shares the chart cache;
   // later candle closes need only the most recent page.
-  async function loadBotCandles(coin, tfKey, previous, closedAt) {
+  async function loadBotCandles(coin, tfKey, previous, closedAt, hourly) {
     const tf = TFS[tfKey];
     if (!tf || !COINS.includes(coin)) throw new Error('Unknown market');
     const now = Math.floor(Date.now() / 1000);
+    const key = coin + '|' + tfKey;
     let cs = previous && previous.length ? previous.map((c) => ({ ...c })) : null;
     let needsTail = !!cs && now - cs[cs.length - 1].time < tf.gran * 290;
-    if (!needsTail) {
-      const key = coin + '|' + tfKey;
+    let fetchedAt = Date.now();
+
+    // If a chart or another scan already refreshed this market after the close,
+    // reuse that complete series.
+    const shared = candleCache.get(key);
+    if (cs && shared && Date.now() - shared.at < CANDLE_TTL && closedAt && shared.at >= closedAt * 1000) {
+      try {
+        const cached = await shared.promise;
+        if (cached && cached.length) {
+          cs = cached.map((c) => ({ ...c }));
+          needsTail = false;
+          fetchedAt = shared.at;
+        }
+      } catch (e) { /* fall back to the tail request */ }
+    } else if (!needsTail) {
       const hit = candleCache.get(key);
       const cachedAt = hit && Date.now() - hit.at < CANDLE_TTL ? hit.at : Date.now();
       cs = await loadCandles(coin, tfKey);
+      fetchedAt = cachedAt;
       needsTail = !!closedAt && cachedAt < closedAt * 1000;
     }
-    if (needsTail) {
-      const end = Math.floor(Date.now() / 1000);
-      const requestStart = end - tf.gran * 299;
-      const rows = await fetchRange(coin, tf.gran, requestStart, end);
+
+    let derived = false;
+    if (needsTail && tf.agg && hourly && hourly.length && cs && cs.length) {
+      let fresh = aggregate(hourly, tf.sec);
+      if (fresh.length && hourly[0].time > fresh[0].time) fresh = fresh.slice(1);
+      const last = cs[cs.length - 1].time;
+      // Only derive when the hourly series overlaps the stored 4h history.
+      if (fresh.length && fresh[0].time <= last && fresh.some((c) => c.time === last)) {
+        fresh = fresh.filter((c) => c.time >= last);
+        cs = mergeBotCandles(cs, fresh, tf.sec);
+        derived = true;
+        fetchedAt = Date.now();
+      }
+    }
+
+    if (needsTail && !derived) {
+      const { rows, requestStart } = await sharedTail(coin, tfKey, closedAt);
       let fresh = rows.map((r) => ({ time: +r[0], open: +r[3], high: +r[2], low: +r[1], close: +r[4], volume: +r[5] || 0 })).sort((a, b) => a.time - b.time);
       if (tf.agg) {
         fresh = aggregate(fresh, tf.sec);
         if (fresh.length && fresh[0].time < requestStart && cs.some((c) => c.time === fresh[0].time)) fresh.shift();
       }
-      if (fresh.length) {
-        const map = new Map(cs.map((c) => [c.time, c]));
-        for (const c of fresh) map.set(c.time, c);
-        const freshStart = fresh[0].time;
-        const merged = [...map.values()].sort((a, b) => a.time - b.time).filter((c) => !(c.filled && c.time >= freshStart));
-        cs = continuous(merged, tf.sec);
-      }
+      cs = mergeBotCandles(cs, fresh, tf.sec);
+      fetchedAt = Date.now();
     }
     // Thin markets can omit the newest intervals. Treat missing intervals as flat,
     // no-trade candles, as the chart does for gaps inside its history.
@@ -511,6 +563,13 @@
         cs.push({ time: prev.time + tf.sec, open: prev.close, high: prev.close, low: prev.close, close: prev.close, volume: 0, filled: true });
       }
       if (cs.length > 1000) cs = cs.slice(-1000);
+      // Let a chart that opens this market reuse the bot's fresh candles.
+      const existing = candleCache.get(key);
+      if (!existing || existing.at <= fetchedAt) {
+        const copy = cs.map((c) => ({ ...c }));
+        candleCache.set(key, { at: fetchedAt, promise: Promise.resolve(copy) });
+        if (candleCache.size > 64) candleCache.delete(candleCache.keys().next().value);
+      }
     }
     return cs;
   }
@@ -1416,14 +1475,15 @@
       const tf = TFS[this.tf];
       try {
         const now = Math.floor(Date.now() / 1000);
-        const rows = await fetchRange(this.coin, tf.gran, now - tf.gran * 299, now);
+        const tail = await sharedTail(this.coin, this.tf);
+        const rows = tail.rows;
         if (seq !== this.loadSeq) return;
         let fresh = rows.map((r) => ({ time: +r[0], open: +r[3], high: +r[2], low: +r[1], close: +r[4], volume: +r[5] || 0 })).sort((a, b) => a.time - b.time);
         if (tf.agg) {
           fresh = aggregate(fresh, tf.sec);
           // The refresh window can start in the middle of a 4h candle. Keep the complete
           // candle already loaded instead of replacing it with a partial one.
-          const requestStart = now - tf.gran * 299;
+          const requestStart = tail.requestStart;
           if (fresh.length && fresh[0].time < requestStart && this.indexAt(fresh[0].time) >= 0) fresh.shift();
         }
         if (!fresh.length) return;
@@ -1435,6 +1495,7 @@
         const freshStart = fresh[0].time;
         const merged = [...map.values()].sort((a, b) => a.time - b.time).filter((c) => !(c.filled && c.time >= freshStart));
         const next = continuous(merged, tf.sec);
+        candleCache.set(this.coin + '|' + this.tf, { at: Date.now(), promise: Promise.resolve(next.map((c) => ({ ...c }))) });
         const prev = this.candles;
         let unchanged = next.length === prev.length;
         if (unchanged) for (let i = 0; i < next.length; i++) {
