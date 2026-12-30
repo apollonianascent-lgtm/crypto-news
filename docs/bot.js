@@ -35,7 +35,7 @@
       pattern: 1,
     },
     // Independent crossover scalp. Only closed candles on this timeframe trigger it.
-    emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: false, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, useTp: true } },
+    emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: false, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, useTp: true } },
     emaCrossLookback: 20,
     rsiEntryDisabledTimeframes: ['1m'], // RSI is exit-only here; other timeframes keep RSI entry votes.
     rsiMid: 50,
@@ -764,8 +764,9 @@
     return side === 1 ? rsi > cfg.level : rsi < 100 - cfg.level;
   }
 
-  // EMA-cross scalps only: after a closed bar reaches the overbought RSI level,
-  // close on the first later closed bar back below it. Shorts use the mirrored level.
+  // EMA-cross scalps only: exit on a pullback from the RSI peak before the extreme.
+  // After a closed bar reaches the extreme, close on the first bar returning past it.
+  // Shorts use mirrored levels and track the RSI trough.
   function ruleEmaCrossRsiExit(pos, bar, isClosed, rsi) {
     const cfg = rsiExitConfig(pos);
     if (!cfg || !isClosed || rsi == null || !isFinite(rsi)) return null;
@@ -773,7 +774,21 @@
       pos.rsiArmed = true;
       return null;
     }
-    if (!pos.rsiArmed) return null;
+    if (!pos.rsiArmed) {
+      // Before reaching the extreme, track the best closed-bar RSI since entry.
+      // Small reversals accumulate against that peak; shorts track the trough.
+      const peak = pos.rsiPeak;
+      if (peak == null || !isFinite(peak)) {
+        pos.rsiPeak = rsi;
+        return null;
+      }
+      const pts = cfg.pullbackPts;
+      if (pts != null && pts > 0 && pos.side * (peak - rsi) >= pts - 1e-9) {
+        return { price: bar.close, reason: 'RSI pullback' };
+      }
+      if (pos.side * (rsi - peak) > 0) pos.rsiPeak = rsi;
+      return null;
+    }
     if (pos.side === 1 && rsi < cfg.level) return { price: bar.close, reason: 'RSI exit (back below ' + cfg.level + ')' };
     if (pos.side === -1 && rsi > 100 - cfg.level) return { price: bar.close, reason: 'RSI exit (back above ' + (100 - cfg.level) + ')' };
     return null;
@@ -978,6 +993,7 @@
       pos.maxHoldBars = signal.plan.maxHoldBars;
       pos.rsiExit = tf === '1m';
       pos.rsiArmed = pos.rsiExit && isRsiExtreme(signal.entryRsi, signal.side);
+      if (pos.rsiExit && signal.entryRsi != null && isFinite(signal.entryRsi)) pos.rsiPeak = signal.entryRsi;
     }
     account.positions[key] = pos;
     return pos;
@@ -1106,9 +1122,17 @@
       const pos = account.positions[key];
       if (pos && bar.time > pos.entryTime && (pos.checkedThrough == null || bar.time > pos.checkedThrough)) {
         const armedBefore = pos.rsiArmed;
+        const peakBefore = pos.rsiPeak;
         if (pos.trigger && i < n && !liveRsi) liveRsi = ind.rsiCalc(cs.slice(0, n).map((c) => c.close), 14);
+        // Recover the peak for crossover positions saved before pullback tracking existed.
+        if (i < n && rsiExitConfig(pos) && pos.rsiPeak == null) {
+          for (let j = 0; j < i; j++) {
+            if (cs[j].time < pos.entryTime || liveRsi[j] == null || !isFinite(liveRsi[j])) continue;
+            if (pos.rsiPeak == null || pos.side * (liveRsi[j] - pos.rsiPeak) > 0) pos.rsiPeak = liveRsi[j];
+          }
+        }
         const hit = managePositionBar(pos, bar, i < n, liveRsi && i < n ? liveRsi[i] : null);
-        if (pos.rsiArmed !== armedBefore) changed = true;
+        if (pos.rsiArmed !== armedBefore || pos.rsiPeak !== peakBefore) changed = true;
         if (hit) {
           closePosition(account, key, pos, hit.price, bar.time, hit.reason);
           changed = true;
@@ -1444,7 +1468,7 @@
       const t = account.trades[n];
       const q = quotes.get(t.coin);
       const sec = tfSeconds[t.tf] || 3600;
-      if (t.coin === feed.coin && t.tf === feed.tf && (t.exitReason === 'Time exit' || (t.exitReason || '').startsWith('RSI exit (')) &&
+      if (t.coin === feed.coin && t.tf === feed.tf && (t.exitReason === 'Time exit' || ((t.exitReason || '').startsWith('RSI exit (') || t.exitReason === 'RSI pullback')) &&
           q && q.price > 0 && q.time >= t.exitTime + sec && nowSec() - (t.exitTime + sec) <= 120) {
         const pnl = E.tradePnl(t.side, t.entry, q.price, t.qty);
         account.balance += pnl.net - t.pnl;
