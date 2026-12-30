@@ -38,7 +38,7 @@
     oneMinStopAtr: 2.0,
     oneMinMaxLeverage: 1,           // Maximum notional per 1m trade, as a multiple of balance.
     // Independent crossover scalp. Only closed candles on this timeframe trigger it.
-    emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: false, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, useTp: true } },
+    emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: false, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, pullbackExit: false, useTp: true } },
     emaCrossLookback: 20,
     // Dedicated RSI entries on 1m: long continuation with stacked EMAs, and short reversals after an RSI top.
     rsiSmaCrossEntry: { enabled: true, tf: '1m', long: true, short: false },
@@ -859,7 +859,9 @@
       // RSI-top shorts skip only the pullback exit; oversold recovery, time, SL and TP remain.
       const skipPullback = pos.tf === '1m' && pos.side === -1 && pos.trigger === 'RSI top short (1m)' &&
         BOT_CONFIG.rsiTopShort && BOT_CONFIG.rsiTopShort.pullbackExit === false;
-      if (!skipPullback && pts != null && pts > 0 && pos.side * (peak - rsi) >= pts - 1e-9) {
+      // Long 1m trades also skip the plain pullback exit unless it is re-enabled.
+      const skipLongPullback = pos.tf === '1m' && pos.side === 1 && cfg.pullbackExit === false;
+      if (!skipPullback && !skipLongPullback && pts != null && pts > 0 && pos.side * (peak - rsi) >= pts - 1e-9) {
         return { price: bar.close, reason: 'RSI pullback' };
       }
       if (pos.side * (rsi - peak) > 0) pos.rsiPeak = rsi;
