@@ -43,6 +43,8 @@
     // Dedicated RSI entries on 1m: long continuation with stacked EMAs, and short reversals after an RSI top.
     rsiSmaCrossEntry: { enabled: true, tf: '1m', long: true, short: false },
     rsiTopShort: { level: 69, dropPts: 2, pullbackExit: false },
+    // Invisible 1m support and resistance zones from high-volume candles.
+    heatZones: { enabled: true, minZ: 2.5, maxAge: 240, maxZones: 5, maxStopAtr: 3, bufferAtr: 0.1, blockDistAtr: 0.5, useForStop: true, useAsFilter: true },
     // When enabled, 1m shorts can only come from rsiTopShort.
     oneMinShortsOnlyAfterRsiTop: true,
     rsiEntryDisabledTimeframes: ['1m'], // No general RSI votes here; other timeframes keep them.
@@ -703,6 +705,102 @@
     return { side, plan, label: 'EMA ' + cfg.fast + '/' + cfg.slow + ' cross' + direction + ' (' + cfg.tf + ')', rsi: prep.rsi[i] };
   }
 
+  // Derive zones from closed candles of this coin and timeframe only.
+  // Invalidated or displaced zones never become active again.
+  function heatZonesAt(prep, i) {
+    const cfg = BOT_CONFIG.heatZones;
+    if (!cfg || prep.tf !== '1m' || !prep.heat || i < 0) return [];
+    const limit = cfg.maxZones == null ? 5 : cfg.maxZones;
+    const key = [cfg.minZ, cfg.maxAge, limit].join('|');
+    let cache = prep.heatZoneCache;
+    if (!cache || cache.key !== key || cache.heat !== prep.heat || cache.cs !== prep.cs) {
+      cache = prep.heatZoneCache = { key, heat: prep.heat, cs: prep.cs, through: -1, zones: [] };
+    }
+    let zones, start;
+    if (cache.through >= 0 && cache.through <= i) {
+      zones = cache.zones.slice();
+      start = cache.through + 1;
+    } else {
+      // Revisit an earlier candle without looking ahead; rebuild from the beginning
+      // so capacity eviction remains deterministic.
+      zones = [];
+      start = 0;
+    }
+    for (let j = start; j <= i; j++) {
+      const c = prep.cs[j];
+      if (zones.length) {
+        zones = zones.filter((z) => {
+          if (j - z.index >= cfg.maxAge) return false;
+          return z.type === 'support' ? !(c.close < z.low) : !(c.close > z.high);
+        });
+      }
+      const h = prep.heat[j];
+      if (h && h.z != null && isFinite(h.z) && h.z > cfg.minZ && cfg.maxAge > 0 && limit > 0) {
+        if (c.close > c.open) {
+          zones.push({ type: 'support', low: c.low, high: c.open, index: j, time: c.time, z: h.z });
+        } else if (c.close < c.open) {
+          zones.push({ type: 'resistance', low: c.open, high: c.high, index: j, time: c.time, z: h.z });
+        }
+        if (zones.length > limit) zones = zones.slice(zones.length - limit);
+      }
+    }
+    cache.through = i;
+    cache.zones = zones;
+    return zones;
+  }
+
+  function heatPrice(n) {
+    const d = Math.abs(n) >= 100 ? 2 : Math.abs(n) >= 1 ? 3 : 5;
+    return String(Number(n.toFixed(d)));
+  }
+
+  function applyHeatZones(prep, i, atr, state) {
+    const cfg = BOT_CONFIG.heatZones;
+    const { side, plan } = state;
+    if (!cfg || !cfg.enabled || prep.tf !== '1m' || !side || !plan || !(atr > 0)) return null;
+    if (!cfg.useAsFilter && !cfg.useForStop) return null;
+    const zones = heatZonesAt(prep, i);
+    const price = plan.entry;
+    if (cfg.useAsFilter) {
+      const reach = cfg.blockDistAtr * atr;
+      const block = zones.slice().reverse().find((z) => side === -1
+        ? z.type === 'support' && price >= z.low && price <= z.high + reach
+        : z.type === 'resistance' && price <= z.high && price >= z.low - reach);
+      if (block) {
+        const range = heatPrice(block.low) + '–' + heatPrice(block.high);
+        return { blocked: side === -1
+          ? 'Short skipped: price is at or near heat support ' + range
+          : 'Long skipped: price is at or near heat resistance ' + range };
+      }
+    }
+    if (cfg.useForStop) {
+      let best = null;
+      for (const z of zones) {
+        let boundary;
+        if (side === 1 && z.type === 'support' && price > z.low && z.high <= price) boundary = z.low;
+        else if (side === -1 && z.type === 'resistance' && price < z.high && z.low >= price) boundary = z.high;
+        else continue;
+        const stop = boundary - side * cfg.bufferAtr * atr;
+        const distance = side * (price - stop);
+        if (!(stop > 0) || !(distance > 0) || distance > cfg.maxStopAtr * atr + 1e-9) continue;
+        if (!best || distance < best.distance || (distance === best.distance && z.index > best.zone.index)) {
+          best = { zone: z, stop, distance };
+        }
+      }
+      if (best) {
+        const rr = plan.rr || Math.abs(plan.target - price) / Math.abs(price - plan.stop);
+        const target = price + side * rr * best.distance;
+        if (target > 0) {
+          return {
+            plan: Object.assign({}, plan, { stop: best.stop, target, risk: best.distance, rr }),
+            note: 'SL at heat zone ' + heatPrice(best.stop),
+          };
+        }
+      }
+    }
+    return null;
+  }
+
   function scoreAt(prep, i, ind) {
     const cs = prep.cs;
     const c = cs[i];
@@ -795,8 +893,21 @@
         blockers.push('No stop or the next key level blocks a 1:' + (profile ? profile.minRewardRisk : MIN_RR) + ' target'); side = 0; }
     }
 
+    let heatZoneStop = null;
+    const heat = applyHeatZones(prep, i, atr, { side, plan });
+    if (heat && heat.blocked) {
+      blockers.push(heat.blocked);
+      side = 0;
+      plan = null;
+    } else if (heat && heat.plan) {
+      plan = heat.plan;
+      heatZoneStop = heat.note;
+      ctx.reasons.push({ side, group: 'location', text: heat.note, rule: 'heatZones' });
+    }
+
     return {
       ...(cross ? { trigger: cross.label, entryRsi: cross.rsi } : {}),
+      ...(heatZoneStop ? { heatZoneStop } : {}),
       i, time: c.time, side,
       longGroups, shortGroups, longNames, shortNames,
       reasons: ctx.reasons, blockers, plan, htf: ctx.htf, atr,
@@ -1074,6 +1185,10 @@
       pos.rsiArmed = pos.rsiExit && isRsiExtreme(signal.entryRsi, signal.side);
       if (pos.rsiExit && signal.entryRsi != null && isFinite(signal.entryRsi)) pos.rsiPeak = signal.entryRsi;
     }
+    if (tf === '1m' && signal.heatZoneStop) {
+      if (signal.trigger) pos.reason = [signal.trigger, signal.heatZoneStop];
+      else pos.reason = pos.reason.filter((r) => r !== signal.heatZoneStop).slice(0, 5).concat(signal.heatZoneStop);
+    }
     account.positions[key] = pos;
     return pos;
   }
@@ -1289,7 +1404,7 @@
   const Engine = {
     BOT_CONFIG, START_BALANCE, LEVERAGE, RISK_FRAC, FEE_RATE, MIN_RR, COOLDOWN_BARS, STORE_KEY,
     atrSeries, closedCount, aggregateHigher, candleSignals, detectPatterns,
-    prepare, scoreAt, planTrade, sizePosition, tradePnl, manageBar,
+    prepare, scoreAt, heatZonesAt, planTrade, sizePosition, tradePnl, manageBar,
     closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings, processLiveFeed, processLivePrice, portfolioBlock, portfolioUsage, migrateAccount, profileFor, profileLabel, managePositionBar, ruleEmaCrossScalp, ruleRsiSmaCrossEntry, ruleRsiTopShort, targetDisabled,
   };
 
@@ -1741,7 +1856,7 @@
     return '<div class="pb-box pb-position" data-market="' + esc(pos.coin + '|' + pos.tf) + '"><b class="' + (pos.side === 1 ? 'up' : 'down') + '">' + side + '</b> ' + esc(pos.coin) + ' · ' + esc(pos.tf) + ' chart · ' + esc(E.profileLabel(pos)) +
       '<br>Entry ' + fmt(pos.entry) + ' · SL ' + fmt(pos.stop) + ' · TP ' + (E.targetDisabled(pos) ? 'off' : fmt(pos.target)) +
       '<br>Qty ' + (pos.qty < 1 ? pos.qty.toFixed(4) : pos.qty.toFixed(3)) + ' · R:R 1:' + (pos.rr || 2).toFixed(2) + open +
-      (pos.trigger ? '<br>Reason: ' + esc(pos.trigger) : '') + '</div>';
+      (pos.trigger ? '<br>Reason: ' + esc(pos.trigger) + (pos.reason || []).filter((r) => typeof r === 'string' && r.startsWith('SL at heat zone ')).map((r) => ' · ' + esc(r)).join('') : (pos.reason || []).filter((r) => typeof r === 'string' && r.startsWith('SL at heat zone ')).map((r) => '<br>' + esc(r)).join('')) + '</div>';
   }
 
   function livePositionHtml(pos, mark) {
@@ -1803,7 +1918,7 @@
         '<b class="pb-trade-pnl ' + (t.pnl >= 0 ? 'up' : 'down') + '">' + signed(t.pnl) + '</b></div>' +
         '<div class="pb-trade-line"><span>Entry</span><time>' + esc(when(t.entryTime)) + ' ET</time><span>' + fmt(t.entry) + '</span></div>' +
         '<div class="pb-trade-line"><span>Exit</span><time>' + esc(when(t.exitTime)) + ' ET</time><span>' + fmt(t.exit) + '</span></div>' +
-        (t.trigger ? '<div class="pb-trade-reason">Entry reason: ' + esc(t.trigger) + '</div>' : '') +
+        (t.trigger ? '<div class="pb-trade-reason">Entry reason: ' + esc(t.trigger) + (t.reason || []).filter((r) => typeof r === 'string' && r.startsWith('SL at heat zone ')).map((r) => ' · ' + esc(r)).join('') + '</div>' : (t.reason || []).filter((r) => typeof r === 'string' && r.startsWith('SL at heat zone ')).map((r) => '<div class="pb-trade-reason">' + esc(r) + '</div>').join('')) +
         '<div class="pb-trade-reason">' + (t.sl != null ? 'SL ' + fmt(t.sl) + ' · ' : '') + (t.tp != null ? 'TP ' + fmt(t.tp) + ' · ' : '') + esc(t.exitReason || '') + '</div>' +
         '</div>';
     }).join('');
