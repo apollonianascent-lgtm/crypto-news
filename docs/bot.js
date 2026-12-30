@@ -38,8 +38,11 @@
     oneMinStopAtr: 2.0,
     oneMinMaxLeverage: 1,           // Maximum notional per 1m trade, as a multiple of balance.
     // Independent crossover scalp. Only closed candles on this timeframe trigger it.
-    emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: true, trendFilter: true, crossQuality: { enabled: true, minGapAtr: 0.1, slopeBars: 5, requireRedClose: true }, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, pullbackExit: false, useTp: true } },
+    emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: true, trendFilter: { mode: 'near200', near200Atr: 1 }, crossQuality: { enabled: true, minGapAtr: 0.1, slopeBars: 5, requireRedClose: false }, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, pullbackExit: false, useTp: true } },
     emaCrossLookback: 20,
+    emaContShort: { enabled: true, windowBars: 3, requireRedClose: false },
+    // Upward EMA 20/50 cross while both EMAs remain below EMA 200. near200Atr: null means unlimited.
+    recoveryLong: { enabled: true, near200Atr: 0.5, stopLookbackBars: 15, stopBufferAtr: 0.1, lossCooldownBars: 20 },
     // Dedicated RSI entries on 1m: long continuation with stacked EMAs, and short reversals after an RSI top.
     rsiSmaCrossEntry: { enabled: true, tf: '1m', long: true, short: false },
     rsiTopShort: { level: 69, dropPts: 2, pullbackExit: false },
@@ -676,6 +679,12 @@
     return slow[i] - fast[i] >= q.minGapAtr * atr - 1e-12;
   }
 
+  function emaRejectionText(name, reason) {
+    if (typeof reason === 'string' && reason.startsWith('Recovery long cooldown:')) return reason;
+    if (reason === 'Blocked: target too small vs fees') return name + ' rejected · ' + reason;
+    return name + ' rejected: ' + reason;
+  }
+
   function ruleEmaCrossScalp(ctx, ind) {
     const cfg = BOT_CONFIG.emaCrossScalp;
     const { prep, i, cs } = ctx;
@@ -709,42 +718,218 @@
         side = -1;
       }
     }
-    if (!side) return null;
+    if (!side) {
+      // Report a small cross whose following bar failed to confirm it.
+      if (ctx.rejectionNotes && cfg.short && cfg.crossQuality && cfg.crossQuality.enabled !== false && i >= 2) {
+        const prev = fast[i - 2] != null && slow[i - 2] != null &&
+          fast[i - 2] >= slow[i - 2] && fast[i - 1] < slow[i - 1];
+        if (prev && !crossGapEnough(prep, i - 1, fast, slow, cfg.crossQuality) &&
+            !(fast[i] < slow[i] && slow[i] - fast[i] > slow[i - 1] - fast[i - 1])) {
+          ctx.rejectionNotes.push('Cross down rejected: gap too small and not widening');
+        }
+      }
+      return null;
+    }
+    let rejection = null;
+    const mark = (reason) => { if (!rejection) rejection = reason; };
+    const reject = () => {
+      if (ctx.rejectionNotes && rejection) {
+        ctx.rejectionNotes.push(emaRejectionText(side === 1 ? 'Cross up' : 'Cross down', rejection));
+      }
+      return null;
+    };
+
+    // The trend filter is shown first when several crossover conditions fail.
+    const near200 = side === -1 && cfg.trendFilter && typeof cfg.trendFilter === 'object' &&
+      cfg.trendFilter.mode === 'near200';
+    if (near200) {
+      const x = Number(cfg.trendFilter.near200Atr);
+      const crossIndex = delayedShort ? i - 1 : i;
+      const indices = delayedShort ? [i - 1, i] : [i];
+      for (const j of indices) {
+        const trend = series(cfg.trend)[j], atr = prep.atr[j];
+        if (trend == null || !isFinite(trend)) {
+          mark('EMA ' + cfg.trend + ' unavailable');
+        } else if (!(atr > 0) || !isFinite(atr) || !isFinite(x) || x < 0) {
+          mark('EMA ' + cfg.trend + ' distance unavailable');
+        } else if (!(slow[j] < trend || slow[j] - trend <= x * atr + 1e-12)) {
+          mark('EMA ' + cfg.slow + ' too far above EMA ' + cfg.trend);
+        } else if (j === crossIndex && !(Math.abs(fast[j] - trend) <= x * atr + 1e-12)) {
+          mark('EMA ' + cfg.fast + ' cross too far from EMA ' + cfg.trend);
+        }
+      }
+    } else if ((side === 1 && cfg.requireSlowAboveTrend) || (side === -1 && cfg.trendFilter)) {
+      const indices = delayedShort ? [i - 1, i] : [i];
+      for (const j of indices) {
+        const trend = series(cfg.trend)[j];
+        if (trend == null || !isFinite(trend)) {
+          mark('EMA ' + cfg.trend + ' unavailable');
+        } else if (!(side * (slow[j] - trend) > 0)) {
+          mark(side === 1
+            ? 'EMA ' + cfg.slow + (slow[j] < trend ? ' below' : ' not above') + ' EMA ' + cfg.trend
+            : 'EMA ' + cfg.slow + (slow[j] > trend ? ' above' : ' not below') + ' EMA ' + cfg.trend);
+        }
+      }
+    }
 
     if (side === -1 && cfg.crossQuality && cfg.crossQuality.enabled !== false) {
       const q = cfg.crossQuality;
       const crossIndex = delayedShort ? i - 1 : i;
       const crossBar = cs[crossIndex];
-      if (!delayedShort && !crossGapEnough(prep, i, fast, slow, q)) return null;
+      if (!delayedShort && !crossGapEnough(prep, i, fast, slow, q)) mark('gap too small');
       const n = q.slopeBars;
       if (n > 0) {
         for (const j of new Set([crossIndex, i])) {
           if (j - n < 0 || slow[j] == null || slow[j - n] == null ||
-              !isFinite(slow[j]) || !isFinite(slow[j - n]) || !(slow[j] < slow[j - n])) return null;
+              !isFinite(slow[j]) || !isFinite(slow[j - n]) || !(slow[j] < slow[j - n])) mark('EMA ' + cfg.slow + ' not falling');
         }
       }
-      if (q.requireRedClose && !(crossBar.close < crossBar.open && crossBar.close < fast[crossIndex])) return null;
-      if (delayedShort && cfg.trendFilter) {
-        const trend = series(cfg.trend)[crossIndex];
-        if (trend == null || !isFinite(trend) || !(slow[crossIndex] < trend)) return null;
-      }
+      if (q.requireRedClose && !(crossBar.close < crossBar.open && crossBar.close < fast[crossIndex])) mark('no red close below EMA ' + cfg.fast);
     }
+    if (rejection) return reject();
 
     // On the same closed candle, the slow EMA must be on the matching side of the trend EMA.
     // Equality or an unavailable trend EMA ignores the cross.
-    if ((side === 1 && cfg.requireSlowAboveTrend) || (side === -1 && cfg.trendFilter)) {
+    if (!near200 && ((side === 1 && cfg.requireSlowAboveTrend) || (side === -1 && cfg.trendFilter))) {
       const trend = series(cfg.trend)[i];
       if (trend == null || !isFinite(trend)) return null;
       if (!(side * (slow[i] - trend) > 0)) return null;
     }
 
     const plan = dedicatedScalpPlan(ctx, side);
-    if (!plan) return null;
+    if (!plan) { mark('no valid stop or target'); return reject(); }
     if (side === -1) {
       return { side, plan, label: 'EMA ' + cfg.fast + '/' + cfg.slow + ' cross down (' + cfg.tf + ')', rsi: prep.rsi[i] };
     }
     const direction = cfg.requireSlowAboveTrend ? ' above ' + cfg.trend : '';
     return { side, plan, label: 'EMA ' + cfg.fast + '/' + cfg.slow + ' cross' + direction + ' (' + cfg.tf + ')', rsi: prep.rsi[i] };
+  }
+
+  const CONT_SHORT_LABEL = 'EMA trend continuation short (1m)';
+  function ruleEmaContShort(ctx) {
+    const cfg = BOT_CONFIG.emaContShort;
+    const { prep, i, cs } = ctx;
+    if (!cfg || !cfg.enabled || prep.tf !== '1m' || i < 1 || !cs[i]) return null;
+    const fast = prep.ema20, slow = prep.ema50, trend = prep.ema200;
+    const valid = (v) => v != null && isFinite(v);
+    const w = Math.max(0, Math.min(100, Math.floor(Number(cfg.windowBars) || 0)));
+    let crossed = -1;
+    for (let j = i; j >= Math.max(1, i - w); j--) {
+      if (valid(slow[j - 1]) && valid(trend[j - 1]) && valid(slow[j]) && valid(trend[j]) &&
+          slow[j - 1] >= trend[j - 1] && slow[j] < trend[j]) {
+        crossed = j;
+        break;
+      }
+    }
+    if (crossed < 0) return null;
+    const reject = (reason) => {
+      if (ctx.rejectionNotes) ctx.rejectionNotes.push(emaRejectionText('Continuation short', reason));
+      return null;
+    };
+    if (!valid(fast[i]) || !valid(slow[i]) || !valid(trend[i])) return reject('EMA unavailable');
+    if (!(slow[i] < trend[i])) return reject('EMA 50 no longer below EMA 200');
+    if (!(fast[i] < slow[i])) return reject('EMA 20 not below EMA 50');
+    if (cfg.requireRedClose !== false && !(cs[i].close < cs[i].open && cs[i].close < fast[i])) {
+      return reject('no red close below EMA 20');
+    }
+    const plan = dedicatedScalpPlan(ctx, -1);
+    if (!plan) return reject('no valid stop or target');
+    return { side: -1, plan, label: CONT_SHORT_LABEL, rule: 'emaContShort', rsi: prep.rsi[i] };
+  }
+
+  const RECOVERY_LONG_LABEL = 'Recovery long (1m)';
+  function widenRecoveryPlan(plan, stop) {
+    const entry = plan.entry;
+    const risk = entry - stop;
+    // Keep the original target when it still offers the minimum reward; otherwise widen it.
+    const target = Math.max(plan.target, entry + Math.max(1.5, BOT_CONFIG.tradeProfiles.scalp.minRewardRisk) * risk);
+    return Object.assign({}, plan, { stop, target, risk, rr: (target - entry) / risk });
+  }
+  function ruleRecoveryLong(ctx) {
+    const cfg = BOT_CONFIG.recoveryLong;
+    const { prep, i, cs } = ctx;
+    if (!cfg || !cfg.enabled || prep.tf !== '1m' || i < 1 || !cs[i]) return null;
+    const fast = prep.ema20, slow = prep.ema50, trend = prep.ema200;
+    const valid = (v) => v != null && isFinite(v);
+    const up = (j) => j >= 1 && valid(fast[j - 1]) && valid(slow[j - 1]) && valid(fast[j]) && valid(slow[j]) &&
+      fast[j - 1] <= slow[j - 1] && fast[j] > slow[j];
+    const gapEnough = (j) => {
+      const atr = prep.atr[j];
+      return atr > 0 && isFinite(atr) && fast[j] - slow[j] >= 0.1 * atr - 1e-12;
+    };
+    let crossed = i;
+    if (!up(i)) {
+      if (i < 2 || !up(i - 1) || gapEnough(i - 1)) return null;
+      crossed = i - 1;
+    }
+    // Only upward crosses with both fast EMAs below EMA 200 belong to this setup.
+    if (!valid(trend[crossed]) || !(fast[crossed] < trend[crossed] && slow[crossed] < trend[crossed])) return null;
+    const notes = ctx.rejectionNotes;
+    if (notes) {
+      for (let k = notes.length - 1; k >= 0; k--) {
+        if (notes[k].startsWith('Cross up rejected: EMA 50 below EMA 200')) notes.splice(k, 1);
+      }
+    }
+    const reject = (reason) => {
+      if (notes) notes.push(emaRejectionText('Recovery long', reason));
+      return null;
+    };
+    if (crossed !== i) {
+      if (!(fast[i] > slow[i] && fast[i] - slow[i] > fast[crossed] - slow[crossed]))
+        return reject('gap too small and not widening');
+    } else if (!gapEnough(i)) {
+      return reject('gap too small');
+    }
+
+    // Require a preceding period of at least three bars below EMA 50,
+    // with separation of at least 0.1 ATR before the rebound.
+    let period = 0, separated = false;
+    for (let j = crossed - 1; j >= Math.max(0, crossed - 20); j--) {
+      if (!valid(fast[j]) || !valid(slow[j]) || !(fast[j] <= slow[j])) break;
+      period++;
+      if (prep.atr[j] > 0 && slow[j] - fast[j] >= 0.1 * prep.atr[j] - 1e-12) separated = true;
+    }
+    if (period < 3 || !separated) return reject('no preceding separated period below EMA 50');
+
+    for (const j of new Set([crossed, i])) {
+      if (!valid(trend[j]) || !valid(fast[j]) || !valid(slow[j]) ||
+          !(fast[j] < trend[j] && slow[j] < trend[j])) return reject('EMA 20 or EMA 50 no longer below EMA 200');
+      const atr = prep.atr[j];
+      if (!(atr > 0) || !isFinite(atr)) return reject('ATR unavailable');
+      if (cfg.near200Atr !== null && cfg.near200Atr !== Infinity) {
+        const x = Number(cfg.near200Atr);
+        if (!isFinite(x) || x < 0 ||
+            trend[j] - fast[j] > x * atr + 1e-12 || trend[j] - slow[j] > x * atr + 1e-12)
+          return reject('EMAs too far below EMA 200');
+      }
+      if (j < 5 || !valid(slow[j - 5])) return reject('EMA 50 slope unavailable');
+      // Flattening allows a decline of up to 0.1 ATR over five bars.
+      if (!(slow[j] - slow[j - 5] >= -0.1 * atr - 1e-12)) return reject('EMA 50 still falling');
+    }
+    const basePlan = dedicatedScalpPlan(ctx, 1);
+    if (!basePlan) return reject('no valid stop or target');
+    const entry = basePlan.entry;
+    let low = Infinity;
+    const lookback = cfg.stopLookbackBars > 0 ? Math.floor(cfg.stopLookbackBars) : 15;
+    for (let j = Math.max(0, i - lookback + 1); j <= i; j++) {
+      if (cs[j] && valid(cs[j].low)) low = Math.min(low, cs[j].low);
+    }
+    const buffer = cfg.stopBufferAtr != null ? cfg.stopBufferAtr : 0.1;
+    const standard = entry - BOT_CONFIG.oneMinStopAtr * ctx.atr;
+    const stop = Math.min(basePlan.stop, standard, low - buffer * ctx.atr);
+    if (!(stop > 0) || !isFinite(stop)) return reject('no valid stop or target');
+    const plan = widenRecoveryPlan(basePlan, stop);
+    return { side: 1, plan, label: RECOVERY_LONG_LABEL, rule: 'recoveryLong', rsi: prep.rsi[i] };
+  }
+
+  function emaRejectionName(trigger) {
+    if (trigger === RECOVERY_LONG_LABEL) return 'Recovery long';
+    if (trigger === CONT_SHORT_LABEL) return 'Continuation short';
+    const cfg = BOT_CONFIG.emaCrossScalp;
+    if (typeof trigger === 'string' && trigger.startsWith('EMA ' + cfg.fast + '/' + cfg.slow + ' cross')) {
+      return trigger.startsWith('EMA ' + cfg.fast + '/' + cfg.slow + ' cross down') ? 'Cross down' : 'Cross up';
+    }
+    return null;
   }
 
   // Derive zones from closed candles of this coin and timeframe only.
@@ -798,7 +983,7 @@
 
   function applyHeatZones(prep, i, atr, state) {
     const cfg = BOT_CONFIG.heatZones;
-    const { side, plan } = state;
+    const { side, plan, recovery } = state;
     if (!cfg || !cfg.enabled || prep.tf !== '1m' || !side || !plan || !(atr > 0)) return null;
     if (!cfg.useAsFilter && !cfg.useForStop) return null;
     const zones = heatZonesAt(prep, i);
@@ -825,9 +1010,16 @@
         const stop = boundary - side * cfg.bufferAtr * atr;
         const distance = side * (price - stop);
         if (!(stop > 0) || !(distance > 0) || distance > cfg.maxStopAtr * atr + 1e-9) continue;
+        if (recovery && !(stop < plan.stop)) continue;
         if (!best || distance < best.distance || (distance === best.distance && z.index > best.zone.index)) {
           best = { zone: z, stop, distance };
         }
+      }
+      if (best && recovery) {
+        return {
+          plan: widenRecoveryPlan(plan, best.stop),
+          note: 'SL at heat zone ' + heatPrice(best.stop),
+        };
       }
       if (best) {
         const rr = plan.rr || Math.abs(plan.target - price) / Math.abs(price - plan.stop);
@@ -920,7 +1112,12 @@
 
     let plan = null;
     // If both dedicated entries occur on the same bar, the EMA crossover takes priority.
-    const cross = ruleEmaCrossScalp(ctx, ind) || ruleRsiSmaCrossEntry(ctx) || ruleRsiTopShort(ctx);
+    if (prep.tf === '1m') ctx.rejectionNotes = [];
+    const existingCross = ruleEmaCrossScalp(ctx, ind);
+    const continuation = prep.tf === '1m' ? ruleEmaContShort(ctx) : null;
+    const recovery = prep.tf === '1m' ? ruleRecoveryLong(ctx) : null;
+    const cross = existingCross || continuation || recovery || ruleRsiSmaCrossEntry(ctx) || ruleRsiTopShort(ctx);
+
     if (cross) {
       side = cross.side;
       plan = cross.plan;
@@ -938,7 +1135,8 @@
     }
 
     let heatZoneStop = null;
-    const heat = applyHeatZones(prep, i, atr, { side, plan });
+    const isRecovery = !!cross && cross.label === RECOVERY_LONG_LABEL;
+    const heat = applyHeatZones(prep, i, atr, { side, plan, recovery: isRecovery });
     if (heat && heat.blocked) {
       blockers.push(heat.blocked);
       side = 0;
@@ -963,7 +1161,13 @@
       }
     }
 
+    if (ctx.rejectionNotes && cross && !side && blockers.length) {
+      const name = emaRejectionName(cross.label);
+      if (name) ctx.rejectionNotes.push(emaRejectionText(name, blockers[0]));
+    }
+
     return {
+      ...(ctx.rejectionNotes && ctx.rejectionNotes.length ? { rejections: ctx.rejectionNotes } : {}),
       ...(cross ? { trigger: cross.label, entryRsi: cross.rsi } : {}),
       ...(heatZoneStop ? { heatZoneStop } : {}),
       i, time: c.time, side,
@@ -1030,9 +1234,10 @@
       const downLabel = 'EMA ' + shortCfg.fast + '/' + shortCfg.slow + ' cross down (' + shortCfg.tf + ')';
       const skipPullback = pos.tf === '1m' && pos.side === -1 &&
         ((pos.trigger === 'RSI top short (1m)' && BOT_CONFIG.rsiTopShort && BOT_CONFIG.rsiTopShort.pullbackExit === false) ||
-         (pos.trigger === downLabel && shortCfg.rsiExit.pullbackExit === false));
+         (pos.trigger === downLabel && shortCfg.rsiExit.pullbackExit === false) ||
+         pos.trigger === CONT_SHORT_LABEL);
       // Long 1m trades also skip the plain pullback exit unless it is re-enabled.
-      const skipLongPullback = pos.tf === '1m' && pos.side === 1 && cfg.pullbackExit === false;
+      const skipLongPullback = pos.tf === '1m' && pos.side === 1 && (cfg.pullbackExit === false || pos.trigger === RECOVERY_LONG_LABEL);
       if (!skipPullback && !skipLongPullback && pts != null && pts > 0 && pos.side * (peak - rsi) >= pts - 1e-9) {
         return { price: bar.close, reason: 'RSI pullback' };
       }
@@ -1220,12 +1425,36 @@
     account.trades.push(trade);
     delete account.positions[key];
     account.cooldown[key] = time;
+    if (pos.trigger === RECOVERY_LONG_LABEL && pos.tf === '1m') {
+      recordRecoveryResult(account, pos.coin, pnl.net, time);
+    }
     return trade;
+  }
+
+  function recordRecoveryResult(account, coin, net, time) {
+    const cfg = BOT_CONFIG.recoveryLong || {};
+    const bars = cfg.lossCooldownBars == null ? 20 : cfg.lossCooldownBars;
+    if (net < 0 && bars > 0) {
+      if (!account.recoveryCooldown) account.recoveryCooldown = {};
+      // Start at the end of the exit minute so the pause lasts at least the full period.
+      account.recoveryCooldown[coin] = (Math.floor(time / 60) + 1 + bars) * 60;
+    }
+  }
+
+  function recoveryCooldownBlock(account, coin, signal) {
+    if (!signal || signal.trigger !== RECOVERY_LONG_LABEL || !account.recoveryCooldown) return null;
+    const cfg = BOT_CONFIG.recoveryLong || {};
+    if (cfg.lossCooldownBars === 0) return null;
+    const until = account.recoveryCooldown[coin];
+    const entryTime = signal.time + 60;
+    if (!(until > entryTime)) return null;
+    return 'Recovery long cooldown: ' + Math.ceil((until - entryTime) / 60) + 'm left';
   }
 
   function openPosition(account, coin, tf, signal) {
     const key = coin + '|' + tf;
     if (account.positions[key]) return null;
+    if (recoveryCooldownBlock(account, coin, signal)) return null;
     const sized = sizePosition(account.balance, signal.plan.entry, signal.plan.stop, tf);
     if (!(sized.qty > 0)) return null;
     const pos = {
@@ -1316,6 +1545,12 @@
         }
       }
       const sig = scoreAt(prep, i, ind);
+      const recoveryBlock = recoveryCooldownBlock(account, 'BT', sig);
+      if (recoveryBlock) {
+        sig.side = 0;
+        sig.blockers.push(recoveryBlock);
+        sig.rejections = [recoveryBlock].concat(sig.rejections || []);
+      }
       if (i === closed.length - 1 || sig.side) signals.push(sig);
       if (!account.positions[key] && sig.side && i - lastExit >= cooldownFor(tf) && i < closed.length - 1) {
         const opened = openPosition(account, 'BT', tf, sig);
@@ -1404,19 +1639,37 @@
         const occupied = !!account.positions[key];
         if (!occupied && !cooling || i === n - 1) {
           signal = evaluate(i);
-          if (occupied) signal.blockers.push('Position already open');
-          else if (cooling) signal.blockers.push('Cooldown after an exit');
+          let executionBlock = null;
+          const recoveryBlock = recoveryCooldownBlock(account, coin, signal);
+          if (recoveryBlock) executionBlock = recoveryBlock;
+          else if (occupied) executionBlock = 'Position already open';
+          else if (cooling) executionBlock = 'Cooldown after an exit';
           else if (signal.side && signal.plan) {
-            const block = portfolioBlock(account, coin, tf, signal, opts.marks && typeof opts.marks === 'function' ? opts.marks() : opts.marks);
-            if (block) signal.blockers.push(block);
-            else openPosition(account, coin, tf, signal);
+            executionBlock = portfolioBlock(account, coin, tf, signal, opts.marks && typeof opts.marks === 'function' ? opts.marks() : opts.marks);
+            if (!executionBlock) openPosition(account, coin, tf, signal);
+          }
+          if (executionBlock) {
+            signal.blockers.push(executionBlock);
+            const name = tf === '1m' && signal.side ? emaRejectionName(signal.trigger) : null;
+            if (name) {
+              const note = executionBlock === signal.recoveryCooldownBlock || executionBlock.startsWith('Recovery long cooldown:')
+                ? executionBlock : emaRejectionText(name, executionBlock);
+              signal.rejections = (signal.rejections || []).concat(note);
+            }
           }
         }
       }
       account.seen[key] = bar.time;
       changed = true;
     }
-    if (!signal && opts.display && n - 1 >= BOT_CONFIG.warmupBars) signal = evaluate(n - 1);
+    if (!signal && opts.display && n - 1 >= BOT_CONFIG.warmupBars) {
+      signal = evaluate(n - 1);
+      const block = recoveryCooldownBlock(account, coin, signal);
+      if (block) {
+        signal.blockers.push(block);
+        signal.rejections = [block].concat(signal.rejections || []);
+      }
+    }
     return { changed, signal };
   }
 
@@ -1455,6 +1708,14 @@
       a.positions[canonical] = pos;
     }
     a.cooldown = s.cooldown && typeof s.cooldown === 'object' && !Array.isArray(s.cooldown) ? s.cooldown : {};
+    if (s.recoveryCooldown && typeof s.recoveryCooldown === 'object' && !Array.isArray(s.recoveryCooldown)) {
+      for (const [coin, until] of Object.entries(s.recoveryCooldown)) {
+        if (Number.isFinite(until)) {
+          if (!a.recoveryCooldown) a.recoveryCooldown = {};
+          a.recoveryCooldown[coin] = until;
+        }
+      }
+    }
     a.seen = s.seen && typeof s.seen === 'object' && !Array.isArray(s.seen) ? s.seen : {};
     a.lastSignal = s.lastSignal || null;
     if (s.version !== 2) a.migratedFrom = s.version || 1;
@@ -1462,7 +1723,7 @@
     return a;
   }
 
-  const Engine = {
+  const Engine = { ruleRecoveryLong, recoveryCooldownBlock, recordRecoveryResult, emaRejectionName, ruleEmaContShort,
     BOT_CONFIG, START_BALANCE, LEVERAGE, RISK_FRAC, FEE_RATE, MIN_RR, COOLDOWN_BARS, STORE_KEY,
     atrSeries, closedCount, aggregateHigher, candleSignals, detectPatterns,
     prepare, scoreAt, heatZonesAt, planTrade, sizePosition, tradePnl, manageBar,
@@ -1741,10 +2002,12 @@
         t.fees = pnl.fees;
         t.gross = pnl.gross;
         t.exitTime = Math.floor(q.time);
+        if (t.trigger === 'Recovery long (1m)' && t.tf === '1m') E.recordRecoveryResult(account, t.coin, t.pnl, t.exitTime);
       }
     }
     if (result.signal) {
       evaluations.set(key, result.signal);
+      if (feed.tf === '1m') rememberRejections(feed, result.signal);
       account.lastSignal = {
         coin: feed.coin, tf: feed.tf, time: result.signal.time, side: result.signal.side,
         longGroups: result.signal.longGroups, shortGroups: result.signal.shortGroups,
@@ -1969,7 +2232,10 @@
     if (!sig) return '<h3>' + title + '</h3><div class="pb-box">Waiting for enough closed candles.</div>';
     const side = sig.side === 1 ? 'Long' : sig.side === -1 ? 'Short' : 'No entry';
     const items = (sig.reasons || []).map((r) => '<li class="' + (r.side > 0 ? 'up' : r.side < 0 ? 'down' : '') + '">' + esc(r.text) + '</li>').join('');
-    const blocks = (sig.blockers || []).map((b) => '<li>' + esc(b) + '</li>').join('');
+    const rejected = sig.rejections || [];
+    const remaining = (sig.blockers || []).filter((b) => !rejected.some((n) =>
+      n === b || n.endsWith(': ' + b) || n.endsWith(' · ' + b)));
+    const blocks = rejected.concat(remaining).map((b) => '<li>' + esc(b) + '</li>').join('');
     return '<h3>' + title + '</h3><div class="pb-box"><b>' + side + '</b> · long groups ' + sig.longGroups + ' · short groups ' + sig.shortGroups +
       '<ul>' + items + '</ul>' + (blocks ? '<div>Blocked:</div><ul>' + blocks + '</ul>' : '') + '</div>';
   }
@@ -2007,11 +2273,37 @@
   }
 
   let allSignalsOpen = false;
+  const recentRejections = new Map();
+  function rememberRejections(feed, sig) {
+    if (sig.rejections && sig.rejections.length) {
+      recentRejections.set(feed.coin, { time: sig.time, notes: sig.rejections.slice(0, 2) });
+    } else if (sig.side && (E.emaRejectionName && E.emaRejectionName(sig.trigger))) {
+      recentRejections.delete(feed.coin);
+    }
+  }
+  function rejectionNotes(coin, sig) {
+    if (sig && sig.rejections && sig.rejections.length) {
+      if (nowSec() - (sig.time + 60) >= 300) return [];
+      return sig.rejections.slice(0, 2);
+    }
+    const recent = recentRejections.get(coin);
+    if (!recent || !coinEnabled(coin)) return [];
+    const now = nowSec();
+    if (now - (recent.time + 60) >= 300 || now < recent.time) return [];
+    return recent.notes.map((n) => n + ' (' + new Date(recent.time * 1000).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }) + ')');
+  }
   function crossSignalNote(coin) {
     const notes = [];
+    const one = evaluations.get(coin + '|1m');
+    const rejected = rejectionNotes(coin, one);
+    for (const n of rejected) notes.push('<span class="pb-cross-note pb-reject-note">1m · ' + esc(n) + '</span>');
     for (const tf of scanTimeframes()) {
       const sig = evaluations.get(coin + '|' + tf);
       if (!sig || !sig.trigger) continue;
+      if (tf === '1m' && sig.rejections && E.emaRejectionName(sig.trigger)) {
+        const name = E.emaRejectionName(sig.trigger);
+        if (sig.rejections.some((n) => n.startsWith(name + ' rejected'))) continue;
+      }
       let text = sig.trigger + ' · ' + (sig.side === 1 ? 'Long' : 'Short');
       if (sig.blockers && sig.blockers.length) text += ' · ' + sig.blockers[0];
       notes.push('<span class="pb-cross-note">' + esc(text) + '</span>');
@@ -2058,8 +2350,18 @@
       } else {
         const sig = best.sig, key = coin + '|' + best.tf;
         if (account.positions[key]) { status = account.positions[key].side === 1 ? 'Long position open' : 'Short position open'; cls = account.positions[key].side === 1 ? 'up' : 'down'; }
+        else if (best.tf === '1m' && sig.side && sig.rejections && E.emaRejectionName(sig.trigger) &&
+            sig.rejections.some((n) => n.startsWith(E.emaRejectionName(sig.trigger) + ' rejected'))) {
+          status = rejectionNotes(coin, sig).length ? '' : (sig.blockers && sig.blockers[0]) || 'No entry';
+        }
         else if (sig.side) { status = sig.side === 1 ? 'Long signal' : 'Short signal'; cls = sig.side === 1 ? 'up' : 'down'; }
-        else if (sig.blockers && sig.blockers.length) status = sig.blockers[0];
+        else if (sig.blockers && sig.blockers.length) {
+          const shown = best.tf === '1m' ? rejectionNotes(coin, sig) : [];
+          const b = sig.blockers[0];
+          const duplicate = shown.some((n) => n.startsWith(n.split(' rejected')[0] + ' rejected: ' + b) ||
+            n.startsWith(n.split(' rejected')[0] + ' rejected · ' + b));
+          status = duplicate ? '' : b;
+        }
         else status = 'Fewer than ' + E.BOT_CONFIG.minConfirmingGroups + ' groups agree';
       }
       return '<tr data-coin="' + esc(coin) + '" data-tf="' + esc(best ? best.tf : '') + '"' + (coin === p.coin ? ' class="pb-active"' : '') + '>' +
@@ -2195,6 +2497,7 @@
     syncScan(true);
     scanGeneration++;
     evaluations.clear();
+    recentRejections.clear();
     confirmReset = false;
     save(); render(); redraw();
   });

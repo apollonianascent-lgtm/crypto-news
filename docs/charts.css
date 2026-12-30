@@ -419,3 +419,5 @@ body::after{background-image:
 #saturn-reach{position:fixed;inset:0;width:100vw;height:100vh;z-index:9;pointer-events:none;overflow:hidden;user-select:none}
 #saturn-reach *{pointer-events:none}
 #saturn-reach .sm-reach-arm{opacity:.6}
+
+#paperbot .pb-reject-note{color:#f0c674}
