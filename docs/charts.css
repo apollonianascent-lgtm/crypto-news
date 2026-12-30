@@ -310,3 +310,10 @@ body::after{background-image:
 #paperbot .pb-grid th:first-child,#paperbot .pb-grid td:first-child{text-align:left;width:44px}
 #paperbot .pb-grid .pb-cell-up{background:rgba(63,185,80,.22);color:var(--bull)}
 #paperbot .pb-grid .pb-cell-down{background:rgba(248,81,73,.22);color:var(--bear)}
+#paperbot .pb-scan>table:not(.pb-grid){table-layout:fixed}
+#paperbot .pb-scan>table th:nth-child(1){width:49px}
+#paperbot .pb-scan>table th:nth-child(2),#paperbot .pb-scan>table th:nth-child(3){width:43px;text-align:center}
+#paperbot .pb-scan>table th,#paperbot .pb-scan>table td{padding:4px 2px}
+#paperbot .pb-scan>table td:nth-child(-n+3){white-space:nowrap}
+#paperbot .pb-scan>table td:nth-child(4),#paperbot .pb-scan>table th:nth-child(4){padding-left:7px;overflow-wrap:anywhere}
+#paperbot .pb-grid th:first-child,#paperbot .pb-grid td:first-child{width:47px;padding-left:2px}
