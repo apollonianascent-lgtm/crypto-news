@@ -346,3 +346,4 @@ body::after{background-image:
  #botcoins button{min-height:36px;padding:6px 12px;font-size:.82rem}
  #botcoins .botcoins-item{min-height:46px;font-size:.9rem}
 }
+#paperbot .pb-cross-note{display:block;margin-top:2px;font-size:.68rem;color:var(--ac)}

@@ -34,6 +34,8 @@
       candlestick: 1,
       pattern: 1,
     },
+    // Independent crossover scalp. Only closed candles on this timeframe trigger it.
+    emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: false, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, useTp: true } },
     emaCrossLookback: 20,
     rsiMid: 50,
     heatHighLevel: 3,         // High or Extra High
@@ -320,6 +322,7 @@
     return {
       cs, tf,
       ema20: ind.emaCalc(closes, 20),
+      emaCalc: ind.emaCalc,
       ema50: ind.emaCalc(closes, 50),
       ema200: ind.emaCalc(closes, 200),
       rsi: ind.rsiCalc(closes, 14),
@@ -580,6 +583,56 @@
     return Math.abs(ctx.e20 - ctx.e50) < BOT_CONFIG.sidewaysGapAtr * ctx.atr && slope < BOT_CONFIG.sidewaysSlopeAtr * ctx.atr;
   }
 
+  // EMA crossover scalp: compare only the current closed candle with the previous one.
+  // Live feeds and backtests pass closed candles. This bypasses entry confirmations
+  // and soft filters; portfolio limits, cooldown and position management still apply.
+  function ruleEmaCrossScalp(ctx, ind) {
+    const cfg = BOT_CONFIG.emaCrossScalp;
+    const { prep, i, cs } = ctx;
+    if (!cfg || !cfg.enabled || prep.tf !== '1m' || prep.tf !== cfg.tf || i < 1 || !cs[i]) return null;
+    const series = (period) => {
+      if (period === 20) return prep.ema20;
+      if (period === 50) return prep.ema50;
+      if (period === 200) return prep.ema200;
+      if (!prep.crossEmas) prep.crossEmas = {};
+      if (!prep.crossEmas[period]) {
+        const calc = (ind && ind.emaCalc) || prep.emaCalc;
+        prep.crossEmas[period] = calc(cs.map((c) => c.close), period);
+      }
+      return prep.crossEmas[period];
+    };
+    const fast = series(cfg.fast), slow = series(cfg.slow);
+    const values = [fast[i - 1], slow[i - 1], fast[i], slow[i]];
+    if (values.some((v) => v == null || !isFinite(v))) return null;
+    let side = 0;
+    if (cfg.long && fast[i - 1] <= slow[i - 1] && fast[i] > slow[i]) side = 1;
+    else if (cfg.short && fast[i - 1] >= slow[i - 1] && fast[i] < slow[i]) side = -1;
+    if (!side) return null;
+
+    // On the same closed candle, longs need the slow EMA above the trend EMA;
+    // optional shorts need it below. Equality or an unavailable trend EMA ignores the cross.
+    if (cfg.requireSlowAboveTrend) {
+      const trend = series(cfg.trend)[i];
+      if (trend == null || !isFinite(trend)) return null;
+      if (side === 1 && !(slow[i] > trend)) return null;
+      if (side === -1 && !(slow[i] < trend)) return null;
+    }
+
+    const profile = BOT_CONFIG.tradeProfiles.scalp;
+    let plan = profilePlan(cs, i, side, ctx.atr, ctx.swings, ctx.vp, ctx.patterns, profile);
+    if (!plan) {
+      // A nearby level or reward check must not prevent a crossover scalp.
+      const entry = cs[i].close;
+      const risk = profile.stopAtr * ctx.atr;
+      const stop = entry - side * risk;
+      const target = entry + side * profile.minRewardRisk * risk;
+      if (!(risk > 0) || !(entry > 0) || !(stop > 0) || !(target > 0)) return null;
+      plan = { entry, stop, target, rr: profile.minRewardRisk, risk, profile: 'scalp', maxHoldBars: profile.maxHoldBars };
+    }
+    const direction = cfg.requireSlowAboveTrend ? (side === 1 ? ' above ' : ' below ') + cfg.trend : '';
+    return { side, plan, label: 'EMA ' + cfg.fast + '/' + cfg.slow + ' cross' + direction + ' (' + cfg.tf + ')', rsi: prep.rsi[i] };
+  }
+
   function scoreAt(prep, i, ind) {
     const cs = prep.cs;
     const c = cs[i];
@@ -653,13 +706,20 @@
     }
 
     let plan = null;
-    if (side) {
+    const cross = ruleEmaCrossScalp(ctx, ind);
+    if (cross) {
+      side = cross.side;
+      plan = cross.plan;
+      blockers.length = 0;
+      ctx.reasons.unshift({ side, group: 'trigger', text: cross.label, rule: 'emaCrossScalp' });
+    } else if (side) {
       plan = planTrade(cs, i, side, atr, swings, ctx.vp, ctx.patterns, prep.tf);
       if (!plan) { const profile = profileFor(prep.tf);
         blockers.push('No stop or the next key level blocks a 1:' + (profile ? profile.minRewardRisk : MIN_RR) + ' target'); side = 0; }
     }
 
     return {
+      ...(cross ? { trigger: cross.label, entryRsi: cross.rsi } : {}),
       i, time: c.time, side,
       longGroups, shortGroups, longNames, shortNames,
       reasons: ctx.reasons, blockers, plan, htf: ctx.htf, atr,
@@ -686,11 +746,41 @@
     return profile ? profile.cooldownBars : COOLDOWN_BARS;
   }
 
-  // SL and TP take precedence within the bar; otherwise exit at the close when
-  // the profile's maximum holding time is reached.
-  function managePositionBar(pos, bar, isClosed) {
+  function rsiExitConfig(pos) {
+    // RSI exit applies only to 1m trades opened by the EMA-cross rule.
+    return pos && pos.tf === '1m' && pos.trigger && pos.rsiExit === true ? BOT_CONFIG.emaCrossScalp.rsiExit : null;
+  }
+  function targetDisabled(pos) {
+    const cfg = rsiExitConfig(pos);
+    return !!cfg && cfg.useTp === false;
+  }
+  function isRsiExtreme(rsi, side) {
+    const cfg = BOT_CONFIG.emaCrossScalp.rsiExit;
+    if (!cfg || rsi == null || !isFinite(rsi)) return false;
+    return side === 1 ? rsi > cfg.level : rsi < 100 - cfg.level;
+  }
+
+  // EMA-cross scalps only: after a closed bar reaches the overbought RSI level,
+  // close on the first later closed bar back below it. Shorts use the mirrored level.
+  function ruleEmaCrossRsiExit(pos, bar, isClosed, rsi) {
+    const cfg = rsiExitConfig(pos);
+    if (!cfg || !isClosed || rsi == null || !isFinite(rsi)) return null;
+    if (isRsiExtreme(rsi, pos.side)) {
+      pos.rsiArmed = true;
+      return null;
+    }
+    if (!pos.rsiArmed) return null;
+    if (pos.side === 1 && rsi < cfg.level) return { price: bar.close, reason: 'RSI exit (back below ' + cfg.level + ')' };
+    if (pos.side === -1 && rsi > 100 - cfg.level) return { price: bar.close, reason: 'RSI exit (back above ' + (100 - cfg.level) + ')' };
+    return null;
+  }
+
+  // SL and TP take precedence within the bar; otherwise check RSI and time exits at the close.
+  function managePositionBar(pos, bar, isClosed, rsi) {
     const hit = manageBar(pos, bar);
     if (hit) return hit;
+    const exit = ruleEmaCrossRsiExit(pos, bar, isClosed, rsi);
+    if (exit) return exit;
     if (!isClosed) return null;
     const profile = pos.profile && BOT_CONFIG.tradeProfiles[pos.profile] ? BOT_CONFIG.tradeProfiles[pos.profile] : profileFor(pos.tf);
     const maxHold = pos.maxHoldBars !== undefined ? pos.maxHoldBars : (profile ? profile.maxHoldBars : null);
@@ -826,6 +916,8 @@
   }
 
   function manageBar(pos, bar) {
+    // Keep the planned target stored, but ignore it when disabled for crossover scalps.
+    if (targetDisabled(pos)) pos = Object.assign({}, pos, { target: pos.side === 1 ? Infinity : -Infinity });
     // Conservative: if both stop and target trade in the same candle, the stop fills first.
     // A gap through the stop or target fills at the open.
     if (pos.side === 1) {
@@ -853,6 +945,8 @@
       reason: pos.reason, exitReason: reason,
     };
     if (pos.profile || profileFor(pos.tf)) trade.profile = pos.profile || profileFor(pos.tf).id;
+    if (targetDisabled(pos)) trade.tp = null;
+    if (pos.trigger) trade.trigger = pos.trigger;
     account.trades.push(trade);
     delete account.positions[key];
     account.cooldown[key] = time;
@@ -873,6 +967,14 @@
     };
     const profile = profileFor(tf);
     if (profile) { pos.profile = profile.id; pos.maxHoldBars = profile.maxHoldBars; }
+    if (signal.trigger) {
+      pos.trigger = signal.trigger;
+      pos.reason = [signal.trigger];
+      pos.profile = 'scalp';
+      pos.maxHoldBars = signal.plan.maxHoldBars;
+      pos.rsiExit = tf === '1m';
+      pos.rsiArmed = pos.rsiExit && isRsiExtreme(signal.entryRsi, signal.side);
+    }
     account.positions[key] = pos;
     return pos;
   }
@@ -932,7 +1034,7 @@
     for (let i = BOT_CONFIG.warmupBars; i < closed.length; i++) {
       const pos = account.positions[key];
       if (pos && i > pos.entryIndex) {
-        const hit = managePositionBar(pos, closed[i], true);
+        const hit = managePositionBar(pos, closed[i], true, prep.rsi[i]);
         if (hit) {
           closePosition(account, key, pos, hit.price, closed[i].time, hit.reason);
           lastExit = i;
@@ -989,7 +1091,7 @@
     const key = coin + '|' + tf;
     const sec = TF_SEC[tf] || 3600;
     const n = closedCount(cs, tf, opts.now);
-    let changed = false, signal = null, prep = null;
+    let changed = false, signal = null, prep = null, liveRsi = null;
     const seen = account.seen[key];
     const evaluate = (i) => {
       if (!prep) prep = prepare(cs.slice(0, n), tf, ind);
@@ -999,7 +1101,10 @@
       const bar = cs[i];
       const pos = account.positions[key];
       if (pos && bar.time > pos.entryTime && (pos.checkedThrough == null || bar.time > pos.checkedThrough)) {
-        const hit = managePositionBar(pos, bar, i < n);
+        const armedBefore = pos.rsiArmed;
+        if (pos.trigger && i < n && !liveRsi) liveRsi = ind.rsiCalc(cs.slice(0, n).map((c) => c.close), 14);
+        const hit = managePositionBar(pos, bar, i < n, liveRsi && i < n ? liveRsi[i] : null);
+        if (pos.rsiArmed !== armedBefore) changed = true;
         if (hit) {
           closePosition(account, key, pos, hit.price, bar.time, hit.reason);
           changed = true;
@@ -1078,7 +1183,7 @@
     BOT_CONFIG, START_BALANCE, LEVERAGE, RISK_FRAC, FEE_RATE, MIN_RR, COOLDOWN_BARS, STORE_KEY,
     atrSeries, closedCount, aggregateHigher, candleSignals, detectPatterns,
     prepare, scoreAt, planTrade, sizePosition, tradePnl, manageBar,
-    closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings, processLiveFeed, processLivePrice, portfolioBlock, portfolioUsage, migrateAccount, profileFor, profileLabel, managePositionBar,
+    closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings, processLiveFeed, processLivePrice, portfolioBlock, portfolioUsage, migrateAccount, profileFor, profileLabel, managePositionBar, ruleEmaCrossScalp, targetDisabled,
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
@@ -1335,7 +1440,7 @@
       const t = account.trades[n];
       const q = quotes.get(t.coin);
       const sec = tfSeconds[t.tf] || 3600;
-      if (t.coin === feed.coin && t.tf === feed.tf && t.exitReason === 'Time exit' &&
+      if (t.coin === feed.coin && t.tf === feed.tf && (t.exitReason === 'Time exit' || (t.exitReason || '').startsWith('RSI exit (')) &&
           q && q.price > 0 && q.time >= t.exitTime + sec && nowSec() - (t.exitTime + sec) <= 120) {
         const pnl = E.tradePnl(t.side, t.entry, q.price, t.qty);
         account.balance += pnl.net - t.pnl;
@@ -1523,8 +1628,9 @@
       open = ' · Open P/L <b class="' + (u >= 0 ? 'up' : 'down') + '">' + signed(u) + '</b>';
     }
     return '<div class="pb-box pb-position" data-market="' + esc(pos.coin + '|' + pos.tf) + '"><b class="' + (pos.side === 1 ? 'up' : 'down') + '">' + side + '</b> ' + esc(pos.coin) + ' · ' + esc(pos.tf) + ' chart · ' + esc(E.profileLabel(pos)) +
-      '<br>Entry ' + fmt(pos.entry) + ' · SL ' + fmt(pos.stop) + ' · TP ' + fmt(pos.target) +
-      '<br>Qty ' + (pos.qty < 1 ? pos.qty.toFixed(4) : pos.qty.toFixed(3)) + ' · R:R 1:' + (pos.rr || 2).toFixed(2) + open + '</div>';
+      '<br>Entry ' + fmt(pos.entry) + ' · SL ' + fmt(pos.stop) + ' · TP ' + (E.targetDisabled(pos) ? 'off' : fmt(pos.target)) +
+      '<br>Qty ' + (pos.qty < 1 ? pos.qty.toFixed(4) : pos.qty.toFixed(3)) + ' · R:R 1:' + (pos.rr || 2).toFixed(2) + open +
+      (pos.trigger ? '<br>Reason: ' + esc(pos.trigger) : '') + '</div>';
   }
 
   function livePositionHtml(pos, mark) {
@@ -1586,6 +1692,7 @@
         '<b class="pb-trade-pnl ' + (t.pnl >= 0 ? 'up' : 'down') + '">' + signed(t.pnl) + '</b></div>' +
         '<div class="pb-trade-line"><span>Entry</span><time>' + esc(when(t.entryTime)) + ' ET</time><span>' + fmt(t.entry) + '</span></div>' +
         '<div class="pb-trade-line"><span>Exit</span><time>' + esc(when(t.exitTime)) + ' ET</time><span>' + fmt(t.exit) + '</span></div>' +
+        (t.trigger ? '<div class="pb-trade-reason">Entry reason: ' + esc(t.trigger) + '</div>' : '') +
         '<div class="pb-trade-reason">' + (t.sl != null ? 'SL ' + fmt(t.sl) + ' · ' : '') + (t.tp != null ? 'TP ' + fmt(t.tp) + ' · ' : '') + esc(t.exitReason || '') + '</div>' +
         '</div>';
     }).join('');
@@ -1608,10 +1715,23 @@
   }
 
   let allSignalsOpen = false;
+  function crossSignalNote(coin) {
+    const notes = [];
+    for (const tf of scanTimeframes()) {
+      const sig = evaluations.get(coin + '|' + tf);
+      if (!sig || !sig.trigger) continue;
+      let text = sig.trigger + ' · ' + (sig.side === 1 ? 'Long' : 'Short');
+      if (sig.blockers && sig.blockers.length) text += ' · ' + sig.blockers[0];
+      notes.push('<span class="pb-cross-note">' + esc(text) + '</span>');
+    }
+    return notes.join('');
+  }
+
   function signalRank(coin, tf, sig) {
     const key = coin + '|' + tf;
     if (account.positions[key]) return 1000;
     if (!sig) return -1;
+    if (sig.trigger) return 900;
     const strength = Math.max(sig.longGroups, sig.shortGroups);
     return (sig.side ? 500 : 0) + strength * 10 - Math.min(sig.longGroups, sig.shortGroups);
   }
@@ -1654,7 +1774,8 @@
         '<td><b>' + esc(coin) + '</b></td>' +
         '<td>' + (best ? esc(best.tf) + '<small>' + esc(E.profileLabel({ tf: best.tf })) + '</small>' : '—') + '</td>' +
         '<td>' + (best ? '<span class="up">' + best.sig.longGroups + '</span> / <span class="down">' + best.sig.shortGroups + '</span>' : '—') + '</td>' +
-        '<td class="' + cls + '" title="' + esc(best ? when(best.sig.time) + ' ET · ' + status : status) + '">' + esc(status) + '</td></tr>';
+        '<td class="' + cls + '" title="' + esc(best ? when(best.sig.time) + ' ET · ' + status : status) + '">' + esc(status) +
+          crossSignalNote(coin) + '</td></tr>';
     }).join('');
 
     const grid = '<table class="pb-grid"><thead><tr><th>Coin</th>' + tfs.map((tf) => '<th>' + esc(tf) + '</th>').join('') + '</tr></thead><tbody>' +
@@ -1674,6 +1795,7 @@
           if (sig.side > 0 || (account.positions[key] && account.positions[key].side > 0)) cls = 'pb-cell-up';
           if (sig.side < 0 || (account.positions[key] && account.positions[key].side < 0)) cls = 'pb-cell-down';
           title += ' · long ' + sig.longGroups + ', short ' + sig.shortGroups;
+          if (sig.trigger) title += ' · ' + sig.trigger;
           if (sig.blockers && sig.blockers.length) title += ' · ' + sig.blockers[0];
         }
         if (feed && feed.error) title += ' · ' + feed.error;
@@ -1850,7 +1972,7 @@
       const target = pos ? pos.target : levelTrade.tp;
       line(levelTrade.entryTime, end, levelTrade.entry, 'rgba(247,183,49,.9)', 'Entry ' + fmt(levelTrade.entry));
       line(levelTrade.entryTime, end, stop, 'rgba(248,81,73,.95)', 'SL ' + fmt(stop));
-      line(levelTrade.entryTime, end, target, 'rgba(63,185,80,.95)', 'TP ' + fmt(target));
+      if (target != null && !(pos && E.targetDisabled(pos))) line(levelTrade.entryTime, end, target, 'rgba(63,185,80,.95)', 'TP ' + fmt(target));
       if (pos) marker(pos.entryTime, pos.entry, pos.side, 'entry');
     }
     ctx.restore();
