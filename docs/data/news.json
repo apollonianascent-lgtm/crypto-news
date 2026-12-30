@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:53:50Z",
+ "updated": "2026-12-30T04:56:44Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -21,6 +21,18 @@
   "ZRO": 138
  },
  "items": [
+  {
+   "id": "145dffe095fc",
+   "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+   "url": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "source": "Cointelegraph",
+   "published": "2026-12-30T03:58:16Z",
+   "coins": [
+    "SOL"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
   {
    "id": "e2a6e4c58d32",
    "title": "Aave restricts Chainlink deposits while expanding capacity for Coinbase’s wrapped Bitcoin",
@@ -6501,18 +6513,6 @@
     "SOL"
    ],
    "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "fe0168e4c929",
-   "title": "SOL Strategies ha vendido el 35 % de sus tokens de Solana desde septiembre para mantenerse al día con los pagos a sus prestamistas",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQOGt2V0NFbzkySE83UUZ2NG96VFA5Mk1MaFBMNDNWajZVd2hkbzZNd25oSnpqOXJPbVRMS3VQX3kwc2NhdnBTSUhpMHhIajYwOUM5cHVrLTF3MWNlYmNpaWVOd0FrNG5VUFU2X3g0OFBwenNDZURYOEJ1YU1TRmR1UHBRNHZxWFpPRW5OZy1JcF9jTTN0T0RHZUprQzZpVmZoT0JIZmtsenh6a0s4SEx2YktqWGNnOXZsOUE3T1pBTEpTTFlYaWR4RU1YWXpRQXhW?oc=5",
-   "source": "CoinDesk",
-   "published": "2026-12-24T05:28:15Z",
-   "coins": [
-    "SOL"
-   ],
-   "lang": "es",
    "sentiment": "neutral"
   },
   {
