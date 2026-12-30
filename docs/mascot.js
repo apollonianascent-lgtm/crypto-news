@@ -20,30 +20,39 @@
     input.checked = visible;
     panel.querySelector('.pb-actions').insertAdjacentElement('afterend', toggle);
 
+    // Eight evenly spaced tentacles behind the body. SVG morphs each whole
+    // curved path so the tentacle bends smoothly instead of moving as a rigid leg.
+    const tentacleFrames = ["M0 -28Q4.8 -27.7 4.7 -29.3Q4.7 -31 4.8 -32.7Q5 -34.4 5 -36.4Q5.1 -38.5 4.8 -40.6Q4.4 -42.8 3.6 -44.8Q2.7 -46.8 1.7 -48.4Q0.8 -50 0.3 -51.3Q-0.2 -52.5 -0.1 -53.6Q0.1 -54.8 1.3 -56.3Q2.6 -57.9 4.8 -59.6Q7 -61.4 8 -62Q9.1 -62.7 9.6 -62Q10.2 -61.4 11 -61.1Q11.9 -60.8 12 -61.9Q12 -63 10.8 -64.4Q9.6 -65.7 7.4 -65.2Q5.2 -64.6 2.5 -62.9Q-0.2 -61.1 -2.2 -59.2Q-4.1 -57.2 -4.9 -54.9Q-5.7 -52.5 -5.3 -50.2Q-4.9 -48 -4.2 -46.1Q-3.4 -44.2 -3 -42.7Q-2.7 -41.2 -2.7 -39.9Q-2.7 -38.5 -3 -37.1Q-3.4 -35.6 -3.8 -33.8Q-4.3 -32 -4.5 -30.2Q-4.8 -28.3 0 -28Z", "M0 -28Q4.8 -28.2 4.6 -29.8Q4.4 -31.4 4.4 -32.8Q4.4 -34.3 4.6 -36Q4.9 -37.6 5.1 -39.6Q5.4 -41.6 5.3 -43.8Q5.1 -46 4.3 -48.1Q3.5 -50.1 2.6 -51.8Q1.6 -53.5 0.9 -54.9Q0.2 -56.3 0.2 -57.5Q0.1 -58.6 1.1 -60.1Q2.2 -61.5 3.1 -62.1Q4 -62.7 4.5 -62Q5.1 -61.4 6 -61.1Q6.8 -60.8 6.9 -61.9Q6.9 -63 5.7 -64.4Q4.5 -65.7 2.2 -65.1Q-0.1 -64.5 -1.9 -62.4Q-3.8 -60.4 -4.2 -58Q-4.6 -55.7 -4 -53.6Q-3.5 -51.5 -2.8 -49.7Q-2.1 -47.9 -1.8 -46.4Q-1.5 -45 -1.6 -43.7Q-1.8 -42.4 -2.3 -40.9Q-2.8 -39.4 -3.3 -37.5Q-3.9 -35.7 -4.3 -33.7Q-4.6 -31.6 -4.7 -29.7Q-4.8 -27.8 0 -28Z", "M0 -28Q4.8 -28.5 4.4 -30.2Q4.1 -31.9 3.9 -33.4Q3.6 -34.9 3.7 -36.3Q3.7 -37.7 4 -39.3Q4.4 -40.9 4.9 -42.7Q5.4 -44.6 5.6 -46.8Q5.8 -48.9 5.5 -51Q5.2 -53.1 4.3 -55Q3.5 -56.9 2.7 -58.5Q1.8 -60 1.4 -61Q1 -62 1.7 -62.4Q2.4 -62.7 2.9 -62Q3.5 -61.4 4.3 -61.1Q5.2 -60.8 5.3 -61.9Q5.3 -63 4.1 -64.4Q2.9 -65.7 0.3 -64.8Q-2.2 -64 -2.2 -61.5Q-2.3 -59 -1.7 -57Q-1 -55.1 -0.6 -53.5Q-0.2 -51.9 -0.2 -50.5Q-0.2 -49.1 -0.6 -47.7Q-1 -46.4 -1.8 -44.8Q-2.5 -43.1 -3.2 -41.2Q-4 -39.3 -4.4 -37.2Q-4.8 -35.1 -4.8 -33.1Q-4.9 -31.1 -4.8 -29.3Q-4.8 -27.5 0 -28Z", "M0 -28Q4.8 -28.3 4.5 -30.2Q4.3 -32 3.8 -33.8Q3.4 -35.6 3 -37.1Q2.7 -38.5 2.7 -39.9Q2.7 -41.2 3 -42.7Q3.4 -44.2 4.1 -45.9Q4.9 -47.6 5.7 -49.6Q6.5 -51.5 6.9 -53.7Q7.2 -55.9 6.8 -58Q6.3 -60.1 5.5 -61.2Q4.6 -62.3 5.2 -62.5Q5.8 -62.7 6.4 -62Q7 -61.4 7.8 -61.1Q8.7 -60.8 8.8 -61.9Q8.8 -63 7.6 -64.4Q6.3 -65.7 3.8 -64.7Q1.2 -63.7 1.7 -61.3Q2.2 -58.9 2.3 -57.5Q2.4 -56.1 1.9 -54.8Q1.4 -53.5 0.4 -51.9Q-0.5 -50.4 -1.6 -48.6Q-2.7 -46.8 -3.5 -44.8Q-4.4 -42.8 -4.8 -40.6Q-5.1 -38.5 -5 -36.4Q-5 -34.4 -4.8 -32.7Q-4.7 -31 -4.7 -29.3Q-4.8 -27.7 0 -28Z", "M0 -28Q4.8 -27.8 4.7 -29.7Q4.6 -31.6 4.3 -33.7Q3.9 -35.7 3.3 -37.5Q2.8 -39.4 2.3 -40.9Q1.8 -42.4 1.6 -43.7Q1.5 -44.9 1.8 -46.3Q2.1 -47.6 3.1 -49.2Q4.1 -50.8 5.5 -52.7Q6.9 -54.5 8.1 -56.6Q9.2 -58.7 9.3 -60.2Q9.4 -61.8 10.2 -62.2Q10.9 -62.7 11.5 -62Q12.1 -61.4 12.9 -61.1Q13.8 -60.8 13.8 -61.9Q13.9 -63 12.7 -64.4Q11.4 -65.7 9 -65Q6.6 -64.2 5.9 -62.3Q5.3 -60.3 4.2 -58.9Q3 -57.5 1.4 -55.8Q-0.2 -54.2 -1.7 -52.3Q-3.3 -50.4 -4.2 -48.2Q-5.1 -46.1 -5.3 -43.8Q-5.4 -41.6 -5.1 -39.6Q-4.9 -37.6 -4.6 -36Q-4.4 -34.3 -4.4 -32.8Q-4.4 -31.4 -4.6 -29.8Q-4.8 -28.2 0 -28Z", "M0 -28Q4.8 -27.5 4.8 -29.3Q4.9 -31.1 4.8 -33.1Q4.8 -35.1 4.4 -37.2Q4 -39.3 3.2 -41.2Q2.5 -43.1 1.8 -44.7Q1 -46.3 0.7 -47.5Q0.3 -48.7 0.6 -49.9Q0.8 -51.1 2 -52.7Q3.3 -54.3 5.2 -56.1Q7.1 -57.9 8.9 -59.7Q10.6 -61.5 11.6 -62.1Q12.5 -62.7 13.1 -62Q13.7 -61.4 14.5 -61.1Q15.4 -60.8 15.5 -61.9Q15.5 -63 14.3 -64.4Q13 -65.7 10.8 -65.1Q8.6 -64.5 6.4 -62.8Q4.3 -61.1 2.1 -59.4Q-0.1 -57.7 -2 -55.8Q-3.8 -53.9 -4.8 -51.6Q-5.7 -49.3 -5.6 -47Q-5.4 -44.7 -4.9 -42.8Q-4.4 -40.9 -4 -39.3Q-3.7 -37.7 -3.7 -36.3Q-3.6 -34.9 -3.9 -33.4Q-4.1 -31.9 -4.4 -30.2Q-4.8 -28.5 0 -28Z"];
+    const tentacleDelays = [0, .65, 1.3, 1.95, .3, 1.6, .95, 2.25];
+    let tentacles = '';
+    for (let n = 0; n < 8; n++) {
+      tentacles +=
+        '<g class="sm-tentacle" transform="translate(48 43.6) rotate(' + (22.5 + n * 45) + ')">' +
+        '<path d="' + tentacleFrames[0] + '">' +
+        '<animate attributeName="d" dur="2.6s" begin="-' + tentacleDelays[n] + 's" repeatCount="indefinite" calcMode="linear" values="' + tentacleFrames.join(';') + ';' + tentacleFrames[0] + '"/>' +
+        '</path></g>';
+    }
     const el = document.createElement('div');
     el.id = 'saturn-mascot';
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML =
       '<div class="sm-bubble" hidden></div>' +
       '<div class="sm-react"><div class="sm-float">' +
-      '<svg viewBox="0 0 112 106" xmlns="http://www.w3.org/2000/svg" focusable="false">' +
+      '<svg viewBox="-14 -18 140 124" xmlns="http://www.w3.org/2000/svg" focusable="false">' +
       '<g fill="#2a92fe">' +
-      '<path class="sm-tentacle" d="M20 57C19 70 14 75 8 79C1 84 2 94 9 96C15 98 20 93 17 89C16 92 12 92 12 89C12 85 23 82 30 70Z"/>' +
-      '<path class="sm-tentacle" d="M30 65C31 78 24 84 24 93C24 101 33 103 36 97C38 93 34 90 32 93C30 94 30 91 32 88C37 81 42 77 42 68Z"/>' +
-      '<path class="sm-tentacle" d="M44 70C45 81 41 88 44 96C46 103 55 104 57 98C58 94 54 92 52 95C49 95 51 88 55 73Z"/>' +
-      '<path class="sm-tentacle" d="M57 71C62 82 59 89 63 95C67 101 76 98 76 92C76 88 72 87 70 90C68 91 69 82 68 68Z"/>' +
-      '<path class="sm-tentacle" d="M67 62C76 73 84 75 89 72C95 69 94 61 89 61C86 61 85 64 87 66C83 68 79 60 75 53Z"/>' +
+      tentacles +
       '<path d="M81.1 31.8Q86.6 43.6 87.3 46.2Q88.0 48.9 87.7 50.2Q87.4 51.6 86.5 53.5Q85.6 55.4 75.8 67.3Q66.0 79.1 64.4 80.2Q62.8 81.2 60.4 81.8Q58.0 82.4 43.5 78.7Q29.0 75.1 27.7 74.5Q26.3 73.9 24.8 72.7Q23.2 71.5 21.4 68.5Q19.5 65.4 14.4 54.5Q9.3 43.6 8.8 42.2Q8.3 40.8 8.2 38.9Q8.1 36.9 9.6 33.9Q11.0 30.9 17.6 22.6Q24.3 14.3 27.1 11.2Q29.9 8.1 32.3 6.7Q34.8 5.3 37.1 5.1Q39.4 4.9 53.1 8.5Q66.9 12.1 69.8 13.9Q72.7 15.6 74.1 17.8Q75.5 20.0 81.1 31.8Z"/>' +
       '</g>' +
       '<g class="sm-eyes"><g class="sm-eye-lids">' +
       '<rect x="-4.6" y="-9.4" width="9.2" height="18.8" rx="4.6" fill="#fff" transform="translate(47.5 43.6) rotate(-27)"/>' +
       '<rect x="-4.6" y="-9.4" width="9.2" height="18.8" rx="4.6" fill="#fff" transform="translate(64 39.1) rotate(-27)"/>' +
       '</g></g>' +
-      '<g class="sm-lens">' +
-      '<path d="M95 57L86 72" fill="none" stroke="#f7b731" stroke-width="6" stroke-linecap="round"/>' +
+      '<g transform="translate(5 1)"><g class="sm-lens">' +
+      '<path d="M95 57L80 66" fill="none" stroke="#f7b731" stroke-width="6" stroke-linecap="round"/>' +
       '<path fill="#f7b731" fill-rule="evenodd" d="M98 33A13 13 0 1 0 98 59A13 13 0 1 0 98 33ZM98 38A8 8 0 1 1 98 54A8 8 0 1 1 98 38Z"/>' +
       '</g>' +
-      '<g class="sm-sleep" fill="#a9cfff"><path d="M86 8h10v2.5l-6 6.5h6V20H85.5v-2.5l6-6.5H86Z"/><path d="M99 0h7v2l-4 4.5h4V9h-7V7l4-4.5h-4Z"/></g>' +
+      '</g>' +
+      '<g transform="translate(13 -15)"><g class="sm-sleep" fill="#a9cfff"><path d="M86 8h10v2.5l-6 6.5h6V20H85.5v-2.5l6-6.5H86Z"/><path d="M99 0h7v2l-4 4.5h4V9h-7V7l4-4.5h-4Z"/></g></g>' +
       '</svg></div></div>';
     document.body.appendChild(el);
     const bubble = el.querySelector('.sm-bubble');
@@ -131,6 +140,7 @@
         const initial = running === null;
         running = isRunning;
         el.dataset.state = running ? 'running' : 'sleeping';
+        updateTentacleMotion();
         if (!running && current && current.kind === 'scan') nextBubble();
         move(!placed, initial);
       }
@@ -247,6 +257,7 @@
       queue = [];
       hideBubble();
       if (visible) { placed = false; sync(); move(true); }
+      updateTentacleMotion();
     }
     input.addEventListener('change', () => setVisible(input.checked));
     window.addEventListener('storage', (e) => {
@@ -266,8 +277,27 @@
     document.getElementById('pb-collapse').addEventListener('click', relayout);
     document.addEventListener('visibilitychange', () => {
       el.classList.toggle('sm-paused', document.hidden);
+      updateTentacleMotion();
       if (!document.hidden) periodic();
     });
+
+    // SVG path animation is not controlled by CSS media queries.
+    const svg = el.querySelector('svg');
+    function updateTentacleMotion() {
+      if (!svg || !svg.pauseAnimations) return;
+      const duration = running ? '2.6s' : '6s';
+      svg.querySelectorAll('.sm-tentacle animate').forEach((a) => {
+        if (a.getAttribute('dur') !== duration) a.setAttribute('dur', duration);
+      });
+      if (reduced.matches || document.hidden || !visible) {
+        if (reduced.matches) svg.setCurrentTime(0);
+        svg.pauseAnimations();
+      } else {
+        svg.unpauseAnimations();
+      }
+    }
+    if (reduced.addEventListener) reduced.addEventListener('change', updateTentacleMotion);
+    else if (reduced.addListener) reduced.addListener(updateTentacleMotion);
 
     el.hidden = !visible;
     prev = snapshot();
@@ -276,6 +306,7 @@
       try { sync(); } catch (e) { console.warn('Saturn mascot update failed', e); }
     });
     sync();
+    updateTentacleMotion();
     lastScanBubble = performance.now() - 7500;
     setInterval(() => {
       try { periodic(); } catch (e) { console.warn('Saturn mascot update failed', e); }
