@@ -35,7 +35,8 @@
       pattern: 1,
     },
     // Stop distance for the dedicated 1m entries: EMA crossover and RSI/SMA continuation.
-    oneMinStopAtr: 2.5,
+    oneMinStopAtr: 2.0,
+    oneMinMaxLeverage: 1,           // Maximum notional per 1m trade, as a multiple of balance.
     // Independent crossover scalp. Only closed candles on this timeframe trigger it.
     emaCrossScalp: { enabled: true, tf: '1m', fast: 20, slow: 50, long: true, short: false, requireSlowAboveTrend: true, trend: 200, rsiExit: { level: 70, pullbackPts: 2, useTp: true } },
     emaCrossLookback: 20,
@@ -953,7 +954,8 @@
     const perUnit = Math.abs(entry - stop) + entry * FEE_RATE + stop * FEE_RATE;
     if (!(perUnit > 0) || !(equity > 0)) return { qty: 0, riskCash, notional: 0 };
     let qty = riskCash / perUnit;
-    const maxNotional = equity * LEVERAGE;
+    const maxNotional = equity * (tf === '1m' ? BOT_CONFIG.oneMinMaxLeverage : LEVERAGE);
+    if (!(maxNotional > 0) || !isFinite(maxNotional)) return { qty: 0, riskCash, notional: 0 };
     if (qty * entry > maxNotional) qty = maxNotional / entry;
     return { qty, riskCash, notional: qty * entry, perUnit };
   }
@@ -1916,7 +1918,7 @@
     const sum = E.summarize(account, marks);
     const positions = Object.values(account.positions);
     const sig = p ? signalFor(p) : null;
-    setHtml('<div class="pb-box">' + (account.running ? 'Running' : 'Stopped') + ' · start 1000 · 2x leverage · 1% risk · 0.10% fee per side</div>' +
+    setHtml('<div class="pb-box">' + (account.running ? 'Running' : 'Stopped') + ' · start 1000 · max leverage ' + esc(E.BOT_CONFIG.oneMinMaxLeverage) + 'x on 1m, ' + esc(E.BOT_CONFIG.leverage) + 'x on other timeframes · 1% risk · 0.10% fee per side</div>' +
       statsHtml(sum) +
       '<h3>Open positions (' + positions.length + '/' + E.BOT_CONFIG.maxOpenTotal + ')</h3>' +
       '<div class="pb-exposure">Exposure ' + money(E.portfolioUsage(account, marks).notional) + ' / ' + money(E.portfolioUsage(account, marks).limit) + ' max · up to ' + E.BOT_CONFIG.maxOpenPerCoin + ' per coin</div>' +
