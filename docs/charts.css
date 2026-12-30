@@ -383,8 +383,35 @@ body::after{background-image:
 @keyframes sm-lens{0%,100%{transform:translate(0,0) rotate(-12deg)}50%{transform:translate(3px,4px) rotate(14deg)}}
 @keyframes sm-excite{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-12px) scale(1.08)}60%{transform:translateY(0) scale(.97)}80%{transform:translateY(-5px) scale(1.02)}}
 @keyframes sm-droop{0%,100%{transform:translateY(0) rotate(0)}20%,80%{transform:translateY(7px) rotate(10deg) scale(.94)}}
+#saturn-mascot .sm-ring{color:#76beff}
+#saturn-mascot[data-ring=scan] .sm-ring{color:#76beff}
+#saturn-mascot[data-ring=long] .sm-ring{color:#3fb950}
+#saturn-mascot[data-ring=short] .sm-ring{color:#f85149}
+#saturn-mascot[data-ring=stopped] .sm-ring{color:#626872;opacity:.7}
+#saturn-mascot .sm-ring-main,#saturn-mascot .sm-ring-outer{stroke:currentColor}
+#saturn-mascot .sm-ring-outer{opacity:.65}
+#saturn-mascot .sm-ring-back{opacity:.78}
+#saturn-mascot .sm-ring-left,#saturn-mascot .sm-ring-right{display:none}
+#saturn-mascot[data-ring=mixed] .sm-ring-left{display:inline;stroke:#3fb950}
+#saturn-mascot[data-ring=mixed] .sm-ring-right{display:inline;stroke:#f85149}
+#saturn-mascot[data-ring=mixed] .sm-ring-outer{stroke:#3fb950}
+#saturn-mascot .sm-ring-shine{stroke:#fff;stroke-dasharray:12 88;opacity:.8}
+#saturn-mascot[data-state=running] .sm-ring-shine{animation:sm-ring-flow 5s linear infinite}
+#saturn-mascot[data-state=sleeping] .sm-ring-shine{display:none}
+#saturn-mascot .sm-blink{transform-box:view-box;transform-origin:55px 41px}
+#saturn-mascot .sm-eye{transform-box:view-box;transform-origin:0px 0px;transition:transform .16s ease}
+#saturn-mascot[data-state=running] .sm-eye{transform:scale(1.08,.48)}
+#saturn-mascot[data-expression=open] .sm-eye{transform:scale(1.24,1.2)}
+#saturn-mascot.sm-blinking .sm-blink{animation:sm-blink .18s ease-in-out}
+#saturn-mascot .sm-eye-happy,#saturn-mascot .sm-eye-sad{display:none}
+#saturn-mascot[data-expression=profit] .sm-eye-normal,#saturn-mascot[data-expression=loss] .sm-eye-normal{display:none}
+#saturn-mascot[data-expression=profit] .sm-eye-happy{display:inline}
+#saturn-mascot[data-expression=loss] .sm-eye-sad{display:inline}
+#saturn-mascot[data-expression=open] .sm-eyes,#saturn-mascot[data-expression=profit] .sm-eyes,#saturn-mascot[data-expression=loss] .sm-eyes{animation:none}
+@keyframes sm-ring-flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes sm-blink{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.08)}}
 @media(max-width:760px){#saturn-mascot{width:58px;height:55px}#saturn-mascot .sm-bubble{font-size:10px}}
 @media(prefers-reduced-motion:reduce){
  #saturn-mascot{transition:none!important}
- #saturn-mascot *,#saturn-mascot{animation:none!important}
+ #saturn-mascot *,#saturn-mascot{animation:none!important;transition:none!important}
 }

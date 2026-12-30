@@ -32,6 +32,27 @@
         '<animate attributeName="d" dur="2.6s" begin="-' + tentacleDelays[n] + 's" repeatCount="indefinite" calcMode="linear" values="' + tentacleFrames.join(';') + ';' + tentacleFrames[0] + '"/>' +
         '</path></g>';
     }
+    function planetRing(front) {
+      const all = front ? 'M-59 0A59 16 0 0 0 59 0' : 'M-59 0A59 16 0 0 1 59 0';
+      const left = front ? 'M-59 0A59 16 0 0 0 0 16' : 'M-59 0A59 16 0 0 1 0 -16';
+      const right = front ? 'M0 16A59 16 0 0 0 59 0' : 'M0 -16A59 16 0 0 1 59 0';
+      const outer = front ? 'M-65 0A65 21 0 0 0 65 0' : 'M-65 0A65 21 0 0 1 65 0';
+      return '<g class="sm-ring ' + (front ? 'sm-ring-front' : 'sm-ring-back') + '" transform="translate(48 51) rotate(-16)" fill="none" stroke-linecap="round">' +
+        '<path class="sm-ring-main" d="' + all + '" stroke-width="5.5"/>' +
+        '<path class="sm-ring-outer" d="' + outer + '" stroke-width="2"/>' +
+        '<path class="sm-ring-left" d="' + left + '" stroke-width="5.5"/>' +
+        '<path class="sm-ring-right" d="' + right + '" stroke-width="5.5"/>' +
+        '<path class="sm-ring-shine" pathLength="100" d="' + all + '" stroke-width="2.2"/>' +
+        '</g>';
+    }
+    const eyePlace = [[47.5, 43.6], [64, 39.1]];
+    let normalEyes = '', happyEyes = '', sadEyes = '';
+    eyePlace.forEach(([ex, ey], n) => {
+      const place = '<g transform="translate(' + ex + ' ' + ey + ') rotate(-27)">';
+      normalEyes += place + '<rect class="sm-eye" x="-4.6" y="-9.4" width="9.2" height="18.8" rx="4.6" fill="#fff"/></g>';
+      happyEyes += place + '<path d="M-5.5 3Q0 -7.5 5.5 3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>';
+      sadEyes += '<g transform="translate(' + ex + ' ' + (ey + 2) + ')"><path d="' + (n === 0 ? 'M-5.5 2Q-1 1.5 5 -3' : 'M-5 -3Q1 1.5 5.5 2') + '" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>';
+    });
     const el = document.createElement('div');
     el.id = 'saturn-mascot';
     el.setAttribute('aria-hidden', 'true');
@@ -39,14 +60,17 @@
       '<div class="sm-bubble" hidden></div>' +
       '<div class="sm-react"><div class="sm-float">' +
       '<svg viewBox="-14 -18 140 124" xmlns="http://www.w3.org/2000/svg" focusable="false">' +
+      planetRing(false) +
       '<g fill="#2a92fe">' +
       tentacles +
       '<path d="M81.1 31.8Q86.6 43.6 87.3 46.2Q88.0 48.9 87.7 50.2Q87.4 51.6 86.5 53.5Q85.6 55.4 75.8 67.3Q66.0 79.1 64.4 80.2Q62.8 81.2 60.4 81.8Q58.0 82.4 43.5 78.7Q29.0 75.1 27.7 74.5Q26.3 73.9 24.8 72.7Q23.2 71.5 21.4 68.5Q19.5 65.4 14.4 54.5Q9.3 43.6 8.8 42.2Q8.3 40.8 8.2 38.9Q8.1 36.9 9.6 33.9Q11.0 30.9 17.6 22.6Q24.3 14.3 27.1 11.2Q29.9 8.1 32.3 6.7Q34.8 5.3 37.1 5.1Q39.4 4.9 53.1 8.5Q66.9 12.1 69.8 13.9Q72.7 15.6 74.1 17.8Q75.5 20.0 81.1 31.8Z"/>' +
       '</g>' +
-      '<g class="sm-eyes"><g class="sm-eye-lids">' +
-      '<rect x="-4.6" y="-9.4" width="9.2" height="18.8" rx="4.6" fill="#fff" transform="translate(47.5 43.6) rotate(-27)"/>' +
-      '<rect x="-4.6" y="-9.4" width="9.2" height="18.8" rx="4.6" fill="#fff" transform="translate(64 39.1) rotate(-27)"/>' +
-      '</g></g>' +
+      planetRing(true) +
+      '<g class="sm-eyes"><g class="sm-eye-lids"><g class="sm-blink">' +
+      '<g class="sm-eye-normal">' + normalEyes + '</g>' +
+      '<g class="sm-eye-happy">' + happyEyes + '</g>' +
+      '<g class="sm-eye-sad">' + sadEyes + '</g>' +
+      '</g></g></g>' +
       '<g transform="translate(5 1)"><g class="sm-lens">' +
       '<path d="M95 57L80 66" fill="none" stroke="#f7b731" stroke-width="6" stroke-linecap="round"/>' +
       '<path fill="#f7b731" fill-rule="evenodd" d="M98 33A13 13 0 1 0 98 59A13 13 0 1 0 98 33ZM98 38A8 8 0 1 1 98 54A8 8 0 1 1 98 38Z"/>' +
@@ -69,6 +93,9 @@
     let placed = false;
     let x = 0, y = 0;
     let timer = 0;
+    let expressionTimer = 0;
+    let blinkTimer = 0;
+    let blinkEndTimer = 0;
 
     const idOf = (p) => [p.coin, p.tf, p.entryTime, p.side].join('|');
     const market = (p) => p.coin + ' ' + p.tf;
@@ -112,30 +139,70 @@
       if (!current || current.kind === 'scan') nextBubble();
     }
 
+    function setExpression(kind) {
+      clearTimeout(expressionTimer);
+      expressionTimer = 0;
+      if (!kind) {
+        delete el.dataset.expression;
+        return;
+      }
+      el.dataset.expression = kind;
+      expressionTimer = setTimeout(() => {
+        expressionTimer = 0;
+        delete el.dataset.expression;
+      }, kind === 'open' ? 2000 : 3000);
+    }
+
+    function scheduleBlink() {
+      clearTimeout(blinkTimer);
+      blinkTimer = setTimeout(() => {
+        blinkTimer = 0;
+        if (visible && running && !document.hidden && !reduced.matches) {
+          el.classList.add('sm-blinking');
+          clearTimeout(blinkEndTimer);
+          blinkEndTimer = setTimeout(() => el.classList.remove('sm-blinking'), 180);
+        }
+        scheduleBlink();
+      }, 2500 + Math.random() * 3500);
+    }
+
     function sync() {
       const a = bot.account();
       const now = snapshot();
       if (prev && prev.account !== a) {
         queue = [];
         hideBubble();
+        setExpression(null);
       } else if (prev) {
         let start = prev.tradeCount;
         const trades = a.trades || [];
         if (start > trades.length || (start > 0 && trades[start - 1] !== prev.lastTrade)) start = trades.length;
         const closed = trades.slice(start);
+        let expression = null;
         for (const [id, p] of now.positions) {
-          if (!prev.positions.has(id)) enqueue({ kind: 'open', text: (p.side === -1 ? 'Short ' : 'Long ') + market(p) + '!' });
+          if (!prev.positions.has(id)) {
+            expression = 'open';
+            enqueue({ kind: 'open', text: (p.side === -1 ? 'Short ' : 'Long ') + market(p) + '!' });
+          }
         }
         for (const t of closed) {
           if (!prev.positions.has(idOf(t))) enqueue({ kind: 'open', text: (t.side === -1 ? 'Short ' : 'Long ') + market(t) + '!' });
           const pnl = Number(t.pnl) || 0;
           const kind = pnl > 0 ? 'profit' : pnl < 0 ? 'loss' : 'even';
+          if (kind !== 'even') expression = kind;
           const amount = (pnl > 0 ? '+' : pnl < 0 ? '−' : '') + '$' + Math.abs(pnl).toFixed(2);
           enqueue({ kind, text: amount + ' · ' + market(t) });
         }
+        if (expression && visible && a.running) setExpression(expression);
       }
       prev = now;
       const isRunning = !!a.running;
+      const positions = Object.values(a.positions || {});
+      const hasLong = positions.some((p) => p.side === 1);
+      const hasShort = positions.some((p) => p.side === -1);
+      const ring = !isRunning ? 'stopped' : hasLong && hasShort ? 'mixed' : hasLong ? 'long' : hasShort ? 'short' : 'scan';
+      if (el.dataset.ring !== ring) el.dataset.ring = ring;
+      if (!isRunning && el.dataset.expression) setExpression(null);
       if (running !== isRunning) {
         const initial = running === null;
         running = isRunning;
@@ -256,6 +323,10 @@
       try { localStorage.setItem(KEY, visible ? '1' : '0'); } catch (e) { /* keep for this page */ }
       queue = [];
       hideBubble();
+      if (!visible) {
+        setExpression(null);
+        el.classList.remove('sm-blinking');
+      }
       if (visible) { placed = false; sync(); move(true); }
       updateTentacleMotion();
     }
@@ -290,6 +361,7 @@
         if (a.getAttribute('dur') !== duration) a.setAttribute('dur', duration);
       });
       if (reduced.matches || document.hidden || !visible) {
+        el.classList.remove('sm-blinking');
         if (reduced.matches) svg.setCurrentTime(0);
         svg.pauseAnimations();
       } else {
@@ -307,6 +379,7 @@
     });
     sync();
     updateTentacleMotion();
+    scheduleBlink();
     lastScanBubble = performance.now() - 7500;
     setInterval(() => {
       try { periodic(); } catch (e) { console.warn('Saturn mascot update failed', e); }
