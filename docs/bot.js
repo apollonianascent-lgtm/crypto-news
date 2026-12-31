@@ -2282,6 +2282,10 @@
     const prev = quotes.get(coin);
     if (prev && time < prev.time) return;
     quotes.set(coin, { price, time, received: Date.now() });
+    const c = charts();
+    if (c && Object.values(account.positions || {}).some((pos) => pos.coin === coin)) {
+      c.panes.forEach((pane) => { if (pane.coin === coin && pane.isVisible()) pane.scheduleDraw(); });
+    }
     if (E.processLivePrice(account, coin, price, Math.floor(time))) {
       save();
       redraw();
@@ -2353,12 +2357,16 @@
     return legacy.length ? legacy.join(', ') : 'not recorded';
   }
 
+  function openPnl(pos, mark) {
+    return E.tradePnl(pos.side, pos.entry, mark, pos.qty).net;
+  }
+
   function positionHtml(pos, mark) {
     if (!pos) return '<div class="pb-box">No open position on this chart.</div>';
     const side = pos.side === 1 ? 'Long' : 'Short';
     let open = '';
     if (mark != null) {
-      const u = E.tradePnl(pos.side, pos.entry, mark, pos.qty).net;
+      const u = openPnl(pos, mark);
       open = ' · Open P/L <b class="' + (u >= 0 ? 'up' : 'down') + '">' + signed(u) + '</b>';
     }
     return '<div class="pb-box pb-position" data-market="' + esc(pos.coin + '|' + pos.tf) + '"><b class="' + (pos.side === 1 ? 'up' : 'down') + '">' + side + '</b> ' + esc(pos.coin) + ' · ' + esc(pos.tf) + ' chart · ' + esc(E.profileLabel(pos)) +
@@ -2696,11 +2704,16 @@
     render(); redraw();
   });
 
-  const positionBoxSignature = () => JSON.stringify([
-    Object.values(account.positions || {}).map((p) => [p.coin, p.tf, p.side, p.entry, p.stop, p.target, p.entryTime, E.targetDisabled(p)]),
-    account.trades.length,
-    account.trades.length ? [account.trades[account.trades.length - 1].coin, account.trades[account.trades.length - 1].entryTime, account.trades[account.trades.length - 1].exitTime] : null
-  ]);
+  const positionBoxSignature = () => {
+    const positions = Object.values(account.positions || {});
+    const marks = positions.length ? marksFor() : {};
+    const last = account.trades.length ? account.trades[account.trades.length - 1] : null;
+    return JSON.stringify([
+      positions.map((p) => [p.coin, p.tf, p.side, p.entry, p.stop, p.target, p.entryTime, E.targetDisabled(p), p.qty, marks[p.coin + '|' + p.tf]]),
+      account.trades.length,
+      last ? [last.coin, last.entryTime, last.exitTime] : null
+    ]);
+  };
   let lastPositionBoxSignature = positionBoxSignature();
   function syncPositionBoxes() {
     const sig = positionBoxSignature();
@@ -2728,6 +2741,7 @@
     const positions = useBt
       ? (backtest.open ? [backtest.open] : [])
       : Object.values(account.positions || {}).filter((p) => p.coin === pane.coin);
+    let boxMarks = null;
     ctx.save();
     try {
       positions.forEach((p) => {
@@ -2741,7 +2755,18 @@
         // Use the space after the current bar so a newly opened trade is readable too.
         const left = x;
         const info = E.positionBoxInfo(p);
-        const box = { coin: pane.coin, tf: p.tf, side: p.side, x1: left, x2: right, ye, ys, yt, info };
+        if (!boxMarks) boxMarks = marksFor();
+        const mark = useBt ? backtest.mark : boxMarks[p.coin + '|' + p.tf];
+        let live = null;
+        if (mark != null && Number.isFinite(mark) && Number.isFinite(p.qty)) {
+          const pnl = openPnl(p, mark);
+          const notional = p.entry * Math.abs(p.qty);
+          const pct = notional > 0 ? pnl / notional * 100 : 0;
+          const rounded = Math.abs(pct) < 0.005 ? 0 : pct;
+          const pctText = (rounded > 0 ? '+' : '') + rounded.toFixed(2) + '%';
+          live = { pnl, mark, zone: pnl >= 0 ? 'profit' : 'loss', text: pctText + ' · ' + signed(pnl), dollars: signed(pnl) };
+        }
+        const box = { coin: pane.coin, tf: p.tf, side: p.side, x1: left, x2: right, ye, ys, yt, info, live };
         ctx.save();
         ctx.setLineDash([]);
         ctx.lineWidth = 1;
@@ -2790,23 +2815,32 @@
         const info = b.info;
         const ys = [b.ye, b.ys].concat(b.yt == null ? [] : [b.yt]);
         if (Math.max(...ys) < 0 || Math.min(...ys) > area.plotH) continue;
-        const label = (variants, y, fill, align) => {
+        const label = (variants, y, fill, align, liveZone) => {
           let text = variants[variants.length - 1];
           for (const v of variants) {
             if (ctx.measureText(v).width + 10 <= Math.max(0, width - 6)) { text = v; break; }
           }
           const tw = Math.min(area.plotW - 4, ctx.measureText(text).width + 10);
           let x = align === 'left' ? left + 3 : cx - tw / 2;
-          if (align === 'left' && width < 320 && left - tw - 4 >= 2) x = left - tw - 4;
+          if (align === 'paired-anchor') {
+            x = clamp(cx - (tw + 3 + livePairWidth) / 2, left + 2, right - tw - 2);
+          } else if (liveZone) {
+            x = clamp(x, 2, area.plotW - tw - 2);
+            if (livePairBeside && liveZone.anchor) x = liveZone.anchor.x + liveZone.anchor.w + 3;
+          } else if (align === 'left' && width < 320 && left - tw - 4 >= 2) x = left - tw - 4;
           else if (tw <= width - 4) x = clamp(x, left + 2, right - tw - 2);
           else x = clamp(x, 2, area.plotW - tw - 2);
           const cyClamp = (v) => clamp(v, lh / 2 + 1, area.plotH - lh / 2 - 1);
           let best = cyClamp(y), bestScore = Infinity;
-          [0, -1, 1, -2, 2, -3, 3, -4, 4].forEach((step, i) => {
+          (liveZone ? [0, -1, 1, -2, 2, -3, 3, -4, 4, 5, -5, 6, -6] : [0, -1, 1, -2, 2, -3, 3, -4, 4]).forEach((step, i) => {
             const cy = cyClamp(y + step * (lh + 1));
             let score = i * 0.1 + Math.abs(cy - y) * 0.01;
+            if (liveZone) {
+              const top = Math.min(liveZone.a, liveZone.b), bottom = Math.max(liveZone.a, liveZone.b);
+              if (cy < top || cy > bottom) score += 20;
+            }
             for (const o of placed) {
-              if (x < o.x + o.w + 1 && x + tw + 1 > o.x && Math.abs(cy - o.y) < lh) score += 10;
+              if (x < o.x + o.w + 1 && x + tw + 1 > o.x && Math.abs(cy - o.y) < lh) score += liveZone ? 40 : 10;
             }
             if (score < bestScore) { bestScore = score; best = cy; }
           });
@@ -2818,6 +2852,7 @@
           ctx.fill();
           ctx.fillStyle = '#ffffff';
           ctx.fillText(text, x + tw / 2, best + 0.5);
+          return placed[placed.length - 1];
         };
         const green = 'rgba(13,105,96,.95)', red = 'rgba(157,45,45,.95)', gold = 'rgba(70,51,12,.95)';
         const tfSuffix = b.tf !== pane.tf ? ' · ' + b.tf : '';
@@ -2826,9 +2861,41 @@
           const d = other >= y ? 1 : -1;
           return y + d * Math.min(Math.abs(other - y) / 2, lh / 2 + 6);
         };
-        if (b.yt != null) label([info.tpPct], inside(b.yt, b.ye), green, 'center');
-        if (b.ys !== b.ye) label([info.slPct], inside(b.ys, b.ye), red, 'center');
-        else label([info.slPct], b.ye + (b.side === 1 ? 1 : -1) * (lh + 2), red, 'center');
+        const positive = b.live ? b.live.pnl >= 0 : false;
+        const liveVariants = b.live ? [b.live.text, b.live.dollars] : [];
+        let livePairWidth = 0, livePairBeside = false;
+        if (b.live) {
+          const selected = liveVariants.find(v => ctx.measureText(v).width + 10 <= width - 6) || liveVariants[1];
+          livePairWidth = ctx.measureText(selected).width + 10;
+          const staticText = positive ? info.tpPct : info.slPct;
+          livePairBeside = !!staticText && ctx.measureText(staticText).width + 10 + 3 + livePairWidth <= width - 4;
+        }
+        const activeBoundary = positive ? b.yt : b.ys;
+        const activeOutward = (b.side === 1 ? 1 : -1) * (positive ? -1 : 1);
+        const cramped = !!b.live && !livePairBeside && activeBoundary != null &&
+          activeBoundary !== b.ye && Math.abs(activeBoundary - b.ye) < 3 * (lh + 1);
+        let tpY = b.yt != null ? inside(b.yt, b.ye) : 0;
+        let slY = b.ys !== b.ye ? inside(b.ys, b.ye) : b.ye + (b.side === 1 ? 1 : -1) * (lh + 2);
+        if (cramped) {
+          const outside = activeBoundary + activeOutward * (lh / 2 + 2);
+          if (positive) tpY = outside; else slY = outside;
+        }
+        let tpAnchor = null, slAnchor = null;
+        if (b.yt != null) tpAnchor = label([info.tpPct], tpY, green, livePairBeside && positive ? 'paired-anchor' : 'center');
+        slAnchor = label([info.slPct], slY, red, livePairBeside && !positive ? 'paired-anchor' : 'center');
+        if (b.live) {
+          const anchor = positive ? tpAnchor : slAnchor;
+          const boundary = positive ? b.yt : b.ys;
+          const outward = (b.side === 1 ? 1 : -1) * (positive ? -1 : 1);
+          let zoneBoundary = boundary == null ? b.ye + outward * (lh * 4) : boundary;
+          if (zoneBoundary === b.ye) zoneBoundary = b.ye + outward * (lh * 4);
+          const staticY = anchor ? anchor.y : b.ye + outward * (lh + 2);
+          const ly = livePairBeside && anchor ? staticY : cramped ? (b.ye + activeBoundary) / 2 : staticY - outward * (lh + 2);
+          const liveLabel = label(liveVariants, ly, positive ? green : red, 'center', {
+            anchor, a: zoneBoundary, b: b.ye
+          });
+          b.liveLabel = { x: liveLabel.x, y: liveLabel.y, w: liveLabel.w, h: lh };
+        }
         if (b.yt != null) label(['TP ' + fmt(info.target)], b.yt, green, 'left');
         else label(['TP off · RSI exit', 'TP off'], b.ye + (b.side === 1 ? -1 : 1) * (lh + 2), green, 'left');
         label(['Entry ' + fmt(info.entry)], b.ye, gold, 'left');
