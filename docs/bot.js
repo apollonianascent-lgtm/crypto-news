@@ -1540,6 +1540,23 @@
     return null;
   }
 
+  function positionBoxInfo(p) {
+    const hasTarget = !targetDisabled(p) && p.target != null && Number.isFinite(p.target) && p.target > 0;
+    const pct = (price) => {
+      const v = p.side * (price - p.entry) / p.entry * 100;
+      const rounded = Math.abs(v) < 0.005 ? 0 : v;
+      return (rounded > 0 ? '+' : '') + rounded.toFixed(2) + '%';
+    };
+    const originalStop = p.partialTaken && Number.isFinite(p.partialTaken.initialStop) ? p.partialTaken.initialStop : p.stop;
+    const risk = Math.abs(p.entry - originalStop);
+    return {
+      entry: p.entry, stop: p.stop, target: hasTarget ? p.target : null,
+      tpPct: hasTarget ? pct(p.target) : null,
+      slPct: pct(p.stop),
+      rr: hasTarget && risk > 0 ? '1:' + (Math.abs(p.target - p.entry) / risk).toFixed(2) : '—'
+    };
+  }
+
   function closePosition(account, key, pos, price, time, reason) {
     const pnl = tradePnl(pos.side, pos.entry, price, pos.qty);
     if (pos.partialTaken) {
@@ -1875,7 +1892,7 @@
     return a;
   }
 
-  const Engine = { openPositionLimit, ruleRecoveryLong, recoveryCooldownBlock, recordRecoveryResult, emaRejectionName, ruleEmaContShort,
+  const Engine = { positionBoxInfo, openPositionLimit, ruleRecoveryLong, recoveryCooldownBlock, recordRecoveryResult, emaRejectionName, ruleEmaContShort,
     BOT_CONFIG, START_BALANCE, LEVERAGE, RISK_FRAC, FEE_RATE, MIN_RR, COOLDOWN_BARS, STORE_KEY,
     atrSeries, closedCount, aggregateHigher, candleSignals, detectPatterns,
     prepare, scoreAt, heatZonesAt, planTrade, sizePosition, tradePnl, manageBar,
@@ -1940,8 +1957,10 @@
   let mascotListener = null;
   let mascotScan = null;
   let mascotScanListener = null;
+  let positionBoxSync = null;
   function save() {
     try { localStorage.setItem(E.STORE_KEY, JSON.stringify(account)); } catch (e) { /* ignore quota */ }
+    if (positionBoxSync) positionBoxSync();
     if (mascotListener) mascotListener();
   }
 
@@ -2677,62 +2696,192 @@
     render(); redraw();
   });
 
-  window.__paperBotPaint = function (pane, ctx, area) {
-    const key = keyOf(pane);
-    const useBt = tab === 'backtest' && backtest && backtest.coin === pane.coin && backtest.tf === pane.tf;
-    const trades = useBt ? backtest.account.trades : account.trades.filter((t) => t.coin === pane.coin && t.tf === pane.tf);
-    const pos = useBt ? backtest.open : account.positions[key];
-    const xOf = (t) => pane.timeToX(t);
-    const yOf = (price) => pane.priceToY(price);
+  const positionBoxSignature = () => JSON.stringify([
+    Object.values(account.positions || {}).map((p) => [p.coin, p.tf, p.side, p.entry, p.stop, p.target, p.entryTime, E.targetDisabled(p)]),
+    account.trades.length,
+    account.trades.length ? [account.trades[account.trades.length - 1].coin, account.trades[account.trades.length - 1].entryTime, account.trades[account.trades.length - 1].exitTime] : null
+  ]);
+  let lastPositionBoxSignature = positionBoxSignature();
+  function syncPositionBoxes() {
+    const sig = positionBoxSignature();
+    if (sig !== lastPositionBoxSignature) {
+      lastPositionBoxSignature = sig;
+      redraw();
+    }
+  }
+
+  positionBoxSync = syncPositionBoxes;
+  // Also catch changes that mutate an open position without going through save().
+  setInterval(syncPositionBoxes, 300);
+
+  function viewingBacktest(pane) {
+    return !!(tab === 'backtest' && backtest && backtest.coin === pane.coin && backtest.tf === pane.tf);
+  }
+  function paneMatchesLoaded(pane) {
+    return !pane.loaded || (pane.loaded.coin === pane.coin && pane.loaded.tf === pane.tf);
+  }
+
+  window.__paperBotPaintBoxes = function (pane, ctx, area) {
+    pane.botPositionBoxes = [];
+    if (!pane.candles.length || !paneMatchesLoaded(pane) || area.plotW <= 0 || area.plotH <= 0) return;
+    const useBt = viewingBacktest(pane);
+    const positions = useBt
+      ? (backtest.open ? [backtest.open] : [])
+      : Object.values(account.positions || {}).filter((p) => p.coin === pane.coin);
     ctx.save();
-    ctx.font = '600 10px system-ui, sans-serif';
-    ctx.textBaseline = 'middle';
-    function line(t1, t2, price, color, label) {
-      const y = yOf(price);
-      let x1 = xOf(t1), x2 = xOf(t2);
-      if (y == null || x1 == null || x2 == null) return;
-      if (x2 < x1) { const tmp = x1; x1 = x2; x2 = tmp; }
-      if (x2 < 0 || x1 > area.plotW || y < 0 || y > area.plotH) return;
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 1;
-      ctx.setLineDash([5, 4]);
-      ctx.beginPath(); ctx.moveTo(x1, y + 0.5); ctx.lineTo(Math.max(x2, x1 + 8), y + 0.5); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = color;
-      ctx.textAlign = 'left';
-      ctx.fillText(label, Math.min(Math.max(x1 + 4, 4), area.plotW - 70), y - 7);
-    }
-    function marker(t, price, side, kind) {
-      const x = xOf(t), y = yOf(price);
-      if (x == null || y == null) return;
-      ctx.fillStyle = kind === 'exit' ? '#f7b731' : side === 1 ? '#3fb950' : '#f85149';
-      ctx.beginPath();
-      if (kind === 'exit') {
-        ctx.moveTo(x, y - 5); ctx.lineTo(x + 5, y); ctx.lineTo(x, y + 5); ctx.lineTo(x - 5, y);
-      } else if (side === 1) {
-        ctx.moveTo(x, y + 8); ctx.lineTo(x - 5, y + 16); ctx.lineTo(x + 5, y + 16);
-      } else {
-        ctx.moveTo(x, y - 8); ctx.lineTo(x - 5, y - 16); ctx.lineTo(x + 5, y - 16);
+    try {
+      positions.forEach((p) => {
+        if (!p || !Number.isFinite(p.entry) || !(p.entry > 0) || !Number.isFinite(p.stop) || !Number.isFinite(p.entryTime)) return;
+        const x = pane.timeToX(p.entryTime), ye = pane.priceToY(p.entry), ys = pane.priceToY(p.stop);
+        const hasTarget = !E.targetDisabled(p) && p.target != null && Number.isFinite(p.target) && p.target > 0;
+        const yt = hasTarget ? pane.priceToY(p.target) : null;
+        if (x == null || ye == null || ys == null || (hasTarget && yt == null)) return;
+        const right = area.plotW - 1;
+        if (x >= right) return;
+        // Use the space after the current bar so a newly opened trade is readable too.
+        const left = x;
+        const info = E.positionBoxInfo(p);
+        const box = { coin: pane.coin, tf: p.tf, side: p.side, x1: left, x2: right, ye, ys, yt, info };
+        ctx.save();
+        ctx.setLineDash([]);
+        ctx.lineWidth = 1;
+        const zone = (y, fill, stroke, kind) => {
+          if (y == null) return;
+          const top = Math.min(y, ye), height = Math.abs(y - ye);
+          if (height > 0) {
+            const x1 = Math.max(-2, left);
+            ctx.fillStyle = fill;
+            ctx.fillRect(x1, top, right - x1, height);
+            ctx.strokeStyle = stroke;
+            ctx.strokeRect(x1 + 0.5, top, Math.max(0, right - x1 - 1), height);
+          }
+          box[kind] = { x: left, y: top, w: right - left, h: height, fill };
+        };
+        if (hasTarget) zone(yt, 'rgba(38,166,154,.22)', 'rgba(38,166,154,.8)', 'profit');
+        zone(ys, 'rgba(239,83,80,.22)', 'rgba(239,83,80,.8)', 'loss');
+        ctx.strokeStyle = 'rgba(235,235,235,.9)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(Math.max(0, left), ye); ctx.lineTo(right, ye); ctx.stroke();
+        if (p.stop === p.entry || (p.side === 1 ? p.stop > p.entry : p.stop < p.entry)) {
+          ctx.strokeStyle = 'rgba(239,83,80,.9)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(Math.max(0, left), ys); ctx.lineTo(right, ys); ctx.stroke();
+        }
+        ctx.restore();
+        pane.botPositionBoxes.push(box);
+      });
+    } finally { ctx.restore(); }
+  };
+
+  function paintPositionBoxLabels(pane, ctx, area) {
+    const compact = area.plotW < 500;
+    const lh = compact ? 14 : 16;
+    const placed = [];
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+    ctx.save();
+    try {
+      ctx.font = '600 ' + (compact ? 10 : 11) + 'px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (const b of pane.botPositionBoxes || []) {
+        const left = Math.max(2, b.x1), right = Math.min(area.plotW - 2, b.x2);
+        const width = right - left, cx = (left + right) / 2;
+        const info = b.info;
+        const ys = [b.ye, b.ys].concat(b.yt == null ? [] : [b.yt]);
+        if (Math.max(...ys) < 0 || Math.min(...ys) > area.plotH) continue;
+        const label = (variants, y, fill, align) => {
+          let text = variants[variants.length - 1];
+          for (const v of variants) {
+            if (ctx.measureText(v).width + 10 <= Math.max(0, width - 6)) { text = v; break; }
+          }
+          const tw = Math.min(area.plotW - 4, ctx.measureText(text).width + 10);
+          let x = align === 'left' ? left + 3 : cx - tw / 2;
+          if (align === 'left' && width < 320 && left - tw - 4 >= 2) x = left - tw - 4;
+          else if (tw <= width - 4) x = clamp(x, left + 2, right - tw - 2);
+          else x = clamp(x, 2, area.plotW - tw - 2);
+          const cyClamp = (v) => clamp(v, lh / 2 + 1, area.plotH - lh / 2 - 1);
+          let best = cyClamp(y), bestScore = Infinity;
+          [0, -1, 1, -2, 2, -3, 3, -4, 4].forEach((step, i) => {
+            const cy = cyClamp(y + step * (lh + 1));
+            let score = i * 0.1 + Math.abs(cy - y) * 0.01;
+            for (const o of placed) {
+              if (x < o.x + o.w + 1 && x + tw + 1 > o.x && Math.abs(cy - o.y) < lh) score += 10;
+            }
+            if (score < bestScore) { bestScore = score; best = cy; }
+          });
+          placed.push({ x, y: best, w: tw });
+          ctx.fillStyle = fill;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(x, best - lh / 2, tw, lh, 3);
+          else ctx.rect(x, best - lh / 2, tw, lh);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(text, x + tw / 2, best + 0.5);
+        };
+        const green = 'rgba(13,105,96,.95)', red = 'rgba(157,45,45,.95)', gold = 'rgba(70,51,12,.95)';
+        const tfSuffix = b.tf !== pane.tf ? ' · ' + b.tf : '';
+        label(['R:R ' + info.rr + tfSuffix, 'R:R ' + info.rr], b.ye, 'rgba(28,28,30,.94)', 'center');
+        const inside = (y, other) => {
+          const d = other >= y ? 1 : -1;
+          return y + d * Math.min(Math.abs(other - y) / 2, lh / 2 + 6);
+        };
+        if (b.yt != null) label([info.tpPct], inside(b.yt, b.ye), green, 'center');
+        if (b.ys !== b.ye) label([info.slPct], inside(b.ys, b.ye), red, 'center');
+        else label([info.slPct], b.ye + (b.side === 1 ? 1 : -1) * (lh + 2), red, 'center');
+        if (b.yt != null) label(['TP ' + fmt(info.target)], b.yt, green, 'left');
+        else label(['TP off · RSI exit', 'TP off'], b.ye + (b.side === 1 ? -1 : 1) * (lh + 2), green, 'left');
+        label(['Entry ' + fmt(info.entry)], b.ye, gold, 'left');
+        label(['SL ' + fmt(info.stop)], b.ys, red, 'left');
       }
-      ctx.closePath(); ctx.fill();
-    }
-    for (const t of trades) {
-      marker(t.entryTime, t.entry, t.side, 'entry');
-      marker(t.exitTime, t.exit, t.side, 'exit');
-    }
-    const levelTrade = pos || (trades.length ? trades[trades.length - 1] : null);
-    if (levelTrade) {
-      const end = pos
-        ? (pane.candles.length ? pane.candles[pane.candles.length - 1].time : pos.entryTime)
-        : levelTrade.exitTime;
-      const stop = pos ? pos.stop : levelTrade.sl;
-      const target = pos ? pos.target : levelTrade.tp;
-      line(levelTrade.entryTime, end, levelTrade.entry, 'rgba(247,183,49,.9)', 'Entry ' + fmt(levelTrade.entry));
-      line(levelTrade.entryTime, end, stop, 'rgba(248,81,73,.95)', 'SL ' + fmt(stop));
-      if (target != null && !(pos && E.targetDisabled(pos))) line(levelTrade.entryTime, end, target, 'rgba(63,185,80,.95)', 'TP ' + fmt(target));
-      if (pos) marker(pos.entryTime, pos.entry, pos.side, 'entry');
-    }
-    ctx.restore();
+    } finally { ctx.restore(); }
+  }
+
+  window.__paperBotPaint = function (pane, ctx, area) {
+    if (!pane.candles.length || !paneMatchesLoaded(pane)) return;
+    const cs = pane.candles;
+    const useBt = viewingBacktest(pane);
+    const trades = useBt ? backtest.account.trades : account.trades;
+    const offsets = new Map();
+    pane.botClosedMarkers = [];
+    ctx.save();
+    try {
+      for (const t of trades) {
+        if (!useBt && t.coin !== pane.coin) continue;
+        const time = t.entryTime;
+        if (!Number.isFinite(time) || time < cs[0].time) continue;
+        const last = cs.length - 1;
+        if (time >= cs[last].time + area.sec) continue;
+        let lo = 0, hi = last;
+        while (lo < hi) {
+          const mid = (lo + hi + 1) >> 1;
+          if (cs[mid].time <= time) lo = mid; else hi = mid - 1;
+        }
+        const c = cs[lo];
+        const x = pane.timeToX(c.time);
+        if (x == null || x < -6 || x > area.plotW + 6) continue;
+        const long = t.side === 1;
+        const baseY = pane.priceToY(long ? c.low : c.high);
+        if (baseY == null) continue;
+        const k = lo + ':' + t.side;
+        const n = offsets.get(k) || 0;
+        offsets.set(k, n + 1);
+        const distance = 4 + n * 7;
+        ctx.fillStyle = long ? 'rgba(63,185,80,.85)' : 'rgba(248,81,73,.85)';
+        ctx.beginPath();
+        if (long) {
+          const y = baseY + distance;
+          ctx.moveTo(x, y); ctx.lineTo(x - 3.5, y + 5); ctx.lineTo(x + 3.5, y + 5);
+        } else {
+          const y = baseY - distance;
+          ctx.moveTo(x, y); ctx.lineTo(x - 3.5, y - 5); ctx.lineTo(x + 3.5, y - 5);
+        }
+        ctx.closePath();
+        ctx.fill();
+        pane.botClosedMarkers.push({ coin: t.coin, tf: t.tf, side: t.side, time: c.time, x, y: long ? baseY + distance + 2.5 : baseY - distance - 2.5, width: 7, height: 5 });
+      }
+    } finally { ctx.restore(); }
+    paintPositionBoxLabels(pane, ctx, area);
   };
 
   // Toolbar selector for the coins used by live paper trading.

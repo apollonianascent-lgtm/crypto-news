@@ -1692,6 +1692,10 @@
       ctx.beginPath();
       ctx.rect(0, 0, area.plotW, area.plotH);
       ctx.clip();
+      this.botPositionBoxes = [];
+      if (window.__paperBotPaintBoxes) {
+        try { window.__paperBotPaintBoxes(this, ctx, area); } catch (e) { /* bot overlay must not break drawings */ }
+      }
       if (this.cfg.ind.structure && this.ms) this.paintBos(area);
       const list = getDrawings(this.coin, this.tf);
       // Profiles sit behind the user's lines so those lines stay easy to read.
@@ -1721,7 +1725,9 @@
       if (tool !== 'cursor' && this.hover && this.i === activeIdx && !this.pending) {
         // small crosshair hint
       }
+      this.botClosedMarkers = [];
       if (window.__paperBotPaint) {
+        area.sec = TFS[this.tf].sec;
         try { window.__paperBotPaint(this, ctx, area); } catch (e) { /* bot overlay must not break drawings */ }
       }
       ctx.restore();
