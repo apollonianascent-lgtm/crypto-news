@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:48:07Z",
+ "updated": "2026-12-31T16:49:27Z",
  "coins": {
   "ZEC": "Zcash",
   "BTC": "Bitcoin",
@@ -21,6 +21,54 @@
   "ZRO": 123
  },
  "items": [
+  {
+   "id": "7f67050da9b6",
+   "title": "Bitcoin came within $105 of a liquidation zone as Binance and Coinbase traders lined up on opposite sides",
+   "url": "https://cryptoslate.com/bitcoin-came-within-105-of-a-liquidation-zone-as-binance-and-coinbase-traders-lined-up-on-opposite-sides/",
+   "source": "CryptoSlate",
+   "published": "2026-12-31T16:45:02Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
+  {
+   "id": "6d96ed0bedf1",
+   "title": "$68,600, $93,000, $100K: The Bitcoin Price Levels Bulls Need to Watch",
+   "url": "https://cryptopotato.com/68600-93000-100k-the-bitcoin-price-levels-bulls-need-to-watch/",
+   "source": "CryptoPotato",
+   "published": "2026-12-31T16:43:17Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "neutral"
+  },
+  {
+   "id": "c8b88d8d7be7",
+   "title": "Bitcoin’s Biggest Critic Dismisses Viral Bitcoin Recovery Expectations",
+   "url": "https://u.today/bitcoins-biggest-critic-dismisses-viral-bitcoin-recovery-expectations",
+   "source": "U.Today",
+   "published": "2026-12-31T16:31:01Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bullish"
+  },
+  {
+   "id": "0c46e6224fa8",
+   "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
+   "url": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026",
+   "source": "Decrypt",
+   "published": "2026-12-31T16:01:03Z",
+   "coins": [
+    "BTC"
+   ],
+   "lang": "en",
+   "sentiment": "bearish"
+  },
   {
    "id": "d241b9db1dbf",
    "title": "Two Record Streaks Are Sending a Crucial Signal for Bitcoin in 2027",
@@ -4876,18 +4924,6 @@
    "sentiment": "bullish"
   },
   {
-   "id": "b93530fb6140",
-   "title": "Bitcoin holders can trigger two EU tax reporting fields without selling a single satoshi",
-   "url": "https://cryptoslate.com/bitcoin-holders-can-trigger-two-eu-tax-reporting-fields-without-selling-a-single-satoshi/",
-   "source": "CryptoSlate",
-   "published": "2026-12-29T03:10:43Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "neutral"
-  },
-  {
    "id": "a169e97b836f",
    "title": "Ethena Opens USDe Backing to USAT, Risk Review Sets $100M First-Month Cap",
    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5GMHpHYl9BZVB6c0xaWjYySEs0OS1UMGYzY0NjM2F5SndXWk81R1JZenZENmlBa2MzZVpGQ0FaNGFFbWxacVI3VmhtSy00RUk0MmRHTW1fR2ZiUTl2ZmYzNEl5X0daYUo0RTd5QkpHTnRPRkd3Z3c?oc=5",
@@ -4909,42 +4945,6 @@
     "SOL"
    ],
    "lang": "es",
-   "sentiment": "neutral"
-  },
-  {
-   "id": "f938a4425813",
-   "title": "U.S. Dollar Index’s 8.24% rally faces a KEY test – What it means for Bitcoin",
-   "url": "https://ambcrypto.com/u-s-dollar-indexs-8-24-rally-faces-a-key-test-what-it-means-for-bitcoin/",
-   "source": "AMBCrypto",
-   "published": "2026-12-29T01:00:24Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "7f8c9d766dab",
-   "title": "Bitcoin rallies 6% as active addresses hit their lowest level since 2020",
-   "url": "https://cryptoslate.com/bitcoin-rallies-6-as-active-addresses-hit-their-lowest-level-since-2020/",
-   "source": "CryptoSlate",
-   "published": "2026-12-29T01:00:01Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
-   "sentiment": "bullish"
-  },
-  {
-   "id": "4681e11d6ed9",
-   "title": "Bitcoin holders could pay twice to solve a problem they never face",
-   "url": "https://cryptoslate.com/bitcoin-holders-could-pay-twice-to-solve-a-problem-they-never-face/",
-   "source": "CryptoSlate",
-   "published": "2026-12-29T00:30:31Z",
-   "coins": [
-    "BTC"
-   ],
-   "lang": "en",
    "sentiment": "neutral"
   },
   {
