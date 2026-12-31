@@ -48,6 +48,8 @@
     rsiTopShort: { level: 69, dropPts: 2, pullbackExit: false },
     // Invisible 1m support and resistance zones from high-volume candles.
     feeFilter: { enabled: true, minMoveFeeMult: 5 },
+    // 15m only: RSI oversold bounce from a high-volume (heat) support zone.
+    heatBounceLong: { enabled: true, tf: '15m', rsiMax: 25, risePts: 3, episodeBars: 60, resetRsi: 50, stopBufferAtr: 0.05, stopMinAtr: 0.5, stopMaxAtr: 3 },
     heatZones: { enabled: true, minZ: 2.5, maxAge: 240, maxZones: 5, maxStopAtr: 3, bufferAtr: 0.1, blockDistAtr: 0.5, useForStop: true, useAsFilter: true },
     // When enabled, 1m shorts can only come from rsiTopShort.
     oneMinShortsOnlyAfterRsiTop: true,
@@ -936,9 +938,9 @@
 
   // Derive zones from closed candles of this coin and timeframe only.
   // Invalidated or displaced zones never become active again.
-  function heatZonesAt(prep, i) {
+  function heatZonesAt(prep, i, anyTimeframe) {
     const cfg = BOT_CONFIG.heatZones;
-    if (!cfg || prep.tf !== '1m' || !prep.heat || i < 0) return [];
+    if (!cfg || (prep.tf !== '1m' && !anyTimeframe) || !prep.heat || i < 0) return [];
     const limit = cfg.maxZones == null ? 5 : cfg.maxZones;
     const key = [cfg.minZ, cfg.maxAge, limit].join('|');
     let cache = prep.heatZoneCache;
@@ -1067,6 +1069,57 @@
     return parts.join(', ');
   }
 
+  const HEAT_BOUNCE_LABEL = 'Heat zone RSI bounce long';
+  // Support zones that existed before candle j and are still active at its close,
+  // using the same heat-zone definition as the 1m zones.
+  function bounceSupportZones(prep, j) {
+    return heatZonesAt(prep, j, true).filter((z) => z.type === 'support' && z.index < j);
+  }
+  // Replay the oversold episodes up to candle i. An episode starts when RSI <= rsiMax.
+  // It ends when a bounce signal fires, after episodeBars, or when the previous RSI is >= resetRsi.
+  // The signal candle must come after the episode start: RSI up at least risePts from the
+  // episode low and a green close, after the price touched an active heat support.
+  function heatBounceAt(prep, i) {
+    const cfg = BOT_CONFIG.heatBounceLong;
+    if (!cfg || !cfg.enabled || prep.tf !== cfg.tf || !prep.heat || i < BOT_CONFIG.warmupBars) return null;
+    const cs = prep.cs, rsi = prep.rsi;
+    let ep = null, found = null;
+    for (let j = BOT_CONFIG.warmupBars; j <= i; j++) {
+      const c = cs[j], r = rsi[j];
+      if (r == null || rsi[j - 1] == null) continue;
+      if (ep && (j - ep.start > cfg.episodeBars || rsi[j - 1] >= cfg.resetRsi)) ep = null;
+      let fresh = false;
+      if (!ep) {
+        if (r <= cfg.rsiMax) { ep = { start: j, rsiLow: r, touched: [] }; fresh = true; }
+        else continue;
+      }
+      ep.rsiLow = Math.min(ep.rsiLow, r);
+      const zs = bounceSupportZones(prep, j);
+      ep.touched = ep.touched.filter((z) => zs.some((a) => a.index === z.index));
+      for (const z of zs) {
+        if (c.low <= z.high && c.high >= z.low && c.close >= z.low && !ep.touched.some((a) => a.index === z.index)) ep.touched.push(z);
+      }
+      const trigger = !fresh && r - ep.rsiLow >= cfg.risePts && c.close > c.open;
+      if (trigger && ep.touched.length) {
+        const zone = ep.touched.slice().sort((a, b) => b.low - a.low)[0];
+        found = j === i ? { zone, rsiLow: ep.rsiLow, start: ep.start } : null;
+        ep = null;
+      }
+    }
+    if (!found) return null;
+    const atr = prep.atr[i];
+    if (!(atr > 0) || !isFinite(atr)) return null;
+    const entry = cs[i].close;
+    const raw = entry - (found.zone.low - cfg.stopBufferAtr * atr);
+    const dist = Math.min(cfg.stopMaxAtr * atr, Math.max(cfg.stopMinAtr * atr, raw));
+    const stop = entry - dist;
+    const target = prep.ema50[i];
+    if (!(stop > 0) || !(dist > 0) || target == null || !(target > entry)) return null;
+    const profile = BOT_CONFIG.tradeProfiles.scalp;
+    const plan = { entry, stop, target, rr: (target - entry) / dist, risk: dist, profile: 'scalp', maxHoldBars: profile.maxHoldBars };
+    return { side: 1, plan, label: HEAT_BOUNCE_LABEL, rule: 'heatBounceLong', rsi: rsi[i], zone: found.zone, rsiLow: found.rsiLow };
+  }
+
   function scoreAt(prep, i, ind) {
     const cs = prep.cs;
     const c = cs[i];
@@ -1170,6 +1223,15 @@
     }
 
     let heatZoneStop = null;
+    // 15m heat-zone RSI bounce long: only when the existing 15m logic has no entry.
+    let bounce = null;
+    if (!(side && plan) && prep.tf === '15m') bounce = heatBounceAt(prep, i);
+    if (bounce) {
+      side = 1;
+      plan = bounce.plan;
+      blockers.length = 0;
+      ctx.reasons.unshift({ side, group: 'trigger', text: bounce.label, rule: 'heatBounceLong' });
+    }
     const isRecovery = !!cross && cross.label === RECOVERY_LONG_LABEL;
     const heat = applyHeatZones(prep, i, atr, { side, plan, recovery: isRecovery });
     if (heat && heat.blocked) {
@@ -1201,8 +1263,14 @@
       if (name) ctx.rejectionNotes.push(emaRejectionText(name, blockers[0]));
     }
 
+    let entryReason = side && plan ? describeEntry(ctx, side, bounce || cross) : null;
+    if (bounce && entryReason) {
+      entryReason = HEAT_BOUNCE_LABEL + ' (support ' + heatPrice(bounce.zone.low) + '–' + heatPrice(bounce.zone.high) +
+        ', RSI low ' + Number(bounce.rsiLow).toFixed(1) + ')' + entryReason.slice(HEAT_BOUNCE_LABEL.length);
+    }
     return {
-      ...(side && plan ? { entryReason: describeEntry(ctx, side, cross) } : {}),
+      ...(entryReason ? { entryReason } : {}),
+      ...(bounce ? { trigger: bounce.label, entryRsi: bounce.rsi } : {}),
       ...(ctx.rejectionNotes && ctx.rejectionNotes.length ? { rejections: ctx.rejectionNotes } : {}),
       ...(cross ? { trigger: cross.label, entryRsi: cross.rsi } : {}),
       ...(heatZoneStop ? { heatZoneStop } : {}),
