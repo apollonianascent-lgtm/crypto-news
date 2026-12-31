@@ -84,6 +84,7 @@
     const reaction = el.querySelector('.sm-react');
 
     let prev = null;
+    let dailyNotice = null;
     let running = null;
     let queue = [];
     let current = null;
@@ -107,7 +108,8 @@
         account: a,
         positions: new Map(Object.values(a.positions || {}).map((p) => [idOf(p), p])),
         tradeCount: (a.trades || []).length,
-        lastTrade: (a.trades || [])[(a.trades || []).length - 1] || null
+        lastTrade: (a.trades || [])[(a.trades || []).length - 1] || null,
+        dailyHit: a.dailyLoss && a.dailyLoss.lastHit ? a.dailyLoss.day + '|' + a.dailyLoss.lastHit.sequence : null
       };
     }
 
@@ -196,6 +198,19 @@
           enqueue({ kind, text: amount + ' · ' + market(t) });
         }
         if (expression && visible && a.running) setExpression(expression);
+      }
+      if (prev && prev.account === a && now.dailyHit && prev.dailyHit !== now.dailyHit) {
+        const d = a.dailyLoss;
+        const hit = d.lastHit;
+        const count = hit.closed || 0;
+        const kept = hit.kept || 0;
+        const explanation = 'Daily loss limit hit (-5%): losing positions closed. Your equity, including open trades and fees, fell 5% or more. ' +
+          (count ? 'I closed ' + count + (count === 1 ? ' losing position' : ' losing positions') + ' at the current price. ' : 'There were no losing positions left to close. ') +
+          (kept ? kept + (kept === 1 ? ' other position stays' : ' other positions stay') + ' open with the same SL/TP. ' : '') +
+          'I keep trading. The next limit starts from $' + Number(d.referenceEquity).toFixed(2) + ', and the reference also resets at midnight ET.';
+        dailyNotice = { account: a, day: d.day, text: explanation, until: performance.now() + 12000 };
+      } else if (prev && prev.account !== a) {
+        dailyNotice = null;
       }
       prev = now;
       const isRunning = !!a.running;
@@ -917,6 +932,15 @@
     }
 
     function apSay(text, kind) {
+      if (ap.on && dailyNotice) {
+        const a = bot.account();
+        if (dailyNotice.account === a && performance.now() < dailyNotice.until && a.dailyLoss && a.dailyLoss.day === dailyNotice.day) {
+          text = dailyNotice.text;
+          kind = 'auto';
+        } else {
+          dailyNotice = null;
+        }
+      }
       ap.text = text; ap.kind = kind || 'auto';
       queue = [];
       current = { kind: 'autopilot' };
@@ -1126,7 +1150,11 @@
     prev = snapshot();
     bot.connectMascot(() => {
       // A decorative error must never interrupt the paper bot.
-      try { sync(); } catch (e) { console.warn('Saturn mascot update failed', e); }
+      try {
+        const before = dailyNotice;
+        sync();
+        if (ap.on && dailyNotice && dailyNotice !== before) apTick();
+      } catch (e) { console.warn('Saturn mascot update failed', e); }
     });
     if (bot.connectMascotScan) bot.connectMascotScan(() => {
       try {

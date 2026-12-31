@@ -1859,6 +1859,7 @@
         if (hit) {
           closePosition(account, key, pos, hit.price, bar.time, hit.reason);
           changed = true;
+          if (opts.dailyCheck) opts.dailyCheck();
         } else if (i < n) {
           pos.checkedThrough = bar.time;
         }
@@ -1878,6 +1879,7 @@
           else if (occupied) executionBlock = 'Position already open';
           else if (cooling) executionBlock = 'Cooldown after an exit';
           else if (signal.side && signal.plan) {
+            if (opts.dailyCheck) opts.dailyCheck();
             executionBlock = portfolioBlock(account, coin, tf, signal, opts.marks && typeof opts.marks === 'function' ? opts.marks() : opts.marks);
             if (!executionBlock) openPosition(account, coin, tf, signal);
           }
@@ -1927,6 +1929,60 @@
     return changed;
   }
 
+  // Live paper account only. A trigger closes losing positions and re-arms from the resulting equity.
+  const DAILY_LOSS_LIMIT = 0.05;
+  const nyDayFormat = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  let dayCacheMs = null, dayCacheValue = '';
+  function newYorkDay(ms) {
+    const minute = Math.floor(ms / 60000);
+    if (minute === dayCacheMs) return dayCacheValue;
+    const parts = {};
+    for (const part of nyDayFormat.formatToParts(new Date(ms))) parts[part.type] = part.value;
+    dayCacheMs = minute;
+    dayCacheValue = parts.year + '-' + parts.month + '-' + parts.day;
+    return dayCacheValue;
+  }
+
+  function checkDailyLoss(account, marks, ms) {
+    const positions = Object.entries(account.positions || {});
+    // Never set a baseline or value the account while an open position has no price.
+    for (const [key] of positions) {
+      const mark = marks && marks[key];
+      if (!(mark > 0) || !isFinite(mark)) return { changed: false, triggered: false };
+    }
+    const day = newYorkDay(ms);
+    const equity = summarize(account, marks).equity;
+    let d = account.dailyLoss;
+    if (!d || d.day !== day) {
+      account.dailyLoss = { day, startEquity: equity, referenceEquity: equity, hits: 0, lastHit: null };
+      return { changed: true, triggered: false };
+    }
+    if (!(d.referenceEquity > 0) || equity > d.referenceEquity * (1 - DAILY_LOSS_LIMIT) + 1e-9) {
+      return { changed: false, triggered: false };
+    }
+    const now = Math.floor(ms / 1000);
+    let closed = 0, kept = 0;
+    for (const [key, pos] of positions) {
+      const price = marks[key];
+      const openNet = tradePnl(pos.side, pos.entry, price, pos.qty).net;
+      if (openNet < 0) {
+        const sec = TF_SEC[pos.tf] || 3600;
+        const trade = closePosition(account, key, pos, price, Math.floor(now / sec) * sec, 'Daily loss limit');
+        trade.exitTime = now;
+        closed++;
+      } else {
+        kept++;
+      }
+    }
+    const after = summarize(account, marks).equity;
+    d.hits = (d.hits || 0) + 1;
+    d.lastHit = { time: now, sequence: d.hits, closed, kept, previousReference: d.referenceEquity, referenceEquity: after };
+    d.referenceEquity = after;
+    return { changed: true, triggered: true };
+  }
+
   // Preserve accounts saved by the single-chart and single-timeframe versions.
   function migrateAccount(s) {
     const a = emptyAccount();
@@ -1955,13 +2011,22 @@
     a.maxOpenTotal = savedLimit != null && Number.isInteger(savedLimit) && savedLimit > 0 && savedLimit !== 6
       ? savedLimit : BOT_CONFIG.maxOpenTotal;
     a.lastSignal = s.lastSignal || null;
+    const dl = s.dailyLoss;
+    if (dl && typeof dl === 'object' && typeof dl.day === 'string' &&
+        Number.isFinite(dl.startEquity) && Number.isFinite(dl.referenceEquity)) {
+      a.dailyLoss = {
+        day: dl.day, startEquity: dl.startEquity, referenceEquity: dl.referenceEquity,
+        hits: Number.isFinite(dl.hits) ? dl.hits : 0,
+        lastHit: dl.lastHit && typeof dl.lastHit === 'object' ? dl.lastHit : null,
+      };
+    }
     if (s.version !== 2) a.migratedFrom = s.version || 1;
     else if (s.migratedFrom) a.migratedFrom = s.migratedFrom;
     return a;
   }
 
   const Engine = { positionBoxInfo, openPositionLimit, ruleRecoveryLong, recoveryCooldownBlock, recordRecoveryResult, emaRejectionName, ruleEmaContShort,
-    BOT_CONFIG, START_BALANCE, LEVERAGE, RISK_FRAC, FEE_RATE, MIN_RR, COOLDOWN_BARS, STORE_KEY,
+    checkDailyLoss, newYorkDay, DAILY_LOSS_LIMIT, BOT_CONFIG, START_BALANCE, LEVERAGE, RISK_FRAC, FEE_RATE, MIN_RR, COOLDOWN_BARS, STORE_KEY,
     atrSeries, closedCount, aggregateHigher, candleSignals, detectPatterns,
     prepare, scoreAt, heatZonesAt, planTrade, sizePosition, tradePnl, manageBar,
     closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings, processLiveFeed, processLivePrice, portfolioBlock, portfolioUsage, migrateAccount, profileFor, profileLabel, managePositionBar, ruleEmaCrossScalp, ruleRsiSmaCrossEntry, ruleRsiTopShort, targetDisabled,
@@ -1989,6 +2054,7 @@
     '<div class="pb-body">' +
     '<p class="pb-note">Simulation only. No exchange account, keys or real orders. The bot only runs while this page is open, and it scans your selected coins on every timeframe: 1m, 5m, 15m, 1h, 4h and 1D.</p>' +
     '<div id="pb-status" class="pb-status" aria-live="polite" hidden></div>' +
+    '<div id="pb-daily-banner" class="pb-daily-banner" role="status" hidden></div>' +
     '<div class="pb-actions">' +
     '<button type="button" class="pb primary" id="pb-start">Start</button>' +
     '<button type="button" class="pb" id="pb-stop">Stop</button>' +
@@ -2206,6 +2272,7 @@
   function applyFeed(key) {
     const feed = feeds.get(key);
     if (!feed || !indicators()) return;
+    enforceDailyLoss();
     const allow = account.running && scanTf === 'all' && baselines.has(key) && coinEnabled(feed.coin);
     if (allow) {
       const scanChanged = !mascotScan || mascotScan.coin !== feed.coin;
@@ -2226,6 +2293,11 @@
       baseline: allow ? baselines.get(key) : null,
       display: allow && (!cached || cached.time !== lastTime),
       marks: marksFor,
+      dailyCheck: () => {
+        const r = E.checkDailyLoss(account, marksFor(), Date.now());
+        if (r.changed) dailyPendingSave = true;
+        return r.triggered;
+      },
     });
     // A time exit detected live is filled at the current market price.
     for (let n = beforeTrades; n < account.trades.length; n++) {
@@ -2254,7 +2326,11 @@
       };
     }
     feed.processedKey = processingStamp(key);
-    if (result.changed) { save(); redraw(); }
+    const pending = dailyPendingSave;
+    dailyPendingSave = false;
+    const dailyNow = E.checkDailyLoss(account, marksFor(), Date.now());
+    if (result.changed || pending || dailyNow.changed) { save(); redraw(); }
+    if ((dailyNow.triggered || pending) && !panel.hidden) render(true);
   }
 
   async function runScan() {
@@ -2354,7 +2430,9 @@
     if (c && Object.values(account.positions || {}).some((pos) => pos.coin === coin)) {
       c.panes.forEach((pane) => { if (pane.coin === coin && pane.isVisible()) pane.scheduleDraw(); });
     }
-    if (E.processLivePrice(account, coin, price, Math.floor(time))) {
+    const priceChanged = E.processLivePrice(account, coin, price, Math.floor(time));
+    const daily = charts() ? E.checkDailyLoss(account, marksFor(), Date.now()) : { changed: false, triggered: false };
+    if (priceChanged || daily.changed) {
       save();
       redraw();
       if (!panel.hidden) render();
@@ -2388,6 +2466,7 @@
 
   function tick() {
     if (!charts()) return;
+    enforceDailyLoss();
     const switched = syncScan();
     if (switched) scanGeneration++;
     runScan().catch((e) => console.error(e));
@@ -2474,6 +2553,7 @@
       if (!(price > 0)) throw new Error('No market price');
       const trade = E.closePosition(account, key, pos, price, nowSec(), 'Manual close');
       trade.exitTime = nowSec();
+      if (charts()) E.checkDailyLoss(account, marksFor(), Date.now());
       save(); redraw();
     } catch (e) {
       closeMessage = 'Could not get a current price for ' + pos.coin + '. The position is still open; try again.';
@@ -2660,6 +2740,56 @@
       '<details id="pb-all-signals"' + (allSignalsOpen ? ' open' : '') + '><summary>All coins and timeframes (long / short)</summary>' + grid + '</details></div>';
   }
 
+  let dailyPendingSave = false;
+  function enforceDailyLoss() {
+    if (!charts()) return false;
+    const r = E.checkDailyLoss(account, marksFor(), Date.now());
+    if (r.changed) {
+      save();
+      if (r.triggered) redraw();
+    }
+    return r.triggered;
+  }
+  const DAILY_MESSAGE = 'Daily loss limit hit (-5%): losing positions closed';
+  function dailyHitToday() {
+    const d = account.dailyLoss;
+    return d && d.day === E.newYorkDay(Date.now()) && d.lastHit ? d : null;
+  }
+  function dailyPct(equity, reference) {
+    if (!(reference > 0)) return '0.0%';
+    const v = Number(((equity - reference) / reference * 100).toFixed(1));
+    return (v > 0 ? '+' : '') + (v === 0 ? '0.0' : v.toFixed(1)) + '%';
+  }
+  function dailyDetail(d) {
+    const next = d.referenceEquity * (1 - E.DAILY_LOSS_LIMIT);
+    return '<div class="pb-daily-detail">Trading continues. Winners keep their SL/TP. Next limit at equity ' + money(next) + '. Resets at 00:00 ET.</div>';
+  }
+  function dailyPnlHtml(sum, marks) {
+    const d = account.dailyLoss;
+    if (!d || d.day !== E.newYorkDay(Date.now())) {
+      return '<div class="pb-daily" id="pb-daily">Today: — / limit -5% · waiting for prices</div>';
+    }
+    const missing = Object.keys(account.positions).some((k) => !(marks[k] > 0));
+    const today = missing ? '—' : dailyPct(sum.equity, d.startEquity);
+    let text = 'Today: ' + today;
+    if (d.hits > 0) {
+      text += ' · Since last limit: ' + (missing ? '—' : dailyPct(sum.equity, d.referenceEquity));
+    }
+    text += ' / limit -5%';
+    const title = 'Daily loss limit closes losing positions when equity, including open P/L and fees, falls 5% below ' +
+      money(d.referenceEquity) + '. The reference resets after each trigger and at 00:00 New York time.';
+    return '<div class="pb-daily" id="pb-daily" title="' + esc(title) + '">' + text + '</div>';
+  }
+
+  function dailySignalsHtml(scan) {
+    const d = dailyHitToday();
+    if (!d) return scan;
+    const notice = '<div class="pb-daily-banner pb-daily-signals"><b>' + DAILY_MESSAGE + '</b>' + dailyDetail(d) + '</div>';
+    const marker = '<div class="pb-box pb-scan">';
+    if (scan.includes(marker)) return scan.replace(marker, marker + notice);
+    return '<h3>Latest signals</h3><div class="pb-box pb-scan">' + notice + '</div>';
+  }
+
   function render(soft) {
     if (updateCoinsView) updateCoinsView();
     const p = activePane();
@@ -2679,6 +2809,16 @@
       status.textContent = scanStatus();
       status.classList.toggle('on', !!account.running);
       status.hidden = !account.running && !Object.keys(account.positions).length;
+    }
+    const dailyBanner = $('pb-daily-banner');
+    if (dailyBanner) {
+      const d = dailyHitToday();
+      const html = d ? '<b>' + DAILY_MESSAGE + '</b>' + dailyDetail(d) : '';
+      if (dailyBanner.__html !== html) {
+        dailyBanner.innerHTML = html;
+        dailyBanner.__html = html;
+      }
+      dailyBanner.hidden = !d;
     }
     if (panel.hidden || collapsed) return;
     const box = $('pb-content');
@@ -2711,11 +2851,12 @@
     const sig = p ? signalFor(p) : null;
     setHtml('<div class="pb-box">' + (account.running ? 'Running' : 'Stopped') + ' · start 1000 · max leverage ' + esc(E.BOT_CONFIG.oneMinMaxLeverage) + 'x on 1m, ' + esc(E.BOT_CONFIG.leverage) + 'x on other timeframes · 1% risk · 0.10% fee per side</div>' +
       statsHtml(sum) +
+      dailyPnlHtml(sum, marks) +
       '<h3>Open positions (' + positions.length + '/' + E.openPositionLimit(account) + ')</h3>' +
       '<div class="pb-exposure">Exposure ' + money(E.portfolioUsage(account, marks).notional) + ' / ' + money(E.portfolioUsage(account, marks).limit) + ' max · up to ' + E.BOT_CONFIG.maxOpenPerCoin + ' per coin</div>' +
       (closeMessage ? '<div class="pb-box" role="alert">' + esc(closeMessage) + '</div>' : '') +
       (positions.length ? positions.map((pos) => livePositionHtml(pos, marks[pos.coin + '|' + pos.tf] ?? null)).join('') : '<div class="pb-box">No open positions.</div>') +
-      scanSummaryHtml(p) +
+      dailySignalsHtml(scanSummaryHtml(p)) +
       (p && !coinEnabled(p.coin)
           ? '<h3>Latest signal · ' + esc(p.coin) + ' · ' + esc(p.tf) + ' chart</h3><div class="pb-box">' + esc(p.coin) + ' is off for live paper trading.' + (openPositionsFor(p.coin).length ? ' Managing open trade only.' : '') + ' Backtest is still available.</div>'
           : reasonsHtml(sig, p ? 'Latest signal · ' + esc(p.coin) + ' · ' + esc(p.tf) + ' chart' : 'Latest signal')) +
@@ -2751,6 +2892,7 @@
   $('pb-reset-no').addEventListener('click', () => { confirmReset = false; render(); });
   $('pb-reset-yes').addEventListener('click', () => {
     account = E.emptyAccount();
+    E.checkDailyLoss(account, {}, Date.now());
     syncScan(true);
     scanGeneration++;
     evaluations.clear();

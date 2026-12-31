@@ -433,3 +433,10 @@ body::after{background-image:
 #saturn-autopilot .sa-dot{width:7px;height:7px;border-radius:50%;background:#2a92fe;box-shadow:0 0 6px #2a92fe}
 #saturn-autopilot .sa-exit{border:1px solid #2a4a6b;background:#13263b;color:#fff;border-radius:999px;padding:2px 7px;font:600 10px system-ui,sans-serif;cursor:pointer}
 @media(max-width:760px){#saturn-mascot .sm-bubble[data-kind=auto],#saturn-mascot .sm-bubble[data-kind=trade]{max-width:min(230px,calc(100vw - 12px))}}
+
+/* Daily loss limit */
+#paperbot .pb-daily{color:var(--mut);font-size:.7rem;margin:-2px 0 8px;overflow-wrap:anywhere}
+#paperbot .pb-daily-banner{margin:0 0 8px;padding:8px;border:1px solid rgba(248,81,73,.7);border-radius:6px;background:rgba(248,81,73,.12);color:#ffb4ae;font-size:.78rem;line-height:1.35;overflow-wrap:anywhere}
+#paperbot .pb-daily-banner[hidden]{display:none}
+#paperbot .pb-daily-signals{margin:6px 2px}
+#paperbot .pb-daily-detail{margin-top:3px;color:var(--tx);font-size:.72rem}
