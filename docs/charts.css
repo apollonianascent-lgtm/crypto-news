@@ -423,3 +423,13 @@ body::after{background-image:
 #saturn-reach .sm-reach-arm{opacity:.6}
 
 #paperbot .pb-reject-note{color:#f0c674}
+
+/* Saturn autopilot */
+#saturn-mascot.sm-autopilot .sm-float{filter:drop-shadow(0 0 6px #2a92fe) drop-shadow(0 0 14px rgba(42,146,254,.75))}
+#saturn-mascot .sm-bubble[data-kind=auto],#saturn-mascot .sm-bubble[data-kind=trade]{white-space:normal;width:max-content;max-width:min(300px,calc(100vw - 16px));font-weight:500;border-color:#2a92fe}
+#saturn-mascot .sm-bubble[data-kind=trade]{border-color:#3fb950}
+#saturn-autopilot{position:fixed;left:0;top:0;z-index:11;display:flex;align-items:center;gap:6px;padding:3px 4px 3px 8px;border-radius:999px;background:#0b1a2b;border:1px solid #2a92fe;color:#cfe6ff;font:600 11px/1.2 system-ui,sans-serif;box-shadow:0 0 10px rgba(42,146,254,.55);white-space:nowrap}
+#saturn-autopilot[hidden]{display:none!important}
+#saturn-autopilot .sa-dot{width:7px;height:7px;border-radius:50%;background:#2a92fe;box-shadow:0 0 6px #2a92fe}
+#saturn-autopilot .sa-exit{border:1px solid #2a4a6b;background:#13263b;color:#fff;border-radius:999px;padding:2px 7px;font:600 10px system-ui,sans-serif;cursor:pointer}
+@media(max-width:760px){#saturn-mascot .sm-bubble[data-kind=auto],#saturn-mascot .sm-bubble[data-kind=trade]{max-width:min(230px,calc(100vw - 12px))}}

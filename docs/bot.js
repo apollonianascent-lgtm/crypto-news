@@ -3093,6 +3093,41 @@
     selectedCoins: () => scanCoins(),
     account: () => account,
     backtest: () => backtest,
+    // Read-only view of what the bot sees on one market, for the mascot autopilot.
+    autopilotView: (coin, tf) => {
+      const key = coin + '|' + tf;
+      const feed = feeds.get(key);
+      const positions = Object.values(account.positions || {}).filter((q) => q && q.coin && q.tf);
+      const pos = account.positions[key] || null;
+      const out = { coin, tf, running: !!account.running, position: pos, positions, signal: null, analysis: null };
+      if (!feed || !feed.candles || !feed.candles.length || !indicators()) return out;
+      try {
+        const n = E.closedCount(feed.candles, tf, nowSec());
+        const cs = feed.candles.slice(0, Math.max(0, n));
+        if (cs.length < E.BOT_CONFIG.warmupBars) return out;
+        const i = cs.length - 1;
+        const prep = E.prepare(cs, tf, indicators());
+        const sig = E.scoreAt(prep, i, indicators());
+        out.signal = sig;
+        const swings = E.confirmedSwings(prep.ms, i);
+        // Same anchor rule as the bot's profileAt: latest confirmed swing at least 12 bars back.
+        let anchor = Math.max(0, i - E.BOT_CONFIG.profileLookback);
+        for (let k = swings.length - 1; k >= 0; k--) {
+          if (i - swings[k].i >= 12) { anchor = swings[k].i; break; }
+        }
+        const prof = { anchor, avp: indicators().calcVolumeProfile(cs, cs[anchor].time, E.BOT_CONFIG.profileRows, i + 1) };
+        const avp = prof.avp && !prof.avp.empty ? prof.avp : null;
+        out.analysis = {
+          time: cs[i].time, close: cs[i].close,
+          anchorTime: cs[prof.anchor].time,
+          avp: avp ? { poc: avp.poc, vah: avp.vah, val: avp.val } : null,
+          swings: swings.slice(-8).map((w) => ({ i: w.i, time: cs[w.i].time, kind: w.kind, price: w.price, label: w.label || null })),
+          zones: tf === '1m' ? E.heatZonesAt(prep, i).map((z) => ({ type: z.type, low: z.low, high: z.high, time: z.time })) : [],
+          stDir: prep.st && prep.st.dir ? prep.st.dir[i] : 0,
+        };
+      } catch (e) { /* autopilot falls back to scan text */ }
+      return out;
+    },
     tick,
     render,
     scanState: () => ({

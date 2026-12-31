@@ -734,7 +734,10 @@
       ind,
     };
   });
-  function savePanes() { store.set(LS.panes, paneCfg); }
+  // While the mascot autopilot drives a chart, Lee's saved layout/panes stay untouched.
+  let autopilotActive = false;
+  let autopilotOverlay = null; // { pane, coin, tf, list } temporary drawings, never stored
+  function savePanes() { if (autopilotActive) return; store.set(LS.panes, paneCfg); }
 
   // One-time migration from the previous per-coin storage.
   (function migrateDrawings() {
@@ -1706,6 +1709,12 @@
       list.forEach((d, idx) => { if (isProfile(d) && idx !== this.selected) this.paintDrawing(d, area, false, idx); });
       list.forEach((d, idx) => { if (isProfile(d) && idx === this.selected) this.paintDrawing(d, area, false, idx); });
       list.forEach((d, idx) => { if (!isProfile(d)) this.paintDrawing(d, area, false, idx); });
+      const ap = autopilotOverlay;
+      if (ap && ap.pane === this.i && ap.coin === this.coin && ap.tf === this.tf && this.avpReady()) {
+        for (const d of ap.list) {
+          try { if (d.type === 'zone') this.paintAutopilotZone(d, area); else this.paintDrawing(d, area, false, null); } catch (e) { /* overlay must not break drawings */ }
+        }
+      }
       if (tool === 'avp' && this.hover && this.i === activeIdx && this.avpReady()) {
         const hx = this.timeToX(this.hover.t);
         const hi = hx == null ? -1 : this.avpIndexAtX(hx);
@@ -1734,6 +1743,24 @@
       // price labels on the axis (outside clip)
       for (const d of getDrawings(this.coin, this.tf)) this.paintAxisLabels(d, area);
       this.syncStyleBar();
+    }
+
+    paintAutopilotZone(d, area) {
+      const ctx = this.ctx;
+      const y1 = this.priceToY(d.high), y2 = this.priceToY(d.low);
+      if (y1 == null || y2 == null) return;
+      const tx = this.timeToX(d.t);
+      const x0 = tx == null ? 0 : Math.max(0, tx);
+      const col = d.kind === 'support' ? '38,166,154' : '239,83,80';
+      ctx.save();
+      ctx.fillStyle = 'rgba(' + col + ',.16)';
+      ctx.fillRect(x0, Math.min(y1, y2), Math.max(0, area.plotW - x0), Math.max(2, Math.abs(y2 - y1)));
+      ctx.strokeStyle = 'rgba(' + col + ',.7)'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+      for (const y of [y1, y2]) { ctx.beginPath(); ctx.moveTo(x0, Math.round(y) + 0.5); ctx.lineTo(area.plotW, Math.round(y) + 0.5); ctx.stroke(); }
+      ctx.setLineDash([]);
+      ctx.font = '600 10px system-ui, sans-serif'; ctx.fillStyle = 'rgba(' + col + ',.95)'; ctx.textBaseline = 'bottom';
+      ctx.fillText(d.kind === 'support' ? 'Support zone' : 'Resistance zone', Math.min(x0 + 4, area.plotW - 90), Math.min(y1, y2) - 2);
+      ctx.restore();
     }
 
     paintBos(area) {
@@ -3377,7 +3404,7 @@
   }
   function setLayout(n) {
     layout = n;
-    store.set(LS.layout, n);
+    if (!autopilotActive) store.set(LS.layout, n);
     const grid = $('grid');
     grid.classList.remove('layout-1', 'layout-2', 'layout-4');
     grid.classList.add('layout-' + n);
@@ -3566,6 +3593,65 @@
       panesCfg: () => paneCfg,
       indicators: { emaCalc, rsiCalc, rsiMaCalc, supertrendCalc, structureCalc, heatCalc, calcVolumeProfile },
       redraw: redrawAll,
+      autopilot: {
+        active: () => autopilotActive,
+        snapshot: () => ({
+          layout, activeIdx,
+          panes: paneCfg.map((c) => ({ coin: c.coin, tf: c.tf, ind: Object.assign({}, c.ind) })),
+        }),
+        show: (i, coin, tf, ind, drawings) => {
+          const p = panes[i];
+          if (!p || !COINS.includes(coin) || !TF_KEYS.includes(tf)) return false;
+          autopilotActive = true;
+          const changed = p.cfg.coin !== coin || p.cfg.tf !== tf;
+          p.cfg.coin = coin; p.cfg.tf = tf;
+          if (ind) for (const k of Object.keys(DEFAULT_IND)) if (typeof ind[k] === 'boolean') p.cfg.ind[k] = ind[k];
+          autopilotOverlay = { pane: i, coin, tf, list: Array.isArray(drawings) ? drawings : [] };
+          p.resetDrawingInteraction();
+          p.applyIndicatorVisibility();
+          if (changed) p.queueLoad();
+          else if (p.candles.length) {
+            p.heatVals = p.cfg.ind.heat ? heatCalc(p.candles) : null;
+            p.renderVolume(); p.renderMarkers(); p.updateLegend(null);
+            requestAnimationFrame(() => p.resize());
+          }
+          p.scheduleDraw();
+          return true;
+        },
+        drawings: (i, list) => {
+          const p = panes[i];
+          if (!autopilotActive || !p) return;
+          autopilotOverlay = { pane: i, coin: p.coin, tf: p.tf, list: Array.isArray(list) ? list : [] };
+          p.scheduleDraw();
+        },
+        overlay: () => autopilotOverlay,
+        restore: (snap, keepCurrent) => {
+          autopilotOverlay = null;
+          autopilotActive = false;
+          if (!snap) { redrawAll(); return; }
+          if (!keepCurrent) {
+            if ([1, 2, 4].includes(snap.layout) && snap.layout !== layout) setLayout(snap.layout);
+            snap.panes.forEach((st, i) => {
+              const p = panes[i];
+              if (!p) return;
+              const changed = p.cfg.coin !== st.coin || p.cfg.tf !== st.tf;
+              p.cfg.coin = st.coin; p.cfg.tf = st.tf;
+              p.cfg.ind = Object.assign({}, st.ind);
+              p.resetDrawingInteraction();
+              p.applyIndicatorVisibility();
+              if (changed) p.queueLoad();
+              else if (p.candles.length) {
+                p.heatVals = p.cfg.ind.heat ? heatCalc(p.candles) : null;
+                p.renderVolume(); p.renderMarkers(); p.updateLegend(null);
+                requestAnimationFrame(() => p.resize());
+              }
+              p.scheduleDraw();
+            });
+            if (snap.activeIdx < layout) setActive(snap.activeIdx);
+          }
+          redrawAll();
+        },
+      },
       coins: COINS,
       loadCandles,
       loadBotCandles,

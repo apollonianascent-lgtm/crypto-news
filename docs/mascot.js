@@ -9,6 +9,7 @@
     if (!bot || !bot.connectMascot || !panel || !document.getElementById('grid')) return;
 
     const KEY = 'cn_charts_saturn_mascot_v1';
+    const ap = { on: false }; // autopilot state, filled in below
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible = true;
     try { visible = localStorage.getItem(KEY) !== '0'; } catch (e) { /* use default */ }
@@ -111,6 +112,7 @@
     }
 
     function hideBubble() {
+      if (ap.on) return;
       bubble.hidden = true;
       current = null;
       reaction.className = 'sm-react';
@@ -133,7 +135,7 @@
     }
 
     function enqueue(e) {
-      if (!visible) return;
+      if (!visible || ap.on) return;
       if (queue.length >= 8) queue.shift();
       queue.push(e);
       if (!current || current.kind === 'scan') nextBubble();
@@ -383,6 +385,7 @@
     }
 
     function showClimbBubble(scan) {
+      if (ap.on) return;
       if (current && current.kind !== 'scan') return;
       current = { kind: 'scan' };
       bubble.textContent = 'Scanning ' + market(scan) + '…';
@@ -790,6 +793,7 @@
       sync();
       if (!visible) return;
       if (current && now >= until) nextBubble();
+      if (ap.on) apPlaceBadge();
       if (now - lastMove >= (running ? 6000 : 2000)) {
         if (!running) move(true);
         else if (!climb) {
@@ -798,7 +802,7 @@
           lastMove = now;
         }
       }
-      if (running && !current && now - lastScanBubble >= 10000) {
+      if (running && !ap.on && !current && now - lastScanBubble >= 10000) {
         const scan = bot.mascotScan();
         if (scan) {
           current = { kind: 'scan' };
@@ -817,6 +821,7 @@
       input.checked = visible;
       el.hidden = !visible;
       try { localStorage.setItem(KEY, visible ? '1' : '0'); } catch (e) { /* keep for this page */ }
+      if (!v && ap.on) apStop(false);
       queue = [];
       hideBubble();
       resetClimbing();
@@ -881,6 +886,241 @@
     }
     if (reduced.addEventListener) reduced.addEventListener('change', motionPreferenceChanged);
     else if (reduced.addListener) reduced.addListener(motionPreferenceChanged);
+
+
+    /* ---------- Autopilot: the mascot takes the focused chart and shows what the Paper Bot sees ---------- */
+    const AP_MIN_DWELL = 6500;      // readable pacing per scanned market
+    const AP_FOUND_DWELL = 11000;   // longer when the bot has a setup or entry
+    const AP_TRADE_ROTATE = 12000;  // rotate slowly among several open trades
+    const AP_IND = { vol: true, heat: true, ema20: true, ema50: true, ema200: true, rsi: true, trend: true, structure: true };
+    Object.assign(ap, { on: false, snap: null, pane: 0, shown: null, shownAt: 0, mode: 'scan', tradeKey: null, tradeIds: '', rotateAt: 0, timer: 0, text: '', kind: '' });
+    const chartsApi = () => window.__charts;
+    const apKey = (p) => p.coin + '|' + p.tf;
+    const sideWord = (s) => s === -1 ? 'Short' : 'Long';
+
+    const apBadge = document.createElement('div');
+    apBadge.id = 'saturn-autopilot';
+    apBadge.hidden = true;
+    apBadge.innerHTML = '<span class="sa-dot" aria-hidden="true"></span><span class="sa-label">Autopilot</span><button type="button" class="sa-exit" title="Exit autopilot (Esc)">Exit autopilot</button>';
+    document.body.appendChild(apBadge);
+    const apExit = apBadge.querySelector('.sa-exit');
+
+    function apPlaceBadge() {
+      if (apBadge.hidden) return;
+      const r = el.getBoundingClientRect();
+      const w = apBadge.offsetWidth || 150, h = apBadge.offsetHeight || 24;
+      let left = r.left + r.width / 2 - w / 2;
+      left = Math.max(4, Math.min(left, window.innerWidth - w - 4));
+      let top = r.bottom + 4;
+      if (top + h > window.innerHeight - 4) top = r.top - h - 4;
+      apBadge.style.transform = 'translate3d(' + Math.round(left) + 'px,' + Math.round(top) + 'px,0)';
+    }
+
+    function apSay(text, kind) {
+      ap.text = text; ap.kind = kind || 'auto';
+      queue = [];
+      current = { kind: 'autopilot' };
+      bubble.textContent = text;
+      bubble.dataset.kind = ap.kind;
+      bubble.hidden = false;
+      until = Infinity;
+      updateBubbleSide();
+    }
+
+    function apDrawings(view) {
+      const a = view && view.analysis;
+      const list = [];
+      if (!a) return list;
+      if (a.anchorTime != null) list.push({ type: 'avp', a: { t: a.anchorTime, p: a.close }, rows: 24, autopilot: true });
+      for (const z of a.zones || []) list.push({ type: 'zone', kind: z.type, low: z.low, high: z.high, t: z.time });
+      const line = (pts, color) => {
+        if (pts.length < 2) return;
+        const p1 = pts[pts.length - 2], p2 = pts[pts.length - 1];
+        if (p2.time > p1.time) list.push({ type: 'trend', a: { t: p1.time, p: p1.price }, b: { t: p2.time, p: p2.price }, color, dashed: true });
+      };
+      const sw = a.swings || [];
+      line(sw.filter((s) => s.kind === 'high'), '#f7b731');
+      line(sw.filter((s) => s.kind === 'low'), '#2a92fe');
+      const pos = view.position;
+      if (!pos && a.avp) {
+        list.push({ type: 'hline', price: a.avp.vah, color: '#c084fc', dashed: true });
+        list.push({ type: 'hline', price: a.avp.val, color: '#c084fc', dashed: true });
+      }
+      return list;
+    }
+
+    function apScanText(scan, view) {
+      const m = scan.coin + ' ' + scan.tf;
+      const sig = view && view.signal;
+      if (!sig) return { text: 'Scanning ' + m + '… waiting for enough candles to judge it.', found: false };
+      const reasons = (sig.reasons || []).filter((r) => !sig.side || r.side === sig.side || r.side === 0).map((r) => r.text);
+      const blockers = sig.blockers || [];
+      if (sig.side) {
+        return { text: m + ': ' + sideWord(sig.side) + ' setup. ' + (sig.entryReason || reasons.slice(0, 3).join('; ') || 'Entry conditions met') + '.', found: true };
+      }
+      if (blockers.length) return { text: m + ': no entry. ' + blockers.slice(0, 2).join('. ') + '.', found: blockers.length > 0 && (sig.longGroups >= 2 || sig.shortGroups >= 2) };
+      const lean = sig.longGroups > sig.shortGroups ? 'leaning long' : sig.shortGroups > sig.longGroups ? 'leaning short' : 'no clear side';
+      return { text: m + ': no entry yet, ' + lean + ' (' + sig.longGroups + ' long vs ' + sig.shortGroups + ' short groups).' + (reasons.length ? ' ' + reasons.slice(0, 2).join('; ') + '.' : ''), found: false };
+    }
+
+    function apTradeText(p, all) {
+      let t = 'In a trade: ' + sideWord(p.side) + ' ' + p.coin + ' ' + p.tf + '. Staying here until it closes.';
+      if (p.reason) t += ' Why I entered: ' + p.reason + '.';
+      if (all.length > 1) t += ' (' + (all.findIndex((q) => apKey(q) === apKey(p)) + 1) + ' of ' + all.length + ' open trades; rotating slowly.)';
+      return t;
+    }
+
+    function apShow(coin, tf) {
+      const c = chartsApi();
+      if (!c || !c.autopilot) return null;
+      const view = bot.autopilotView ? bot.autopilotView(coin, tf) : null;
+      const same = ap.shown && ap.shown.coin === coin && ap.shown.tf === tf;
+      if (same) c.autopilot.drawings(ap.pane, apDrawings(view));
+      else c.autopilot.show(ap.pane, coin, tf, AP_IND, apDrawings(view));
+      if (!same) { ap.shown = { coin, tf }; ap.shownAt = performance.now(); }
+      return view;
+    }
+
+    function apTick() {
+      if (!ap.on) return;
+      try {
+        const a = bot.account();
+        if (!a.running) {
+          apStop(false);
+          apSay('The Paper Bot is stopped. Press Start in the Paper Bot panel, then click me to start autopilot.', 'auto');
+          setTimeout(() => { if (!ap.on && current && current.kind === 'autopilot') { hideBubble(); } }, 6000);
+          return;
+        }
+        const now = performance.now();
+        const open = Object.values(a.positions || {}).filter((p) => p && p.coin && p.tf)
+          .sort((x, y) => (y.entryTime || 0) - (x.entryTime || 0));
+        if (open.length) {
+          const ids = open.map(apKey).sort().join(',');
+          let pick = open.find((p) => apKey(p) === ap.tradeKey);
+          if (ap.mode !== 'trade' || !pick) { pick = open[0]; ap.rotateAt = now; }
+          else if (open.length > 1 && now - ap.rotateAt >= AP_TRADE_ROTATE) {
+            const idx = open.findIndex((p) => apKey(p) === ap.tradeKey);
+            pick = open[(idx + 1) % open.length];
+            ap.rotateAt = now;
+          }
+          ap.mode = 'trade'; ap.tradeKey = apKey(pick); ap.tradeIds = ids;
+          const view = apShow(pick.coin, pick.tf);
+          apSay(apTradeText(pick, open), 'trade');
+          void view;
+        } else {
+          const scan = bot.mascotScan ? bot.mascotScan() : null;
+          const wasTrade = ap.mode === 'trade';
+          ap.mode = 'scan'; ap.tradeKey = null;
+          if (!scan) { apSay('Autopilot on. Waiting for the Paper Bot to scan the next market…', 'auto'); }
+          else {
+            const same = ap.shown && ap.shown.coin === scan.coin && ap.shown.tf === scan.tf;
+            const dwell = ap.found ? AP_FOUND_DWELL : AP_MIN_DWELL;
+            if (wasTrade || !ap.shown || same || now - ap.shownAt >= dwell) {
+              const view = apShow(scan.coin, scan.tf);
+              const t = apScanText(ap.shown, view);
+              ap.found = t.found;
+              apSay(t.text, 'auto');
+            } else {
+              // Keep the current market readable; refresh its explanation and drawings.
+              const view = bot.autopilotView ? bot.autopilotView(ap.shown.coin, ap.shown.tf) : null;
+              const c = chartsApi();
+              if (c && c.autopilot) c.autopilot.drawings(ap.pane, apDrawings(view));
+              const t = apScanText(ap.shown, view);
+              ap.found = ap.found || t.found;
+              apSay(t.text, 'auto');
+            }
+          }
+        }
+      } catch (e) { console.warn('Saturn autopilot update failed', e); }
+      apPlaceBadge();
+    }
+
+    function apStart() {
+      const c = chartsApi();
+      if (!c || !c.autopilot) return;
+      if (!bot.account().running) {
+        apSay('The Paper Bot is stopped. Press Start in the Paper Bot panel, then click me to start autopilot.', 'auto');
+        setTimeout(() => { if (!ap.on && current && current.kind === 'autopilot') hideBubble(); }, 6000);
+        return;
+      }
+      const st = c.state();
+      ap.snap = c.autopilot.snapshot();
+      ap.pane = st.activeIdx < st.layout ? st.activeIdx : 0;
+      ap.on = true; ap.shown = null; ap.mode = 'scan'; ap.tradeKey = null; ap.found = false;
+      el.classList.add('sm-autopilot');
+      el.dataset.autopilot = 'on';
+      apBadge.hidden = false;
+      cancelClimb(false);
+      apTick();
+      clearInterval(ap.timer);
+      ap.timer = setInterval(apTick, 1000);
+    }
+
+    // keepCurrent: Lee changed the chart himself, so leave his new choice in place.
+    function apStop(keepCurrent) {
+      if (!ap.on) return;
+      ap.on = false;
+      clearInterval(ap.timer); ap.timer = 0;
+      const c = chartsApi();
+      if (c && c.autopilot) c.autopilot.restore(ap.snap, !!keepCurrent);
+      ap.snap = null; ap.shown = null;
+      el.classList.remove('sm-autopilot');
+      delete el.dataset.autopilot;
+      apBadge.hidden = true;
+      if (current && current.kind === 'autopilot') hideBubble();
+      observedCoin = null;
+    }
+
+    function apToggle() { if (ap.on) apStop(false); else apStart(); }
+
+    // The mascot stays click-through for chart drawing; a click that lands on its body toggles autopilot.
+    const apHit = (e) => {
+      if (!visible || el.hidden || typeof e.clientX !== 'number') return false;
+      const r = el.getBoundingClientRect();
+      const sx = r.width / 140, sy = r.height / 124;
+      const bx = r.left + (14 + 8) * sx, by = r.top + (18 + 5) * sy;
+      if (!(e.clientX >= bx && e.clientX <= bx + 82 * sx && e.clientY >= by && e.clientY <= by + 78 * sy)) return false;
+      // Controls under the click-through mascot (buttons, selects, links) keep their own clicks.
+      const under = document.elementFromPoint(e.clientX, e.clientY);
+      if (under && under.closest && !under.closest('.tv-lightweight-charts') && under.closest('button, select, input, a, label, textarea, summary, [role=button]')) return false;
+      return true;
+    };
+    let apDown = false;
+    window.addEventListener('pointerdown', (e) => {
+      apDown = apHit(e);
+      if (!apDown) return;
+      e.preventDefault(); e.stopPropagation();
+    }, true);
+    window.addEventListener('pointerup', (e) => {
+      if (!apDown) return;
+      apDown = false;
+      e.preventDefault(); e.stopPropagation();
+      if (apHit(e)) apToggle();
+    }, true);
+    window.addEventListener('click', (e) => {
+      if (apHit(e)) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    apExit.addEventListener('click', (e) => { e.stopPropagation(); apStop(false); });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && ap.on) apStop(false);
+    }, true);
+
+    // Manual coin, timeframe, layout or indicator changes hand control back to Lee.
+    const apManual = (e) => {
+      if (!ap.on) return;
+      const t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('.coinpick, .tfs button, .lay, .inds button[data-ind]')) apStop(false);
+    };
+    document.addEventListener('pointerdown', apManual, true);
+    document.addEventListener('click', apManual, true);
+    document.addEventListener('change', apManual, true);
+
+    window.__saturnAutopilot = {
+      start: apStart, stop: () => apStop(false), toggle: apToggle,
+      state: () => ({ on: ap.on, pane: ap.pane, shown: ap.shown, mode: ap.mode, text: ap.text, snapshot: ap.snap }),
+    };
 
     el.hidden = !visible;
     prev = snapshot();
