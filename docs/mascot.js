@@ -1032,14 +1032,16 @@
           apSay(apTradeText(pick, open), 'trade');
           void view;
         } else {
-          const scan = bot.mascotScan ? bot.mascotScan() : null;
+          let scan = bot.mascotScan ? bot.mascotScan() : null;
+          if (scan && bot.liveEntriesEnabled && !bot.liveEntriesEnabled(scan.tf)) scan = null;
           const wasTrade = ap.mode === 'trade';
           ap.mode = 'scan'; ap.tradeKey = null;
           if (!scan) { apSay('Autopilot on. Waiting for the Paper Bot to scan the next market…', 'auto'); }
           else {
             const same = ap.shown && ap.shown.coin === scan.coin && ap.shown.tf === scan.tf;
             const dwell = ap.found ? AP_FOUND_DWELL : AP_MIN_DWELL;
-            if (wasTrade || !ap.shown || same || now - ap.shownAt >= dwell) {
+            const chartOnly = ap.shown && bot.liveEntriesEnabled && !bot.liveEntriesEnabled(ap.shown.tf);
+            if (wasTrade || chartOnly || !ap.shown || same || now - ap.shownAt >= dwell) {
               const view = apShow(scan.coin, scan.tf);
               const t = apScanText(ap.shown, view);
               ap.found = t.found;
