@@ -440,3 +440,35 @@ body::after{background-image:
 #paperbot .pb-daily-banner[hidden]{display:none}
 #paperbot .pb-daily-signals{margin:6px 2px}
 #paperbot .pb-daily-detail{margin-top:3px;color:var(--tx);font-size:.72rem}
+
+/* Saturn orb look (charts47): blue orb with fuzzy blue aura; autopilot trade tendrils */
+#saturn-mascot .sm-body,#saturn-mascot .sm-tentacle,#saturn-mascot .sm-ring,#saturn-mascot .sm-lens{opacity:0!important}
+#saturn-mascot .sm-orb{pointer-events:none}
+#saturn-mascot .sm-orb-aura{transform-box:view-box;transform-origin:48px 43.6px}
+#saturn-mascot[data-state=running] .sm-orb-aura{animation:sm-orb-pulse 3.2s ease-in-out infinite}
+#saturn-mascot .sm-orb-spikes{opacity:.62}
+#saturn-mascot .sm-orb-wisps{opacity:.5}
+#saturn-mascot[data-state=sleeping] .sm-orb-aura{opacity:.55}
+#saturn-mascot[data-state=sleeping] .sm-orb-body,#saturn-mascot[data-state=sleeping] .sm-orb-shine{opacity:.75}
+#saturn-mascot.sm-autopilot .sm-orb-spikes{opacity:.85}
+#saturn-mascot.sm-autopilot .sm-orb-halo{opacity:1}
+@keyframes sm-orb-pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.07);opacity:1}}
+#saturn-mascot .sm-eye{fill:#071a33}
+#saturn-mascot .sm-eye-happy path,#saturn-mascot .sm-eye-sad path{stroke:#071a33}
+.saturn-tendrils{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+.saturn-tendrils *{pointer-events:none}
+.saturn-tendrils .st-glow,.saturn-tendrils .st-core{stroke:none}
+.saturn-tendrils .st-glow{opacity:.26}
+.saturn-tendrils .st-core{opacity:.8}
+.saturn-tendrils .st-shine{fill:none;stroke:#ffffff;stroke-width:1;stroke-linecap:round;opacity:.6}
+.saturn-tendrils.st-mobile .st-glow{opacity:.16}
+.saturn-tendrils.st-mobile .st-core{opacity:.58}
+.saturn-tendrils.st-mobile .st-shine{stroke-width:.7;opacity:.4}
+.saturn-tendrils .st-win .st-glow,.saturn-tendrils .st-win .st-core{fill:#3fb950}
+.saturn-tendrils .st-loss .st-glow,.saturn-tendrils .st-loss .st-core{fill:#f85149}
+.saturn-tendrils .st-flat .st-glow,.saturn-tendrils .st-flat .st-core{fill:#6db8ff}
+.saturn-tendrils .st-line{animation:st-pulse 2.6s ease-in-out infinite}
+@keyframes st-pulse{0%,100%{opacity:.82}50%{opacity:1}}
+@media(max-width:760px){.saturn-tendrils .st-line{animation:none}}
+@media(prefers-reduced-motion:reduce){.saturn-tendrils .st-line{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#saturn-mascot .sm-orb-aura{animation:none!important}}

@@ -64,7 +64,7 @@
       planetRing(false) +
       '<g fill="#2a92fe">' +
       tentacles +
-      '<path d="M81.1 31.8Q86.6 43.6 87.3 46.2Q88.0 48.9 87.7 50.2Q87.4 51.6 86.5 53.5Q85.6 55.4 75.8 67.3Q66.0 79.1 64.4 80.2Q62.8 81.2 60.4 81.8Q58.0 82.4 43.5 78.7Q29.0 75.1 27.7 74.5Q26.3 73.9 24.8 72.7Q23.2 71.5 21.4 68.5Q19.5 65.4 14.4 54.5Q9.3 43.6 8.8 42.2Q8.3 40.8 8.2 38.9Q8.1 36.9 9.6 33.9Q11.0 30.9 17.6 22.6Q24.3 14.3 27.1 11.2Q29.9 8.1 32.3 6.7Q34.8 5.3 37.1 5.1Q39.4 4.9 53.1 8.5Q66.9 12.1 69.8 13.9Q72.7 15.6 74.1 17.8Q75.5 20.0 81.1 31.8Z"/>' +
+      '<path class="sm-body" d="M81.1 31.8Q86.6 43.6 87.3 46.2Q88.0 48.9 87.7 50.2Q87.4 51.6 86.5 53.5Q85.6 55.4 75.8 67.3Q66.0 79.1 64.4 80.2Q62.8 81.2 60.4 81.8Q58.0 82.4 43.5 78.7Q29.0 75.1 27.7 74.5Q26.3 73.9 24.8 72.7Q23.2 71.5 21.4 68.5Q19.5 65.4 14.4 54.5Q9.3 43.6 8.8 42.2Q8.3 40.8 8.2 38.9Q8.1 36.9 9.6 33.9Q11.0 30.9 17.6 22.6Q24.3 14.3 27.1 11.2Q29.9 8.1 32.3 6.7Q34.8 5.3 37.1 5.1Q39.4 4.9 53.1 8.5Q66.9 12.1 69.8 13.9Q72.7 15.6 74.1 17.8Q75.5 20.0 81.1 31.8Z"/>' +
       '</g>' +
       planetRing(true) +
       '<g class="sm-eyes"><g class="sm-eye-lids"><g class="sm-blink">' +
@@ -80,6 +80,51 @@
       '<g transform="translate(13 -15)"><g class="sm-sleep" fill="#a9cfff"><path d="M86 8h10v2.5l-6 6.5h6V20H85.5v-2.5l6-6.5H86Z"/><path d="M99 0h7v2l-4 4.5h4V9h-7V7l4-4.5h-4Z"/></g></g>' +
       '</svg></div></div>';
     document.body.appendChild(el);
+    const svgEl = el.querySelector('svg');
+
+    // ---- Saturn orb look (charts47): blue orb, dark eyes, fuzzy blue aura. Visual only. ----
+    const orbC = { x: 48, y: 43.6 };
+    let orbSpikes = '';
+    const SPIKES = 44;
+    for (let n = 0; n < SPIKES; n++) {
+      const a = (n / SPIKES) * Math.PI * 2 + (n % 2) * .03;
+      const inner = 27.5;
+      const len = 7 + ((n * 7) % 5) * 1.6 + (n % 3) * 1.1;
+      const half = .034 + (n % 3) * .008;
+      const pt = (r, ang) => (orbC.x + Math.cos(ang) * r).toFixed(1) + ' ' + (orbC.y + Math.sin(ang) * r).toFixed(1);
+      orbSpikes += '<path d="M' + pt(inner, a - half) + 'Q' + pt(inner + len * .6, a - half * .4) + ' ' + pt(inner + len, a + .05) +
+        'Q' + pt(inner + len * .6, a + half * .4) + ' ' + pt(inner, a + half) + 'Z"/>';
+    }
+    let orbWisps = '';
+    for (let n = 0; n < 7; n++) {
+      const a = (n / 7) * Math.PI * 2 + .4;
+      const r0 = 30, r1 = 40 + (n % 3) * 3;
+      const sx = orbC.x + Math.cos(a) * r0, sy = orbC.y + Math.sin(a) * r0;
+      const ex = orbC.x + Math.cos(a + .35) * r1, ey = orbC.y + Math.sin(a + .35) * r1;
+      const cx = orbC.x + Math.cos(a + .05) * (r1 + 4), cy = orbC.y + Math.sin(a + .05) * (r1 + 4);
+      orbWisps += '<path d="M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '"/>';
+    }
+    const orbMarkup =
+      '<defs>' +
+      '<radialGradient id="sm-orb-grad" cx="38%" cy="32%" r="72%">' +
+      '<stop offset="0" stop-color="#bfe2ff"/><stop offset=".28" stop-color="#5fb0ff"/><stop offset=".62" stop-color="#2a92fe"/><stop offset="1" stop-color="#1257b8"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="sm-orb-glow" cx="50%" cy="50%" r="50%">' +
+      '<stop offset="0" stop-color="#4aa6ff" stop-opacity=".55"/><stop offset=".55" stop-color="#2a92fe" stop-opacity=".28"/><stop offset="1" stop-color="#2a92fe" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '<filter id="sm-orb-soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.6"/></filter>' +
+      '</defs>' +
+      '<g class="sm-orb" pointer-events="none">' +
+      '<g class="sm-orb-aura">' +
+      '<circle class="sm-orb-halo" cx="' + orbC.x + '" cy="' + orbC.y + '" r="50" fill="url(#sm-orb-glow)"/>' +
+      '<g class="sm-orb-spikes" fill="#4aa6ff" filter="url(#sm-orb-soft)">' + orbSpikes + '</g>' +
+      '<g class="sm-orb-wisps" fill="none" stroke="#6db8ff" stroke-width="1.3" stroke-linecap="round">' + orbWisps + '</g>' +
+      '</g>' +
+      '<circle class="sm-orb-rim" cx="' + orbC.x + '" cy="' + orbC.y + '" r="30.5" fill="none" stroke="#9fd0ff" stroke-width="1.2" opacity=".55"/>' +
+      '<circle class="sm-orb-body" cx="' + orbC.x + '" cy="' + orbC.y + '" r="29.5" fill="url(#sm-orb-grad)"/>' +
+      '<ellipse class="sm-orb-shine" cx="' + (orbC.x - 10) + '" cy="' + (orbC.y - 13) + '" rx="9" ry="5.5" transform="rotate(-28 ' + (orbC.x - 10) + ' ' + (orbC.y - 13) + ')" fill="#ffffff" opacity=".38"/>' +
+      '</g>';
+    svgEl.insertAdjacentHTML('afterbegin', orbMarkup);
     const bubble = el.querySelector('.sm-bubble');
     const reaction = el.querySelector('.sm-react');
 
@@ -426,7 +471,7 @@
     }
 
     function startClimb() {
-      if (!visible || !running || document.hidden) return;
+      if (!visible || !running || document.hidden || ap.on || apReturning) return;
       const now = performance.now();
       if (now - lastClimbAt < REACH_INTERVAL) { scheduleClimb(); return; }
       const list = visibleAreas();
@@ -733,6 +778,8 @@
 
     function move(immediate, initial) {
       if (!visible) return;
+      if (apReturning) return;
+      if (ap.on) { apPinCenter(false); return; }
       const list = areas();
       if (!list.length) return;
       const w = el.offsetWidth || 68, h = el.offsetHeight || 64;
@@ -787,6 +834,8 @@
 
     function keepInPlace() {
       if (!visible) return;
+      if (apReturning) return;
+      if (ap.on) { apPinCenter(false); return; }
       if (!running || !placed) { move(true); return; }
       const list = visibleAreas();
       if (!list.length) return;
@@ -808,7 +857,8 @@
       sync();
       if (!visible) return;
       if (current && now >= until) nextBubble();
-      if (ap.on) apPlaceBadge();
+      if (ap.on) { apPlaceBadge(); apPinCenter(false); }
+      scheduleTendrils();
       if (now - lastMove >= (running ? 6000 : 2000)) {
         if (!running) move(true);
         else if (!climb) {
@@ -1061,6 +1111,57 @@
       apPlaceBadge();
     }
 
+    // Autopilot placement (charts47): the orb sits fixed at the center of the visible charts area.
+    let apHome = null;
+    let apReturning = false;
+    let apReturnTimer = 0;
+    function apCenterTarget() {
+      const list = visibleAreas();
+      const w = el.offsetWidth || 72, h = el.offsetHeight || 64;
+      let left, top, right, bottom;
+      if (list.length) {
+        left = Math.min(...list.map((a) => a.left)); top = Math.min(...list.map((a) => a.top));
+        right = Math.max(...list.map((a) => a.right)); bottom = Math.max(...list.map((a) => a.bottom));
+      } else {
+        const g = document.getElementById('grid').getBoundingClientRect();
+        left = g.left; top = g.top; right = g.right; bottom = g.bottom;
+      }
+      top = Math.max(top, 0); bottom = Math.min(bottom, window.innerHeight);
+      let cx = (left + right) / 2, cy = (top + bottom) / 2;
+      // Keep clear of the right price axis of whichever chart the orb sits over.
+      const under = list.find((a) => cx >= a.left && cx <= a.right && cy >= a.top && cy <= a.bottom) || list[0];
+      if (under) {
+        let axis = 64;
+        try {
+          const c = chartsApi();
+          const p = c && c.panes && c.panes.find((q) => q.el === under.pane);
+          const aw = p && p.chart ? p.chart.priceScale('right').width() : 0;
+          if (aw > 0) axis = aw;
+        } catch (e) { /* default axis width */ }
+        const limit = under.right - axis - w / 2 - 6;
+        // Only on mobile, where charts are stacked and each one's price axis is at the right edge.
+        if (mobileView()) cx = Math.min(cx, under.right - axis - w / 2 - 10);
+      }
+      return { x: cx - w / 2, y: cy - h / 2 };
+    }
+    function apGlide(nx, ny) {
+      const w = el.offsetWidth || 72, h = el.offsetHeight || 64;
+      x = clamp(nx, 0, Math.max(0, window.innerWidth - w));
+      y = clamp(ny, 0, Math.max(0, window.innerHeight - h));
+      el.style.transition = reduced.matches ? 'none' : 'transform .9s ease-in-out';
+      el.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+      placed = true;
+      updateBubbleSide();
+      setTimeout(() => { updateBubbleSide(); apPlaceBadge(); scheduleTendrils(); }, reduced.matches ? 0 : 950);
+    }
+    function apPinCenter(animate) {
+      if (!ap.on || !visible) return;
+      const t = apCenterTarget();
+      if (!animate && Math.abs(t.x - x) < 1 && Math.abs(t.y - y) < 1) return;
+      if (animate) apGlide(t.x, t.y);
+      else { setBody(t.x, t.y); apPlaceBadge(); }
+    }
+
     function apStart() {
       const c = chartsApi();
       if (!c || !c.autopilot) return;
@@ -1073,11 +1174,15 @@
       ap.snap = c.autopilot.snapshot();
       ap.pane = st.activeIdx < st.layout ? st.activeIdx : 0;
       ap.on = true; ap.shown = null; ap.mode = 'scan'; ap.tradeKey = null; ap.found = false;
+      freezeBody();
+      apHome = { x, y };
       el.classList.add('sm-autopilot');
       el.dataset.autopilot = 'on';
       apBadge.hidden = false;
       cancelClimb(false);
       apTick();
+      apPinCenter(true);
+      scheduleTendrils();
       clearInterval(ap.timer);
       ap.timer = setInterval(apTick, 1000);
     }
@@ -1095,6 +1200,20 @@
       apBadge.hidden = true;
       if (current && current.kind === 'autopilot') hideBubble();
       observedCoin = null;
+      clearTendrils();
+      cancelClimb(false);
+      if (apHome) {
+        const home = apHome; apHome = null;
+        apReturning = true;
+        apGlide(home.x, home.y);
+        clearTimeout(apReturnTimer);
+        apReturnTimer = setTimeout(() => {
+          apReturnTimer = 0;
+          apReturning = false;
+          el.style.transition = 'none';
+          scheduleClimb();
+        }, reduced.matches ? 50 : 1000);
+      }
     }
 
     function apToggle() { if (ap.on) apStop(false); else apStart(); }
@@ -1148,8 +1267,183 @@
       state: () => ({ on: ap.on, pane: ap.pane, shown: ap.shown, mode: ap.mode, text: ap.text, snapshot: ap.snap }),
     };
 
+
+    /* ---------- Autopilot trade tendrils (charts47): thin glowing lines from the orb to open Paper Bot positions ---------- */
+    const TENDRIL_MAX = { desktop: 6, mobile: 3 };
+    const tendrilLayers = new Map(); // mainwrap -> svg
+    let tendrilTimer = 0;
+    let tendrilLast = '';
+    const tendrilState = { count: 0, lines: [] };
+
+    function tendrilLayer(wrap) {
+      let layer = tendrilLayers.get(wrap);
+      if (layer && layer.parentNode === wrap) return layer;
+      layer = document.createElementNS(NS, 'svg');
+      layer.setAttribute('class', 'saturn-tendrils');
+      layer.setAttribute('aria-hidden', 'true');
+      layer.setAttribute('focusable', 'false');
+      wrap.insertBefore(layer, wrap.firstChild);
+      tendrilLayers.set(wrap, layer);
+      return layer;
+    }
+    function clearTendrils() {
+      for (const [wrap, layer] of tendrilLayers) {
+        if (layer.parentNode) layer.parentNode.removeChild(layer);
+        tendrilLayers.delete(wrap);
+      }
+      tendrilLast = '';
+      tendrilState.count = 0;
+      tendrilState.lines = [];
+      delete el.dataset.tendrils;
+    }
+    function tendrilTargets() {
+      const c = chartsApi();
+      const out = [];
+      if (!c || !c.panes) return out;
+      const positions = Object.values(bot.account().positions || {});
+      if (!positions.length) return out;
+      for (const pane of c.panes) {
+        if (!pane || !pane.el || (pane.isVisible && !pane.isVisible())) continue;
+        const wrap = pane.el.querySelector('.mainwrap');
+        if (!wrap) continue;
+        const wr = wrap.getBoundingClientRect();
+        if (wr.width < 40 || wr.height < 40 || wr.bottom < 0 || wr.top > window.innerHeight || wr.right < 0 || wr.left > window.innerWidth) continue;
+        for (const b of pane.botPositionBoxes || []) {
+          const pos = positions.find((p) => p.coin === b.coin && p.tf === b.tf);
+          if (!pos || b.ye == null || !Number.isFinite(b.ye)) continue;
+          if (b.ye < 0 || b.ye > wr.height) continue;
+          // Aim at the entry line, a little in from the right edge of the position box.
+          const bx = Math.max(b.x1 || 0, Math.min(b.x2 || wr.width, wr.width) - Math.min(70, wr.width * .18));
+          let pnl = b.live && Number.isFinite(b.live.pnl) ? b.live.pnl : null;
+          if (pnl == null && pane.candles && pane.candles.length && pane.coin === pos.coin) {
+            const mark = pane.candles[pane.candles.length - 1].close;
+            pnl = pos.side * (mark - pos.entry) * Math.abs(pos.qty || 0);
+          }
+          out.push({ wrap, pane, coin: pos.coin, tf: pos.tf, x: bx, y: b.ye, pnl: pnl == null ? 0 : pnl,
+            sign: pnl == null || Math.abs(pnl) < 1e-9 ? 'flat' : pnl > 0 ? 'win' : 'loss' });
+        }
+      }
+      return out;
+    }
+    let tendrilPhase = 0;
+    let tendrilAnimTimer = 0;
+    function tendrilShape(sx, sy, tx, ty, i, phase, mobile) {
+      const dx = tx - sx, dy = ty - sy, len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;
+      const bend = Math.min(mobile ? 16 : 42, len * .15) * (i % 2 ? -1 : 1);
+      const c1 = { x: sx + dx * .32 + nx * bend, y: sy + dy * .32 + ny * bend };
+      const c2 = { x: sx + dx * .68 - nx * bend * .55, y: sy + dy * .68 - ny * bend * .55 };
+      const n = mobile ? 18 : 30;
+      const amp = Math.min(mobile ? 5 : 12, len * .04);
+      const waves = Math.max(1.1, Math.min(2.6, len / 220));
+      const f = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+      const spine = [];
+      const outline = (scale, base, tip) => {
+        const left = [], right = [];
+        for (let k = 0; k <= n; k++) {
+          const t = k / n, u = 1 - t;
+          let px = u*u*u*sx + 3*u*u*t*c1.x + 3*u*t*t*c2.x + t*t*t*tx;
+          let py = u*u*u*sy + 3*u*u*t*c1.y + 3*u*t*t*c2.y + t*t*t*ty;
+          const ddx = 3*u*u*(c1.x - sx) + 6*u*t*(c2.x - c1.x) + 3*t*t*(tx - c2.x);
+          const ddy = 3*u*u*(c1.y - sy) + 6*u*t*(c2.y - c1.y) + 3*t*t*(ty - c2.y);
+          const d = Math.hypot(ddx, ddy) || 1;
+          const hx = -ddy / d, hy = ddx / d;
+          const env = Math.sin(Math.PI * Math.min(1, t * 1.15)) * (1 - t * .35);
+          const wave = Math.sin(t * Math.PI * 2 * waves - phase + i * 1.3) * amp * env;
+          px += hx * wave; py += hy * wave;
+          if (scale === 1) spine.push([px, py]);
+          const half = ((base * Math.pow(1 - t, 1.25) + tip * t) * scale) / 2;
+          left.push([px + hx * half, py + hy * half]);
+          right.push([px - hx * half, py - hy * half]);
+        }
+        const pts = left.concat(right.reverse());
+        return 'M' + pts.map(f).join('L') + 'Z';
+      };
+      const base = mobile ? 4.2 : 6.4, tip = mobile ? .7 : .9;
+      const core = outline(1, base, tip);
+      const glow = outline(2.6, base, tip * 2.2);
+      return { core, glow, spine: 'M' + spine.map(f).join('L') };
+    }
+
+    function drawTendrils() {
+      if (!ap.on || !visible || el.hidden || document.hidden) { if (tendrilLayers.size) clearTendrils(); return; }
+      const mobile = mobileView();
+      const targets = tendrilTargets().slice(0, mobile ? TENDRIL_MAX.mobile : TENDRIL_MAX.desktop);
+      if (!targets.length) { if (tendrilLayers.size) clearTendrils(); return; }
+      const o = bodyOffset();
+      const er = el.getBoundingClientRect();
+      const center = { x: er.left + o.x, y: er.top + o.y };
+      const used = new Set();
+      const lines = [];
+      const keep = [];
+      const byWrap = new Map();
+      targets.forEach((t, i) => {
+        if (!byWrap.has(t.wrap)) byWrap.set(t.wrap, []);
+        byWrap.get(t.wrap).push(Object.assign({ i }, t));
+      });
+      for (const [wrap, list] of byWrap) {
+        used.add(wrap);
+        const layer = tendrilLayer(wrap);
+        const wr = wrap.getBoundingClientRect();
+        layer.setAttribute('viewBox', '0 0 ' + wr.width.toFixed(1) + ' ' + wr.height.toFixed(1));
+        layer.setAttribute('preserveAspectRatio', 'none');
+        const sx = center.x - wr.left, sy = center.y - wr.top;
+        for (const t of list) {
+          const key = t.coin + '|' + t.tf;
+          let g = [...layer.querySelectorAll('.st-line')].find((q) => q.getAttribute('data-key') === key);
+          if (!g) {
+            g = document.createElementNS(NS, 'g');
+            g.setAttribute('data-key', key);
+            g.innerHTML = '<path class="st-glow"/><path class="st-core"/><path class="st-shine"/>';
+            g.style.animationDelay = (-t.i * .7).toFixed(1) + 's';
+            layer.appendChild(g);
+          }
+          g.setAttribute('class', 'st-line st-' + t.sign);
+          g.setAttribute('data-coin', t.coin);
+          g.setAttribute('data-tf', t.tf);
+          g.setAttribute('data-sign', t.sign);
+          const shape = tendrilShape(sx, sy, t.x, t.y, t.i, tendrilPhase, mobile);
+          g.children[0].setAttribute('d', shape.glow);
+          g.children[1].setAttribute('d', shape.core);
+          g.children[2].setAttribute('d', shape.spine);
+          keep.push(g);
+          lines.push({ coin: t.coin, tf: t.tf, sign: t.sign, pnl: t.pnl });
+        }
+        [...layer.querySelectorAll('.st-line')].forEach((q) => { if (!keep.includes(q)) q.remove(); });
+
+        layer.classList.toggle('st-mobile', mobile);
+      }
+      for (const [wrap, layer] of tendrilLayers) {
+        if (!used.has(wrap)) { if (layer.parentNode) layer.parentNode.removeChild(layer); tendrilLayers.delete(wrap); }
+      }
+      tendrilState.count = lines.length;
+      tendrilState.lines = lines;
+      el.dataset.tendrils = String(lines.length);
+    }
+    // Gentle wriggle: re-shape existing tendrils at a modest rate; paused for reduced motion, hidden tabs and mobile.
+    function tendrilWriggle() {
+      if (tendrilAnimTimer || !tendrilLayers.size || !ap.on || reduced.matches || document.hidden || mobileView()) return;
+      tendrilAnimTimer = setTimeout(() => {
+        tendrilAnimTimer = 0;
+        if (!tendrilLayers.size || !ap.on || reduced.matches || document.hidden) return;
+        tendrilPhase = (tendrilPhase + .38) % (Math.PI * 2);
+        try { drawTendrils(); } catch (e) { console.warn('Saturn tendril update failed', e); }
+        tendrilWriggle();
+      }, 140);
+    }
+    function scheduleTendrils() {
+      if (tendrilTimer) return;
+      tendrilTimer = setTimeout(() => {
+        tendrilTimer = 0;
+        try { drawTendrils(); } catch (e) { console.warn('Saturn tendril update failed', e); }
+        tendrilWriggle();
+      }, mobileView() ? 500 : 300);
+    }
+    window.__saturnTendrils = () => ({ on: ap.on, count: tendrilState.count, lines: tendrilState.lines.map((l) => Object.assign({}, l)) });
+
     el.hidden = !visible;
     prev = snapshot();
+    setInterval(scheduleTendrils, 400);
     bot.connectMascot(() => {
       // A decorative error must never interrupt the paper bot.
       try {
