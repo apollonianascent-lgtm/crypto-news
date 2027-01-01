@@ -115,7 +115,7 @@
       },
     },
     // Realistic exits for new 4h and 1D swing trades only.
-    swingExits: { enabled: true, maxStopPct: 0.08, stopMode: 'tighten', maxTargetPct: 0.08, minRewardRisk: 1.5, partial: 'half', levelMode: 'minimum' },
+    swingExits: { enabled: true, maxStopPct: 0.08, clampStopPct: 0.03, stopMode: 'tighten', maxTargetPct: 0.08, minRewardRisk: 1.5, partial: 'half', levelMode: 'minimum' },
     scan: {
       timeframes: ['1m', '5m', '15m', '1h', '4h', '1D'], // live paper scans every configured timeframe
       renderMs: 1000,          // throttle panel updates while scanning many markets
@@ -1488,7 +1488,17 @@
       profile.swingExits = BOT_CONFIG.swingExits;
     }
     if (profile && tf === '15m') profile.nearbyTargetMinRR = 1.35;
-    if (profile) return profilePlan(cs, i, side, atr, swings, vp, patterns, profile);
+    if (profile) {
+      const plan = profilePlan(cs, i, side, atr, swings, vp, patterns, profile);
+      // Preserve existing entries and targets; only limit the stop of new swing trades.
+      const clamp = profile.swingExits && profile.swingExits.clampStopPct;
+      if (plan && clamp > 0 && plan.risk > plan.entry * clamp + 1e-12) {
+        plan.stop = plan.entry - side * plan.entry * clamp;
+        plan.risk = Math.abs(plan.entry - plan.stop);
+        plan.rr = Math.abs(plan.target - plan.entry) / plan.risk;
+      }
+      return plan;
+    }
     const entry = cs[i].close;
     const buf = atr * BOT_CONFIG.stopBufferAtr;
     let stop = null;
