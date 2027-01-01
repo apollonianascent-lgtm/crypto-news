@@ -854,6 +854,26 @@
       this.pointerType = 'mouse';
       this.buildStyleBar();
 
+      this.createCharts();
+      window.matchMedia('(max-width: 759px)').addEventListener('change', () => {
+        if (!this.drag) this.chart.applyOptions({ handleScroll: defaultHandleScroll() });
+        this.rsiChart.applyOptions({ handleScroll: defaultHandleScroll() });
+      });
+
+      this.heatBands = { bounds: null, bands: [] };
+
+      this.syncScales();
+      this.bindEvents();
+      this.applyIndicatorVisibility();
+
+      const resize = () => this.resize();
+      this.ro = new ResizeObserver(resize);
+      this.ro.observe(this.mainEl);
+      this.ro.observe(this.rsiEl);
+    }
+
+    // Builds the Lightweight Charts instances. Also used to recreate a chart that broke.
+    createCharts() {
       const o = baseChartOpts();
       this.chart = LightweightCharts.createChart(this.mainEl, o);
       this.candleSeries = this.chart.addCandlestickSeries({
@@ -875,10 +895,6 @@
       ro.rightPriceScale = { borderColor: '#242424', scaleMargins: { top: 0.12, bottom: 0.12 } };
       ro.timeScale = Object.assign({}, ro.timeScale, { visible: true });
       this.rsiChart = LightweightCharts.createChart(this.rsiEl, ro);
-      window.matchMedia('(max-width: 759px)').addEventListener('change', () => {
-        if (!this.drag) this.chart.applyOptions({ handleScroll: defaultHandleScroll() });
-        this.rsiChart.applyOptions({ handleScroll: defaultHandleScroll() });
-      });
       this.rsiSeries = this.rsiChart.addLineSeries({ color: '#e879f9', lineWidth: 2, priceLineVisible: false, lastValueVisible: true, priceFormat: { type: 'price', precision: 1, minMove: 0.1 } });
       this.rsiSeries.createPriceLine({ price: 70, color: 'rgba(248,81,73,.85)', lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: '' });
       this.rsiSeries.createPriceLine({ price: 50, color: 'rgba(163,163,163,.25)', lineWidth: 1, lineStyle: 3, axisLabelVisible: false, title: '' });
@@ -890,7 +906,6 @@
         autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }),
       });
 
-      this.heatBands = { bounds: null, bands: [] };
       const heatView = {
         zOrder: () => 'bottom',
         renderer: () => ({ draw: (target) => target.useMediaCoordinateSpace((scope) => this.paintHeatBands(scope.context, scope.mediaSize)) }),
@@ -902,15 +917,6 @@
         paneViews: () => heatViews,
         autoscaleInfo: () => null,
       });
-
-      this.syncScales();
-      this.bindEvents();
-      this.applyIndicatorVisibility();
-
-      const resize = () => this.resize();
-      this.ro = new ResizeObserver(resize);
-      this.ro.observe(this.mainEl);
-      this.ro.observe(this.rsiEl);
     }
 
     get coin() { return this.cfg.coin; }
@@ -1231,6 +1237,11 @@
           this.axisAligned = false;
         }
         this.crossTime = null;
+        // Dragging the price axis turns auto-scale off and locks the visible price range.
+        // That range belongs to the previous market, so a different coin (or timeframe)
+        // would be drawn far outside it and look like the chart disappeared.
+        const marketChanged = !this.loaded || this.loaded.coin !== coin || this.loaded.tf !== tf;
+        if (marketChanged) this.restoreAutoScale();
         this.candleSeries.setData(candles.map((c) => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
         this.renderIndicators();
         if (resetView) {
@@ -1264,7 +1275,72 @@
         this.loaded = { coin, tf };
       } catch (e) {
         if (seq !== this.loadSeq) return;
+        if (this.candles.length && this.chartBroken()) {
+          this.recoverChart('load failed: ' + (e && e.message ? e.message : e));
+          return;
+        }
         this.setStatus('Could not load ' + coin + ' data. ' + (e && e.message ? e.message : ''), true);
+      }
+    }
+
+    restoreAutoScale() {
+      this.frozenScale = false;
+      for (const c of [this.chart, this.rsiChart]) {
+        try { c.priceScale('right').applyOptions({ autoScale: true }); } catch (e) { /* ignore */ }
+      }
+    }
+
+    // True when the chart library lost its canvases or they collapsed to no size.
+    chartBroken() {
+      try {
+        if (!this.mainEl.isConnected) return false;
+        const cs = [...this.mainEl.querySelectorAll('canvas')];
+        if (!cs.length || !this.rsiEl.querySelector('canvas')) return true;
+        const w = this.mainEl.clientWidth, h = this.mainEl.clientHeight;
+        if (w > 0 && h > 0 && !cs.some((c) => c.width > 0 && c.height > 0 && c.getBoundingClientRect().width > 0)) return true;
+        return false;
+      } catch (e) { return true; }
+    }
+
+    // Safety net: rebuild this pane's charts and reload its data.
+    recoverChart(reason) {
+      const now = Date.now();
+      if (this.recovering || (this.lastRecover && now - this.lastRecover < 5000)) return false;
+      this.recovering = true;
+      this.lastRecover = now;
+      try {
+        console.warn('Recreating chart ' + (this.i + 1) + ' (' + this.coin + ' ' + this.tf + '): ' + reason);
+        try { this.chart.remove(); } catch (e) { /* ignore */ }
+        try { this.rsiChart.remove(); } catch (e) { /* ignore */ }
+        this.mainEl.replaceChildren();
+        this.rsiEl.replaceChildren();
+        this.createCharts();
+        this.syncScales();
+        this.marginKey = null;
+        this.axisAligned = false;
+        this.indicatorCs = null;
+        this.liveDirty = false;
+        this.liveFrom = null;
+        this.applyIndicatorVisibility();
+        this.loaded = null;
+        this.resize();
+        this.load(true);
+        return true;
+      } catch (e) {
+        console.warn('Chart recovery failed', e);
+        return false;
+      } finally {
+        this.recovering = false;
+      }
+    }
+
+    healthCheck() {
+      if (!this.isVisible() || document.hidden) return;
+      if (this.chartBroken()) {
+        const w = this.mainEl.clientWidth, h = this.mainEl.clientHeight;
+        if (w > 0 && h > 0) { try { this.resize(); } catch (e) { /* ignore */ } }
+        if (this.chartBroken()) this.recoverChart('chart canvas missing or zero-sized');
+        return;
       }
     }
 
@@ -1454,6 +1530,13 @@
 
     /* live trade from websocket */
     onTrade(price, size, tsMs) {
+      try { this.applyTrade(price, size, tsMs); } catch (e) {
+        console.warn('Live chart update failed', e);
+        if (this.chartBroken()) this.recoverChart('live update failed');
+      }
+    }
+
+    applyTrade(price, size, tsMs) {
       if (!this.candles.length || !this.loaded || this.loaded.coin !== this.coin || this.loaded.tf !== this.tf) return;
       const sec = TFS[this.tf].sec;
       const t = Math.floor((tsMs || Date.now()) / 1000);
@@ -1682,6 +1765,19 @@
     }
 
     drawOverlay() {
+      try {
+        this.paintOverlay();
+        this.overlayErrors = 0;
+      } catch (e) {
+        // Never leave the overlay half-drawn or stop later redraws because of one bad frame.
+        this.overlayErrors = (this.overlayErrors || 0) + 1;
+        console.warn('Chart overlay draw failed', e);
+        try { this.ctx.restore(); } catch (e2) { /* ignore */ }
+        if (this.overlayErrors >= 3 && this.chartBroken()) this.recoverChart('overlay errors');
+      }
+    }
+
+    paintOverlay() {
       const cv = this.canvas, ctx = this.ctx;
       const area = this.plotArea();
       const dpr = window.devicePixelRatio || 1;
@@ -3503,8 +3599,10 @@
       try { const s = await loadStats(coin); if (p.coin === coin && isFinite(s.open)) { p.dayOpen = s.open; p.updateQuote(); } } catch (e) { /* ignore */ }
     });
   }, 300000);
+  setInterval(() => { panes.forEach((p) => { try { p.healthCheck(); } catch (e) { /* ignore */ } }); }, 4000);
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
+      panes.forEach((p) => { try { p.healthCheck(); } catch (e) { /* ignore */ } });
       panes.forEach((p) => { if (p.isVisible() && p.loaded) p.refreshTail(); });
       if (!live.ws || live.ws.readyState > 1) connectWs();
     }
