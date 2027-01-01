@@ -34,7 +34,7 @@
       candlestick: 1,
       pattern: 1,
     },
-    // Stop distance for the dedicated 1m entries: EMA crossover, RSI/SMA continuation and RSI top short.
+    // Stop distance for the dedicated 1m entries: EMA crossover and RSI top short.
     oneMinStopAtr: 2.0,
     oneMinMaxLeverage: 1,           // Maximum notional per 1m trade, as a multiple of balance.
     // Independent crossover scalp. Only closed candles on this timeframe trigger it.
@@ -43,8 +43,7 @@
     emaContShort: { enabled: true, windowBars: 3, requireRedClose: false },
     // Upward EMA 20/50 cross while both EMAs remain below EMA 200. near200Atr: null means unlimited.
     recoveryLong: { enabled: true, near200Atr: 0.5, stopLookbackBars: 15, stopBufferAtr: 0.1, lossCooldownBars: 20 },
-    // Dedicated RSI entries on 1m: long continuation with stacked EMAs, and short reversals after an RSI top.
-    rsiSmaCrossEntry: { enabled: true, tf: '1m', long: true, short: false },
+    // Dedicated RSI entry on 1m: short reversals after an RSI top.
     rsiTopShort: { level: 69, dropPts: 2, pullbackExit: false },
     // Invisible 1m support and resistance zones from high-volume candles.
     feeFilter: { enabled: true, minMoveFeeMult: 5 },
@@ -624,21 +623,6 @@
     return plan;
   }
 
-  // Trend continuation on closed 1m candles only. RSI must newly cross above its
-  // SMA 14 while all three EMAs are stacked upward. Absolute RSI levels do not gate it.
-  function ruleRsiSmaCrossEntry(ctx) {
-    const cfg = BOT_CONFIG.rsiSmaCrossEntry;
-    const { prep, i, cs, e20, e50, e200 } = ctx;
-    if (!cfg || !cfg.enabled || prep.tf !== '1m' || prep.tf !== cfg.tf || i < 1 || !cs[i]) return null;
-    if (e20 == null || e50 == null || e200 == null) return null;
-    if (!(cfg.long !== false && e20 > e50 && e20 > e200 && e50 > e200)) return null;
-    const ma = rsiMaOf(prep), rsi = prep.rsi;
-    if ([rsi[i - 1], rsi[i], ma[i - 1], ma[i]].some((v) => v == null || !isFinite(v))) return null;
-    if (!(rsi[i - 1] <= ma[i - 1] && rsi[i] > ma[i])) return null;
-    const plan = dedicatedScalpPlan(ctx, 1);
-    return plan ? { side: 1, plan, label: 'RSI×SMA in uptrend (1m)', rule: 'rsiSmaCrossEntry', rsi: rsi[i] } : null;
-  }
-
   // Reversal short on closed 1m candles, independent of EMA alignment.
   // Track the RSI peak above 69 and short on the first drop of at least 2 points.
   function rsiTopPeaks(rsi) {
@@ -1147,7 +1131,7 @@
     ruleSupertrend(ctx);
     ruleStructure(ctx);
     ruleBos(ctx);
-    // On 1m, general RSI votes are disabled; only the dedicated continuation rule may use RSI.
+    // On 1m, general RSI votes are disabled; dedicated RSI rules may still use RSI.
     if (!BOT_CONFIG.rsiEntryDisabledTimeframes.includes(prep.tf)) {
       ruleRsiMomentum(ctx);
       ruleRsiDivergence(ctx);
@@ -1205,7 +1189,7 @@
     const existingCross = ruleEmaCrossScalp(ctx, ind);
     const continuation = prep.tf === '1m' ? ruleEmaContShort(ctx) : null;
     const recovery = prep.tf === '1m' ? ruleRecoveryLong(ctx) : null;
-    const cross = existingCross || continuation || recovery || ruleRsiSmaCrossEntry(ctx) || ruleRsiTopShort(ctx);
+    const cross = existingCross || continuation || recovery || ruleRsiTopShort(ctx);
 
     if (cross) {
       side = cross.side;
@@ -1270,6 +1254,18 @@
     if (bounce && entryReason) {
       entryReason = HEAT_BOUNCE_LABEL + ' (support ' + heatPrice(bounce.zone.low) + '–' + heatPrice(bounce.zone.high) +
         ', RSI low ' + Number(bounce.rsiLow).toFixed(1) + ')' + entryReason.slice(HEAT_BOUNCE_LABEL.length);
+    }
+    // 15m combined longs whose entry reason names buyer-dominated AVP volume are blocked at high RSI.
+    if (prep.tf === '15m' && side === 1 && plan && !cross && !bounce && entryReason &&
+        entryReason.startsWith('Combined long') &&
+        entryReason.split(/, RSI \d/)[0].includes('AVP up-candle volume dominates') &&
+        prep.rsi[i] != null && prep.rsi[i] >= 65) {
+      blockers.push('Blocked: AVP volume long with RSI >= 65');
+      side = 0;
+      plan = null;
+      entryReason = null;
+      heatZoneStop = null;
+      ctx.reasons = ctx.reasons.filter((r) => r.rule !== 'heatZones');
     }
     return {
       ...(entryReason ? { entryReason } : {}),
@@ -2043,7 +2039,7 @@
     checkDailyLoss, newYorkDay, DAILY_LOSS_LIMIT, BOT_CONFIG, START_BALANCE, LEVERAGE, RISK_FRAC, FEE_RATE, MIN_RR, COOLDOWN_BARS, STORE_KEY,
     atrSeries, closedCount, aggregateHigher, candleSignals, detectPatterns,
     prepare, scoreAt, heatZonesAt, planTrade, sizePosition, tradePnl, manageBar,
-    closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings, processLiveFeed, processLivePrice, portfolioBlock, portfolioUsage, migrateAccount, profileFor, profileLabel, managePositionBar, ruleEmaCrossScalp, ruleRsiSmaCrossEntry, ruleRsiTopShort, targetDisabled,
+    closePosition, openPosition, emptyAccount, backtest, summarize, confirmedSwings, processLiveFeed, processLivePrice, portfolioBlock, portfolioUsage, migrateAccount, profileFor, profileLabel, managePositionBar, ruleEmaCrossScalp, ruleRsiTopShort, targetDisabled,
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Engine;
@@ -2644,8 +2640,13 @@
     if (now - (recent.time + 60) >= 300 || now < recent.time) return [];
     return recent.notes.map((n) => n + ' (' + new Date(recent.time * 1000).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }) + ')');
   }
-  function crossSignalNote(coin) {
+  function crossSignalNote(coin, status) {
     const notes = [];
+    const fifteen = evaluations.get(coin + '|15m');
+    const avpBlock = 'Blocked: AVP volume long with RSI >= 65';
+    if (fifteen && fifteen.blockers && fifteen.blockers.includes(avpBlock) && status !== avpBlock) {
+      notes.push('<span class="pb-cross-note pb-reject-note">15m · ' + esc(avpBlock) + '</span>');
+    }
     const one = evaluations.get(coin + '|1m');
     const rejected = rejectionNotes(coin, one);
     for (const n of rejected) notes.push('<span class="pb-cross-note pb-reject-note">1m · ' + esc(n) + '</span>');
@@ -2726,7 +2727,7 @@
         '<td>' + (best ? esc(best.tf) + '<small>' + esc(E.profileLabel({ tf: best.tf })) + '</small>' : '—') + '</td>' +
         '<td>' + (best && E.liveEntriesEnabled(best.tf) ? '<span class="up">' + best.sig.longGroups + '</span> / <span class="down">' + best.sig.shortGroups + '</span>' : '—') + '</td>' +
         '<td class="' + cls + '" title="' + esc(best ? when(best.sig.time) + ' ET · ' + status : status) + '">' + esc(status) +
-          crossSignalNote(coin) + '</td></tr>';
+          crossSignalNote(coin, status) + '</td></tr>';
     }).join('');
 
     const grid = '<table class="pb-grid"><thead><tr><th>Coin</th>' + tfs.map((tf) => '<th>' + esc(tf) + '</th>').join('') + '</tr></thead><tbody>' +
