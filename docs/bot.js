@@ -2947,7 +2947,7 @@
     const marks = positions.length ? marksFor() : {};
     const last = account.trades.length ? account.trades[account.trades.length - 1] : null;
     return JSON.stringify([
-      positions.map((p) => [p.coin, p.tf, p.side, p.entry, p.stop, p.target, p.entryTime, E.targetDisabled(p), p.qty, marks[p.coin + '|' + p.tf]]),
+      positions.map((p) => [p.coin, p.tf, p.side, p.entry, p.stop, p.target, p.entryTime, E.targetDisabled(p), p.qty, marks[p.coin + '|' + p.tf], p.partialTarget, p.partialTaken ? p.partialTaken.pnl : null]),
       account.trades.length,
       last ? [last.coin, last.entryTime, last.exitTime] : null
     ]);
@@ -2964,6 +2964,18 @@
   positionBoxSync = syncPositionBoxes;
   // Also catch changes that mutate an open position without going through save().
   setInterval(syncPositionBoxes, 300);
+
+  // Display only: net result if the position reaches its target as planned.
+  function positionFutureProfit(p) {
+    if (!p || !Number.isFinite(p.qty) || !(p.qty >= 0)) return null;
+    const net = (price, qty) => E.tradePnl(p.side, p.entry, price, qty).net;
+    if (p.partialTaken) return p.partialTaken.pnl + net(p.target, p.qty);
+    if (p.partialTarget && (p.tf === '4h' || p.tf === '1D')) {
+      const half = p.qty / 2;
+      return net(p.partialTarget, half) + net(p.target, p.qty - half);
+    }
+    return net(p.target, p.qty);
+  }
 
   function viewingBacktest(pane) {
     return !!(tab === 'backtest' && backtest && backtest.coin === pane.coin && backtest.tf === pane.tf);
@@ -3004,7 +3016,13 @@
           const pctText = (rounded > 0 ? '+' : '') + rounded.toFixed(2) + '%';
           live = { pnl, mark, zone: pnl >= 0 ? 'profit' : 'loss', text: pctText + ' · ' + signed(pnl), dollars: signed(pnl) };
         }
-        const box = { coin: pane.coin, tf: p.tf, side: p.side, x1: left, x2: right, ye, ys, yt, info, live };
+        const future = hasTarget ? positionFutureProfit(p) : null;
+        let futureProfit = null;
+        if (future != null && Number.isFinite(future)) {
+          const rounded = Math.abs(future) < 0.005 ? 0 : future;
+          futureProfit = { net: future, text: 'Target ' + (rounded < 0 ? '-' : '+') + '$' + Math.abs(rounded).toFixed(2) };
+        }
+        const box = { coin: pane.coin, tf: p.tf, side: p.side, x1: left, x2: right, ye, ys, yt, info, live, futureProfit };
         ctx.save();
         ctx.setLineDash([]);
         ctx.lineWidth = 1;
@@ -3041,6 +3059,7 @@
     const compact = area.plotW < 500;
     const lh = compact ? 14 : 16;
     const placed = [];
+    const futureLabels = [];
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
     ctx.save();
     try {
@@ -3138,6 +3157,69 @@
         else label(['TP off · RSI exit', 'TP off'], b.ye + (b.side === 1 ? -1 : 1) * (lh + 2), green, 'left');
         label(['Entry ' + fmt(info.entry)], b.ye, gold, 'left');
         label(['SL ' + fmt(info.stop)], b.ys, red, 'left');
+        if (tpAnchor && b.futureProfit) futureLabels.push({ b, anchor: tpAnchor, left, right });
+      }
+      // Place projected results only after reserving space for every existing label,
+      // keeping the existing percentage and live P/L positions unchanged.
+      for (const { b, anchor, left, right } of futureLabels) {
+        const text = b.futureProfit.text;
+        const tw = ctx.measureText(text).width + 10;
+        const gap = 3;
+        const maxX = area.plotW - tw - 2;
+        if (maxX < 2) continue;
+        const top = Math.min(b.yt, b.ye);
+        const bottom = Math.max(b.yt, b.ye);
+        const inward = b.yt >= b.ye ? 1 : -1;
+        const centerX = anchor.x + anchor.w / 2;
+        const xs = new Set([
+          anchor.x + anchor.w + gap, anchor.x - tw - gap,
+          centerX - tw / 2, anchor.x, anchor.x + anchor.w - tw,
+          left + 2, right - tw - 2, 2, maxX
+        ]);
+        for (const o of placed) {
+          xs.add(o.x + o.w + gap);
+          xs.add(o.x - tw - gap);
+        }
+        const ys = new Set([anchor.y]);
+        for (let step = 1; step <= 6; step++) {
+          ys.add(anchor.y + inward * step * (lh + 2));
+          ys.add(anchor.y - inward * step * (lh + 2));
+        }
+        let best = null;
+        const consider = (x0, y0) => {
+          const x = clamp(x0, 2, maxX);
+          const y = clamp(y0, lh / 2 + 1, area.plotH - lh / 2 - 1);
+          if (placed.some(o => x < o.x + o.w + 1 && x + tw + 1 > o.x && Math.abs(y - o.y) < lh + 0.5)) return;
+          const dx = Math.max(0, x - (anchor.x + anchor.w), anchor.x - (x + tw));
+          const dy = Math.max(0, Math.abs(y - anchor.y) - lh);
+          let score = Math.hypot(dx, dy);
+          score += Math.abs(y - anchor.y) * 0.35;
+          if (Math.abs(y - anchor.y) < 0.5) {
+            if (x < anchor.x) score += 2; // Prefer the right-hand side when both sides are free.
+          }
+          // Keep the projected result near the percentage and preferably in its green zone.
+          const outsideY = Math.max(0, top - (y - lh / 2)) + Math.max(0, y + lh / 2 - bottom);
+          const outsideX = Math.max(0, left - x) + Math.max(0, x + tw - right);
+          score += Math.min(outsideY, 40) * 0.45 + Math.min(outsideX, 120) * 0.35;
+          if (!best || score < best.score) best = { x, y, score };
+        };
+        for (let xx = 2; xx < maxX; xx += 12) xs.add(xx);
+        for (const y of ys) for (const x of xs) consider(x, y);
+        if (!best) {
+          for (let y = lh / 2 + 1; y <= area.plotH - lh / 2 - 1; y += lh + 2)
+            for (const x of xs) consider(x, y);
+        }
+        if (!best) continue;
+        placed.push({ x: best.x, y: best.y, w: tw });
+        b.futureProfitLabel = { x: best.x, y: best.y, w: tw, h: lh };
+        b.tpPercentLabel = { x: anchor.x, y: anchor.y, w: anchor.w, h: lh };
+        ctx.fillStyle = b.futureProfit.net < 0 ? 'rgba(157,45,45,.95)' : 'rgba(13,105,96,.95)';
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(best.x, best.y - lh / 2, tw, lh, 3);
+        else ctx.rect(best.x, best.y - lh / 2, tw, lh);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(text, best.x + tw / 2, best.y + 0.5);
       }
     } finally { ctx.restore(); }
   }
