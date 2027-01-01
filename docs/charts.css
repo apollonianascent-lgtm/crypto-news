@@ -472,3 +472,23 @@ body::after{background-image:
 @media(max-width:760px){.saturn-tendrils .st-line{animation:none}}
 @media(prefers-reduced-motion:reduce){.saturn-tendrils .st-line{animation:none!important}}
 @media(prefers-reduced-motion:reduce){#saturn-mascot .sm-orb-aura{animation:none!important}}
+
+/* Fullscreen toggle next to the layout controls */
+#fullscreen-btn{justify-content:center;flex:0 0 auto;align-self:stretch;padding:5px 9px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+#fullscreen-btn:hover,#fullscreen-btn:focus-visible{background:#1c1c1c;color:#fff}
+#fullscreen-btn[hidden]{display:none}
+#fullscreen-btn .fs-collapse,#fullscreen-btn[aria-pressed="true"] .fs-expand{display:none}
+#fullscreen-btn[aria-pressed="true"] .fs-collapse{display:block}
+@media(max-width:760px){#fullscreen-btn{align-self:center;height:39px;width:35px;padding:6px 8px}}
+@media (min-width:761px) and (max-width:1599px){
+ .topbar:has(#fullscreen-btn:not([hidden])){gap:8px}
+ .topbar:has(#fullscreen-btn:not([hidden])) .toptools{gap:5px}
+ #fullscreen-btn{box-sizing:border-box;width:31px;padding:5px 6px}
+}
+@media (max-width:760px){
+ .topbar:has(#fullscreen-btn:not([hidden])) .toptools{column-gap:4px}
+ .topbar:has(#fullscreen-btn:not([hidden])) .layouts .glabel{padding:0 3px}
+ .topbar:has(#fullscreen-btn:not([hidden])) .layouts{gap:2px}
+ .topbar:has(#fullscreen-btn:not([hidden])) :is(.botbtn,.botcoins-btn){padding-left:6px;padding-right:6px}
+ #fullscreen-btn{width:32px;padding:6px 6px}
+}

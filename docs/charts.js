@@ -3673,6 +3673,51 @@
     window.addEventListener('storage', (e) => { if (!e.key || e.key.startsWith('cn_charts_draw_v2_')) redrawAll(); });
     window.addEventListener('resize', () => panes.forEach((p) => { if (p.isVisible()) p.resize(); }));
 
+    // Fullscreen toggle for the whole page, including the mascot and Paper Bot panel.
+    const fsBtn = document.getElementById('fullscreen-btn');
+    if (fsBtn) {
+      const root = document.documentElement;
+      const standard = typeof root.requestFullscreen === 'function' && typeof document.exitFullscreen === 'function';
+      const request = standard ? 'requestFullscreen' : root.webkitRequestFullscreen ? 'webkitRequestFullscreen' : 'webkitRequestFullScreen';
+      const exit = standard ? 'exitFullscreen' : document.webkitExitFullscreen ? 'webkitExitFullscreen' : 'webkitCancelFullScreen';
+      const enabled = standard
+        ? document.fullscreenEnabled !== false
+        : document.webkitFullscreenEnabled !== false;
+      if (typeof root[request] === 'function' && typeof document[exit] === 'function' && enabled) {
+        fsBtn.hidden = false;
+        const current = () => standard
+          ? document.fullscreenElement || document.webkitFullscreenElement
+          : document.webkitFullscreenElement || document.webkitCurrentFullScreenElement || document.fullscreenElement;
+        const sync = () => {
+          const active = !!current();
+          const label = active ? 'Exit fullscreen' : 'Fullscreen';
+          fsBtn.title = label;
+          fsBtn.setAttribute('aria-label', label);
+          fsBtn.setAttribute('aria-pressed', String(active));
+        };
+        fsBtn.addEventListener('click', () => {
+          try {
+            const result = current() ? document[exit]() : root[request]();
+            if (result && typeof result.catch === 'function') result.catch(sync);
+          } catch (e) { sync(); }
+        });
+        let fsFrame = 0;
+        const changed = () => {
+          sync();
+          window.dispatchEvent(new Event('resize'));
+          if (fsFrame) cancelAnimationFrame(fsFrame);
+          fsFrame = requestAnimationFrame(() => {
+            fsFrame = 0;
+            window.dispatchEvent(new Event('resize'));
+          });
+        };
+        document.addEventListener('fullscreenchange', changed);
+        document.addEventListener('webkitfullscreenchange', changed);
+        sync();
+      }
+    }
+
+
     setLayout(layout);
     setActive(0);
     setTool('cursor');

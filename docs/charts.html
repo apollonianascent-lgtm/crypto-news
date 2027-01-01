@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Saturn">
 <meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="charts.css?v=charts47">
+<link rel="stylesheet" href="charts.css?v=charts48">
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
 <link rel="stylesheet" href="pwa.css?v=pwa1">
 </head>
@@ -35,6 +35,10 @@
       <button type="button" class="tbtn lay" data-layout="2" aria-pressed="false" title="Two charts side by side">2</button>
       <button type="button" class="tbtn lay" data-layout="4" aria-pressed="false" title="Four charts">4</button>
     </div>
+    <button type="button" class="tbtn fullscreen-btn" id="fullscreen-btn" title="Fullscreen" aria-label="Fullscreen" aria-pressed="false" hidden>
+      <svg class="fs-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="fs-collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5V3M21 8h-5V3M16 21v-5h5M8 21v-5H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
     <button type="button" class="tbtn botbtn" id="paperbot-btn" aria-expanded="false" aria-controls="paperbot" title="Paper Bot: simulated trading guided by the Tips, no real orders">Paper Bot</button>
     <div class="toolgroup draws" role="toolbar" aria-label="Drawing tools">
       <button type="button" class="tbtn tool" data-tool="cursor" aria-pressed="true" title="Cursor: pan and zoom">
@@ -66,9 +70,9 @@
 <footer class="cfoot">
   <span>Market data: Coinbase Exchange (USD pairs) · Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts</a> · Times shown in New York time · Not financial advice.</span>
 </footer>
-<script src="charts.js?v=charts47"></script>
-<script src="bot.js?v=charts47"></script>
-<script src="mascot.js?v=charts47"></script>
+<script src="charts.js?v=charts48"></script>
+<script src="bot.js?v=charts48"></script>
+<script src="mascot.js?v=charts48"></script>
 <script src="pwa.js?v=pwa1"></script>
 </body>
 </html>
