@@ -47,6 +47,7 @@
     rsiTopShort: { level: 69, dropPts: 2, pullbackExit: false },
     // Invisible 1m support and resistance zones from high-volume candles.
     feeFilter: { enabled: true, minMoveFeeMult: 5 },
+    fiveMinFeeFilter: { enabled: true, minNetRewardRisk: 1.5 },
     // 15m only: RSI oversold bounce from a high-volume (heat) support zone.
     heatBounceLong: { enabled: true, tf: '15m', rsiMax: 25, risePts: 3, episodeBars: 60, resetRsi: 50, stopBufferAtr: 0.05, stopMinAtr: 0.5, stopMaxAtr: 3 },
     heatZones: { enabled: true, minZ: 2.5, maxAge: 240, maxZones: 5, maxStopAtr: 3, bufferAtr: 0.1, blockDistAtr: 0.5, useForStop: true, useAsFilter: true },
@@ -1238,6 +1239,22 @@
       const required = feeFilter.minMoveFeeMult * 2 * BOT_CONFIG.feeRate;
       if (!(move + 1e-12 >= required)) {
         blockers.push('Blocked: target too small vs fees');
+        side = 0;
+        plan = null;
+        heatZoneStop = null;
+        ctx.reasons = ctx.reasons.filter((r) => r.rule !== 'heatZones');
+      }
+    }
+
+    // 5m only: compare the final target and stop after estimated round-trip fees.
+    const fiveMinFeeFilter = BOT_CONFIG.fiveMinFeeFilter;
+    if (fiveMinFeeFilter && fiveMinFeeFilter.enabled && prep.tf === '5m' && side && plan) {
+      const roundTrip = 2 * BOT_CONFIG.feeRate;
+      const netReward = side * (plan.target - plan.entry) / plan.entry - roundTrip;
+      const netRisk = side * (plan.entry - plan.stop) / plan.entry + roundTrip;
+      const netRR = netReward / netRisk;
+      if (!(plan.entry > 0 && netRisk > 0 && Number.isFinite(netRR) && netRR + 1e-12 >= fiveMinFeeFilter.minNetRewardRisk)) {
+        blockers.push('Blocked: net R:R after fees < ' + fiveMinFeeFilter.minNetRewardRisk.toFixed(1));
         side = 0;
         plan = null;
         heatZoneStop = null;
@@ -2646,6 +2663,11 @@
     const avpBlock = 'Blocked: AVP volume long with RSI >= 65';
     if (fifteen && fifteen.blockers && fifteen.blockers.includes(avpBlock) && status !== avpBlock) {
       notes.push('<span class="pb-cross-note pb-reject-note">15m · ' + esc(avpBlock) + '</span>');
+    }
+    const five = evaluations.get(coin + '|5m');
+    const fiveBlock = five && five.blockers && five.blockers.find((b) => b.startsWith('Blocked: net R:R after fees < '));
+    if (fiveBlock && status !== fiveBlock) {
+      notes.push('<span class="pb-cross-note pb-reject-note">5m · ' + esc(fiveBlock) + '</span>');
     }
     const one = evaluations.get(coin + '|1m');
     const rejected = rejectionNotes(coin, one);
